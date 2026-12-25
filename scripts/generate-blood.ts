@@ -17,6 +17,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import * as path from "node:path";
 import {
   type BloodClient,
+  describeErrors,
   emitClient,
   emitOpenClient,
   emitServiceEndpoint,
@@ -65,7 +66,7 @@ const says = (at: string): BloodMatcher[] => [{ body: { [at]: { matches: "." } }
 const tiktok = (...codes: string[]): BloodMatcher[] => bodyCodes("/error/code", codes);
 
 /** The SDKs that try an operation's own errors before the codes any operation can return. */
-const OWN_FIRST = new Set(["cloudflare", "slack", "stripe", "wechat"]);
+const OWN_FIRST = new Set(["azure", "cloudflare", "slack", "stripe", "wechat"]);
 
 /** Where a body must have text for its status to mean anything: other failures are unknown. */
 const ENVELOPE_AT: Record<string, string> = { stripe: "/error/type" };
@@ -209,6 +210,7 @@ const CLIENT_FACTS: Record<string, Partial<BloodClient>> = {
     messageAt: ["/errors/0/message", "/message", "/error/message", "/error", ""],
   },
   github: { more: 'reset_header: "x-ratelimit-reset",\n        throttled_wait_ms: .Some(60_000)' },
+  mailchimp: { more: "words: .Problem" },
   slack: {
     messageAt: ["/response_metadata/messages/0", "/errors/0", "/error"],
     codeAt: ["/error"],
@@ -245,7 +247,6 @@ const CLIENT_FACTS: Record<string, Partial<BloodClient>> = {
 /** SDKs with an HTTP binding of their own in place of core's, or none. */
 const OWN_HTTP = new Set([
   "aws",
-  "azure",
   "boxd",
   "google",
   "hashnode",
@@ -275,6 +276,29 @@ const EMPTY_JSON_BODY = new Set([
   "NamespaceLabsProtocol",
   "ViberProtocol",
 ]);
+
+/** Azure's classes by error code, and by what a message says: tables in its `errors.ts`. */
+const azureMatchers = async (src: string): Promise<Record<string, BloodMatcher[]>> => {
+  const { AZURE_ERROR_CODE_MAP, AZURE_ERROR_MESSAGE_MATCHERS } = await import(
+    path.join(src, "errors.ts")
+  );
+  const out: Record<string, BloodMatcher[]> = {};
+  const add = (cls: { name: string }, m: BloodMatcher): void => {
+    out[cls.name] = [...(out[cls.name] ?? []), m];
+  };
+  for (const [order, m] of AZURE_ERROR_MESSAGE_MATCHERS.entries())
+    add(m.error, {
+      ...(m.code === undefined ? {} : { codeIs: m.code }),
+      message: { includes: m.includes },
+      rank: 9,
+      order,
+    });
+  for (const [code, cls] of Object.entries<{ name: string }>(AZURE_ERROR_CODE_MAP)) {
+    add(cls, { codeIs: code, rank: 8 });
+    add(cls, { detail: code, rank: 7 });
+  }
+  return out;
+};
 
 const isGenerated = (file: string): boolean => readFileSync(file, "utf8").startsWith(GENERATED);
 
@@ -351,10 +375,11 @@ const loadServices = async (
     }
   }
 
+  const extra = pkg === "azure" ? await azureMatchers(src) : EXTRA_MATCHERS[pkg];
   const serviceErrors = (
     await readServiceErrors(
       src,
-      Object.keys(EXTRA_MATCHERS[pkg] ?? {}).filter((e) => e !== "Unknown"),
+      Object.keys(extra ?? {}).filter((e) => e !== "Unknown"),
     )
   ).map((e) =>
     // Tencent's class is the part of the code before its first dot.
@@ -368,7 +393,7 @@ const loadServices = async (
         ? { ...e, matchers: [{ codeName: e.name }] }
         : {
             ...e,
-            matchers: [...e.matchers, ...(EXTRA_MATCHERS[pkg]?.[e.name] ?? [])].map((m) =>
+            matchers: [...e.matchers, ...(extra?.[e.name] ?? [])].map((m) =>
               ENVELOPE_AT[pkg] && m.status !== undefined && Object.keys(m).length === 1
                 ? { ...m, body: { [ENVELOPE_AT[pkg]]: { matches: "." } } }
                 : m,
@@ -510,8 +535,26 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
     const file = `${unstable ? "unstable-services" : sdk.services}/${resource}.ts`;
     for (const [id, shape] of Object.entries<any>(model.shapes)) {
       const http = shape?.type === "operation" && shape.traits?.["smithy.api#http"];
-      if (http)
-        Object.assign(http, facts.get(`${file} ${operationKey(id.split("#").at(-1)!)}`)?.http);
+      const fact = facts.get(`${file} ${operationKey(id.split("#").at(-1)!)}`);
+      if (http) Object.assign(http, fact?.http);
+      // Errors the operation's service lists and the package's main one does not.
+      const others = describeErrors(fact?.serviceErrors ?? []).filter(
+        (e) => !serviceErrors.some((s) => s.name === e.name) && e.matchers.length > 0,
+      );
+      for (const e of others) {
+        const own = `com.distilled.service#${e.name}`;
+        if ((shape.errors ?? []).some((x: any) => x.target.endsWith(`#${e.name}`))) continue;
+        model.shapes[own] ??= {
+          type: "structure",
+          members: {},
+          traits: {
+            "smithy.api#error": "client",
+            "distilled#errorMatchers": e.matchers,
+            "distilled.errors#categories": e.categories,
+          },
+        };
+        shape.errors = [...(shape.errors ?? []), { target: own }];
+      }
     }
     const at = [...(single ? [] : [segment(resource)]), ...(unstable ? ["unstable"] : [])];
     const module = file;

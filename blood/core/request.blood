@@ -133,8 +133,9 @@ pub struct Call {
     pub body: http.ClientBody = http.ClientBody.Empty
     /// The `Accept` header, when neither the call nor the endpoint sets one. "" sends none.
     pub accept: str = "application/json"
-    pub timeout: http.ClientTimeout = http.ClientTimeout.default()
-    pub max_response_bytes: u64 = http.CLIENT_DEFAULT_MAX_RESPONSE_BYTES
+    /// Without a total limit: a model can think for minutes, and a list can be large.
+    pub timeout: http.ClientTimeout = http.ClientTimeout { connect_ms: 10_000, headers_ms: 300_000, total_ms: 0, idle_ms: 300_000 }
+    pub max_response_bytes: u64 = 1_073_741_824
 }
 
 /// A `multipart/form-data` body.

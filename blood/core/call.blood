@@ -41,8 +41,19 @@ pub struct Endpoint {
     pub code_at: Vec<str> = ["/code"]
     /// Whether a body that is not JSON is left out of the message.
     pub hide_text: bool = false
+    /// What a message has besides the text at `message_at`.
+    pub words: Words = .Plain
+    /// What a body has when it words a failure this way. The message and the code of another are
+    /// not read.
+    pub only_when: FailsWhen = .Never
+    /// Whether a page of HTML is.
+    pub hide_html: bool = false
     /// The response header that names the error, when the API sends one.
     pub code_header: str = ""
+    /// Whether that header is read only when the body has no code.
+    pub code_header_last: bool = false
+    /// Whether a JSON body without a message is the message, up to a thousand bytes of it.
+    pub whole_message: bool = false
     /// The pointer of the result, for an API that wraps every success in an envelope.
     pub result_at: str = ""
     /// What makes a 2xx response a failure, for an API that reports errors under a 200.
@@ -74,6 +85,14 @@ pub struct Endpoint {
     pub transient_when: str = ""
     /// How each attempt is signed.
     pub sign: Signer = .None
+}
+
+pub enum Words {
+    Plain
+    /// The body's `errors`, each a `field` and a `message`: `Invalid (email: taken)`.
+    Problem
+    /// The error's `name` before it: `Invalid_Key: Invalid API key`.
+    Named
 }
 
 pub enum Wrap {

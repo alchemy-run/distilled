@@ -1,0 +1,130 @@
+/// The requests a credentials layer makes for itself: a token exchange, a sign-in, a refresh.
+/// They are retried on their own, and never carry the caller's credentials.
+namespace distilled
+
+/// What a token endpoint answered.
+pub struct TokenReply {
+    pub status: u16
+    pub headers: http.ClientHeaders
+    /// The JSON body; null when it is not JSON.
+    pub body: std.json.Value
+}
+
+/// The string at the JSON pointer `at`.
+pub fn TokenReply.text(r: TokenReply, at: str) -> Option<str> {
+    if value_at(r.body, at) is .Some(v) && v.as_str() is .Some(s) && s != "" { .Some(s.clone()) } else { .None }
+}
+
+/// Why no token came, in the endpoint's words. It holds no secret.
+pub fn TokenReply.reason(r: TokenReply) -> str {
+    for at in ["/error_description", "/message", "/error/message", "/error"] {
+        if r.text(at) is .Some(said) { return said.clone() }
+    }
+    "HTTP ${r.status}"
+}
+
+/// When the token expires, in epoch milliseconds: `expires_on` or `expires_at` (seconds since
+/// the epoch, or a date), else `expires_in` seconds after `issued_ms`, else an hour after it.
+pub fn TokenReply.expires_ms(r: TokenReply, issued_ms: i64) -> i64 {
+    for at in ["/expires_on", "/expires_at", "/expiresAt"] {
+        let .Some(v) = value_at(r.body, at) else { continue }
+        let text = v.as_str() ?? std.json.Value.encode(v)
+        if (try std.num.parse_i64(text)).ok() is .Some(n) && n > 0 { return if n > 100_000_000_000 { n } else { n * 1_000 } }
+        if (try std.time.parse_rfc3339(text)).ok() is .Some(t) { return t.ns / 1_000_000 }
+    }
+    let seconds: i64 = 3_600
+    if value_at(r.body, "/expires_in") is .Some(v) {
+        let text = v.as_str() ?? std.json.Value.encode(v)
+        if (try std.num.parse_f64(text)).ok() is .Some(n) && n > 0.0 { seconds = n.to_i64() }
+    }
+    issued_ms + seconds * 1_000
+}
+
+/// The token of a 2xx answer, at `at`, stale `early_ms` before it expires.
+pub fn TokenReply.token(r: TokenReply, issued_ms: i64, early_ms: i64, at: str = "/access_token") -> Option<Token> {
+    if r.status < 200 || r.status >= 300 { return .None }
+    let .Some(secret) = r.text(at) else { return .None }
+    .Some(Token { secret: Secret.new(secret.clone()), refresh_at_ms: r.expires_ms(issued_ms) - early_ms })
+}
+
+/// Epoch milliseconds.
+pub fn now_ms() -> i64 needs { std.sys.Clock } { std.sys.Clock.wall().ns / 1_000_000 }
+
+/// An `application/x-www-form-urlencoded` POST that asks for JSON.
+pub fn form_request(url: str, fields: Vec<(str, str)>, headers: Vec<(str, str)> = []) -> http.ClientRequest {
+    let data: str = ""
+    for f in fields {
+        if data != "" { data.push("&") }
+        std.enc.push_percent(mut data, f.0, .Form)
+        data.push("=")
+        std.enc.push_percent(mut data, f.1, .Form)
+    }
+    token_request(http.Method.Post, url, .Text { data }, "application/x-www-form-urlencoded", headers)
+}
+
+/// A JSON POST that asks for JSON.
+pub fn json_request(url: str, body: str, headers: Vec<(str, str)> = []) -> http.ClientRequest {
+    token_request(http.Method.Post, url, .Json { data: body.clone() }, "application/json", headers)
+}
+
+pub fn get_request(url: str, headers: Vec<(str, str)> = []) -> http.ClientRequest {
+    token_request(http.Method.Get, url, .Empty, "", headers)
+}
+
+priv fn token_request(method: http.Method, url: str, move body: http.ClientBody, content_type: str, headers: Vec<(str, str)>) -> http.ClientRequest {
+    let req = http.ClientRequest { method, url: url.clone(), body: move body, timeout: http.ClientTimeout.default() }
+    req.headers.set("accept", "application/json") ?? ()
+    if content_type != "" { req.headers.set("content-type", content_type) ?? () }
+    for h in headers { req.headers.set(h.0, h.1) ?? () }
+    req
+}
+
+/// How a token request is retried.
+pub struct TokenRetry {
+    /// 200, 400 and 800 ms, or longer when the server asks for it.
+    pub base_ms: u64 = 200
+    pub times: u64 = 3
+    /// Statuses worth another try besides 429 and the 5xx.
+    pub also: Vec<u16> = []
+}
+
+/// Sends a token request, and returns the last answer whatever its status. The error says why
+/// none came, without the request's URL or body.
+pub fn send_token_request(req: http.ClientRequest, retry: TokenRetry = TokenRetry {}) -> Result<TokenReply, str>
+    needs { http.Client, std.sys.Clock } {
+    loop (n: u64 = 0) {
+        let got = try send(req)
+        let wait = std.u64.saturating_mul(retry.base_ms, 1u64 << std.num.min(n, 20))
+        match move got {
+            .Err(e) => { if n >= retry.times { break .Err(why_unsent(e)) } }
+            .Ok(res) => {
+                let again = res.status == 429 || res.status >= 500 || retry.also.contains(res.status)
+                if !again || n >= retry.times {
+                    let body = std.json.Value.parse(std.text.from_utf8_lossy(res.bytes())) ?? .Null
+                    break .Ok(TokenReply { status: res.status, headers: res.headers.clone(), body })
+                }
+                let hint = Hint.of(res.headers, std.sys.Clock.wall())
+                if hint.at_least_ms is .Some(ms) { wait = std.num.max(wait, std.num.min(ms, 60_000)) }
+            }
+        }
+        std.sys.Clock.sleep(std.time.millis(wait.to_i64()))
+        continue(n + 1)
+    }
+}
+
+priv fn why_unsent(e: http.ClientError) -> str {
+    match e {
+        .Request { kind: .Timeout { .. }, .. } => "timed out"
+        .Request { .. } => "could not be reached"
+        .Response { .. } => "sent an answer that could not be read"
+    }
+}
+
+/// The claims of a JWT, unchecked: its reader holds the token already.
+pub fn jwt_claims(token: str) -> Option<std.json.Value> {
+    let first = token.find(".") ?? token.len()
+    if first == token.len() { return .None }
+    let second = token.find_from(".", first + 1) ?? token.len()
+    let .Some(bytes) = (try std.enc.base64_decode_vec(token[first + 1..second], .UrlNoPad)).ok() else { return .None }
+    (try std.json.Value.parse(std.text.from_utf8_lossy(bytes))).ok()
+}

@@ -90,6 +90,10 @@ pub fn Hint.of(headers: http.ClientHeaders, now: std.time.Timestamp) -> Hint {
     let amz = whole_ms(headers, "x-amz-retry-after")
     let own = whole_ms(headers, "x-distilled-retry-after")
     let bounded: Option<u64> = if amz is .None { own } else { .Some(std.num.max(amz ?? 0, own ?? 0)) }
+    // Azure's own, in milliseconds.
+    let exact = whole_ms(headers, "retry-after-ms")
+    if exact is .None { exact = whole_ms(headers, "x-ms-retry-after-ms") }
+    if exact is .Some(_) { return Hint { bounded_ms: bounded, at_least_ms: exact } }
     let after = retry_after_ms(headers.get("retry-after") ?? "", now)
     Hint { bounded_ms: bounded, at_least_ms: if after is .None { rate_limit_ms(headers.get("ratelimit") ?? "") } else { after } }
 }

@@ -29,6 +29,6 @@ pub fn transactional_endpoint() -> distilled.Endpoint needs { TransactionalCrede
     let config = TransactionalCredentials.resolve()
     distilled.Endpoint {
         base_url: config.base_url, body_fields: [("key", config.api_key)],
-        message_at: ["/message", "/name"], code_at: ["/code"],
+        message_at: ["/message", "/name"], code_at: ["/code"], words: .Named, only_when: .Is { at: "/status", is: "\"error\"" },
     }
 }

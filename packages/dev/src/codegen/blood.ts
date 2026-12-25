@@ -23,6 +23,12 @@ import { collectOperations, ensureNamedIo, modelNamespace, type OpEntry } from "
 /** An error matcher, or the code an AWS or Tencent error is known by. */
 export type BloodMatcher = ErrorMatcher & {
   readonly codeName?: string;
+  /** The exact code, as text. */
+  readonly codeIs?: string;
+  /** The code of one of the body's `error.details`. */
+  readonly detail?: string;
+  /** Its place among matchers of the same rank, the lowest first. */
+  readonly order?: number;
   /** A header that must not be there. */
   readonly lacks?: string;
   /** It has no code at all, and only its status tells it. */
@@ -216,6 +222,8 @@ export interface BloodSample {
   readonly call: string;
   /** The Effect operation's input. A {@link SampleSecret} stands for a `Redacted`. */
   readonly input: Record<string, unknown>;
+  /** A body it could answer with, when its answer is JSON. */
+  readonly output?: unknown;
   /** The operation's own typed errors, by their full names. */
   readonly errors: readonly string[];
   /** Whether what arrives goes to a function: a stream, or a download. */
@@ -295,13 +303,17 @@ const HANDLED = new Set(
     "eventPayload eventHeader xmlAttribute nullable sensitive httpLabel httpQuery httpHeader httpPayload idempotencyToken commaDelimited " +
     "deepObject deepQuery queryParams jsonHeader rawResponse envelopePayload binaryResponseBody " +
     "formDataFile spread stringEncoded labelEncoding timestampFormat xmlName xmlFlattened ec2QueryName " +
-    "hostLabel httpResponseCode httpPrefixHeaders httpQueryParams"
+    "hostLabel httpResponseCode httpPrefixHeaders httpQueryParams xmlText xmlItemName"
   ).split(" "),
 );
 
 /** What an operation's HTTP binding may say. Anything else is refused: ignoring it would send a wrong request. */
 const HTTP_KEYS = new Set(
-  "method uri code contentType bodyMediaType accept server apiVersion nextLink baseUrl".split(" "),
+  (
+    "method uri code contentType bodyMediaType accept server apiVersion nextLink baseUrl " +
+    "host hostRaw hostDefaults apiVersionHeader query headers emptyBody storage xmlRoot " +
+    "jsonContentType authScheme audience audienceByHost tokenExchange"
+  ).split(" "),
 );
 
 /** Operation traits that are handled, or change nothing on the wire. */
@@ -464,6 +476,8 @@ const condition = (m: BloodMatcher): string => {
         ];
   const parts: string[] = [];
   if (m.codeName !== undefined) parts.push(`f.code_name(${str(m.codeName)})`);
+  if (m.codeIs !== undefined) parts.push(`f.code == .Some(${str(m.codeIs)})`);
+  if (m.detail !== undefined) parts.push(`f.has_detail(${str(m.detail)})`);
   if (m.codeless) parts.push("f.code is .None");
   if (m.lacks !== undefined) parts.push(`f.lacks_header(${str(m.lacks)})`);
   if (m.code !== undefined) parts.push(`f.code_is(${m.code})`);
@@ -510,6 +524,7 @@ const condition = (m: BloodMatcher): string => {
 interface Rule {
   readonly when: string;
   readonly tier: number;
+  readonly order: number;
   /** The `distilled.Match` it makes. */
   readonly match: string;
 }
@@ -520,6 +535,7 @@ const rulesOf = (
   e.matchers.map((m) => ({
     when: condition(m),
     tier: specificity(m),
+    order: m.order ?? 0,
     match: `distilled.Match { id: ${id}, name: ${str(e.name)}${e.transient ? ", transient: true" : ""}${e.throttling ? ", throttling: true" : ""} }`,
   }));
 
@@ -579,6 +595,7 @@ export const generateApiErrors = (
       `pub fn api_match_${tier}(f: distilled.Failure) -> Option<distilled.Match> {`,
       ...rules
         .filter((r) => r.tier === tier)
+        .sort((a, b) => a.order - b.order)
         .map((r) => `    if ${r.when} { return .Some(${r.match}) }`),
       "    .None",
       "}",
@@ -851,6 +868,22 @@ const awsEndpoint = (namespace: string, shapes: ShapeMap, aws: AwsService): stri
   ]);
 };
 
+/** The registry token scopes an operation of Container Registry needs, as Blood. */
+const registryScopes = (http: any, fields: readonly Field[], link: boolean): string => {
+  const uri = String(http.uri);
+  const name = fields.find((f) => f.member === "name");
+  const read = http.method === "GET" || http.method === "HEAD";
+  const scope = (action: string): string => `["repository:\${req.${name!.name}}:${action}"]`;
+  if (link)
+    return "azure.upload_scopes(req." + fields.find((f) => f.binding === "label")!.name + ")";
+  if (uri.startsWith("/acr/v1/_catalog")) return '["registry:catalog:*"]';
+  if (uri.startsWith("/acr/v1/") && name)
+    return scope(read ? "metadata_read" : http.method === "DELETE" ? "delete" : "metadata_write");
+  if (uri.startsWith("/v2/") && name)
+    return scope(read ? "pull" : http.method === "DELETE" ? "delete" : "pull,push");
+  return "[]";
+};
+
 /** The compiler gives up deriving `Eq` for an enum of about a thousand variants. */
 const DERIVE_LIMIT = 400;
 
@@ -912,10 +945,6 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
   let blocked: string | undefined = target.blocked;
   try {
     aws = awsService(shapes);
-    for (const key of ["host", "tokenExchange", "audienceByHost"]) {
-      if (has(serviceTraits, key))
-        refuse("a data plane on its own host, with its own token audience");
-    }
   } catch (e) {
     if (!(e instanceof Unsupported)) throw e;
     blocked = e.message;
@@ -1154,8 +1183,8 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
                     : has(traits, "httpResponseCode")
                       ? "code"
                       : has(traits, "hostLabel") && !aws
-                        ? refuse("a label in the host")
-                        : has(traits, "httpHeader")
+                        ? "host"
+                        : has(traits, "httpHeader", "jsonHeader")
                           ? "header"
                           : has(
                                 traits,
@@ -1196,13 +1225,15 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
               : `${has(traits, "xmlAttribute") ? "@_" : ""}${traitOf(traits, "xmlName") ?? member}`
             : typeof deep === "string" && deep
               ? deep
-              : smithyWireName(
-                  traits,
-                  member,
-                  binding === "label" || binding === "query" || binding === "header"
-                    ? binding
-                    : "other",
-                ),
+              : typeof traitOf(traits, "jsonHeader") === "string"
+                ? traitOf(traits, "jsonHeader")
+                : smithyWireName(
+                    traits,
+                    member,
+                    binding === "label" || binding === "query" || binding === "header"
+                      ? binding
+                      : "other",
+                  ),
         target: m.target,
         traits,
         required,
@@ -1949,6 +1980,49 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           "    }",
         ];
 
+  // ---- Storage's XML (Azure), as the table `azure.xml_document` reads ----
+  const xmlTable: Record<string, { m: string[][]; open?: true }> = {};
+  const xmlKind = (id: string): string => {
+    const def = shapes[id];
+    if (def?.type === "list" || def?.type === "set") return `[]${xmlKind(def.member.target)}`;
+    if (def?.type === "structure") return xmlShape(id);
+    if (def?.type === "map" || def?.type === "union" || def?.type === "document") return "{}";
+    const type = typeRef(id);
+    return type === "i64" || type === "f64" ? "n" : type === "bool" ? "b" : "s";
+  };
+  /** Adds a type to the table, and returns its name there. */
+  const xmlShape = (id: string): string => {
+    const name = typeName(id);
+    if (xmlTable[name]) return name;
+    const m: string[][] = [];
+    xmlTable[name] = {
+      m,
+      ...(has(shapes[id].traits, "additionalProperties") ? { open: true as const } : {}),
+    };
+    for (const f of fieldsOf(id)) {
+      if (f.binding !== "body") continue;
+      const kind = xmlKind(f.target);
+      const how = has(f.traits, "xmlAttribute")
+        ? "a"
+        : has(f.traits, "xmlText")
+          ? "t"
+          : kind.startsWith("[]")
+            ? has(f.traits, "xmlFlattened")
+              ? "f"
+              : "w"
+            : "e";
+      const item = traitOf(f.traits, "xmlItemName");
+      m.push([
+        f.wire,
+        String(traitOf(f.traits, "xmlName") ?? f.wire),
+        how,
+        kind,
+        ...(item ? [String(item)] : []),
+      ]);
+    }
+    return name;
+  };
+
   const functions = new Names();
   /** Operations that hand what arrives to a function. */
   const callbacks = new Set<string>();
@@ -2047,6 +2121,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     const body: string[] = [];
     const [path, fixedQuery] = String(http.uri).split("?");
     const parts = path.split(/\{([^}]+)\}/);
+    let linkQuery = false;
     body.push(`    let target: str = ${str(parts[0])}`);
     for (let i = 1; i < parts.length; i += 2) {
       // Smithy's `{key+}` and a URI template's `{+name}` both keep the slashes.
@@ -2055,6 +2130,22 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       const f =
         labels.find((l) => l.member === label || l.wire === label) ??
         refuse(`no member for the label ${label}`);
+      if (greedy && http.tokenExchange === "acr") {
+        body.push(
+          `    let (link, link_query) = azure.upload_link(req.${f.name})`,
+          `    distilled.push_greedy_label(mut target, ${str(f.member)}, link)?`,
+        );
+        linkQuery = true;
+        if (parts[i + 1]) body.push(`    target.push(${str(parts[i + 1])})`);
+        continue;
+      }
+      if (target.root === "azure" && !f.required && f.member === "subscriptionId") {
+        body.push(
+          `    distilled.push_label(mut target, "subscriptionId", req.${f.name} ?? azure.subscription())?`,
+        );
+        if (parts[i + 1]) body.push(`    target.push(${str(parts[i + 1])})`);
+        continue;
+      }
       const push = (value: string): string =>
         `    distilled.push_${greedy ? "greedy_" : ""}label(mut target, ${str(f.member)}, ${text(f, value)}${f.required ? "" : ", true"})?`;
       body.push(...present(f, (v) => [push(v)]));
@@ -2126,7 +2217,17 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       );
     }
 
-    if (http.apiVersion !== undefined) {
+    // Constants of the operation: `restype=container`, or a bare `acl`.
+    const constants = Object.entries<string>(http.query ?? {}).map(([k, v]) =>
+      v === "" ? encodeURIComponent(k) : `${k}=${encodeURIComponent(v)}`,
+    );
+    if (constants.length) {
+      body.push(
+        `    target.push(if target.contains("?") { "&" } else { "?" })`,
+        `    target.push(${str(constants.join("&"))})`,
+      );
+    }
+    if (http.apiVersion !== undefined && http.apiVersionHeader === undefined) {
       body.push(
         `    distilled.push_query(mut target, "api-version", ${str(String(http.apiVersion))})`,
       );
@@ -2173,6 +2274,64 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       hostLines.push("    distilled.prefix_host(mut to, prefix)");
     }
 
+    // Azure's data planes: `{vaultBaseUrl}`, `https://{name}.example.net/{part}`.
+    /** Statements that fill the host, before the endpoint is known. */
+    const planeLines: string[] = [];
+    let plane: string | undefined;
+    if (typeof http.host === "string") {
+      const pieces = http.host.split(/\{([^}]+)\}/);
+      planeLines.push(`    let base: str = ${str(pieces[0])}`);
+      for (let i = 1; i < pieces.length; i += 2) {
+        const f =
+          fields.find((x) => x.member === pieces[i]) ??
+          refuse(`no member for the host label ${pieces[i]}`);
+        const usual: string = str(String(http.hostDefaults?.[pieces[i]] ?? ""));
+        const value =
+          f.kind === "plain"
+            ? text(f, `req.${f.name}`)
+            : f.inner === "str"
+              ? `req.${f.name} ?? ${usual}`
+              : `if req.${f.name} is .Some(v) { ${text(f, "v")} } else { ${usual} }`;
+        planeLines.push(
+          `    azure.push_host(mut base, ${str(f.member)}, ${value}, ${http.hostRaw?.includes(pieces[i]) === true})?`,
+        );
+        if (pieces[i + 1]) planeLines.push(`    base.push(${str(pieces[i + 1])})`);
+      }
+      const sas = http.apiVersionHeader === "x-ms-version" && http.hostRaw !== undefined;
+      if (sas) {
+        planeLines.push("    let sas = azure.take_sas(mut base)");
+        body.push("    azure.push_raw_query(mut target, sas)");
+      }
+      if (linkQuery) body.push("    azure.push_raw_query(mut target, link_query)");
+      const audience = anonymous ? "" : (http.audience ?? refuse("no token audience is known"));
+      if (http.tokenExchange === "acr" && !String(http.uri).startsWith("/oauth2/")) {
+        plane = `azure.registry_endpoint(base, ${registryScopes(http, fields, linkQuery)})?`;
+        const from = fields.find((f) => f.member === "from" && f.inner === "str");
+        if (from && String(http.uri).startsWith("/v2/")) {
+          planeLines.push(
+            `    let scopes: Vec<str> = ${registryScopes(http, fields, linkQuery)}`,
+            ...present(from, (v) => [`    scopes.push("repository:\${${v}}:pull")`]),
+          );
+          plane = "azure.registry_endpoint(base, scopes)?";
+        }
+      } else {
+        const options = [
+          `audience: ${str(String(audience))}`,
+          ...(http.audienceByHost
+            ? [
+                `by_host: [${Object.entries(http.audienceByHost)
+                  .map(([k, v]) => `(${str(k)}, ${str(String(v))})`)
+                  .join(", ")}]`,
+              ]
+            : []),
+          ...(http.authScheme === "cosmos-aad" ? ["cosmos: true"] : []),
+          ...(http.apiVersionHeader === "x-ms-version" ? ["dated: true"] : []),
+          ...(sas ? ['presigned: sas != ""'] : []),
+        ];
+        plane = `azure.plane_endpoint(base, azure.Plane { ${options.join(", ")} })?`;
+      }
+    }
+
     // The whole base URL of an operation served elsewhere, `https://{stream_id}.example.com`.
     const host: unknown = traitOf(traits, "host");
     if (typeof host === "string") {
@@ -2192,6 +2351,12 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
 
     // ---- Headers ----
     const headerLines: string[] = [];
+    for (const [name, value] of Object.entries<string>(http.headers ?? {}))
+      headerLines.push(`    headers.push((${str(name)}, ${str(value)}))`);
+    if (http.apiVersionHeader !== undefined)
+      headerLines.push(
+        `    headers.push((${str(http.apiVersionHeader)}, ${str(String(http.apiVersion))}))`,
+      );
     if (action) {
       headerLines.push(
         `    headers.push(("X-TC-Action", ${str(action.action)}))`,
@@ -2254,7 +2419,9 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     const bodyLines: string[] = [];
     let bodyExpr = "";
     const mediaType: string | undefined =
-      http.bodyMediaType ?? (contentType && !multipart && !form ? contentType : undefined);
+      http.jsonContentType ??
+      http.bodyMediaType ??
+      (contentType && !multipart && !form ? contentType : undefined);
     const say = (type: string): void => {
       if (!ownContentType) headerLines.push(`    headers.push(("Content-Type", ${type}))`);
     };
@@ -2293,6 +2460,33 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         );
       }
       bodyExpr = "http.ClientBody.Text { data: out }";
+    } else if (http.xmlRoot !== undefined) {
+      say('"application/xml"');
+      const kind = payload ? xmlKind(payload.target) : typeName(input);
+      if (!payload) xmlShape(input);
+      const item = payload ? traitOf(payload.traits, "xmlItemName") : undefined;
+      if (payload) {
+        bodyLines.push(
+          '    let data: str = "null"',
+          ...present(payload, (v) => [`    data = std.json.encode(${v})`]),
+        );
+      } else {
+        bodyLines.push(
+          "    let w = std.json.Writer.new()",
+          "    w.object { w =>",
+          ...bodyFields.map((f) => `        ${writeField(f, `req.${f.name}`)}`),
+          "    }",
+          "    let data = std.json.Writer.finish(move w)",
+        );
+      }
+      bodyExpr = `azure.xml_document(${str(http.xmlRoot)}, ${str(kind)}, data, XML${item ? `, ${str(String(item))}` : ""})`;
+    } else if (
+      (http.storage === true || http.emptyBody === true) &&
+      ["PUT", "POST", "PATCH"].includes(http.method) &&
+      !payload
+    ) {
+      // A write without a payload says so: these services answer 411 without a length.
+      bodyExpr = "http.ClientBody.Bytes { data: [] }";
     } else if (multipart) {
       random = true;
       bodyLines.push("    let form = distilled.Multipart.new()?");
@@ -2411,7 +2605,8 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     }
     // A member that picks the host is still one of the body's to core, which then sends `{}`.
     const picks = fields.some(
-      (f) => f.binding === "body" && special?.params.includes(plainName(f)),
+      (f) =>
+        f.binding === "host" || (f.binding === "body" && special?.params.includes(plainName(f))),
     );
     if (
       (picks || target.emptyJsonBody?.(local(op.id))) &&
@@ -2446,7 +2641,9 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     }
     if (typeof http.accept === "string")
       headerLines.push(`    headers.push(("Accept", ${str(http.accept)}))`);
-    const method = upperFirst(String(http.method).toLowerCase());
+    // Blood's client has no MERGE. Table services take it on a POST that says so.
+    if (http.method === "MERGE") headerLines.push('    headers.push(("X-HTTP-Method", "MERGE"))');
+    const method = http.method === "MERGE" ? "Post" : upperFirst(String(http.method).toLowerCase());
     if (!["Get", "Head", "Post", "Put", "Patch", "Delete", "Options"].includes(method))
       refuse(`the method ${http.method}`);
 
@@ -2482,6 +2679,8 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         if (shapes[f.target]?.type === "enum") {
           return `    ${into}.${f.name} = if ${value} is .Some(h) { .Some(${f.inner}.from_str(h)) } else { .None }`;
         }
+        if (has(f.traits, "jsonHeader"))
+          return `    ${into}.${f.name} = if ${value} is .Some(h) { (try std.json.decode<${f.inner}>(h)).ok() } else { .None }`;
         if (f.inner === "f64") return `    ${into}.${f.name} = distilled.header_float(${value})`;
         if (f.inner === "distilled.Secret")
           return `    ${into}.${f.name} = if ${value} is .Some(h) { .Some(distilled.Secret.new(h)) } else { .None }`;
@@ -2497,7 +2696,11 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           : `aws.xml_body<${type}>(res, [${steps.map(str).join(", ")}])`
         : type === "str"
           ? "distilled.text_body(res)"
-          : `distilled.json_body<${type}>(res, mode)`;
+          : http.storage === true
+            ? `distilled.json_body<${type}>(azure.from_xml(res, ${str(
+                xmlKind(outPayload ? outPayload.target : output),
+              )}, XML), mode)`
+            : `distilled.json_body<${type}>(res, mode)`;
     if (download || events) {
       outType = "http.ClientHeaders";
       decode = "";
@@ -2606,9 +2809,11 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     const accept: string =
       aws?.protocol === "rpcv2Cbor"
         ? "application/cbor"
-        : aws || action
+        : aws || action || http.storage === true
           ? ""
-          : (http.accept ?? (download || outType === "str" ? "*/*" : "application/json"));
+          : target.root === "azure"
+            ? (http.accept ?? "application/json")
+            : (http.accept ?? (download || outType === "str" ? "*/*" : "application/json"));
     const call = [
       `method: http.Method.${method}`,
       "target",
@@ -2616,7 +2821,10 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       ...(bodyExpr ? ["body: content"] : []),
       ...(accept === "application/json" ? [] : [`accept: ${str(accept)}`]),
     ].join(", ");
-    const labelled = labels.length > 0 || hostLines.some((l) => l.includes("check_host_label"));
+    const labelled =
+      labels.length > 0 ||
+      plane !== undefined ||
+      hostLines.some((l) => l.includes("check_host_label"));
     /** The service's own endpoint function, or the package's. */
     const to = (fn: string): string =>
       ownEndpoint === undefined ? q(fn) : `${target.namespace}.${fn}`;
@@ -2637,25 +2845,27 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           }),
         ]
       : [];
-    const place = says.length
-      ? `${target.namespace}.endpoint_for(params)?`
-      : special
-        ? `${special.fn}(${special.params
-            .map((p) =>
-              p === "place"
-                ? str(hostOf)
-                : `req.${(fields.find((f) => plainName(f) === p) ?? refuse(`no member ${p} to pick its host`)).name}.clone()`,
-            )
-            .join(", ")})${special.fails.length ? "?" : ""}`
-        : aws
-          ? `${target.namespace}.endpoint()`
-          : http.server !== undefined
-            ? `${to("endpoint_at")}(${str(http.server)})${target.endpointFails?.length ? "?" : ""}`
-            : action
-              ? `${to("endpoint_at")}(${str(action.service)})`
-              : at !== undefined
-                ? `${to("endpoint_at")}(${str(String(at).replace(/\/$/, ""))})${target.endpointFails?.length ? "?" : ""}`
-                : `${to("endpoint")}()${target.endpointFails?.length ? "?" : ""}`;
+    const place = plane
+      ? plane
+      : says.length
+        ? `${target.namespace}.endpoint_for(params)?`
+        : special
+          ? `${special.fn}(${special.params
+              .map((p) =>
+                p === "place"
+                  ? str(hostOf)
+                  : `req.${(fields.find((f) => plainName(f) === p) ?? refuse(`no member ${p} to pick its host`)).name}.clone()`,
+              )
+              .join(", ")})${special.fails.length ? "?" : ""}`
+          : aws
+            ? `${target.namespace}.endpoint()`
+            : http.server !== undefined
+              ? `${to("endpoint_at")}(${str(http.server)})${target.endpointFails?.length ? "?" : ""}`
+              : action
+                ? `${to("endpoint_at")}(${str(action.service)})`
+                : at !== undefined
+                  ? `${to("endpoint_at")}(${str(String(at).replace(/\/$/, ""))})${target.endpointFails?.length ? "?" : ""}`
+                  : `${to("endpoint")}()${target.endpointFails?.length ? "?" : ""}`;
     const graphql: BloodGraphQL | undefined = traitOf(traits, "graphql");
     if (graphql) {
       outType = graphql.result;
@@ -2672,7 +2882,8 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     const placedLabels = labels.filter((f) => has(f.traits, "contextParam") && f.inner === "str");
     const setup = [
       ...(says.length ? ["    let params: Vec<(str, std.json.Value)> = []", ...says] : []),
-      `    let to = ${anonymous ? `distilled.anonymous(${place})` : place}`,
+      ...planeLines,
+      `    let to = ${anonymous && !plane ? `distilled.anonymous(${place})` : place}`,
       ...(graphql ? [`    to.result_at = ${str(`/data/${graphql.field}`)}`] : []),
       ...(unsigned ? ["    distilled.leave_body_unsigned(mut to)"] : []),
       ...hostLines,
@@ -2692,7 +2903,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         : `    let call = distilled.Call { ${call} }`,
       ...(nextLink
         ? [
-            `    if req.${nextLink.name} is .Some(url) { call = distilled.follow_link(mut to, call, url, ${http.apiVersion === undefined ? '""' : str(`api-version=${http.apiVersion}`)})? }`,
+            `    if req.${nextLink.name} is .Some(url) { call = distilled.follow_link(mut to, call, url, ${http.apiVersion === undefined || http.apiVersionHeader !== undefined ? '""' : str(`api-version=${http.apiVersion}`)})? }`,
           ]
         : []),
       `    let op = ${operation}`,
@@ -3264,7 +3475,17 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     return refuse("no sample");
   };
   /** A value for a member that picks a host, which made-up text can't. */
-  const placed = (f: Field): { ts: string; wire: string } | undefined => {
+  const placed = (f: Field, http: any): { ts: string; wire: string } | undefined => {
+    if (typeof http?.host === "string" && f.binding === "host" && f.inner === "str") {
+      // A whole URL, unless the template has its scheme.
+      const url = http.hostRaw?.includes(f.member) && http.host.startsWith("{");
+      const text = url
+        ? `https://my-thing.example.com/${http.storage ? "" : "sub/"}`
+        : http.hostRaw?.includes(f.member)
+          ? "my-thing.example.com/"
+          : "my-thing";
+      return { ts: text, wire: text };
+    }
     const role: unknown = traitOf(f.traits, "contextParam")?.name;
     if (f.inner !== "str" || (typeof role !== "string" && !has(f.traits, "hostLabel")))
       return undefined;
@@ -3297,6 +3518,8 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     if (f.target === "smithy.api#Timestamp" || shapes[f.target]?.type === "timestamp")
       refuse("no sample");
     const v = sampleOf(f.target, f.member, depth + 1);
+    // A name of a header can't have a space.
+    if (f.binding === "prefix") return { ts: { k1: "one two" }, wire: { k1: "one two" } };
     return f.inner === "distilled.Secret" && !(v.ts instanceof SampleSecret)
       ? { ts: new SampleSecret(String(v.ts)), wire: v.wire }
       : v;
@@ -3343,7 +3566,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           values[names.get(f.member)!] = { _tag: "Remote", consoleId: "cd:2" };
           continue;
         }
-        const v = placed(f) ?? sampleField(f, 0);
+        const v = placed(f, op.def.traits?.["smithy.api#http"]) ?? sampleField(f, 0);
         const made = xml ? literalOf(f.target, v.wire) : undefined;
         values[names.get(f.member)!] = v.ts;
         const literal =
@@ -3366,7 +3589,33 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     const callback = callbacks.has(op.id)
       ? `, { ${downloads.has(op.id) ? "" : "move "}_ => () }`
       : "";
+    const answer = ((): unknown => {
+      const id = io.get(op.id)!.output;
+      const kept = fieldsOf(id).filter((f) => !["header", "code", "prefix"].includes(f.binding));
+      if (xml || target.grpc || callbacks.has(op.id) || kept.length === 0) return undefined;
+      if (http?.storage === true || op.def.traits?.["distilled#graphql"]) return undefined;
+      try {
+        if (kept.length === 1 && kept[0].binding === "payload")
+          return kept[0].inner === "str"
+            ? undefined
+            : sampleOf(kept[0].target, kept[0].member).wire;
+        return Object.fromEntries(
+          kept.flatMap((f) => {
+            try {
+              return [[f.wire, sampleField(f, 0).wire]];
+            } catch (e) {
+              if (!(e instanceof Unsupported) || f.required) throw e;
+              return [];
+            }
+          }),
+        );
+      } catch (e) {
+        if (!(e instanceof Unsupported)) throw e;
+        return undefined;
+      }
+    })();
     return {
+      ...(answer === undefined ? {} : { output: answer }),
       operation: local(op.id),
       call: `${target.namespace}.${functionNames.get(op.id)}(${target.namespace}.${typeName(input)} { ${literals.join(", ")} }${callback})?`,
       input: values,
@@ -3447,7 +3696,16 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     samples,
     types: file(target.namespace, types),
     errors: file(target.namespace, errors),
-    operations: file(target.namespace, operations),
+    operations: file(target.namespace, [
+      ...(Object.keys(xmlTable).length
+        ? [
+            "/// How the types of this service's XML bodies are spelled: see `azure.xml_document`.",
+            `priv const XML: str = ${str(JSON.stringify(xmlTable))}`,
+            "",
+          ]
+        : []),
+      ...operations,
+    ]),
     endpoint: ownEndpoint,
     emitted: kept.length,
     omitted,

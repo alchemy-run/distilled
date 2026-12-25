@@ -27,6 +27,6 @@ pub fn sprites_endpoint() -> distilled.Endpoint needs { SpritesCredentials } {
         headers: [("authorization", "Bearer ${config.token.expose()}")],
         message_at: ["/error/message", "/message", "/detail", "/errors/0", "/title", "/error"],
         code_at: ["/error/code", "/code", "/error"],
-        json_lines: true,
+        json_lines: true, hide_html: true,
     }
 }

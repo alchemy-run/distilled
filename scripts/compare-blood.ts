@@ -9,7 +9,8 @@
  * It makes up a call of each kind of operation a package has, runs it in both
  * SDKs over a client that answers from memory, and compares the method, URL,
  * headers and body. With `--responses` it answers both with the same failures
- * and compares the errors they become. Nothing goes over the network. It needs `blood` on the
+ * and compares the errors they become. With `--bodies` it answers each call with a body of its
+ * output type, and checks that the value read from it is written back the same. Nothing goes over the network. It needs `blood` on the
  * PATH.
  */
 
@@ -39,10 +40,11 @@ import { str } from "../packages/dev/src/codegen/blood.ts";
 
 const repo = path.resolve(import.meta.dirname, "..");
 /** Calls compared per package: one of a dozen services, then one of each signature. */
-const LIMIT = 24;
+const LIMIT = Number(/--limit=(\d+)/.exec(process.argv.join(" "))?.[1] ?? 24);
 
 /** The environment of a package whose Blood client is written by hand. */
 const ENV: Record<string, Record<string, string>> = {
+  azure: { AZURE_BEARER_TOKEN: "tok_test", AZURE_SUBSCRIPTION_ID: "sub_test" },
   boxd: { BOXD_API_KEY: "bxd_test" },
   linear: { LINEAR_API_KEY: "lin_test" },
   resend: { RESEND_API_KEY: "re_test" },
@@ -66,6 +68,8 @@ const EXTRA: Record<
     readonly effect: (src: string) => Promise<Layer.Layer<any, any, any>>;
   }
 > = {
+  // The file a workload identity would read its token from.
+  azure: { blood: ["std.sys.Fs.Empty"], effect: async () => Layer.empty as any },
   mailchimp: {
     blood: [
       'mailchimp.TransactionalCredentials.Of(mailchimp.TransactionalConfig { api_key: distilled.Secret.new("md_test") })',
@@ -180,6 +184,7 @@ interface Sample {
   readonly call: string;
   readonly input: unknown;
   readonly signature: string;
+  readonly output?: unknown;
   readonly errors: readonly string[];
   readonly streams: boolean;
 }
@@ -313,6 +318,13 @@ type End = readonly [name: string, message: string];
 /** Whether the responses are compared, and not the requests: `--responses`. */
 const RESPONSES = process.argv.includes("--responses");
 
+/** Whether successful bodies are read and written back: `--bodies`. */
+const BODIES = process.argv.includes("--bodies");
+/** What every call is answered with, for the calls that first ask for a token. The last is shown. */
+const TOKENS: Record<string, string> = {
+  azure: '{"access_token":"a.b.c","refresh_token":"d.e.f"}',
+};
+
 const secrets = (v: any): any =>
   Array.isArray(v)
     ? v.map(secrets)
@@ -355,7 +367,8 @@ const effectSends = async (
         web.method === "GET" && own.body instanceof Uint8Array
           ? new TextDecoder().decode(own.body)
           : yield* Effect.promise(() => web.text());
-      sent ??= {
+      if (sent && !TOKENS[sdk.name]) return HttpClientResponse.fromWeb(request, new Response("{}"));
+      sent = {
         method: web.method,
         url: web.url,
         // Only the web request knows the boundary of a form.
@@ -369,7 +382,7 @@ const effectSends = async (
       };
       return HttpClientResponse.fromWeb(
         request,
-        new Response(reply?.body ?? "{}", {
+        new Response(reply?.body ?? TOKENS[sdk.name] ?? "{}", {
           status: reply?.status ?? 200,
           headers: { "content-type": "application/json", ...reply?.headers },
         }),
@@ -449,16 +462,120 @@ const testsOf = (
       "    provide { std.sys.Env.Fixed(move vars) } {",
       `        let config = ${name}.Config.from_env()${fallible ? "?" : ""}`,
       `        ${grpc ? "provide { std.sys.Host, http.DnsLookup } { " : ""}provide { http.Client.Stub(http.ClientStubConfig.empty()), ${name}.Credentials.Of(move config), ${(EXTRA[pkg]?.blood ?? []).map((l) => `${l}, `).join("")}distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {`,
-      '            http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, body: std.bytes.of_str("{}") }))',
+      "            http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, body: std.bytes.of_str(" +
+        str(TOKENS[pkg] ?? "{}") +
+        ") }))",
       `            try { let _ = ${s.call.replace(/<T>/g, "<std.json.Value>")} } catch { _ => {} }`,
       "            let seen = http.ClientStubCtrl.requests()",
-      `            if seen.len() > 0 { provide { std.sys.SystemStdio } { show(${i}, seen[0]) } }`,
+      `            if seen.len() > 0 { provide { std.sys.SystemStdio } { show(${i}, seen[${TOKENS[pkg] ? "seen.len() - 1" : "0"}]) } }`,
       `        }${grpc ? " }" : ""}`,
       "    }",
       "}",
       "",
     ]),
   ].join("\n");
+};
+
+/** `body` inside the envelope the package's client reads its results from. */
+const enveloped = (client: string, body: unknown): string => {
+  const at = /result_at: "\/?([^"]*)"/.exec(client)?.[1];
+  return JSON.stringify(
+    at
+      ? { success: true, ok: true, status: "ok", ...{ [at]: body } }
+      : /fails_when: \.(Is|Not)/.test(client) && body !== null && !Array.isArray(body)
+        ? { ...(body as object), success: true, ok: true }
+        : body,
+  );
+};
+
+const bodyTestsOf = (
+  pkg: string,
+  name: string,
+  client: string,
+  env: Record<string, string>,
+  samples: readonly Sample[],
+): string => {
+  const fallible = /fn Config\.from_env\(\)[^{]*needs \{[^}]*\}\s*fails/.test(client);
+  return [
+    `namespace ${name}.compare`,
+    "",
+    ...samples.flatMap((s, i) => [
+      `test ${str(`${i} ${s.operation}`)} {`,
+      "    let vars = std.sys.EnvMap.empty()",
+      ...Object.entries(env).map(
+        ([k, v]) => `    vars = std.sys.EnvMap.set(move vars, ${str(k)}, ${str(v)})?`,
+      ),
+      "    provide { std.sys.Env.Fixed(move vars) } {",
+      `        let config = ${name}.Config.from_env()${fallible ? "?" : ""}`,
+      `        provide { http.Client.Stub(http.ClientStubConfig.empty()), ${name}.Credentials.Of(move config), ${(EXTRA[pkg]?.blood ?? []).map((l) => `${l}, `).join("")}distilled.Retry.Off, distilled.Telemetry.Off, distilled.Validation.Of(distilled.Mode.Strict), std.sys.Clock.Fixed, std.sys.Random.Fixed, std.sys.SystemStdio } {`,
+      `            http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, body: std.bytes.of_str(${str(enveloped(client, s.output))}) }))`,
+      "            try {",
+      `                let got = ${s.call}`,
+      `                std.sys.Stdio.eprintln("\\n@@${i} \${std.json.encode(got)}")`,
+      "            } catch {",
+      `                http.ClientError.Response { kind: .Decode { detail }, .. } => std.sys.Stdio.eprintln("\\n@@${i} \${std.json.encode(detail)}")`,
+      `                _ => std.sys.Stdio.eprintln("\\n@@${i} \\"it failed\\"")`,
+      "            }",
+      "        }",
+      "    }",
+      "}",
+      "",
+    ]),
+  ].join("\n");
+};
+
+const sorted = (v: unknown): string =>
+  JSON.stringify(v, (_, x) =>
+    x !== null && typeof x === "object" && !Array.isArray(x)
+      ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => a.localeCompare(b)))
+      : x,
+  );
+
+const compareBodies = (
+  sdk: BloodSdk,
+  name: string,
+  env: Record<string, string>,
+  all: readonly Sample[],
+): boolean => {
+  const some = all.filter((s) => s.output !== undefined && !/<T>/.test(s.call));
+  const step = Math.max(1, Math.floor(some.length / LIMIT));
+  const samples = some.filter((_, i) => i % step === 0).slice(0, LIMIT);
+  if (samples.length === 0) {
+    console.log(`${sdk.name}: no JSON bodies to read`);
+    return true;
+  }
+  uncompiled.clear();
+  const said = runTests(sdk.name, (_, client) => bodyTestsOf(sdk.name, name, client, env, samples));
+  for (const i of [...uncompiled].slice(0, 5))
+    console.log(said.split("\n").find((l) => l.startsWith("refused") && l.includes(`.${i} `)));
+  const got = new Map(
+    [...said.matchAll(/^.*?@@(\d+) (.*)$/gm)].map((m) => [Number(m[1]), m[2]] as const),
+  );
+  const lines: string[] = [];
+  for (const [i, s] of samples.entries()) {
+    let back: unknown;
+    try {
+      back = JSON.parse(got.get(i) ?? '"it did not run"');
+    } catch {
+      back = got.get(i);
+    }
+    // Members read from headers are not in the body.
+    const kept =
+      back !== null && typeof back === "object" && !Array.isArray(back)
+        ? Object.fromEntries(Object.entries(back).filter(([k]) => k in Object(s.output as object)))
+        : back;
+    if (sorted(kept) !== sorted(s.output))
+      lines.push(
+        `  ${s.operation} (${s.module})`,
+        `      sent ${sorted(s.output).slice(0, 600)}`,
+        `      read ${(typeof kept === "string" ? kept : sorted(kept)).slice(0, 600)}`,
+      );
+  }
+  console.log(
+    `${sdk.name}: ${samples.length - lines.length / 3} of ${samples.length} bodies read back the same`,
+  );
+  if (lines.length) console.log(lines.join("\n"));
+  return lines.length === 0;
 };
 
 /** The calls of the package at hand that did not compile. */
@@ -623,7 +740,7 @@ const bloodSends = (
 const IGNORED = new Set(["user-agent", "content-length", "traceparent", "b3"]);
 /** Differs between any two calls: a clock, a nonce, a signature over them. */
 const VARIES =
-  /signature|x-amz-date|x-tc-timestamp|authorization|idempotency|invocation-id|x-amz-content-sha256/i;
+  /signature|x-amz-date|x-ms-date|x-tc-timestamp|authorization|idempotency|invocation-id|x-amz-content-sha256/i;
 
 const bodyOf = (s: Sent): string => {
   const type = s.headers["content-type"] ?? "";
@@ -701,6 +818,7 @@ const compareReplies = async (
   }
   const samples = [...chosen.values()].slice(0, 6);
   const replies = [...REPLIES, ...(OWN_REPLIES[sdk.name] ?? [])];
+  uncompiled.clear();
   const said = runTests(sdk.name, (_, client) =>
     replyTestsOf(sdk.name, name, client, env, samples, replies),
   );
@@ -716,6 +834,8 @@ const compareReplies = async (
     console.log(`${sdk.name}: could not compare: ${(why ?? said).slice(0, 400)}`);
     return ["no call ended"];
   }
+  for (const i of [...uncompiled].slice(0, 5))
+    console.log(said.split("\n").find((l) => l.startsWith("refused") && l.includes(`.${i} `)));
   let same = 0;
   for (const [i, s] of samples.entries()) {
     for (const [n, reply] of replies.entries()) {
@@ -734,7 +854,9 @@ const compareReplies = async (
         /^(Unknown|ParseError)$/.test(b[0]) &&
         a !== undefined &&
         (reply.body.startsWith("<") || a[0] === "InternalError" || a[0] === "Unknown");
-      const typed = more || (b[0] === "ok" && a?.[0] === "ParseError");
+      // Neither sends an input that no request can carry.
+      const refused = a?.[0] === "other" && b[0] === "InvalidInput";
+      const typed = more || refused || (b[0] === "ok" && a?.[0] === "ParseError");
       if (typed || (a?.[0] === b[0] && (parsed || b[1].includes(a[1])))) same++;
       else
         lines.push(
@@ -801,6 +923,10 @@ for (const arg of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
     const step = Math.max(1, Math.floor(left.length / Math.max(1, LIMIT - picked.length)));
     for (let i = 0; i < left.length && picked.length < LIMIT; i += step) picked.push(left[i]);
     uncompiled.clear();
+    if (BODIES) {
+      if (!compareBodies(sdk, made.name, env, made.samples)) bad++;
+      continue;
+    }
     if (RESPONSES) {
       const lines = await compareReplies(sdk, made.name, env, picked);
       if (lines.length) bad++;

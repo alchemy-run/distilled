@@ -1,0 +1,442 @@
+/// Azure credentials, and where requests go: Resource Manager, or a service's own endpoint.
+///
+/// ```blood
+/// provide {
+///     http.DnsLookup, http.ClientFetch(http.ClientFetchConfig.default()), distilled.Defaults,
+///     azure.Credentials.Of(azure.Config.from_env()?),
+/// } {
+///     let secret = azure.keyvault_secrets.get_secret(azure.keyvault_secrets.GetSecretRequest { .. })?
+/// }
+/// ```
+namespace azure
+
+pub const API_BASE_URL: str = "https://management.azure.com"
+pub const AUTHORITY_HOST: str = "https://login.microsoftonline.com"
+
+/// Who calls Azure. Each token is for one audience, minted when a call first needs it.
+pub enum Identity {
+    /// One token already acquired, sent to every service and never refreshed.
+    Token(distilled.Secret)
+    /// A service principal's client secret.
+    ClientSecret { tenant_id: str, client_id: str, client_secret: distilled.Secret }
+    /// An AKS pod's workload identity: the projected service-account token in `token_file`,
+    /// exchanged for the identity it is federated with.
+    Workload { tenant_id: str, client_id: str, token_file: str }
+    /// The managed identity of App Service, Functions or Container Apps.
+    AppService { endpoint: str, header: distilled.Secret, client_id: Option<str> }
+    /// The managed identity of a VM or an AKS node, from the instance metadata service.
+    Instance { client_id: Option<str> }
+    /// An application that trusts another platform's identity tokens, which `Assertion` gives.
+    Federated { tenant_id: str, client_id: str }
+}
+
+pub struct Config {
+    pub identity: Identity
+    /// For operations that take a subscription the call leaves out.
+    pub subscription_id: str = ""
+    pub tenant_id: Option<str> = .None
+    pub api_base_url: str = "https://management.azure.com"
+    pub authority_host: str = "https://login.microsoftonline.com"
+}
+
+/// No token could be had for a call.
+pub enum CredentialsError {
+    /// Microsoft Entra ID rejected the client secret, or does not know the application.
+    InvalidClientSecret { message: str, code: Option<str>, status: Option<u16> }
+    /// This host has no managed identity, or not the one asked for.
+    ManagedIdentityUnavailable { message: str, code: Option<str>, status: Option<u16> }
+    /// The token endpoint did not answer with a token.
+    TokenRequestFailed { message: str, code: Option<str>, status: Option<u16> }
+    /// A container registry did not trade the Entra token for one of its own.
+    ContainerRegistryTokenExchangeFailed { message: str, code: Option<str>, status: Option<u16> }
+}
+
+impl distilled.Categorized for CredentialsError {
+    fn has(x: Self, category: distilled.Category) -> bool { match x {
+        .ManagedIdentityUnavailable { .. } => category is .Configuration
+        _ => category is .Auth
+    } }
+}
+
+/// The first credentials the environment holds:
+///
+/// 1. a client secret: `AZURE_TENANT_ID`, `AZURE_CLIENT_ID` and `AZURE_CLIENT_SECRET`;
+/// 2. a workload identity: `AZURE_TENANT_ID`, `AZURE_CLIENT_ID` and `AZURE_FEDERATED_TOKEN_FILE`;
+/// 3. App Service's managed identity: `IDENTITY_ENDPOINT` and `IDENTITY_HEADER`;
+/// 4. one token: `AZURE_BEARER_TOKEN`.
+///
+/// With `AZURE_SUBSCRIPTION_ID`, `AZURE_API_BASE_URL` and `AZURE_AUTHORITY_HOST` beside them.
+/// [[Config.discover]] also looks for a VM's managed identity.
+pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    let .Some(identity) = identity_from_env() else { fail no_credentials() }
+    config_with(move identity)?
+}
+
+/// [[Config.from_env]], then the managed identity of the instance metadata service when it
+/// answers.
+pub fn Config.discover() -> Config needs { std.sys.Env, http.Client, std.sys.Clock } fails { distilled.ConfigError } {
+    let found = identity_from_env()
+    if found is .None || found is .Some(.Token(_)) {
+        // Without the `Metadata` header it answers 400 at once, and never mints a token.
+        let probe = distilled.get_request(IMDS_TOKEN_URL)
+        probe.timeout = http.ClientTimeout { connect_ms: 1_000, headers_ms: 1_000, total_ms: 1_000, idle_ms: 1_000 }
+        if (try distilled.send(probe)).ok() is .Some(_) { found = .Some(Identity.Instance { client_id: distilled.env("AZURE_CLIENT_ID") }) }
+    }
+    let .Some(identity) = move found else { fail no_credentials() }
+    config_with(move identity)?
+}
+
+priv fn no_credentials() -> distilled.ConfigError {
+    distilled.ConfigError { message: "No Azure credentials found: set AZURE_TENANT_ID, AZURE_CLIENT_ID and AZURE_CLIENT_SECRET, run on a host with a managed identity, or set AZURE_BEARER_TOKEN", key: .Some("AZURE_BEARER_TOKEN") }
+}
+
+priv fn identity_from_env() -> Option<Identity> needs { std.sys.Env } {
+    let client = distilled.env("AZURE_CLIENT_ID")
+    let tenant = distilled.env("AZURE_TENANT_ID")
+    if client is .Some(client_id) && tenant is .Some(tenant_id) {
+        if distilled.secret_env("AZURE_CLIENT_SECRET") is .Some(client_secret) {
+            return .Some(Identity.ClientSecret { tenant_id: tenant_id.clone(), client_id: client_id.clone(), client_secret: client_secret.clone() })
+        }
+        if distilled.env("AZURE_FEDERATED_TOKEN_FILE") is .Some(token_file) {
+            return .Some(Identity.Workload { tenant_id: tenant_id.clone(), client_id: client_id.clone(), token_file: token_file.clone() })
+        }
+    }
+    if distilled.env("IDENTITY_ENDPOINT") is .Some(endpoint) && distilled.secret_env("IDENTITY_HEADER") is .Some(header) {
+        return .Some(Identity.AppService { endpoint: endpoint.clone(), header: header.clone(), client_id: client })
+    }
+    if distilled.secret_env("AZURE_BEARER_TOKEN") is .Some(token) { return .Some(Identity.Token(token.clone())) }
+    .None
+}
+
+priv fn config_with(move identity: Identity) -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    let config = Config {
+        identity: move identity,
+        subscription_id: distilled.env("AZURE_SUBSCRIPTION_ID") ?? "",
+        tenant_id: distilled.env("AZURE_TENANT_ID"),
+        api_base_url: distilled.trim_slashes(distilled.env("AZURE_API_BASE_URL") ?? "https://management.azure.com"),
+        authority_host: distilled.trim_slashes(distilled.env("AZURE_AUTHORITY_HOST") ?? "https://login.microsoftonline.com"),
+    }
+    config.check()?
+    config
+}
+
+/// Refuses a subscription or a tenant that can't be a segment of a URL's path.
+pub fn Config.check(c: Config) fails { distilled.ConfigError } {
+    if c.subscription_id == "." || c.subscription_id == ".." {
+        fail distilled.ConfigError { message: "The configured subscription_id cannot be a URL path segment", key: .Some("AZURE_SUBSCRIPTION_ID") }
+    }
+    let tenant: str = match c.identity {
+        .ClientSecret { tenant_id, .. } | .Workload { tenant_id, .. } | .Federated { tenant_id, .. } => tenant_id.clone()
+        _ => "none"
+    }
+    if tenant == "" || tenant == "." || tenant == ".." {
+        fail distilled.ConfigError { message: "The configured tenant_id cannot be a URL path segment", key: .Some("AZURE_TENANT_ID") }
+    }
+}
+
+/// Where every call reads its credentials.
+pub shareable service Credentials {
+    fn resolve() -> Config
+    /// A token for an Entra ID scope, such as `https://vault.azure.net/.default`.
+    fn token(scope_name: str) -> distilled.Secret fails { CredentialsError }
+    /// A container registry's own token, which allows `scopes` alone.
+    fn registry_token(base_url: str, scopes: Vec<str>) -> distilled.Secret fails { CredentialsError }
+}
+
+/// Credentials from a `Config`. Tokens are cached until five minutes before they expire, and
+/// calls that need the same one at once share its request.
+pub layer Credentials.Of(move config: Config): Credentials needs { http.Client, std.sys.Clock, std.sys.Fs } {
+    let cache: std.sync.Shared<std.sync.Mutex<distilled.TokenState>> = distilled.token_cache()
+    fn resolve() -> Config { config.clone() }
+    fn token(scope_name: str) -> distilled.Secret fails { CredentialsError } { cached_token(config, cache, scope_name)? }
+    fn registry_token(base_url: str, scopes: Vec<str>) -> distilled.Secret fails { CredentialsError } {
+        let entra = cached_token(config, cache, REGISTRY_SCOPE)?
+        cached_registry_token(config, cache, base_url, entra, scopes)?
+    }
+}
+
+/// Identity tokens of another platform, for `Identity.Federated`: a Google ID token, a GitHub
+/// Actions token. It is asked for each token request, so it can answer with a new one.
+pub shareable service Assertion {
+    fn token() -> distilled.Secret fails { CredentialsError }
+}
+
+/// [[Credentials.Of]], for a `Config` whose identity is `Federated`.
+pub layer Credentials.Federated(move config: Config): Credentials needs { Assertion, http.Client, std.sys.Clock, std.sys.Fs } {
+    let cache: std.sync.Shared<std.sync.Mutex<distilled.TokenState>> = distilled.token_cache()
+    fn resolve() -> Config { config.clone() }
+    fn token(scope_name: str) -> distilled.Secret fails { CredentialsError } { federated_token(config, cache, scope_name)? }
+    fn registry_token(base_url: str, scopes: Vec<str>) -> distilled.Secret fails { CredentialsError } {
+        let entra = federated_token(config, cache, REGISTRY_SCOPE)?
+        cached_registry_token(config, cache, base_url, entra, scopes)?
+    }
+}
+
+priv const REGISTRY_SCOPE: str = "https://containerregistry.azure.net/.default"
+/// How long before it expires a token is no longer used.
+priv const EARLY_MS: i64 = 300_000
+pub const IMDS_TOKEN_URL: str = "http://169.254.169.254/metadata/identity/oauth2/token"
+
+priv fn cached_token(config: Config, cache: std.sync.Shared<std.sync.Mutex<distilled.TokenState>>, scope_name: str) -> distilled.Secret
+    needs { http.Client, std.sys.Clock, std.sys.Fs } fails { CredentialsError } {
+    if config.identity is .Token(token) { return token.clone() }
+    match distilled.refreshing<CredentialsError>(cache, { => try mint(config, scope_name) }, scope_name) { .Ok(t) => t.secret.clone(), .Err(e) => fail e }
+}
+
+priv fn federated_token(config: Config, cache: std.sync.Shared<std.sync.Mutex<distilled.TokenState>>, scope_name: str) -> distilled.Secret
+    needs { Assertion, http.Client, std.sys.Clock, std.sys.Fs } fails { CredentialsError } {
+    let .Federated { tenant_id, client_id } = config.identity else { return cached_token(config, cache, scope_name)? }
+    match distilled.refreshing<CredentialsError>(cache, { => try assert_identity(config, tenant_id, client_id, Assertion.token()?, scope_name) }, scope_name) {
+        .Ok(t) => t.secret.clone()
+        .Err(e) => fail e
+    }
+}
+
+priv fn mint(config: Config, scope_name: str) -> distilled.Token needs { http.Client, std.sys.Clock, std.sys.Fs } fails { CredentialsError } {
+    match config.identity {
+        .Token(token) => distilled.Token { secret: token.clone(), refresh_at_ms: std.i64.MAX }
+        .Federated { .. } => fail CredentialsError.TokenRequestFailed { message: "a federated identity needs the layer Credentials.Federated", code: .None, status: .None }
+        .ClientSecret { tenant_id, client_id, client_secret } => {
+            let issued = distilled.now_ms()
+            let req = distilled.form_request(token_url(config, tenant_id), [
+                ("grant_type", "client_credentials"), ("client_id", client_id.clone()),
+                ("client_secret", "${client_secret.expose()}"), ("scope", scope_name.clone()),
+            ])
+            let reply = entra(req)?
+            if reply.token(issued, EARLY_MS) is .Some(t) { return t.clone() }
+            let code = reply.text("/error")
+            let message = "Microsoft Entra ID did not issue a token for client $client_id: ${reply.reason()}"
+            if code == .Some("invalid_client") || code == .Some("unauthorized_client") {
+                fail CredentialsError.InvalidClientSecret { message, code, status: .Some(reply.status) }
+            }
+            fail CredentialsError.TokenRequestFailed { message, code, status: .Some(reply.status) }
+        }
+        .Workload { tenant_id, client_id, token_file } => {
+            let jwt = try { std.sys.Fs.read_text(token_file)? } catch {
+                _ => fail CredentialsError.ManagedIdentityUnavailable { message: "No workload identity: cannot read the federated token file $token_file", code: .None, status: .None }
+            }
+            assert_identity(config, tenant_id, client_id, distilled.Secret.new(jwt.trim()), scope_name)?
+        }
+        .AppService { endpoint, header, client_id } => managed(endpoint, "2019-08-01", ("X-IDENTITY-HEADER", "${header.expose()}"), client_id, scope_name, "App Service identity endpoint", distilled.TokenRetry {})?
+        // It answers 404 and 410 for up to 70 seconds after a VM starts.
+        .Instance { client_id } => managed(IMDS_TOKEN_URL, "2018-02-01", ("Metadata", "true"), client_id, scope_name, "IMDS", distilled.TokenRetry { base_ms: 1_000, times: 6, also: [404, 410] })?
+    }
+}
+
+priv fn token_url(config: Config, tenant: str) -> str {
+    let url: str = "${distilled.trim_slashes(config.authority_host)}/"
+    std.enc.push_percent(mut url, tenant, .Component)
+    "$url/oauth2/v2.0/token"
+}
+
+priv fn entra(req: http.ClientRequest) -> distilled.TokenReply needs { http.Client, std.sys.Clock } fails { CredentialsError } {
+    match distilled.send_token_request(req) {
+        .Ok(r) => r
+        .Err(why) => fail CredentialsError.TokenRequestFailed { message: "Microsoft Entra ID token endpoint $why", code: .None, status: .None }
+    }
+}
+
+/// The client-credentials grant with another platform's token in place of a secret.
+priv fn assert_identity(config: Config, tenant_id: str, client_id: str, jwt: distilled.Secret, scope_name: str) -> distilled.Token
+    needs { http.Client, std.sys.Clock } fails { CredentialsError } {
+    let issued = distilled.now_ms()
+    let reply = entra(distilled.form_request(token_url(config, tenant_id), [
+        ("grant_type", "client_credentials"), ("client_id", client_id.clone()),
+        ("client_assertion_type", "urn:ietf:params:oauth:client-assertion-type:jwt-bearer"),
+        ("client_assertion", "${jwt.expose()}"), ("scope", scope_name.clone()),
+    ]))?
+    let .Some(t) = reply.token(issued, EARLY_MS) else {
+        fail CredentialsError.TokenRequestFailed { message: "Microsoft Entra ID did not issue a token for client $client_id from its client assertion: ${reply.reason()}", code: reply.text("/error"), status: .Some(reply.status) }
+    }
+    t
+}
+
+priv fn managed(endpoint: str, version: str, header: (str, str), client_id: Option<str>, scope_name: str, source: str, retry: distilled.TokenRetry) -> distilled.Token
+    needs { http.Client, std.sys.Clock } fails { CredentialsError } {
+    let issued = distilled.now_ms()
+    let url = endpoint.clone()
+    distilled.push_query(mut url, "resource", std.text.replace(scope_name, "/.default", ""))
+    distilled.push_query(mut url, "api-version", version)
+    if client_id is .Some(id) { distilled.push_query(mut url, "client_id", id) }
+    let reply = match distilled.send_token_request(distilled.get_request(url, [header.clone()]), retry) {
+        .Ok(r) => r
+        .Err(why) => fail CredentialsError.ManagedIdentityUnavailable { message: "No managed identity: the $source $why", code: .None, status: .None }
+    }
+    if reply.token(issued, EARLY_MS) is .Some(t) { return t.clone() }
+    let message = "The $source did not issue a token: ${reply.reason()}"
+    let code = reply.text("/error")
+    if reply.status == 400 { fail CredentialsError.ManagedIdentityUnavailable { message, code, status: .Some(400) } }
+    fail CredentialsError.TokenRequestFailed { message, code, status: .Some(reply.status) }
+}
+
+// ---- Container Registry ----
+
+/// Trades an Entra token for a registry's refresh token, and that for one that allows `scopes`.
+priv fn cached_registry_token(config: Config, cache: std.sync.Shared<std.sync.Mutex<distilled.TokenState>>, base_url: str, entra_token: distilled.Secret, scopes: Vec<str>) -> distilled.Secret
+    needs { http.Client, std.sys.Clock } fails { CredentialsError } {
+    let start = (base_url.find("://") ?? 0) + 3
+    let registry = "${base_url[start..base_url.find_from("/", start) ?? base_url.len()]}"
+    // A new Entra token starts over, so its hash is part of the key.
+    let who = std.enc.hex_str(std.crypto.sha256(std.bytes.of_str("${entra_token.expose()}")))
+    let refresh = match distilled.refreshing<CredentialsError>(cache, { => try {
+        let fields: Vec<(str, str)> = [("grant_type", "access_token"), ("service", registry.clone()), ("access_token", "${entra_token.expose()}")]
+        if config.tenant_id is .Some(t) { fields.push(("tenant", t.clone())) }
+        registry_request(base_url, "/oauth2/exchange", fields, "/refresh_token")?
+    } }, "refresh $registry $who") { .Ok(t) => t, .Err(e) => fail e }
+    let access = match distilled.refreshing<CredentialsError>(cache, { => try {
+        let fields: Vec<(str, str)> = [("grant_type", "refresh_token"), ("service", registry.clone()), ("refresh_token", "${refresh.secret.expose()}")]
+        for s in scopes { fields.push(("scope", s.clone())) }
+        let t = registry_request(base_url, "/oauth2/token", fields, "/access_token")?
+        // A role takes minutes to reach the registry, which grants nothing until then: ask again.
+        if !grants_all("${t.secret.expose()}", scopes.len()) { t.refresh_at_ms = 0 }
+        t
+    } }, "access $registry $who ${std.text.join(scopes, " ")}") { .Ok(t) => t, .Err(e) => fail e }
+    access.secret.clone()
+}
+
+priv fn registry_request(base_url: str, path: str, fields: Vec<(str, str)>, at: str) -> distilled.Token
+    needs { http.Client, std.sys.Clock } fails { CredentialsError } {
+    let now = distilled.now_ms()
+    let reply = match distilled.send_token_request(distilled.form_request("$base_url$path", fields)) {
+        .Ok(r) => r
+        .Err(why) => fail CredentialsError.ContainerRegistryTokenExchangeFailed { message: "$path $why", code: .None, status: .None }
+    }
+    let .Some(t) = reply.token(now, 0, at) else {
+        let said = reply.text("/errors/0/message") ?? reply.reason()
+        fail CredentialsError.ContainerRegistryTokenExchangeFailed { message: "$path answered ${reply.status}: $said", code: reply.text("/errors/0/code"), status: .Some(reply.status) }
+    }
+    t.refresh_at_ms = now + 240_000
+    if distilled.jwt_claims("${t.secret.expose()}") is .Some(claims) && distilled.value_at(claims, "/exp") is .Some(exp) {
+        if (try std.num.parse_i64(std.json.Value.encode(exp))).ok() is .Some(at_s) { t.refresh_at_ms = at_s * 1_000 - 60_000 }
+    }
+    t
+}
+
+priv fn grants_all(token: str, wanted: u64) -> bool {
+    let .Some(claims) = distilled.jwt_claims(token) else { return false }
+    let .Some(access) = distilled.value_at(claims, "/access") else { return false }
+    let granted: u64 = 0
+    for i in 0..access.len() {
+        if access.at_view(i) is .Some(a) && distilled.value_at(a, "/actions") is .Some(actions) && actions.is_array() && actions.len() > 0 { granted += 1 }
+    }
+    granted >= wanted
+}
+
+// ---- Endpoints ----
+
+/// Azure Resource Manager.
+pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { CredentialsError } {
+    let base = Credentials.resolve().api_base_url.clone()
+    let token = Credentials.token("$base/.default")?
+    said_by_azure(base, [("authorization", "Bearer ${token.expose()}")])
+}
+
+/// [[endpoint]], for operations served from `place`: a host the API names, or a base URL.
+pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials } fails { CredentialsError } {
+    let to = endpoint()?
+    if place.starts_with("https://") && place != "https://management.azure.com" { to.base_url = place.clone() }
+    to
+}
+
+priv fn said_by_azure(base: str, move headers: Vec<(str, str)>) -> distilled.Endpoint {
+    distilled.Endpoint {
+        base_url: base.clone(), headers: move headers,
+        message_at: ["/error/message", "/error/Message", "/odata.error/message/value", "/errors/0/message", "/message", "/Message", "/Detail", "/odata.error/message", "/detail"],
+        code_at: ["/error/code", "/error/Code", "/odata.error/code", "/errors/0/code", "/code", "/Code"],
+        code_header: "x-ms-error-code", code_header_last: true, whole_message: true,
+    }
+}
+
+/// The subscription a call left out: the configured one.
+pub fn subscription() -> str needs { Credentials } { Credentials.resolve().subscription_id.clone() }
+
+/// What a service's data plane takes of a request besides its members.
+pub struct Plane {
+    /// The Entra ID scope of its tokens; "" for a call that takes none.
+    pub audience: str
+    /// The audience where the host ends with the first of a pair.
+    pub by_host: Vec<(str, str)> = []
+    /// Whether it is Cosmos DB, which wraps the token its own way.
+    pub cosmos: bool = false
+    /// Whether it wants the time of the request.
+    pub dated: bool = false
+    /// Whether the endpoint's URL has a signature of its own, which stands for a token.
+    pub presigned: bool = false
+}
+
+/// A data plane at `base`.
+pub fn plane_endpoint(base: str, plane: Plane) -> distilled.Endpoint needs { Credentials, std.sys.Clock } fails { CredentialsError } {
+    let to = said_by_azure(distilled.trim_slashes(base), [])
+    if plane.dated { distilled.set_header(mut to, "x-ms-date", http_date(std.sys.Clock.wall())) }
+    if plane.audience == "" || plane.presigned { return to }
+    let audience = plane.audience.clone()
+    let host = host_of(to.base_url)
+    for p in plane.by_host { if host.ends_with(p.0) { audience = p.1.clone(); break } }
+    let token = Credentials.token(audience)?
+    distilled.set_header(mut to, "authorization", if plane.cosmos { cosmos_authorization(token) } else { "Bearer ${token.expose()}" })
+    to
+}
+
+/// A container registry, with a token of its own for `scopes`.
+pub fn registry_endpoint(base: str, scopes: Vec<str>) -> distilled.Endpoint needs { Credentials } fails { CredentialsError } {
+    let to = said_by_azure(distilled.trim_slashes(base), [])
+    let token = Credentials.registry_token(to.base_url, scopes)?
+    distilled.set_header(mut to, "authorization", "Bearer ${token.expose()}")
+    to
+}
+
+priv fn host_of(url: str) -> str { try { std.text.lower(http.parse_url(url)?.host) } catch { http.BadUrl { .. } => "" } }
+
+priv fn cosmos_authorization(token: distilled.Secret) -> str {
+    let out: str = ""
+    std.enc.push_percent(mut out, "type=aad&ver=1.0&sig=${token.expose()}", .Component)
+    out
+}
+
+/// `Fri, 25 Dec 2026 10:00:00 GMT`.
+pub fn http_date(at: std.time.Timestamp) -> str { std.time.format_civil(std.time.utc(at), "%a, %d %b %Y %H:%M:%S GMT") }
+
+/// Appends a member to a host template: a whole URL as it is, any other text percent-encoded.
+pub fn push_host(mut base: str, member: str, value: str, whole: bool) fails { distilled.InvalidInput } {
+    if value == "" { fail distilled.InvalidInput { member: member.clone(), message: "the operation needs its endpoint" } }
+    if whole { base.push(if value.contains("?") { value } else { distilled.trim_slashes(value) }) } else { std.enc.push_percent(mut base, value, .Component) }
+}
+
+/// Takes a shared access signature (`?sv=...&sig=...`) off a Storage URL, or "" when it has none.
+pub fn take_sas(mut base: str) -> str {
+    let q = base.find("?") ?? base.len()
+    if q == base.len() { return "" }
+    let query = "${base[q + 1..]}"
+    let is_signed = false
+    for part in query.split("&") { if part.starts_with("sig=") { is_signed = true } }
+    if !is_signed { return "" }
+    base = "${base[..q]}"
+    let start: u64 = 0
+    let end = query.len()
+    while start < end && query.byte(start) == '&' { start += 1 }
+    while end > start && query.byte(end - 1) == '&' { end -= 1 }
+    "${query[start..end]}"
+}
+
+/// Appends a query that is already encoded.
+pub fn push_raw_query(mut target: str, query: str) {
+    if query == "" { return }
+    target.push(if target.contains("?") { "&" } else { "?" })
+    target.push(query)
+}
+
+/// The path of an upload's `Location`, and its query, which goes back as it came.
+pub fn upload_link(link: str) -> (str, str) {
+    let from: u64 = if link.starts_with("https://") || link.starts_with("http://") {
+        link.find_from("/", (link.find("://") ?? 0) + 3) ?? link.len()
+    } else { 0 }
+    let q = link.find_from("?", from) ?? link.len()
+    ("${link[from..q]}", if q + 1 < link.len() { "${link[q + 1..]}" } else { "" })
+}
+
+/// The token scope of an upload's link: `v2/<name>/blobs/uploads/<id>`.
+pub fn upload_scopes(path: str) -> Vec<str> {
+    let start: u64 = if path.starts_with("/v2/") { 4 } else if path.starts_with("v2/") { 3 } else { return [] }
+    let end = path.find_from("/blobs/uploads", start) ?? path.len()
+    if end == path.len() { [] } else { ["repository:${path[start..end]}:pull,push"] }
+}

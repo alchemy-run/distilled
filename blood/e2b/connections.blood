@@ -33,10 +33,10 @@ pub fn envd_endpoint() -> distilled.Endpoint needs { SandboxConnection } fails {
     let to = distilled.Endpoint {
         base_url: if shared { "https://sandbox.${box.domain}" } else { "https://$label.${box.domain}" },
         headers: [("e2b-sandbox-id", box.sandbox_id.clone()), ("e2b-sandbox-port", "${box.port}"), ("connect-protocol-version", "1")],
-        message_at: ["/message", "/error/message", "/error"], code_at: ["/code", "/error/code"],
+        message_at: ["/message", "/error"], code_at: ["/code"],
         header_is_user: true,
     }
-    if box.access_token is .Some(token) { distilled.set_header(mut to, "x-access-token", token.expose()) }
+    if box.access_token is .Some(token) { distilled.set_header(mut to, "x-access-token", "${token.expose()}") }
     if box.run_as is .Some(user) { distilled.set_header(mut to, "authorization", distilled.basic_auth(user, "")) }
     to
 }
@@ -62,6 +62,6 @@ pub fn volume_endpoint() -> distilled.Endpoint needs { VolumeConnection } fails 
     distilled.check_host_label("domain", volume.domain, true)?
     distilled.Endpoint {
         base_url: "https://api.${volume.domain}", headers: [("authorization", "Bearer ${volume.token.expose()}")],
-        message_at: ["/message", "/error/message", "/error"], code_at: ["/code", "/error/code"],
+        message_at: ["/message", "/error"], code_at: ["/code"],
     }
 }

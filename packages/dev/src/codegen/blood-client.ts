@@ -38,6 +38,8 @@ interface Seen {
   readonly headers: ReadonlyMap<string, Template>;
   /** Query parameters that carry a credential. */
   readonly query: ReadonlyMap<string, Template>;
+  /** Where its errors keep their message, when not where the client's do. */
+  readonly messageAt?: readonly string[];
   /** Whether it names no `Accept`. */
   readonly bare: boolean;
 }
@@ -108,6 +110,8 @@ export interface OperationFacts {
   readonly protocol: string | undefined;
   /** Its HTTP binding, with what the package's generate script adds to the model's. */
   readonly http: Readonly<Record<string, unknown>>;
+  /** The error classes its service lists. */
+  readonly serviceErrors: readonly any[];
 }
 
 /** The facts of each operation, by `<module> <operation key>`. */
@@ -133,8 +137,12 @@ export const operationFacts = async (sdk: BloodSdk): Promise<Map<string, Operati
         } catch {
           continue;
         }
-        const protocol = names.get(op[OPERATION].configFn().protocol);
-        out.set(`${dir}/${file} ${operationKey(name)}`, { protocol, http: http ?? {} });
+        const config = op[OPERATION].configFn();
+        out.set(`${dir}/${file} ${operationKey(name)}`, {
+          protocol: names.get(config.protocol),
+          http: http ?? {},
+          serviceErrors: config.serviceErrors ?? [],
+        });
       }
     }
   }
@@ -187,30 +195,35 @@ export const readServiceErrors = async (
   const file = path.join(src, "errors.ts");
   if (!existsSync(file)) return [];
   const module: Record<string, any> = await import(file);
-  const list = Object.entries(module).find(
+  const lists = Object.entries(module).filter(
     ([name, v]) => name.endsWith("ServiceErrors") && Array.isArray(v),
   );
+  const pkg = path.basename(path.dirname(src)).replace(/-/g, "");
+  // An SDK of several services can list errors for each. Its own is the one of its name.
+  const list = lists.find(([name]) => name.toLowerCase() === `${pkg}serviceerrors`) ?? lists[0];
+  return describeErrors([...((list?.[1] ?? []) as any[]), ...more.map((name) => module[name])]);
+};
+
+/** What generated Blood needs to know of error classes. */
+export const describeErrors = (classes: readonly any[]): BloodServiceError[] => {
   const seen = new Set<string>();
-  return [...((list?.[1] ?? []) as any[]), ...more.map((name) => module[name])].flatMap(
-    (cls): BloodServiceError[] => {
-      const statuses = Object.entries(HTTP_STATUS_MAP).filter(([, c]) => c === cls);
-      const marks = cls.prototype;
-      const status = cls.ast && getAnn(cls.ast, HTTP_ERROR);
-      if (seen.has(cls.name)) return [];
-      seen.add(cls.name);
-      return [
-        {
-          name: cls.name,
-          ...(typeof status === "number" ? { status } : {}),
-          matchers:
-            getErrorMatchers(cls) ?? statuses.map(([status]) => ({ status: Number(status) })),
-          categories: Object.keys(marks[categoriesKey] ?? {}),
-          transient: isTransientError(marks),
-          throttling: isThrottling(marks),
-        },
-      ];
-    },
-  );
+  return classes.flatMap((cls): BloodServiceError[] => {
+    const statuses = Object.entries(HTTP_STATUS_MAP).filter(([, c]) => c === cls);
+    const marks = cls.prototype;
+    const status = cls.ast && getAnn(cls.ast, HTTP_ERROR);
+    if (seen.has(cls.name)) return [];
+    seen.add(cls.name);
+    return [
+      {
+        name: cls.name,
+        ...(typeof status === "number" ? { status } : {}),
+        matchers: getErrorMatchers(cls) ?? statuses.map(([status]) => ({ status: Number(status) })),
+        categories: Object.keys(marks[categoriesKey] ?? {}),
+        transient: isTransientError(marks),
+        throttling: isThrottling(marks),
+      },
+    ];
+  });
 };
 
 const urlOf = (request: HttpClientRequest.HttpClientRequest): string => {
@@ -533,7 +546,6 @@ const probeWith = async (
     return parts;
   };
   const SKIP = new Set([
-    "accept",
     "content-type",
     "user-agent",
     "content-length",
@@ -555,9 +567,12 @@ const probeWith = async (
     headers: new Map(
       Object.entries(sent.headers)
         .filter(
-          ([name]) =>
+          ([name, value]) =>
+            // The runtime names the usual types itself.
+            !(name.toLowerCase() === "accept" && /^(application\/json|\*\/\*)$/.test(value)) &&
             // Nor the tokens and members of the one operation that was called.
-            !SKIP.has(name.toLowerCase()) && !headerMembers(probe.op).includes(name.toLowerCase()),
+            !SKIP.has(name.toLowerCase()) &&
+            !headerMembers(probe.op).includes(name.toLowerCase()),
         )
         .map(([name, value]) => [name, templateOf(value, values)] as const),
     ),
@@ -602,23 +617,22 @@ const probeWith = async (
   const found = async (
     pointers: readonly string[],
     read: (e: any) => unknown,
+    probe = main,
   ): Promise<string[]> => {
     const out: string[] = [];
     for (const p of pointers) {
-      const { error } = await call(env, new Set(), 418, at(p, "zqmessageqz"));
+      const { error } = await call(env, new Set(), 418, at(p, "zqmessageqz"), probe);
       if (read(error) === "zqmessageqz") out.push(p);
     }
     return out;
   };
-  const messageAt = await found(
-    (
-      "/error/message /errors/0/message /message /error/detail /errors/0/detail /detail /error_description " +
-      "/error/error_description /error/description /description /error/msg /msg /errorMessage /error_message " +
-      "/Message /title /errors/0/title /errors/0/description /reason /errors/0/error /errors/0/msg " +
-      "/meta/message /status/message /fault/message /error/info /details /errors/0 /error /err /statusMessage"
-    ).split(" "),
-    (e) => e?.message,
-  );
+  const messages = (
+    "/error/message /errors/0/message /message /error/detail /errors/0/detail /detail /error_description " +
+    "/error/error_description /error/description /description /error/msg /msg /errorMessage /error_message " +
+    "/Message /title /errors/0/title /errors/0/description /reason /errors/0/error /errors/0/msg " +
+    "/meta/message /status/message /fault/message /error/info /details /errors/0 /error /err /statusMessage"
+  ).split(" ");
+  const messageAt = await found(messages, (e) => e?.message);
   const codeAt = await found(
     (
       "/error/code /errors/0/code /code /error/type /name /error_code /errorCode /errcode /type " +
@@ -680,7 +694,10 @@ const probeWith = async (
   const anonymous = new Set<string>();
   const apart = new Map<string, Seen>();
   const unread: string[] = [];
-  const publicHeaders = new Set<string>();
+  // What every request says of the client goes with a public one too.
+  const publicHeaders = new Set([...seen.headers.keys()].filter((h) => /^accept$/i.test(h)));
+  /** Where each protocol's errors keep their message. */
+  const messagesOf = new Map<unknown, readonly string[]>([[main.protocol, messageAt]]);
   const foreignOperations = new Map<string, string>();
   for (const [name, probes] of byModule) {
     // Operations of another protocol can go to another host, with other credentials.
@@ -737,7 +754,16 @@ const probeWith = async (
       b.seen.headers.size > a.seen.headers.size ? b : a,
     );
     const base = from.hosted ? seen.base : own.base;
-    if (own.headers.size === 0 && seen.headers.size > 0 && equal(base, seen.base)) {
+    if (!messagesOf.has(from.protocol))
+      messagesOf.set(from.protocol, await found(messages, (e) => e?.message, from));
+    const says = messagesOf.get(from.protocol)!;
+    const words = says.length && !equal(says, messageAt) ? { messageAt: says } : {};
+    if (
+      !("messageAt" in words) &&
+      own.headers.size === 0 &&
+      seen.headers.size > 0 &&
+      equal(base, seen.base)
+    ) {
       // One operation without credentials can be public. Several are a service without them.
       anonymous.add(name);
       continue;
@@ -746,13 +772,20 @@ const probeWith = async (
       equal([...own.query], [...seen.query]) &&
       own.headers.size === seen.headers.size &&
       [...own.headers].every(([k, v]) => equal(seen.headers.get(k), v));
-    if (equal(base, seen.base) && plain) continue;
+    if (equal(base, seen.base) && plain && !("messageAt" in words)) continue;
     const agree = all.every(
       (o) =>
         (o.probe.hosted || from.hosted || equal(o.seen.base, own.base)) &&
         [...o.seen.headers].every(([k, v]) => equal(own.headers.get(k), v)),
     );
-    if (agree) apart.set(name, { base, headers: own.headers, query: own.query, bare: own.bare });
+    if (agree)
+      apart.set(name, {
+        base,
+        headers: own.headers,
+        query: own.query,
+        bare: own.bare,
+        ...words,
+      });
     else foreign.set(name, "its operations differ in the host or the headers they are sent with");
   }
   return {
@@ -844,6 +877,7 @@ export const emitServiceEndpoint = (
     );
     headers.push(`    to.query = [${pairs.join(", ")}]`);
   }
+  if (own.messageAt) headers.push(`    to.message_at = [${own.messageAt.map(str).join(", ")}]`);
   const body = (from: string, lines: readonly string[]): string[] => [
     ...(lines.some((l) => l.includes("${config."))
       ? [`    let config = ${root}.Credentials.resolve()`]

@@ -143,14 +143,21 @@ pub fn Failure.of(res: http.ClientResponse, from: Endpoint) -> Failure {
         // An XML error reads as the value of its root element.
         try { .Some(xml_root(parse_xml(body)?)) } catch { XmlError { .. } => .None }
     } else { try { .Some(std.json.Value.parse(body)?) } catch { std.json.Bad { .. } => .None } }
+    let reads = match json { .Some(v) => from.only_when is .Never || fails_by(v, from.only_when), .None => false }
     let found: Option<str> = match json {
-        .Some(v) => first_at(v, from.message_at)
+        .Some(v) => if reads { first_at(v, from.message_at) } else { .None }
         .None => .None
     }
     // Words that are not the API's own error are the best there is to say.
     let plain = json is .None || from.message_at.contains("") || body.trim().starts_with("<")
-    if found is .None && plain && !from.hide_text && body.trim() != "" { found = .Some(body.trim()) }
+    if found is .None && plain && !from.hide_text && !(from.hide_html && body.trim().starts_with("<")) && body.trim() != "" { found = .Some(body.trim()) }
+    if found is .None && from.whole_message && body.trim() != "" {
+        let end = std.text.floor_char_boundary(body.trim(), std.num.min(body.trim().len(), 1_000))
+        found = .Some("${body.trim()[..end]}")
+    }
     let status = res.status
+    if from.words is .Problem && json is .Some(v) && found is .Some(m) { found = .Some(with_fields_said(m, v)) }
+    if from.words is .Named && json is .Some(v) && text_at(v, "/name") is .Some(name) && name != "" && found is .Some(m) && m != name { found = .Some("$name: $m") }
     let message: str = match found {
         .Some(m) => m.clone()
         .None => "HTTP ${status}"
@@ -158,13 +165,27 @@ pub fn Failure.of(res: http.ClientResponse, from: Endpoint) -> Failure {
     let code: Option<str> = match json {
         .Some(v) => {
             let hit: Option<str> = .None
-            for at in from.code_at { if hit is .None { hit = scalar_at(v, at) } }
+            for at in from.code_at { if reads && hit is .None { hit = scalar_at(v, at) } }
             hit
         }
         .None => .None
     }
     let named: Option<str> = if from.code_header == "" { .None } else { res.headers.get(from.code_header) }
-    Failure { message, code: if named is .None { code } else { named }, response: Response { status, headers: res.headers.clone(), body }, json }
+    Failure { message, code: if named is .None || (from.code_header_last && !(code is .None)) { code } else { named }, response: Response { status, headers: res.headers.clone(), body }, json }
+}
+
+/// `said`, with what the body's `errors` say of each field.
+priv fn with_fields_said(said: str, body: std.json.Value) -> str {
+    let parts: Vec<str> = []
+    if value_at(body, "/errors") is .Some(errors) && errors.is_array() {
+        for i in 0..errors.len() {
+            let .Some(e) = errors.at_view(i) else { continue }
+            let .Some(message) = text_at(e, "/message") else { continue }
+            if message == "" { continue }
+            parts.push(if text_at(e, "/field") is .Some(field) && field != "" { "$field: $message" } else { message.clone() })
+        }
+    }
+    if parts.len() == 0 { said.clone() } else { "$said (${std.text.join(parts, "; ")})" }
 }
 
 /// A failure of a protocol other than plain HTTP, worded as one: `body` is what its matchers read.
@@ -202,6 +223,16 @@ pub fn Failure.code_name(f: Failure, want: str) -> bool {
     let found = code[start..end]
     // Some services send `EntityAlreadyExists` for `EntityAlreadyExistsException`.
     found == want || (want.ends_with("Exception") && found == want[..want.len() - 9]) || (want.ends_with("Error") && found == want[..want.len() - 5])
+}
+
+/// Whether one of the error's `details` has the code `want`.
+pub fn Failure.has_detail(f: Failure, want: str) -> bool {
+    let .Some(body) = f.json else { return false }
+    for at in ["/error/details", "/details"] {
+        let .Some(details) = value_at(body, at) else { continue }
+        for i in 0..details.len() { if details.at_view(i) is .Some(d) && text_at(d, "/code") == .Some(want.clone()) { return true } }
+    }
+    false
 }
 
 /// Whether the body's code is the number `want`.
