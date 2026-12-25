@@ -52,7 +52,7 @@ pub fn Settings.from_env() -> Settings needs { std.sys.Env } fails { distilled.C
     if place is .Some(url) && !url.starts_with("https://") && !url.starts_with("http://") {
         fail distilled.ConfigError { message: "GOOGLE_API_ENDPOINT must be an absolute http(s) URL, such as http://localhost:8085", key: .Some("GOOGLE_API_ENDPOINT") }
     }
-    Settings { quota_project: distilled.env("GOOGLE_CLOUD_QUOTA_PROJECT"), endpoint: if place is .Some(url) { .Some(distilled.trim_slashes(url)) } else { .None } }
+    Settings { project: distilled.env_of(["GOOGLE_CLOUD_PROJECT", "GCLOUD_PROJECT", "GOOGLE_PROJECT_ID"]), quota_project: distilled.env("GOOGLE_CLOUD_QUOTA_PROJECT"), endpoint: if place is .Some(url) { .Some(distilled.trim_slashes(url)) } else { .None } }
 }
 
 /// Where every call reads its credentials.
@@ -146,7 +146,8 @@ pub enum Source {
     Key(ServiceAccountKey)
     User(AuthorizedUser)
     /// The metadata server of Compute Engine, Cloud Run, GKE and Cloud Functions.
-    Metadata { account: str, scopes: Vec<str> }
+    /// `host` is `metadata.google.internal` unless `GCE_METADATA_HOST` says otherwise.
+    Metadata { account: str, scopes: Vec<str>, host: str }
     /// Another account, as whichever `via` is.
     Impersonated { account: str, scopes: Vec<str>, delegates: Vec<str>, subject: Option<str>, via: distilled.Boxed<Source> }
     /// `field` names the token in a JSON subject; "" for one that is the token itself.
@@ -165,7 +166,7 @@ pub fn Source.mint(s: Source) -> distilled.Token needs { http.Client, std.sys.Cl
     match s {
         .Key(k) => k.mint()?
         .User(u) => u.mint()?
-        .Metadata { account, scopes } => from_metadata(account, scopes)?
+        .Metadata { account, scopes, host } => from_metadata(host, account, scopes)?
         .Impersonated { account, scopes, delegates, subject, via } => {
             let source = via.get().mint()?
             if subject is .Some(user) { sign_for(account, user, scopes, source.secret)? }
@@ -228,16 +229,26 @@ priv fn AuthorizedUser.mint(u: AuthorizedUser) -> distilled.Token needs { http.C
     }
 }
 
-priv fn metadata_url(path: str) -> str { "http://metadata.google.internal/computeMetadata/v1/$path" }
+/// The metadata server's host: `GCE_METADATA_HOST`, as Google's own libraries read it, or the
+/// usual one.
+pub fn metadata_host() -> str needs { std.sys.Env } fails { distilled.ConfigError } {
+    let host = distilled.env("GCE_METADATA_HOST") ?? "metadata.google.internal"
+    if host.contains("/") || host.contains("?") || host.contains("#") || host.contains("@") || host.contains(" ") {
+        fail distilled.ConfigError { message: "GCE_METADATA_HOST must be a host, with a port or without", key: .Some("GCE_METADATA_HOST") }
+    }
+    host
+}
 
-priv fn from_metadata(account: str, scopes: Vec<str>) -> distilled.Token needs { http.Client, std.sys.Clock } fails { distilled.CredentialsError } {
+priv fn metadata_url(host: str, path: str) -> str { "http://$host/computeMetadata/v1/$path" }
+
+priv fn from_metadata(host: str, account: str, scopes: Vec<str>) -> distilled.Token needs { http.Client, std.sys.Clock } fails { distilled.CredentialsError } {
     let path: str = "instance/service-accounts/"
     try { distilled.push_label(mut path, "account", account)? } catch { distilled.InvalidInput { .. } => fail no_token("The service account can't be a URL path segment.") }
     path.push("/token")
     if scopes.len() > 0 { distilled.push_query(mut path, "scopes", std.text.join(scopes, ",")) }
-    let t = distilled.ask_for_token("Fetching an access token from the metadata server", distilled.get_request(metadata_url(path), [("Metadata-Flavor", "Google")]))?
+    let t = distilled.ask_for_token("Fetching an access token from the metadata server", distilled.get_request(metadata_url(host, path), [("Metadata-Flavor", "Google")]))?
     // No project is not an error.
-    let named = try distilled.send(distilled.get_request(metadata_url("project/project-id"), [("Metadata-Flavor", "Google")]))
+    let named = try distilled.send(distilled.get_request(metadata_url(host, "project/project-id"), [("Metadata-Flavor", "Google")]))
     if named is .Ok(res) && res.status == 200 {
         let project = std.text.from_utf8_lossy(res.bytes()).trim()
         if project != "" { t.fields.insert("project", distilled.Secret.new(project)) }
@@ -246,8 +257,8 @@ priv fn from_metadata(account: str, scopes: Vec<str>) -> distilled.Token needs {
 }
 
 /// Whether a metadata server answers within three seconds.
-pub fn is_on_google() -> bool needs { http.Client } {
-    let probe = distilled.get_request(metadata_url(""), [("Metadata-Flavor", "Google")])
+pub fn is_on_google(host: str = "metadata.google.internal") -> bool needs { http.Client } {
+    let probe = distilled.get_request(metadata_url(host, ""), [("Metadata-Flavor", "Google")])
     probe.timeout = http.ClientTimeout { connect_ms: 3_000, headers_ms: 3_000, total_ms: 3_000, idle_ms: 3_000 }
     (try distilled.send(probe)).ok() is .Some(res) && res.headers.get("metadata-flavor") == .Some("Google")
 }
@@ -300,7 +311,8 @@ pub fn application_default(scopes: Vec<str> = []) -> Source needs { std.sys.Env,
     }
     let folder: Option<str> = if distilled.env("CLOUDSDK_CONFIG") is .Some(d) { .Some(d.clone()) } else if distilled.env("HOME") is .Some(home) { .Some("$home/.config/gcloud") } else { .None }
     if folder is .Some(d) && source_in("$d/application_default_credentials.json", scopes)? is .Some(found) { return found.clone() }
-    if is_on_google() { return .Metadata { account: "default", scopes: scopes.clone() } }
+    let host = metadata_host()?
+    if is_on_google(host) { return .Metadata { account: "default", scopes: scopes.clone(), host } }
     fail distilled.ConfigError { message: "Could not find Application Default Credentials. Run `gcloud auth application-default login`, set GOOGLE_APPLICATION_CREDENTIALS to a credentials file, or run on Google Cloud." }
 }
 

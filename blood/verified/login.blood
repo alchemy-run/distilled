@@ -3,7 +3,14 @@ namespace verified
 
 priv fn login_request(config: Config, email: str, password: distilled.Secret) -> http.ClientRequest {
     let base = distilled.trim_slashes(config.base_url ?? "https://app.verified.eu/api")
-    let req = distilled.get_request("$base/auth", [("authorization", distilled.basic_auth(email, "${password.expose()}"))])
+    let req = distilled.get_request("$base/auth${if without_lock(config) { "?withoutIpLock=1" } else { "" }}", [("authorization", distilled.basic_auth(email, "${password.expose()}"))])
     req.method = http.Method.Post
     req
+}
+
+/// Verified ties a token to the address that signed in. Without that lock, calls can leave from
+/// several.
+priv fn without_lock(config: Config) -> bool {
+    let said = std.text.lower(config.without_ip_lock ?? "")
+    said == "1" || said == "true"
 }

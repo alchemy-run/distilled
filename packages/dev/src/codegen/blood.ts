@@ -77,6 +77,10 @@ export interface BloodTarget {
   readonly emptyJsonBody?: (operation: string) => boolean;
   /** What stands for a path label that a call leaves out, by member. */
   readonly labelDefaults?: Readonly<Record<string, string>>;
+  /** By header: what gives one that a call leaves out, from the body's member of that name. */
+  readonly headerDefaults?: Readonly<
+    Record<string, { readonly fn: string; readonly from: string }>
+  >;
   /** The query member an operation has when it is sent with the client's token. */
   readonly tokenMember?: string;
   /** The protobuf schema of an API that speaks only gRPC. */
@@ -2632,6 +2636,24 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         headerLines.push(`    headers.push((${wire}, distilled.idempotency_key(req.${f.name})?))`);
         continue;
       }
+      const usual = target.headerDefaults?.[f.wire.toLowerCase()];
+      if (usual && f.kind === "option") {
+        const from = fields.find((x) => x.wire === usual.from);
+        const named =
+          from === undefined
+            ? ".None"
+            : from.kind === "patch"
+              ? `match req.${from.name} { .Set { value } => .Some(value.clone()), _ => .None }`
+              : from.kind === "option"
+                ? `req.${from.name}.clone()`
+                : `.Some(req.${from.name}.clone())`;
+        headerLines.push(
+          `    let named: Option<str> = ${named}`,
+          `    let picked: Option<str> = if req.${f.name} is .Some(_) { req.${f.name}.clone() } else { ${usual.fn}(named)? }`,
+          `    if picked is .Some(v) { headers.push((${wire}, v.clone())) }`,
+        );
+        continue;
+      }
       headerLines.push(
         ...present(f, (v) => {
           if (has(f.traits, "jsonHeader"))
@@ -2974,13 +2996,15 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         ? has(traits, "s3UnwrappedXmlOutput")
           ? `aws.xml_unwrapped<${type}>(res, ${str(outBody[0].wire)})`
           : `aws.xml_body<${type}>(res, [${steps.map(str).join(", ")}])`
-        : TEXT_BODIES[type]
-          ? `distilled.${TEXT_BODIES[type]}(res)`
-          : http.storage === true
-            ? `distilled.json_body<${type}>(azure.from_xml(res, ${str(
-                xmlKind(outPayload ? outPayload.target : output),
-              )}, XML), mode)`
-            : `distilled.json_body<${type}>(res, mode)`;
+        : type === "str" && target.root === "daytona_v2"
+          ? "try res.text()"
+          : TEXT_BODIES[type]
+            ? `distilled.${TEXT_BODIES[type]}(res)`
+            : http.storage === true
+              ? `distilled.json_body<${type}>(azure.from_xml(res, ${str(
+                  xmlKind(outPayload ? outPayload.target : output),
+                )}, XML), mode)`
+              : `distilled.json_body<${type}>(res, mode)`;
     if (download || events) {
       outType = "http.ClientHeaders";
       decode = "";

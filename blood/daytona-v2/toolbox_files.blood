@@ -1,0 +1,75 @@
+/// Several files of a sandbox in one request.
+namespace daytona_v2
+
+pub struct UploadEntry {
+    /// Where it goes in the sandbox.
+    pub path: str
+    pub content: Vec<u8>
+}
+
+@derive(std.Json)
+pub struct UploadedFile { pub path: str, pub bytes: i64 }
+
+@derive(std.Json)
+pub struct BulkUpload { pub files: Vec<UploadedFile>, pub errors: Vec<str> }
+
+/// What became of one path of a download.
+pub enum DownloadResult {
+    File { path: str, data: Vec<u8> }
+    Error { path: str, error: str, code: Option<str> }
+}
+
+@derive(std.Json)
+priv struct FailedPart { code: Option<str> = .None, message: Option<str> = .None, path: Option<str> = .None }
+
+/// Uploads files. With `atomic` either all of them are written or none is.
+pub fn upload_files(files: Vec<UploadEntry>, atomic: Option<bool>) -> BulkUpload
+    needs { distilled.Runtime, Credentials, Sandbox }
+    fails { ApiError, distilled.InvalidInput, distilled.CredentialsError, http.ClientError, std.os.Errno } {
+    let form = distilled.Multipart.new()?
+    for i in 0u64..files.len() {
+        form.push("files[$i].path", files[i].path)
+        form.push_file("files[$i].file", distilled.File { name: files[i].path.clone(), data: files[i].content.clone() })
+    }
+    let target = "/files/bulk-upload"
+    if atomic is .Some(all) { distilled.push_query(mut target, "atomic", "$all") }
+    let call = distilled.Call { method: http.Method.Post, target, headers: [("Content-Type", form.content_type())], body: distilled.Multipart.finish(move form) }
+    let op = distilled.Operation { name: "DaytonaV2.uploadFiles", method: "Files/UploadFiles", system: "daytona-v2-api", attributes: [("url.template", .Str("/files/bulk-upload"))] }
+    match move distilled.execute(op, toolbox_endpoint()?, call, { f => api_match(f) }, { res, mode => distilled.json_body<BulkUpload>(res, mode) })? {
+        .Done(done) => done
+        .Failed { failure, found } => fail api_error(found.id, failure)
+    }
+}
+
+@derive(std.Json)
+priv struct Paths { paths: Vec<str> }
+
+/// Downloads files, with a result for each path in the daemon's order. A file that can't be read
+/// doesn't fail the others.
+pub fn download_files(paths: Vec<str>) -> Vec<DownloadResult>
+    needs { distilled.Runtime, Credentials, Sandbox }
+    fails { ApiError, distilled.InvalidInput, distilled.CredentialsError, http.ClientError } {
+    let call = distilled.Call { method: http.Method.Post, target: "/files/bulk-download", accept: "", body: .Json { data: std.json.encode(Paths { paths: paths.clone() }) } }
+    let op = distilled.Operation { name: "DaytonaV2.downloadFiles", method: "Files/DownloadFiles", system: "daytona-v2-api", attributes: [("url.template", .Str("/files/bulk-download"))] }
+    match move distilled.execute(op, toolbox_endpoint()?, call, { f => api_match(f) }, { res, _mode => try downloaded(res) })? {
+        .Done(done) => done
+        .Failed { failure, found } => fail api_error(found.id, failure)
+    }
+}
+
+priv fn downloaded(res: http.ClientResponse) -> Vec<DownloadResult> fails { http.ClientError } {
+    let kind = res.header("content-type") ?? ""
+    let multipart = kind == "" || std.text.lower(std.text.trim(kind)).starts_with("multipart/")
+    if !multipart { fail distilled.undecodable(res, "expected a multipart answer, and got $kind") }
+    let boundary = distilled.boundary_of(kind) ?? "DAYTONA-FILE-BOUNDARY"
+    if !distilled.multipart_is_whole(res.bytes(), boundary) { fail distilled.undecodable(res, "the download ended before its closing boundary") }
+    let out: Vec<DownloadResult> = []
+    for part in distilled.parse_multipart(res.bytes(), boundary) {
+        let path = "${part.filename ?? ""}"
+        if part.name != .Some("error") { out.push(.File { path, data: part.data.clone() }); continue }
+        let text = std.text.from_utf8_lossy(part.data.view_of())
+        let why = std.json.decode<FailedPart>(text) ?? FailedPart {}
+        out.push(.Error { path: "${why.path ?? path}", error: "${why.message ?? text}", code: why.code.clone() })
+    }
+    out
+}

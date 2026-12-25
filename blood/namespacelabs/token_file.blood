@@ -1,0 +1,37 @@
+/// The workload token Namespace mounts in its instances and runners.
+namespace namespacelabs
+
+@derive(std.Json)
+priv struct TokenFile { bearer_token: Option<str> = .None }
+
+priv fn unreadable(message: str) -> distilled.CredentialsError { distilled.CredentialsError { message: message.clone() } }
+
+/// Where an instance or a runner finds its token: `NSC_TOKEN_FILE`, or where Namespace mounts it.
+pub fn token_file() -> str needs { std.sys.Env } { distilled.env("NSC_TOKEN_FILE") ?? "/var/run/nsc/token.json" }
+
+/// Credentials from the token file at `path`. It is replaced while the machine runs, so it is read
+/// again for each call. `hosts` says where calls go, as in `Config`; its token is not used.
+pub layer Credentials.File(move path: str, move hosts: Config): Credentials needs { std.sys.Fs } {
+    fn resolve() -> Config fails { distilled.CredentialsError } {
+        let config = hosts.clone()
+        config.token = token_in(path)?
+        config
+    }
+}
+
+/// Where calls go, as the environment has it, for [[Credentials.File]].
+pub fn hosts_from_env() -> Config needs { std.sys.Env } {
+    Config {
+        token: distilled.Secret.new(""),
+        global_url: distilled.env("NSC_GLOBAL_URL"), r#region: distilled.env("NSC_REGION"), storage_url: distilled.env("NSC_STORAGE_URL"),
+        compute_url: distilled.env_of(["NSC_COMPUTE_URL", "NSC_ENDPOINT"]), private_api_url: distilled.env("NSC_PRIVATE_API_URL"),
+    }
+}
+
+priv fn token_in(path: str) -> distilled.Secret needs { std.sys.Fs } fails { distilled.CredentialsError } {
+    let text = try { std.sys.Fs.read_text(path)? } catch { _ => fail unreadable("Namespace token file $path could not be read") }
+    let file = std.json.decode<TokenFile>(text) ?? fail unreadable("Namespace token file $path is not JSON")
+    let token = file.bearer_token ?? ""
+    if token == "" { fail unreadable("Namespace token file $path has no bearer_token; exchange a session token with private_user_sessions.issue_tenant_token_from_session") }
+    distilled.Secret.new(token)
+}

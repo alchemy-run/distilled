@@ -1,0 +1,215 @@
+/// The toolbox calls that answer as it happens: logs that are followed, directories that are
+/// watched, and a terminal.
+namespace daytona_v2
+
+/// A stream of a sandbox broke off, or said something that isn't its protocol.
+pub struct ToolboxStreamError { pub message: str }
+
+/// A sandbox's socket did not open, broke off, or was closed with an error code.
+pub struct ToolboxSocketError {
+    pub message: str
+    pub close_code: Option<u16> = .None
+}
+
+impl distilled.Categorized for ToolboxStreamError { fn has(x: Self, category: distilled.Category) -> bool { category is .Server } }
+impl distilled.Categorized for ToolboxSocketError { fn has(x: Self, category: distilled.Category) -> bool { category is .Server } }
+
+/// An event as it comes.
+@derive(std.Json)
+priv struct Told { event: str = "", id: Option<str> = .None, data: std.json.Value = .Null }
+
+priv fn told<T: std.Json>(e: Told) -> T fails { ToolboxStreamError } {
+    try { std.json.decode<T>(std.json.Value.encode(e.data))? } catch { _ => fail ToolboxStreamError { message: "Daytona sent a malformed `${e.event}` event" } }
+}
+
+@derive(std.Json)
+pub struct LogFrame { pub cursor: str, pub channel: str, pub timestamp: f64, pub data: str }
+
+/// The process's state changed.
+@derive(std.Json)
+pub struct ProcessState {
+    pub cursor: str
+    pub id: str
+    pub state: str
+    @std.Json(rename: "exitCode")
+    pub exit_code: Option<i64> = .None
+    @std.Json(rename: "exitedAt")
+    pub exited_at: Option<str> = .None
+}
+
+@derive(std.Json)
+pub struct ProcessWarning {
+    pub cursor: str
+    pub message: str
+    @std.Json(rename: "firstAvailableCursor")
+    pub first_available_cursor: str
+}
+
+@derive(std.Json)
+pub struct ProcessTrouble { pub cursor: str, pub message: str }
+
+@derive(std.Json)
+priv struct AtCursor { cursor: str }
+
+pub enum ProcessLogEvent {
+    Log(LogFrame)
+    State(ProcessState)
+    Warning(ProcessWarning)
+    Error(ProcessTrouble)
+    /// The last event. `cursor` is where a later call goes on from.
+    Eof { cursor: str }
+}
+
+pub struct FollowOptions {
+    /// Where to go on from.
+    pub cursor: Option<str> = .None
+    /// `text` or `base64`.
+    pub encoding: Option<str> = .None
+    /// The id of the last event that was read, to go on after it.
+    pub last_event_id: Option<str> = .None
+}
+
+/// Follows a process's logs until it ends, calling `f` with each event and its id.
+pub fn stream_process_logs(id: str, options: FollowOptions, f: (ProcessLogEvent, Option<str>) -> () fails E)
+    needs { distilled.Runtime, Credentials, Sandbox }
+    fails { ToolboxStreamError, ApiError, distilled.InvalidInput, distilled.CredentialsError, distilled.StreamFailed, http.ClientError, E } {
+    let target = "/processes/"
+    distilled.push_label(mut target, "id", id)?
+    target.push("/logs?follow=true")
+    if options.cursor is .Some(cursor) { distilled.push_query(mut target, "cursor", cursor) }
+    if options.encoding is .Some(encoding) { distilled.push_query(mut target, "encoding", encoding) }
+    let headers: Vec<(str, str)> = []
+    if options.last_event_id is .Some(last) { headers.push(("Last-Event-ID", last.clone())) }
+    let call = distilled.Call { method: http.Method.Get, target, headers }
+    let op = distilled.Operation { name: "DaytonaV2.streamProcessLogs", method: "Processes/StreamProcessLogs", system: "daytona-v2-api", attributes: [("url.template", .Str("/processes/{id}/logs"))] }
+    let framing = distilled.Framing.Sse(distilled.SseOptions { envelope: true, last: ["eof"] })
+    match move distilled.stream<Told>(op, toolbox_endpoint()?, call, { failure => api_match(failure) }, framing, { move e =>
+        let event: Option<ProcessLogEvent> = match e.event {
+            "log" => .Some(.Log(told<LogFrame>(e)?))
+            "state" => .Some(.State(told<ProcessState>(e)?))
+            "warning" => .Some(.Warning(told<ProcessWarning>(e)?))
+            "error" => .Some(.Error(told<ProcessTrouble>(e)?))
+            "eof" => .Some(.Eof { cursor: told<AtCursor>(e)?.cursor })
+            _ => .None
+        }
+        if event is .Some(what) { f(what, e.id.clone())? }
+    })? {
+        .Done(_) => {}
+        .Failed { failure, found } => fail api_error(found.id, failure)
+    }
+}
+
+@derive(std.Json)
+pub struct WatchedChange {
+    @std.Json(rename: "type")
+    pub kind: str
+    pub name: str
+    @std.Json(rename: "isDir")
+    pub is_dir: bool
+    pub timestamp: f64
+}
+
+@derive(std.Json)
+priv struct Overflow { dropped: bool }
+
+@derive(std.Json)
+pub struct WatchTrouble { pub code: str, pub message: str, pub source: Option<str> = .None, pub trace_id: Option<str> = .None }
+
+pub enum WatchEvent {
+    Start
+    Change(WatchedChange)
+    /// Changes came faster than they were read, and some were `dropped`.
+    Overflow { dropped: bool }
+    /// The watch ended here.
+    Error(WatchTrouble)
+}
+
+/// Watches a directory, calling `f` with each change until the watch ends or `f` fails.
+pub fn watch_files(path: str, recursive: Option<bool>, f: (WatchEvent) -> () fails E)
+    needs { distilled.Runtime, Credentials, Sandbox }
+    fails { ToolboxStreamError, ApiError, distilled.InvalidInput, distilled.CredentialsError, distilled.StreamFailed, http.ClientError, E } {
+    let target = "/files/watch"
+    distilled.push_query(mut target, "path", path)
+    if recursive is .Some(all) { distilled.push_query(mut target, "recursive", "$all") }
+    let call = distilled.Call { method: http.Method.Get, target }
+    let op = distilled.Operation { name: "DaytonaV2.watchFiles", method: "Files/WatchFiles", system: "daytona-v2-api", attributes: [("url.template", .Str("/files/watch"))] }
+    let framing = distilled.Framing.Sse(distilled.SseOptions { envelope: true, last: ["error"] })
+    match move distilled.stream<Told>(op, toolbox_endpoint()?, call, { failure => api_match(failure) }, framing, { move e =>
+        match e.event {
+            "start" => f(.Start)?
+            "fs" => f(.Change(told<WatchedChange>(e)?))?
+            "overflow" => f(.Overflow { dropped: told<Overflow>(e)?.dropped })?
+            "error" => f(.Error(told<WatchTrouble>(e)?))?
+            _ => {}
+        }
+    })? {
+        .Done(_) => {}
+        .Failed { failure, found } => fail api_error(found.id, failure)
+    }
+}
+
+/// A connection to a process with a terminal. `detach` it on every path: the process keeps
+/// running.
+pub linear struct PtyAttachment {
+    priv socket: distilled.Socket
+    priv id: str
+    priv ended: bool
+}
+
+priv fn attachment_failed(id: str, code: u16, reason: str) -> ToolboxSocketError {
+    let message = if code == 1008 { "Daytona process $id attachment closed by policy (1008): the cursor is invalid or expired" } else { "Daytona process $id attachment closed with $code $reason" }
+    ToolboxSocketError { message: std.text.trim(message), close_code: .Some(code) }
+}
+
+/// Attaches to a process's terminal, from `cursor` in its output.
+pub fn attach_pty(id: str, cursor: Option<str>) -> PtyAttachment
+    needs { Credentials, Sandbox, distilled.Sockets }
+    fails { ToolboxSocketError, distilled.InvalidInput, distilled.CredentialsError } {
+    let to = toolbox_endpoint()?
+    let target = "/processes/"
+    distilled.push_label(mut target, "id", id)?
+    target.push("/attach")
+    if cursor is .Some(at) { distilled.push_query(mut target, "cursor", at) }
+    let headers: Vec<(str, str)> = to.headers.clone()
+    // A sandbox's own token may go in the URL, as its preview links have it.
+    if Sandbox.resolve()?.token is .Some(token) {
+        distilled.push_query(mut target, "daytona_token", token.expose())
+        headers = []
+    }
+    let socket = dial_toolbox("${to.base_url}$target", headers, [])?
+    PtyAttachment { socket, id: id.clone(), ended: false }
+}
+
+priv fn dial_toolbox(move url: str, move headers: Vec<(str, str)>, move protocols: Vec<str>) -> distilled.Socket needs { distilled.Sockets } fails { ToolboxSocketError } {
+    try { distilled.Socket.open(url, distilled.SocketOptions { headers, protocols })? } catch { e => fail ToolboxSocketError { message: e.message } }
+}
+
+/// The next output of the terminal, and nothing once the process has ended.
+pub fn PtyAttachment.next(mut p: PtyAttachment) -> Option<Vec<u8>> needs { distilled.Sockets } fails { ToolboxSocketError } {
+    if p.ended { return .None }
+    let next = try { p.socket.receive(.None)? } catch { e => fail ToolboxSocketError { message: e.message } }
+    match next {
+        .Binary(data) => .Some(data)
+        .Text(text) => { let b: Vec<u8> = []; b.push_bytes(text); .Some(b) }
+        .Closed { code, reason } => {
+            if code != 1000 && code != 1005 { fail attachment_failed(p.id, code, reason) }
+            p.ended = true
+            .None
+        }
+    }
+}
+
+pub fn PtyAttachment.write(mut p: PtyAttachment, data: [u8]) needs { distilled.Sockets } fails { ToolboxSocketError } {
+    try { p.socket.send_binary(data)? } catch { e => fail ToolboxSocketError { message: e.message } }
+}
+
+pub fn PtyAttachment.resize(p: PtyAttachment, cols: i64, rows: i64)
+    needs { distilled.Runtime, Credentials, Sandbox }
+    fails { processes.UnsupportedOperation, processes.ProcessNotFound, ApiError, distilled.InvalidInput, distilled.CredentialsError, http.ClientError } {
+    processes.resize_process(processes.ResizeProcessRequest { id: p.id.clone(), cols, rows })?
+}
+
+pub fn PtyAttachment.detach(move p: PtyAttachment) needs { distilled.Sockets } {
+    let PtyAttachment { socket, .. } = move p
+    socket.close()
+}

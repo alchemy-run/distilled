@@ -88,6 +88,11 @@ const rsaJwk = (): string =>
 
 /** The environment of a package whose Blood client is written by hand. */
 const ENV: Record<string, Record<string, string>> = {
+  iceberg: {
+    ICEBERG_CATALOG_URI: "https://catalog.example.com/",
+    ICEBERG_TOKEN: "ice",
+    ICEBERG_PREFIX: "/wh one/é%2f/",
+  },
   acme: {
     ACME_ACCOUNT_KEY: rsaJwk(),
     ACME_DIRECTORY_URL: "https://ca.example.com/directory",
@@ -632,7 +637,7 @@ const testsOf = (
   grpc: boolean,
   client: string,
   env: Record<string, string>,
-  samples: readonly Sample[],
+  samples: ReadonlyArray<Sample & { readonly env?: Record<string, string> }>,
   /** Whether to show every request, the ones for a token too. */
   all = false,
 ): string => {
@@ -664,7 +669,7 @@ const testsOf = (
     ...samples.flatMap((s, i) => [
       `test ${str(`${i} ${s.operation}`)} {`,
       "    let vars = std.sys.EnvMap.empty()",
-      ...Object.entries(env).map(
+      ...Object.entries(s.env ?? env).map(
         ([k, v]) => `    vars = std.sys.EnvMap.set(move vars, ${str(k)}, ${str(v)})?`,
       ),
       "    provide { std.sys.Env.Fixed(move vars) } {",
@@ -1050,11 +1055,7 @@ const runTests = (
       .filter((f) => f.endsWith(".blood") && !f.endsWith("_tests.blood"))
       .map((f) => readFileSync(path.join(repo, "blood", pkg, f), "utf8"))
       .filter((text) => !text.startsWith("// AUTO-GENERATED"))
-      .flatMap((text) =>
-        [...text.matchAll(/\b([a-z]\w*)\.([a-z]\w*)\.\w/g)]
-          .filter((m) => m[1] === segment(pkg))
-          .map((m) => m[2]),
-      ),
+      .flatMap((text) => [...text.matchAll(/\b([a-z]\w*)\.\w/g)].map((m) => m[1])),
   ]);
   const dir = mkdtempSync(path.join(tmpdir(), "compare-blood-"));
   try {
@@ -1351,6 +1352,7 @@ for (const arg of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
       name: string;
       env: Record<string, string>;
       ways: Record<string, string>[];
+      settings: Record<string, string>[];
       samples: Sample[];
     } = JSON.parse(readFileSync(path.join(dir, `${pkg}.json`), "utf8"));
     const env = ENV[pkg] ?? made.env;
@@ -1408,6 +1410,44 @@ for (const arg of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
         );
         for (const f of found) console.log(`    ${f}`);
       }
+      continue;
+    }
+    if (process.argv.includes("--settings")) {
+      // Calls of a few services with each variable that can be left out.
+      const calls = [...new Map(made.samples.map((s) => [s.module, s])).values()]
+        .filter((s) => !s.streams)
+        .slice(0, 6);
+      const cases = made.settings.flatMap((env) => calls.map((s) => ({ ...s, env })));
+      if (cases.length === 0) {
+        console.log(`${arg}: no settings`);
+        continue;
+      }
+      const mine = bloodSends(pkg, made.name, env, cases);
+      const lines: string[] = [];
+      let same = 0;
+      for (const [i, s] of cases.entries()) {
+        const theirs = await effectSends(sdk, s.env, s);
+        const ours = mine.get(i);
+        const found =
+          typeof theirs === "string" || Array.isArray(theirs)
+            ? ours
+              ? [`effect ${JSON.stringify(theirs).slice(0, 200)}`]
+              : []
+            : ours
+              ? differences(ours, theirs as Sent)
+              : ["blood sent nothing"];
+        if (found.length === 0) same++;
+        else {
+          const set = Object.entries(s.env).filter(([k, v]) => made.env[k] !== v);
+          lines.push(
+            `  ${s.operation} (${s.module}) with ${set.map((e) => e.join("=")).join(" ")}`,
+          );
+          for (const f of found) lines.push(`    ${f}`);
+        }
+      }
+      if (lines.length) bad++;
+      console.log(`${arg}: ${same} of ${cases.length} the same with other settings`);
+      if (lines.length) console.log(lines.join("\n"));
       continue;
     }
     if (process.argv.includes("--pages")) {

@@ -21,6 +21,7 @@ import {
   describeErrors,
   emitClient,
   emitOpenClient,
+  settingsOf,
   emitServiceEndpoint,
   operationKey,
   operationFacts,
@@ -278,6 +279,45 @@ const CLIENT_FACTS: Record<string, Partial<BloodClient>> = {
     more: 'transient_when: "(?i)authentication error|unable to authenticate request|^internal error"',
     messageAt: ["/errors/0/message", "/message", "/error/message", "/error", ""],
   },
+  microsoft: {
+    settings: [
+      {
+        env: "AZURE_AUTHORITY_HOST",
+        doc: "where tokens are issued, `https://login.microsoftonline.com` by default",
+      },
+    ],
+  },
+  "mongodb-atlas": {
+    settings: [{ env: "MONGODB_ATLAS_API_BASE_URL", doc: "the API's address", base: true }],
+  },
+  questrade: {
+    settings: [
+      {
+        env: "QUESTRADE_LOGIN_URL",
+        doc: "where a refresh token is redeemed, `https://login.questrade.com` by default",
+      },
+    ],
+  },
+  verified: {
+    settings: [
+      {
+        env: "VERIFIED_NAMESPACE",
+        doc: "the company or user that calls act in, such as `/companies/<id>`",
+        header: "x-namespace",
+      },
+      {
+        env: "VERIFIED_WITHOUT_IP_LOCK",
+        doc: "`1` for a token that works from any address",
+      },
+    ],
+  },
+  "daytona-v2": {
+    settings: [
+      { env: "DAYTONA_REGION", doc: "the region that creates and searches of sandboxes go to" },
+    ],
+  },
+  // Its workload token is a file that is read again for each call.
+  namespacelabs: { fallible: true },
   scaleway: {
     settings: [
       {
@@ -290,6 +330,8 @@ const CLIENT_FACTS: Record<string, Partial<BloodClient>> = {
         doc: "the zone of a call that names none",
         label: { member: "zone", usual: "fr-par-1" },
       },
+      { env: "SCW_DEFAULT_ORGANIZATION_ID", doc: "the organization, for callers that need its id" },
+      { env: "SCW_DEFAULT_PROJECT_ID", doc: "the project, for callers that need its id" },
     ],
   },
   github: { more: 'reset_header: "x-ratelimit-reset",\n        throttled_wait_ms: .Some(60_000)' },
@@ -446,13 +488,34 @@ const LOGINS: Record<string, Login> = {
         doc: "An application's client secret.",
         vars: ["AZURE_TENANT_ID", "AZURE_CLIENT_ID", "AZURE_CLIENT_SECRET"],
         step: "The Microsoft Entra ID token request",
-        url: "https://login.microsoftonline.com/{AZURE_TENANT_ID}/oauth2/v2.0/token",
+        url: "{AZURE_AUTHORITY_HOST|https://login.microsoftonline.com}/{AZURE_TENANT_ID}/oauth2/v2.0/token",
         earlyMs: 300_000,
         form: {
           grant_type: "client_credentials",
           client_id: "{AZURE_CLIENT_ID}",
           client_secret: "{AZURE_CLIENT_SECRET}",
           scope: "https://graph.microsoft.com/.default",
+        },
+      },
+    ],
+  },
+  "daytona-v2": {
+    token: "DAYTONA_API_KEY",
+    grants: [
+      {
+        name: "Jwt",
+        doc: "A signed-in user's token, for one project.",
+        vars: ["DAYTONA_JWT_TOKEN", "DAYTONA_PROJECT_ID"],
+        step: "The Daytona token exchange",
+        url: "{base}/auth/token",
+        earlyMs: 30_000,
+        headers: { authorization: "Bearer {DAYTONA_JWT_TOKEN}", "x-daytona-source": "distilled" },
+        json: {
+          grant_type: "urn:ietf:params:oauth:grant-type:token-exchange",
+          subject_token: "{DAYTONA_JWT_TOKEN}",
+          subject_token_type: "urn:ietf:params:oauth:token-type:jwt",
+          project_id: "{DAYTONA_PROJECT_ID}",
+          audience: "daytona:api",
         },
       },
     ],
@@ -479,7 +542,7 @@ const LOGINS: Record<string, Login> = {
         doc: "A refresh token, each of which works once.",
         vars: ["QUESTRADE_REFRESH_TOKEN"],
         step: "The Questrade refresh token redemption",
-        url: "https://login.questrade.com/oauth2/token",
+        url: "{QUESTRADE_LOGIN_URL|https://login.questrade.com}/oauth2/token",
         form: { grant_type: "refresh_token", refresh_token: "{refresh}" },
         rotates: true,
         lifetimeMs: 1_800_000,
@@ -1052,6 +1115,13 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
           label ? [[label.member, `${name}.usual_${label.member}()`]] : [],
         ),
       ),
+      ...(pkg === "daytona-v2"
+        ? {
+            headerDefaults: {
+              "x-daytona-region": { fn: `${name}.usual_region`, from: "region_id" },
+            },
+          }
+        : {}),
       ...(pkg === "wechat" ? { tokenMember: "access_token" } : {}),
       emptyJsonBody: (operation) =>
         EMPTY_JSON_BODY.has(facts.get(`${module} ${operationKey(operation)}`)?.protocol ?? ""),
@@ -1103,8 +1173,9 @@ ${
   if (SAMPLES) {
     writeFileSync(
       path.join(SAMPLES, `${pkg}.json`),
-      JSON.stringify({ name, env, ways: signIns(client), samples }, (_, v) =>
-        v instanceof SampleSecret ? { $secret: v.value } : v,
+      JSON.stringify(
+        { name, env, ways: signIns(client), settings: client ? settingsOf(client) : [], samples },
+        (_, v) => (v instanceof SampleSecret ? { $secret: v.value } : v),
       ),
     );
   }

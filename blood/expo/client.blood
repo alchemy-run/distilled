@@ -4,10 +4,13 @@ namespace expo
 pub struct Config {
     /// `EXPO_TOKEN`
     pub access_token: Option<distilled.Secret> = .None
+    /// `EXPO_API_URL`
     pub base_url: str = "https://exp.host"
 }
 
-pub fn Config.from_env() -> Config needs { std.sys.Env } { Config { access_token: distilled.secret_env("EXPO_TOKEN") } }
+pub fn Config.from_env() -> Config needs { std.sys.Env } {
+    Config { access_token: distilled.secret_env("EXPO_TOKEN"), base_url: distilled.env("EXPO_API_URL") ?? "https://exp.host" }
+}
 
 /// Where every call reads its credentials.
 pub shareable service Credentials {

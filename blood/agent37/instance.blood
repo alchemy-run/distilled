@@ -8,6 +8,12 @@ pub shareable service Instance {
 
 pub layer Instance.Of(instance_id: str): Instance { fn id() -> Option<str> { .Some(instance_id.clone()) } }
 
+/// The instance `AGENT37_INSTANCE_ID` names, which the platform sets inside every instance:
+/// `Instance.Maybe(instance_from_env())`.
+pub fn instance_from_env() -> Option<str> needs { std.sys.Env } { distilled.env("AGENT37_INSTANCE_ID") }
+
+pub layer Instance.Maybe(move instance_id: Option<str>): Instance { fn id() -> Option<str> { instance_id.clone() } }
+
 /// No instance: every Agent API call names its own.
 pub layer Instance.PerCall: Instance { fn id() -> Option<str> { .None } }
 

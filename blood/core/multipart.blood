@@ -136,3 +136,13 @@ priv fn part_of(content: [u8]) -> Option<Part> {
     part.data = content[at..content.len()].to_vec()
     .Some(part)
 }
+
+/// Whether a multipart body has its closing boundary, so that no part of it is missing.
+pub fn multipart_is_whole(body: [u8], boundary: str) -> bool {
+    let at = 0u64
+    loop {
+        let .Some(next) = next_boundary(body, "--$boundary", at) else { return false }
+        if next.2 { return true }
+        at = next.1
+    }
+}

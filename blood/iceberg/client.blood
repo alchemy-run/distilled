@@ -1,0 +1,93 @@
+/// An Iceberg REST catalog: where it is, and the warehouse whose tables are called.
+namespace iceberg
+
+pub struct Config {
+    /// `ICEBERG_CATALOG_URI`, without its `/v1`
+    pub catalog_uri: str
+    /// `ICEBERG_PREFIX`: the path of one warehouse, which `overrides.prefix` of the catalog's
+    /// configuration names
+    pub prefix: Option<str> = .None
+    /// `ICEBERG_TOKEN`
+    pub token: Option<distilled.Secret> = .None
+}
+
+pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    Config { catalog_uri: distilled.require_env("ICEBERG_CATALOG_URI")?, prefix: distilled.env("ICEBERG_PREFIX"), token: distilled.secret_env("ICEBERG_TOKEN") }
+}
+
+/// Where every call reads its credentials and endpoint.
+pub shareable service Credentials {
+    fn resolve() -> Config
+}
+
+/// Credentials from a `Config`, read once when the layer is provided.
+pub layer Credentials.Of(move config: Config): Credentials {
+    fn resolve() -> Config { config.clone() }
+}
+
+/// The catalog itself, whatever warehouse is called.
+///
+/// Serves `IcebergProtocol` under `/config`.
+pub fn catalog_endpoint() -> distilled.Endpoint needs { Credentials } {
+    let config = Credentials.resolve()
+    let to = distilled.Endpoint { base_url: "${distilled.trim_slashes(config.catalog_uri)}/v1", message_at: ["/error/message"], code_at: ["/error/code"] }
+    if config.token is .Some(token) { distilled.set_header(mut to, "authorization", "Bearer ${token.expose()}") }
+    to
+}
+
+/// The warehouse's part of the catalog.
+pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
+    let to = catalog_endpoint()
+    let path = path_of(Credentials.resolve().prefix ?? "")
+    if path != "" { to.base_url = "${to.base_url}/$path" }
+    to
+}
+
+/// [[endpoint]], for operations served from the base URL `place`.
+pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials } {
+    let to = endpoint()
+    if place.starts_with("https://") { to.base_url = place.clone() }
+    to
+}
+
+/// A prefix as a path: it can have several segments, and be encoded already.
+priv fn path_of(prefix: str) -> str {
+    let out: str = ""
+    let bytes: [u8] = prefix
+    let end = bytes.len()
+    let at = 0u64
+    while at < end && bytes[at] == 47 { at += 1 }
+    while end > at && bytes[end - 1] == 47 { end -= 1 }
+    while at < end {
+        let next = at + 1
+        while next < end && bytes[next] >= 128 && bytes[next] < 192 { next += 1 }
+        let kept = "-._~!$$&'()*+,;=:@/".contains(prefix[at..next]) || std.text.is_ascii_alnum(bytes[at]) || (bytes[at] == 37 && at + 2 < end && std.enc.hex_nibble(bytes[at + 1]) is .Some(_) && std.enc.hex_nibble(bytes[at + 2]) is .Some(_))
+        if kept { out.push(prefix[at..next]) } else { std.enc.push_percent(mut out, prefix[at..next], .Component) }
+        at = next
+    }
+    out
+}
+
+/// The configuration of `warehouse`, asked of the catalog: the address and the prefix it answers
+/// with take the place of the given ones.
+pub fn for_warehouse(config: Config, warehouse: str) -> Config
+    needs { distilled.Runtime }
+    fails { distilled.ConfigError } {
+    let to = distilled.Endpoint { base_url: "${distilled.trim_slashes(config.catalog_uri)}/v1", message_at: ["/error/message"], code_at: ["/error/code"] }
+    if config.token is .Some(token) { distilled.set_header(mut to, "authorization", "Bearer ${token.expose()}") }
+    let target = "/config"
+    distilled.push_query(mut target, "warehouse", warehouse)
+    let op = distilled.Operation { name: "Iceberg.GetConfig", method: "Iceberg/GetConfig", system: "iceberg-api", attributes: [("url.template", .Str("/config"))] }
+    let sent = try { distilled.execute(op, to, distilled.Call { method: http.Method.Get, target }, { f => api_match(f) }, { res, _mode => distilled.json_body<std.json.Value>(res, .AdditionalProperties) })? } catch {
+        e => fail distilled.ConfigError { message: "Iceberg catalog config for warehouse $warehouse: $e" }
+    }
+    match move sent {
+        .Failed { failure, .. } => fail distilled.ConfigError { message: "Iceberg catalog config for warehouse $warehouse: ${failure.message}" }
+        .Done(answer) => {
+            let out = config.clone()
+            out.prefix = distilled.text_at(answer, "/overrides/prefix")
+            if distilled.text_at(answer, "/overrides/uri") is .Some(uri) { out.catalog_uri = uri }
+            out
+        }
+    }
+}
