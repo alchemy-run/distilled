@@ -381,6 +381,16 @@ const OWN_REPLIES: Record<string, readonly Reply[]> = {
   telegram: [
     json(429, { ok: false, error_code: 429, description: "slow", parameters: { retry_after: 3 } }),
   ],
+  coinbase: [
+    "already_exists",
+    "policy_violation",
+    "not_found",
+    "rate_limit_exceeded",
+    "odd",
+  ].flatMap((errorType) => [400, 409, 500].map((s) => json(s, { errorType, errorMessage: "m" }))),
+  "x-ads": ["RATE_LIMIT_EXCEEDED", "OVER_CAPACITY", "INTERNAL_ERROR", "ODD"].flatMap((code) =>
+    [400, 403, 503].map((s) => json(s, { errors: [{ code, message: "m" }] })),
+  ),
   zerossl: [json(200, { success: false, error: { code: 101, type: "invalid_access_key" } })],
   bunny: [json(200, { error: { success: false, message: "m", errorKey: "k" } })],
   motherduck: [
@@ -429,7 +439,7 @@ const providing = (
   const reads = client.includes("pub fn Config.from_env");
   const fallible = /fn Config\.from_env\(\)[^{]*needs \{[^}]*\}\s*fails/.test(client);
   return {
-    routes: Object.entries(ROUTES[pkg] ?? {}).flatMap(([url, r], i) => [
+    routes: Object.entries(routesOf(pkg)).flatMap(([url, r], i) => [
       `            let said${i} = http.ClientHeaders.new()`,
       ...Object.entries(r.headers ?? {}).map(
         ([k, v]) => `            said${i}.set(${str(k)}, ${str(v)}) ?? ()`,
@@ -484,6 +494,19 @@ const ROUTES: Record<string, Record<string, Reply>> = {
   },
 };
 
+/** What a sign-in is answered with while the calls after it fail. */
+const signedIn = (pkg: string, url: string): Record<string, Reply> => ({
+  [url]: { status: 200, body: TOKENS[pkg] },
+});
+const routesOf = (pkg: string): Record<string, Reply> =>
+  !RESPONSES
+    ? (ROUTES[pkg] ?? {})
+    : pkg === "bluesky"
+      ? signedIn(pkg, "https://bsky.social/xrpc/com.atproto.server.createSession")
+      : pkg === "onepassword"
+        ? signedIn(pkg, "https://api.1password.com/v1/oauth/token")
+        : (ROUTES[pkg] ?? {});
+
 /** The most pages a walk is followed for. */
 const PAGES = 12;
 
@@ -530,7 +553,7 @@ const effectSends = async (
   const client = HttpClient.make((request) =>
     Effect.gen(function* () {
       const web = yield* HttpClientRequest.toWeb(request).pipe(Effect.orDie);
-      const route = ROUTES[sdk.name]?.[web.url];
+      const route = routesOf(sdk.name)[web.url];
       if (route) {
         routed = { method: web.method, url: web.url, headers: { ...request.headers }, body: "" };
         return HttpClientResponse.fromWeb(

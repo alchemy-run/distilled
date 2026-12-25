@@ -207,6 +207,27 @@ const EXTRA_MATCHERS: Record<string, Record<string, BloodMatcher[]>> = {
     TooManyRequests: bodyCodes("/status", [12]),
     ViberError: [{ status: 200 }],
   },
+  "x-ads": {
+    TooManyRequests: [
+      { status: 429, rank: 6 },
+      ...bodyCodes("/errors/0/code", [
+        "TOO_MANY_REQUESTS",
+        "RATE_LIMIT_EXCEEDED",
+        "TWEET_RATE_LIMIT_EXCEEDED",
+      ]).map((m) => ({ ...m, rank: 6 })),
+    ],
+    ServiceUnavailable: [
+      { status: 503, rank: 5 },
+      ...bodyCodes("/errors/0/code", ["SERVICE_UNAVAILABLE", "OVER_CAPACITY"]).map((m) => ({
+        ...m,
+        rank: 5,
+      })),
+    ],
+    InternalServerError: [
+      { status: 500, rank: 4 },
+      ...bodyCodes("/errors/0/code", ["INTERNAL_ERROR"]).map((m) => ({ ...m, rank: 4 })),
+    ],
+  },
   wechat: {
     ServiceUnavailable: bodyCodes("/errcode", [-1]),
     Unauthorized: bodyCodes("/errcode", [40001, 40014, 41001, 42001]),
@@ -626,6 +647,19 @@ const EMPTY_JSON_BODY = new Set([
   "ViberProtocol",
 ]);
 
+/** Coinbase's classes by `errorType`: tables in its `errors.ts`. */
+const coinbaseMatchers = async (src: string): Promise<Record<string, BloodMatcher[]>> => {
+  const { ERROR_TYPE_MAP, STANDARD_ERROR_TYPE_MAP } = await import(path.join(src, "errors.ts"));
+  const out: Record<string, BloodMatcher[]> = {};
+  for (const [type, cls] of Object.entries<{ name: string }>({
+    ...ERROR_TYPE_MAP,
+    ...STANDARD_ERROR_TYPE_MAP,
+  }))
+    out[cls.name] = [...(out[cls.name] ?? []), { body: { "/errorType": type }, rank: 5 }];
+  out.PaymentRequired = [...(out.PaymentRequired ?? []), { status: 402 }];
+  return out;
+};
+
 /** Azure's classes by error code, and by what a message says: tables in its `errors.ts`. */
 const azureMatchers = async (src: string): Promise<Record<string, BloodMatcher[]>> => {
   const { AZURE_ERROR_CODE_MAP, AZURE_ERROR_MESSAGE_MATCHERS } = await import(
@@ -724,7 +758,12 @@ const loadServices = async (
     }
   }
 
-  const extra = pkg === "azure" ? await azureMatchers(src) : EXTRA_MATCHERS[pkg];
+  const extra =
+    pkg === "azure"
+      ? await azureMatchers(src)
+      : pkg === "coinbase"
+        ? await coinbaseMatchers(src)
+        : EXTRA_MATCHERS[pkg];
   const serviceErrors = (
     await readServiceErrors(
       src,
