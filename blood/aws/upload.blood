@@ -1,0 +1,106 @@
+/// Uploads of any size to S3: one request for a small object, and parts for a large one or for one
+/// whose size is not known.
+namespace aws
+
+/// S3's smallest part, except the last.
+pub const MIN_PART_BYTES: u64 = 5_242_880
+/// S3's most parts in one upload.
+priv const MAX_PARTS: i64 = 10_000
+
+pub enum Uploaded {
+    /// It went in one request.
+    Whole(aws.s3.PutObjectOutput)
+    Parts(aws.s3.CompleteMultipartUploadOutput)
+}
+
+pub fn Uploaded.e_tag(u: Uploaded) -> Option<str> { match u { .Whole(o) => o.e_tag.clone(), .Parts(o) => o.e_tag.clone() } }
+pub fn Uploaded.version_id(u: Uploaded) -> Option<str> { match u { .Whole(o) => o.version_id.clone(), .Parts(o) => o.version_id.clone() } }
+
+/// Uploads what `read` returns until it returns `None`. `req` says where to and how, as for
+/// `put_object`; its `body` is not read. Only a part or two is in memory at once. An upload that
+/// fails is aborted, so S3 keeps no parts of it.
+///
+/// ```blood
+/// let done = aws.upload(aws.s3.PutObjectRequest { bucket: "b", key: "k" }, { => file.next_chunk()? })?
+/// ```
+pub fn upload(req: aws.s3.PutObjectRequest, read: () -> Option<Vec<u8>> fails E, part_bytes: u64 = MIN_PART_BYTES) -> Uploaded
+    needs { distilled.Runtime, Credentials }
+    fails {
+        aws.s3.EncryptionTypeMismatch, aws.s3.InvalidRequest, aws.s3.InvalidWriteOffset, aws.s3.TooManyParts, aws.s3.RequestLimitExceeded, aws.s3.SlowDown,
+        aws.s3.NoSuchBucket, aws.s3.PermanentRedirect, aws.s3.PreconditionFailed, aws.s3.ConditionalRequestConflict, aws.s3.InvalidAccessKeyId, aws.s3.NoSuchUpload,
+        aws.ApiError, distilled.InvalidInput, http.ClientError, distilled.CredentialsError, E
+    } {
+    if part_bytes < MIN_PART_BYTES { fail distilled.InvalidInput { member: "part_bytes", message: "a part must be at least $MIN_PART_BYTES bytes" } }
+    let held: Vec<u8> = []
+    let open = true
+    // The first part is the last when nothing follows it, so one byte more is read before it goes.
+    while open && held.len() <= part_bytes { if read()? is .Some(more) { held.push_bytes(more) } else { open = false } }
+    if !open && held.len() <= part_bytes {
+        let whole = req.clone()
+        whole.body = .Some(move held)
+        return .Whole(aws.s3.put_object(whole)?)
+    }
+    let started = aws.s3.create_multipart_upload(start_of(req))?
+    let .Some(upload_id) = started.upload_id else { fail distilled.InvalidInput { member: "upload_id", message: "CreateMultipartUpload returned no UploadId" } }
+    let done: Vec<aws.s3.CompletedPart> = []
+    errdefer abandon(req, upload_id)
+    let number: i64 = 0
+    loop {
+        while open && held.len() <= part_bytes { if read()? is .Some(more) { held.push_bytes(more) } else { open = false } }
+        let last = !open && held.len() <= part_bytes
+        let size = if last { held.len() } else { part_bytes }
+        number += 1
+        if number > MAX_PARTS { fail distilled.InvalidInput { member: "part_bytes", message: "the object needs more than $MAX_PARTS parts of $part_bytes bytes: make them larger" } }
+        let sent = aws.s3.upload_part(aws.s3.UploadPartRequest {
+            bucket: req.bucket.clone(), key: req.key.clone(), upload_id: upload_id.clone(), part_number: number, body: .Some(held[..size].to_vec()),
+            checksum_algorithm: req.checksum_algorithm.clone(), sse_customer_algorithm: req.sse_customer_algorithm.clone(), sse_customer_key: req.sse_customer_key.clone(),
+            sse_customer_key_md5: req.sse_customer_key_md5.clone(), request_payer: req.request_payer.clone(), expected_bucket_owner: req.expected_bucket_owner.clone(),
+        })?
+        done.push(part_of(number, sent, !(req.checksum_algorithm is .None)))
+        if last { break }
+        held = held[size..].to_vec()
+    }
+    .Parts(aws.s3.complete_multipart_upload(aws.s3.CompleteMultipartUploadRequest {
+        bucket: req.bucket.clone(), key: req.key.clone(), upload_id: upload_id.clone(), multipart_upload: .Some(aws.s3.CompletedMultipartUpload { parts: .Some(done) }),
+        if_match: req.if_match.clone(), if_none_match: req.if_none_match.clone(), sse_customer_algorithm: req.sse_customer_algorithm.clone(),
+        sse_customer_key: req.sse_customer_key.clone(), sse_customer_key_md5: req.sse_customer_key_md5.clone(), request_payer: req.request_payer.clone(),
+        expected_bucket_owner: req.expected_bucket_owner.clone(),
+    })?)
+}
+
+/// Drops the parts of an upload. One that can't be is left to the bucket's lifecycle rules.
+priv fn abandon(req: aws.s3.PutObjectRequest, upload_id: str) needs { distilled.Runtime, Credentials } {
+    let _: Option<aws.s3.AbortMultipartUploadOutput> = try aws.s3.abort_multipart_upload(aws.s3.AbortMultipartUploadRequest {
+        bucket: req.bucket.clone(), key: req.key.clone(), upload_id: upload_id.clone(), request_payer: req.request_payer.clone(), expected_bucket_owner: req.expected_bucket_owner.clone(),
+    })
+}
+
+/// S3 wants the parts' checksums back only when the upload was started with an algorithm.
+priv fn part_of(number: i64, sent: aws.s3.UploadPartOutput, checked: bool) -> aws.s3.CompletedPart {
+    let part = aws.s3.CompletedPart { part_number: .Some(number), e_tag: sent.e_tag.clone() }
+    if checked {
+        part.checksum_crc32 = sent.checksum_crc32.clone()
+        part.checksum_crc32_c = sent.checksum_crc32_c.clone()
+        part.checksum_crc64_nvme = sent.checksum_crc64_nvme.clone()
+        part.checksum_sha1 = sent.checksum_sha1.clone()
+        part.checksum_sha256 = sent.checksum_sha256.clone()
+    }
+    part
+}
+
+/// What a multipart upload is started with, of what `put_object` takes.
+priv fn start_of(r: aws.s3.PutObjectRequest) -> aws.s3.CreateMultipartUploadRequest {
+    aws.s3.CreateMultipartUploadRequest {
+        acl: r.acl.clone(), bucket: r.bucket.clone(), cache_control: r.cache_control.clone(), content_disposition: r.content_disposition.clone(),
+        content_encoding: r.content_encoding.clone(), content_language: r.content_language.clone(), content_type: r.content_type.clone(), expires: r.expires.clone(),
+        grant_full_control: r.grant_full_control.clone(), grant_read: r.grant_read.clone(), grant_read_acp: r.grant_read_acp.clone(), grant_write_acp: r.grant_write_acp.clone(),
+        key: r.key.clone(), metadata: r.metadata.clone(), server_side_encryption: r.server_side_encryption.clone(), storage_class: r.storage_class.clone(),
+        website_redirect_location: r.website_redirect_location.clone(), sse_customer_algorithm: r.sse_customer_algorithm.clone(), sse_customer_key: r.sse_customer_key.clone(),
+        sse_customer_key_md5: r.sse_customer_key_md5.clone(), ssekms_key_id: r.ssekms_key_id.clone(), ssekms_encryption_context: r.ssekms_encryption_context.clone(),
+        bucket_key_enabled: r.bucket_key_enabled, request_payer: r.request_payer.clone(), tagging: r.tagging.clone(), object_lock_mode: r.object_lock_mode.clone(),
+        object_lock_retain_until_date: r.object_lock_retain_until_date.clone(), object_lock_legal_hold_status: r.object_lock_legal_hold_status.clone(),
+        object_lock_event_hold: r.object_lock_event_hold.clone(), object_lock_event_hold_duration_days: r.object_lock_event_hold_duration_days,
+        object_lock_event_hold_duration_years: r.object_lock_event_hold_duration_years, expected_bucket_owner: r.expected_bucket_owner.clone(),
+        checksum_algorithm: r.checksum_algorithm.clone(),
+    }
+}

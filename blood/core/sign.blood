@@ -121,11 +121,28 @@ priv fn sigv4(mut req: http.ClientRequest, url: http.Url, k: SigV4, at: std.time
     }
     let signed_names = std.text.join(names, ";")
 
-    let mark = url.target.find("?") ?? url.target.len()
-    let path = "${url.target[..mark]}"
+    let (encoded, query) = canonical_target(url.target, k.signing_name)
+    let request = "${http.method_name(req.method)}\n$encoded\n$query\n$canonical\n$signed_names\n$payload"
+    if many {
+        let scope = "$date/${k.signing_name}/aws4_request"
+        let digest = std.crypto.sha256("AWS4-ECDSA-P256-SHA256\n$time\n$scope\n${hex_sha256(request)}")
+        let signature = std.enc.hex_str(tls.ecdsa_p256_sign(asymmetric_key(k), digest))
+        req.headers.set("authorization", "AWS4-ECDSA-P256-SHA256 Credential=${k.key_id.expose()}/$scope, SignedHeaders=$signed_names, Signature=$signature")?
+        return
+    }
+    let scope = "$date/${k.aws_region}/${k.signing_name}/aws4_request"
+    let to_sign = "AWS4-HMAC-SHA256\n$time\n$scope\n${hex_sha256(request)}"
+    let signature = std.enc.hex_str(std.crypto.hmac_sha256(signing_key(k, date), to_sign))
+    req.headers.set("authorization", "AWS4-HMAC-SHA256 Credential=${k.key_id.expose()}/$scope, SignedHeaders=$signed_names, Signature=$signature")?
+}
+
+/// The path and the query of a target as a signature reads them.
+priv fn canonical_target(target: str, signing_name: str) -> (str, str) {
+    let mark = target.find("?") ?? target.len()
+    let path = "${target[..mark]}"
     // Every service but S3 signs the path encoded a second time.
     let encoded: str = ""
-    if k.signing_name == "s3" || k.signing_name == "s3express" {
+    if signing_name == "s3" || signing_name == "s3express" {
         // S3 reads the path before it checks it, so a slash in a name is a slash.
         encoded = path.replace("%2F", "/")
     } else {
@@ -138,8 +155,8 @@ priv fn sigv4(mut req: http.ClientRequest, url: http.Url, k: SigV4, at: std.time
     }
     // By name, then by value: `domain=` is before `domain-owner=`, though `=` is after `-`.
     let named: Vec<(str, str)> = []
-    if mark < url.target.len() {
-        for p in "${url.target[mark + 1..]}".split("&") {
+    if mark < target.len() {
+        for p in "${target[mark + 1..]}".split("&") {
             let at_sign = p.find("=") ?? p.len()
             if at_sign > 0 { named.push(("${p[..at_sign]}", if at_sign < p.len() { "${p[at_sign + 1..]}" } else { "" })) }
         }
@@ -147,22 +164,46 @@ priv fn sigv4(mut req: http.ClientRequest, url: http.Url, k: SigV4, at: std.time
     named.sort_by { a, b => a.0.cmp(b.0).then(a.1.cmp(b.1)) }
     let query: Vec<str> = []
     for p in named { query.push("${p.0}=${p.1}") }
-    let request = "${http.method_name(req.method)}\n$encoded\n${std.text.join(query, "&")}\n$canonical\n$signed_names\n$payload"
-    if many {
-        let scope = "$date/${k.signing_name}/aws4_request"
-        let digest = std.crypto.sha256("AWS4-ECDSA-P256-SHA256\n$time\n$scope\n${hex_sha256(request)}")
-        let signature = std.enc.hex_str(tls.ecdsa_p256_sign(asymmetric_key(k), digest))
-        req.headers.set("authorization", "AWS4-ECDSA-P256-SHA256 Credential=${k.key_id.expose()}/$scope, SignedHeaders=$signed_names, Signature=$signature")?
-        return
-    }
-    let scope = "$date/${k.aws_region}/${k.signing_name}/aws4_request"
-    let to_sign = "AWS4-HMAC-SHA256\n$time\n$scope\n${hex_sha256(request)}"
+    (encoded, std.text.join(query, "&"))
+}
+
+/// The key that signs for one day, region and service.
+pub fn signing_key(k: SigV4, date: str) -> [u8; 32] {
     let k_date = std.crypto.hmac_sha256("AWS4${k.secret.expose()}", date)
     let k_region = std.crypto.hmac_sha256(k_date, k.aws_region)
     let k_service = std.crypto.hmac_sha256(k_region, k.signing_name)
-    let k_signing = std.crypto.hmac_sha256(k_service, "aws4_request")
-    let signature = std.enc.hex_str(std.crypto.hmac_sha256(k_signing, to_sign))
-    req.headers.set("authorization", "AWS4-HMAC-SHA256 Credential=${k.key_id.expose()}/$scope, SignedHeaders=$signed_names, Signature=$signature")?
+    std.crypto.hmac_sha256(k_service, "aws4_request")
+}
+
+/// `url` signed in its query, for whoever holds it to send with exactly `headers` until
+/// `expires_in` seconds from now.
+pub fn sign_url(method: str, url: str, headers: Vec<(str, str)>, k: SigV4, at: std.time.Timestamp, expires_in: i64) -> str fails { InvalidInput } {
+    let place = try { http.parse_url(url)? } catch { http.BadUrl { .. } => fail InvalidInput { member: "url", message: "it is not a URL" } }
+    let time = basic_time(at)
+    let date = "${time[..8]}"
+    let scope = "$date/${k.aws_region}/${k.signing_name}/aws4_request"
+    let lines: Vec<(str, str)> = [("host", host_header(place))]
+    let hash: str = "UNSIGNED-PAYLOAD"
+    let stated = false
+    for h in headers {
+        let name = std.text.lower(h.0)
+        if name == "x-amz-content-sha256" { hash = h.1.clone(); stated = true }
+        if name != "host" { lines.push((name, single_spaced(h.1))) }
+    }
+    if k.signing_name != "s3" && !stated { hash = hex_sha256([]) }
+    lines.sort_by { a, b => a.0.cmp(b.0) }
+    let names: Vec<str> = []
+    let canonical: str = ""
+    for l in lines { names.push(l.0.clone()); canonical.push("${l.0}:${l.1}\n") }
+    let signed_names = std.text.join(names, ";")
+    let own = [("X-Amz-Expires", "$expires_in"), ("X-Amz-Date", time.clone()), ("X-Amz-Algorithm", "AWS4-HMAC-SHA256"), ("X-Amz-Credential", "${k.key_id.expose()}/$scope"), ("X-Amz-SignedHeaders", signed_names.clone())]
+    let target = place.target.clone()
+    for p in own { target.push("${if target.contains("?") { "&" } else { "?" }}${p.0}=${percent(p.1)}") }
+    if k.session_token is .Some(t) { target.push("&X-Amz-Security-Token=${percent(t.expose())}") }
+    let (path, query) = canonical_target(target, k.signing_name)
+    let to_sign = "AWS4-HMAC-SHA256\n$time\n$scope\n${hex_sha256("$method\n$path\n$query\n$canonical\n$signed_names\n$hash")}"
+    let signature = std.enc.hex_str(std.crypto.hmac_sha256(signing_key(k, date), to_sign))
+    "${if place.scheme is .Https { "https" } else { "http" }}://${host_header(place)}$target&X-Amz-Signature=$signature"
 }
 
 /// `value` with each run of spaces as one.

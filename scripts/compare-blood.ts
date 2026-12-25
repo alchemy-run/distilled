@@ -21,6 +21,7 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
@@ -1044,8 +1045,16 @@ const runTests = (
   // The services called, and not the hundreds of others some SDKs have.
   const called = new Set([
     ...samples.map((s) => segment(path.basename(s.module, ".ts"))),
-    // The services the credential chain calls.
-    ...(pkg === "aws" ? ["sts", "sso", "sso_oidc", "signin", "cognito_identity"] : []),
+    // And the ones the package's hand-written files use: AWS's credentials call STS.
+    ...readdirSync(path.join(repo, "blood", pkg))
+      .filter((f) => f.endsWith(".blood") && !f.endsWith("_tests.blood"))
+      .map((f) => readFileSync(path.join(repo, "blood", pkg, f), "utf8"))
+      .filter((text) => !text.startsWith("// AUTO-GENERATED"))
+      .flatMap((text) =>
+        [...text.matchAll(/\b([a-z]\w*)\.([a-z]\w*)\.\w/g)]
+          .filter((m) => m[1] === segment(pkg))
+          .map((m) => m[2]),
+      ),
   ]);
   const dir = mkdtempSync(path.join(tmpdir(), "compare-blood-"));
   try {

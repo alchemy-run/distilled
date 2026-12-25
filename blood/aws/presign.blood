@@ -1,0 +1,141 @@
+/// URLs and forms that carry their own signature, for someone without a key to use: a browser that
+/// uploads to a bucket, or a link to one object.
+namespace aws
+
+/// What to send. Every header is signed, so it has to be sent as it is here.
+pub struct Presigned {
+    pub method: str
+    pub url: str
+    pub headers: Vec<(str, str)>
+}
+
+/// Signs in its URL the request a call made, for whoever holds the URL to send within `expires_in`
+/// seconds. Make the call with a client that sends nothing:
+///
+/// ```blood
+/// let link = provide { http.Client.Stub(http.ClientStubConfig.empty()) } {
+///     let _: Option<http.ClientHeaders> = try aws.s3.get_object(aws.s3.GetObjectRequest { bucket: "b", key: "k" }, { _ => () })
+///     aws.presign_last(900)?
+/// }
+/// ```
+pub fn presign_last(expires_in: i64 = 900) -> Presigned
+    needs { Credentials, http.ClientStubCtrl, std.sys.Clock } fails { distilled.InvalidInput, distilled.CredentialsError } {
+    let sent = http.ClientStubCtrl.requests()
+    if sent.len() == 0 {
+        // The keys can be what is missing.
+        let _ = Credentials.resolve()?
+        fail distilled.InvalidInput { member: "call", message: "no call made a request to sign" }
+    }
+    presign_request(sent[sent.len() - 1], expires_in)?
+}
+
+/// Whether S3 reads an `x-amz-` header in the query as well.
+priv fn goes_in_query(name: str) -> bool {
+    name.starts_with("x-amz-") && !name.starts_with("x-amz-server-side-encryption") && !name.starts_with("x-amz-checksum-") && name != "x-amz-sdk-checksum-algorithm"
+}
+
+/// `req`, which is signed in its headers, signed in its URL.
+pub fn presign_request(req: http.ClientRequest, expires_in: i64 = 900) -> Presigned needs { Credentials, std.sys.Clock } fails { distilled.InvalidInput, distilled.CredentialsError } {
+    let refuse = "a presigned URL can't carry this request"
+    let has_body = match req.body { .Empty => false, .Bytes { data } => data.len() > 0, .Text { data } | .Json { data } => data != "" }
+    if has_body { fail distilled.InvalidInput { member: "body", message: "$refuse: it has a body" } }
+    // `AWS4-HMAC-SHA256 Credential=<id>/<day>/<region>/<service>/aws4_request, ...`
+    let auth: str = "${req.headers.get("authorization") ?? ""}"
+    let start = auth.find("Credential=") ?? auth.len()
+    let stop = auth.find(", SignedHeaders") ?? auth.len()
+    let scope: Vec<str> = if auth.starts_with("AWS4-HMAC-SHA256 ") && start < stop { "${auth[start + 11..stop]}".split("/") } else { [] }
+    if scope.len() != 5 { fail distilled.InvalidInput { member: "call", message: "$refuse: it is not signed with SigV4" } }
+    let config = Credentials.resolve()?
+    let key = signer_of(config, scope[2], scope[3])
+    let url = req.url.clone()
+    let headers: Vec<(str, str)> = []
+    for h in req.headers.entries() {
+        let name = std.text.lower(h.name)
+        let value = std.text.from_utf8_lossy(h.value)
+        match name {
+            "authorization" | "x-amz-date" | "x-amz-security-token" | "x-amz-content-sha256" | "user-agent" | "host" | "content-length" => {}
+            _ => if goes_in_query(name) { distilled.push_query(mut url, name, value) } else { headers.push((name, value)) }
+        }
+    }
+    if key.signing_name != "s3" { headers.push(("x-amz-content-sha256", "UNSIGNED-PAYLOAD")) }
+    let method: str = "${http.method_name(req.method)}"
+    Presigned { url: distilled.sign_url(method, url, headers, key, std.sys.Clock.wall(), expires_in)?, method, headers }
+}
+
+priv fn signer_of(config: Config, aws_region: str, signing_name: str) -> distilled.SigV4 {
+    distilled.SigV4 {
+        key_id: config.access_key_id.clone(), secret: config.secret_access_key.clone(), session_token: config.session_token.clone(),
+        aws_region: aws_region.clone(), signing_name: signing_name.clone(),
+    }
+}
+
+/// A URL of any service that takes a signature in its query, such as an API Gateway's.
+pub fn presign_url(method: str, url: str, signing_name: str, headers: Vec<(str, str)> = [], expires_in: i64 = 900) -> str
+    needs { Credentials, std.sys.Clock } fails { distilled.InvalidInput, distilled.CredentialsError } {
+    let config = Credentials.resolve()?
+    distilled.sign_url(method, url, headers, signer_of(config, config.aws_region, signing_name), std.sys.Clock.wall(), expires_in)?
+}
+
+/// A form a browser uploads one object with.
+pub struct PresignedPost {
+    /// The form's `action`.
+    pub url: str
+    /// Fields to send in this order, before the `file` field.
+    pub fields: Vec<(str, str)>
+}
+
+/// What an upload has to be, besides its fields.
+pub enum PostCondition {
+    /// A field with one value.
+    Is { field: str, value: str }
+    StartsWith { field: str, prefix: str }
+    /// The object's size, in bytes.
+    Size { least: i64, most: i64 }
+}
+
+/// Signs a form that uploads to `key`. A key that ends in `$${filename}` lets the browser name the
+/// object. Each of `fields` has to be sent as it is.
+pub fn presign_post(bucket: str, key: str, fields: Vec<(str, str)> = [], conditions: Vec<PostCondition> = [], expires_in: i64 = 900) -> PresignedPost
+    needs { Credentials, std.sys.Clock } fails { distilled.InvalidInput, distilled.CredentialsError } {
+    let config = Credentials.resolve()?
+    let at = std.sys.Clock.wall()
+    let time = distilled.basic_time(at)
+    let date = "${time[..8]}"
+    if key == "" { fail distilled.InvalidInput { member: "key", message: "it must not be empty" } }
+    let url: str = if config.endpoint_url is .Some(own) {
+        let place: str = "${distilled.trim_slashes(own)}/"
+        distilled.push_label(mut place, "bucket", bucket)?
+        "$place/"
+    } else {
+        for part in bucket.split(".") {
+            if !distilled.is_host_label(part) { fail distilled.InvalidInput { member: "bucket", message: "it is not a bucket's name" } }
+        }
+        let suffix = distilled.text_at(aws.rules.partition(config.aws_region), "/dnsSuffix") ?? "amazonaws.com"
+        "https://$bucket.s3.${config.aws_region}.$suffix/"
+    }
+    let all: Vec<(str, str)> = []
+    for f in fields { all.push(f.clone()) }
+    all.push(("bucket", bucket.clone()))
+    all.push(("X-Amz-Algorithm", "AWS4-HMAC-SHA256"))
+    all.push(("X-Amz-Credential", "${config.access_key_id.expose()}/$date/${config.aws_region}/s3/aws4_request"))
+    all.push(("X-Amz-Date", time.clone()))
+    if config.session_token is .Some(t) { all.push(("X-Amz-Security-Token", "${t.expose()}")) }
+    let said: Vec<str> = []
+    for c in conditions {
+        said.push(match c {
+            .Is { field, value } => "[\"eq\",${std.json.encode("$$$field")},${std.json.encode(value)}]"
+            .StartsWith { field, prefix } => "[\"starts-with\",${std.json.encode("$$$field")},${std.json.encode(prefix)}]"
+            .Size { least, most } => "[\"content-length-range\",$least,$most]"
+        })
+    }
+    for f in all { said.push("{${std.json.encode(f.0)}:${std.json.encode(f.1)}}") }
+    let blank = "$${filename}"
+    said.push(if key.ends_with(blank) { "[\"starts-with\",\"$$key\",${std.json.encode("${key[..key.len() - blank.len()]}")}]" } else { "{\"key\":${std.json.encode(key)}}" })
+    let ends = std.time.format_rfc3339(std.time.Timestamp { ns: at.ns + expires_in * 1_000_000_000 })
+    let policy = std.enc.base64_str(std.bytes.of_str("{\"expiration\":\"${ends[..19]}.000Z\",\"conditions\":[${std.text.join(said, ",")}]}"), .Standard)
+    let signature = std.enc.hex_str(std.crypto.hmac_sha256(distilled.signing_key(signer_of(config, config.aws_region, "s3"), date), policy))
+    all.push(("key", key.clone()))
+    all.push(("Policy", policy))
+    all.push(("X-Amz-Signature", signature))
+    PresignedPost { url, fields: all }
+}

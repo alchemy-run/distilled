@@ -1,0 +1,61 @@
+namespace aws
+
+priv fn someone() -> Config {
+    Config { access_key_id: distilled.Secret.new("AKIDEXAMPLE"), secret_access_key: distilled.Secret.new("s"), session_token: .Some(distilled.Secret.new("to/ken+=")), aws_region: "eu-west-1" }
+}
+
+priv fn signature(url: str) -> str { "${url[url.len() - 64..]}" }
+
+test "a call's URL has the signature the TypeScript SDK gives it" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed, Credentials.Of(someone()) } {
+        let _: Option<http.ClientHeaders> = try aws.s3.get_object(aws.s3.GetObjectRequest { bucket: "my-bucket", key: "a b/c&d.txt", version_id: .Some("v 1") }, { _ => () })
+        let get = presign_last()?
+        assert get.method == "GET" && get.headers.len() == 0
+        assert get.url.starts_with("https://my-bucket.s3.eu-west-1.amazonaws.com/a%20b/c%26d.txt?")
+        assert signature(get.url) == "cfb0aec87b6d2146abfb4bf84401dd5fae55a7dc8749fbd89880ca89b8a52c6d"
+
+        let metadata: Map<str, str> = Map.new()
+        metadata.insert("a", "b c")
+        let _: Option<aws.s3.PutObjectOutput> = try aws.s3.put_object(aws.s3.PutObjectRequest { bucket: "my-bucket", key: "k", content_type: .Some("image/png"), metadata: .Some(metadata), server_side_encryption: .Some(.Aes256) })
+        let put = presign_last(60)?
+        assert put.headers.len() == 2
+        assert signature(put.url) == "3f43962c75329753f613180be1165429122f4239302fb294d103ede381827539"
+    }
+}
+
+test "any service's URL can be signed, and a form for a bucket" {
+    provide { std.sys.Clock.Fixed, Credentials.Of(someone()) } {
+        assert signature(presign_url("GET", "https://abc.execute-api.eu-west-1.amazonaws.com/dev/x?b=2&a=1", "execute-api")?) == "ea6b88933b4b2b0deb1abbf28809a894bc6564a1b7364804ee8858179c82d42d"
+        let form = presign_post("my-bucket", "up/$${filename}", [("Content-Type", "image/png")], [.Size { least: 0, most: 10 }])?
+        assert form.url == "https://my-bucket.s3.eu-west-1.amazonaws.com/"
+        assert form.fields[form.fields.len() - 1].1 == "62e5848dba989a181d24349545ae9b9f1a3b044dffef3b834df7adeb914abb24"
+        let bad: Option<PresignedPost> = try presign_post("my_bucket", "k")
+        assert bad is .None
+    }
+}
+
+test "a small object goes in one request, and a large one in parts" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed, Credentials.Of(someone()) } {
+        http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, body: std.bytes.of_str("<InitiateMultipartUploadResult><UploadId>u1</UploadId></InitiateMultipartUploadResult>") }))
+        let left: i64 = 3
+        assert upload(aws.s3.PutObjectRequest { bucket: "b", key: "k" }, { => if left == 0 { .None } else { left -= 1; .Some(Vec.filled(10u64, 65u8)) } })? is .Whole(_)
+        assert http.ClientStubCtrl.request_count() == 1
+        http.ClientStubCtrl.clear_requests()
+
+        left = 5
+        assert upload(aws.s3.PutObjectRequest { bucket: "b", key: "k" }, { => if left == 0 { .None } else { left -= 1; .Some(Vec.filled(2_500_000u64, 65u8)) } })? is .Parts(_)
+        let sizes: Vec<str> = []
+        for r in http.ClientStubCtrl.requests() { sizes.push("${http.method_name(r.method)} ${match r.body { .Bytes { data } => data.len(), .Text { data } => data.len(), _ => 0 }}") }
+        // Started, three parts of 12.5 MB, and completed.
+        assert sizes.len() == 5
+        assert sizes[1] == "PUT 5242880" && sizes[2] == "PUT 5242880" && sizes[3] == "PUT 2014240"
+
+        http.ClientStubCtrl.clear_requests()
+        http.ClientStubCtrl.add_route(http.StubRoute.any(.Url { url: "https://s3.eu-west-1.amazonaws.com/b/k?x-id=UploadPart&partNumber=1&uploadId=u1" }, .Ok { status: 404, body: std.bytes.of_str("<Error><Code>NoSuchUpload</Code><Message>gone</Message></Error>") }))
+        left = 5
+        let gone = try { let _ = upload(aws.s3.PutObjectRequest { bucket: "b", key: "k" }, { => if left == 0 { .None } else { left -= 1; .Some(Vec.filled(2_500_000u64, 65u8)) } })?; false } catch { aws.s3.NoSuchUpload { .. } => true, _ => false }
+        assert gone
+        let sent = http.ClientStubCtrl.requests()
+        assert http.method_name(sent[sent.len() - 1].method) == "DELETE"
+    }
+}

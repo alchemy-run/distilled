@@ -237,3 +237,16 @@ pub fn trim_slashes(url: str) -> str {
     while end > 0 && url.byte(end - 1) == '/' { end -= 1 }
     "${url[..end]}"
 }
+
+/// A body of 10 KB or more, compressed, for an operation that takes it so.
+pub fn gzipped(move body: http.ClientBody, mut headers: Vec<(str, str)>) -> http.ClientBody {
+    let data = body_bytes(body)
+    if data.len() < 10_240 { return body }
+    let out: Vec<u8> = [0x1f, 0x8b, 8, 0, 0, 0, 0, 0, 0, 3]
+    std.compress.deflate.deflate_into(data, mut out)
+    for n in [std.hash.crc32(data), (data.len() & 0xffff_ffff).to_u32()] { for shift in [0u32, 8, 16, 24] { out.push(((n >> shift) & 255).to_u8()) } }
+    let named = false
+    for i in 0..headers.len() { if std.text.lower(headers[i].0) == "content-encoding" { headers[i].1 = "${headers[i].1}, gzip"; named = true } }
+    if !named { headers.push(("Content-Encoding", "gzip")) }
+    http.ClientBody.Bytes { data: out }
+}

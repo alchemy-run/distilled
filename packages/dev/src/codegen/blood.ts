@@ -2889,6 +2889,10 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         `    headers.push(("Content-Type", "application/x-amz-json-${aws.protocol === "awsJson1_0" ? "1.0" : "1.1"}"))`,
       );
     }
+    const zipped =
+      bodyExpr !== "" &&
+      aws !== undefined &&
+      (traitOf(traits, "requestCompression")?.encodings ?? []).includes("gzip");
     const checksum = traitOf(traits, "httpChecksum");
     if ((checksum || has(traits, "httpChecksumRequired")) && bodyExpr !== "") {
       const always =
@@ -3073,7 +3077,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     const call = [
       `method: http.Method.${method}`,
       "target",
-      ...(hasHeaders ? ["headers"] : []),
+      ...(hasHeaders || zipped ? ["headers"] : []),
       ...(bodyExpr ? ["body: content"] : []),
       ...(accept === "application/json" ? [] : [`accept: ${str(accept)}`]),
     ].join(", ");
@@ -3174,6 +3178,12 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       ...bodyLines,
       ...(bodyExpr && !graphql ? [`    let content = ${bodyExpr}`] : []),
       ...(hasHeaders ? ["    let headers: Vec<(str, str)> = []", ...headerLines] : []),
+      ...(zipped
+        ? [
+            ...(hasHeaders ? [] : ["    let headers: Vec<(str, str)> = []"]),
+            "    content = distilled.gzipped(content, mut headers)",
+          ]
+        : []),
       graphql
         ? `    let call = distilled.graphql.request<${graphql.result}>(${str(graphql.head)}, ${str(graphql.root)}, ${str(graphql.name)}, target, ${bodyExpr ? "data" : '"{}"'})`
         : `    let call = distilled.Call { ${call} }`,
@@ -4127,6 +4137,13 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       if (xml || target.grpc || callbacks.has(op.id) || kept.length === 0) return undefined;
       if (http?.storage === true || op.def.traits?.["distilled#graphql"]) return undefined;
       try {
+        if (shapes[id].type === "union" && !aws) {
+          const [first] = Object.values<any>(shapes[id].members);
+          return {
+            ...(sampleOf(first.target, "case").wire as object),
+            ...Object.fromEntries(discriminators(first.target)),
+          };
+        }
         if (kept.length === 1 && kept[0].binding === "payload")
           return kept[0].inner === "str"
             ? undefined
