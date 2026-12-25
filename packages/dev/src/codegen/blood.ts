@@ -2394,12 +2394,12 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     op: OpEntry,
     fields: readonly Field[],
     output: string,
-    /** Whether the span begins before there is a body to read. */
-    early: boolean,
+    /** Whether the body won't have said a member: it is sent elsewhere, later, or not at all. */
+    unsaid: (f: Field) => boolean,
   ): string[] => {
     const beside = new Set<Binding>(["label", "query", "header", "host", "prefix", "params"]);
     const pairs = fields
-      .filter((f) => beside.has(f.binding) || early)
+      .filter((f) => beside.has(f.binding) || unsaid(f))
       .map((f) => {
         const at = `req.${f.name}`;
         const given = f.kind === "plain" ? "true" : `${at} is .Some(_)`;
@@ -3414,7 +3414,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       ? [
           ...facts,
           `    let op = ${operation}`,
-          ...tellLines(op, fields, output, true),
+          ...tellLines(op, fields, output, () => true),
           "    let trace = distilled.Telemetry.start(op)",
           "    op.begun = .Some(trace.clone())",
           "    let req = req.clone()",
@@ -3551,7 +3551,12 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         : undefined;
     if (file && !upload) refuse("a file without a place to upload it");
     const ownToken = fields.find((f) => f.wire === target.tokenMember && f.kind === "option");
-    const tells = tellLines(op, fields, output, begins.length > 0);
+    const tells = tellLines(
+      op,
+      fields,
+      output,
+      (f) => f === nextLink || special?.params.includes(plainName(f)) === true,
+    );
     const setup = [
       ...(says.length ? ["    let params: Vec<(str, std.json.Value)> = []", ...says] : []),
       ...planeLines,

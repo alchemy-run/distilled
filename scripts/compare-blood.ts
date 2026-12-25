@@ -522,7 +522,7 @@ const TOKENS: Record<string, string> = {
     api_server: "https://api01.iq.questrade.com/",
   }),
   bluesky: '{"accessJwt":"a.b.c","refreshJwt":"d.e.f","did":"did:plc:1"}',
-  onepassword: '{"access_token":"a.b.c","expires_in":900}',
+  onepassword: '{"access_token":"a.b.c","expires_in":900,"token_type":"Bearer"}',
   azure: '{"access_token":"a.b.c","refresh_token":"d.e.f"}',
 };
 
@@ -552,7 +552,7 @@ const signedIn = (pkg: string, url: string): Record<string, Reply> => ({
   [url]: { status: 200, body: TOKENS[pkg] },
 });
 const routesOf = (pkg: string): Record<string, Reply> =>
-  !RESPONSES && !process.argv.includes("--spans")
+  !RESPONSES && !BODIES && !process.argv.includes("--spans")
     ? (ROUTES[pkg] ?? {})
     : pkg === "bluesky"
       ? signedIn(pkg, "https://bsky.social/xrpc/com.atproto.server.createSession")
