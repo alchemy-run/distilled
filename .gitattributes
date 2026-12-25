@@ -1,4 +1,4 @@
-blood/**/types.blood linguist-generated
+blood/**/types*.blood linguist-generated
 blood/**/errors.blood linguist-generated
-blood/**/operations.blood linguist-generated
+blood/**/operations*.blood linguist-generated
 blood/**/OMITTED.md linguist-generated

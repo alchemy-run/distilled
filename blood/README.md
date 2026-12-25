@@ -34,15 +34,29 @@ A walk (`_pages`, `_items`) and a stream stop early when their callback fails.
 | `distilled.Validation.Of(.Strict)` | an undeclared response key fails the call |
 | `distilled.otel.Spans(..)`, `Durations(..)`, `Logs` | OpenTelemetry spans, a duration histogram, debug logs |
 
-`core` is the shared runtime, `otel` its telemetry layers, and `grpc` its gRPC and gRPC-Web calls. Every other directory is one SDK, named after its package: `neon`, or `meta-threads` for `@distilled.cloud/meta/threads`. All of them are generated, except a `client.blood` without the `AUTO-GENERATED` line and the tests.
+Every SDK reads the environment variables its Effect twin reads. `Credentials.With(headers)` adds headers to every call a provider makes: a Stripe version, an Inngest environment.
+
+`core` is the shared runtime, `otel` its telemetry layers, and `grpc` its gRPC and gRPC-Web calls. Every other directory is one SDK, named after its package: `neon`, or `meta-threads` for `@distilled.cloud/meta/threads`. All of them are generated, except a `client.blood` without the `AUTO-GENERATED` line, the tests, and the helpers beside them: a Daytona terminal, S3 keys, a GitHub OAuth login.
 
 ```sh
 pnpm generate:blood neon                                    # one SDK, or all of them without a name
-node --conditions=bun scripts/compare-blood.ts neon         # does it send what the Effect SDK sends?
 cd blood && blood check neon && blood test core otel grpc resend
 ```
 
-A provider's `OMITTED.md` lists the operations it leaves out, and why. Some clients are open: the generator can't read how the provider signs a request, so you give its `Config` the headers yourself. Their `client.blood` says so.
+`scripts/compare-blood.ts` calls an operation of both SDKs with the same input and reports what differs:
+
+```sh
+node --conditions=bun scripts/compare-blood.ts neon              # the requests
+node --conditions=bun scripts/compare-blood.ts neon --least      # with only the required input
+node --conditions=bun scripts/compare-blood.ts neon --responses  # what each status and error body becomes
+node --conditions=bun scripts/compare-blood.ts neon --bodies     # what a response decodes into
+node --conditions=bun scripts/compare-blood.ts neon --pages      # the walks
+node --conditions=bun scripts/compare-blood.ts neon --sign-ins   # every way to sign in
+node --conditions=bun scripts/compare-blood.ts neon --settings   # every environment variable
+node --conditions=bun scripts/compare-blood.ts neon --spans      # the telemetry
+```
+
+An SDK that leaves an operation out lists it, and why, in its `OMITTED.md`.
 
 An API that serves more than one version or service has a namespace for each, so `aws.s3.get_object` and `github.issues.list_for_repo`. A GraphQL operation takes the struct to select:
 

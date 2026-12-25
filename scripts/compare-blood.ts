@@ -8,10 +8,17 @@
  *
  * It makes up a call of each kind of operation a package has, runs it in both
  * SDKs over a client that answers from memory, and compares the method, URL,
- * headers and body. With `--responses` it answers both with the same failures
- * and compares the errors they become. With `--bodies` it answers each call with a body of its
- * output type, and checks that the value read from it is written back the same. Nothing goes over the network. It needs `blood` on the
- * PATH.
+ * headers and body. Nothing goes over the network. It needs `blood` on the PATH.
+ *
+ *   --least       leaves out all the input that is optional
+ *   --responses   answers both with the same failures, and compares the errors they become
+ *   --bodies      answers with a body of the output type, and writes back what was read from it
+ *   --pages       walks the same pages
+ *   --sign-ins    signs in each way the provider takes
+ *   --settings    sets each environment variable that can be left out
+ *   --spans       compares the telemetry
+ *   --limit=N, --only=Op,Op   which operations it calls
+ *   --samples=dir generates a package once, for several modes
  */
 
 import { spawnSync } from "node:child_process";

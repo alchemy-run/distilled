@@ -3902,11 +3902,15 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     return { how: ".Token", next: p.outputToken };
   };
 
+  /** The member a pagination trait names, which it may do as Effect code spells it: `pageToken`. */
+  const memberNamed = (fields: readonly Field[], name: string | undefined): Field | undefined =>
+    fields.find((f) => f.member === name) ??
+    (name === undefined ? undefined : fields.find((f) => snake(f.member) === snake(name)));
+
   const emitPager = (_op: OpEntry, p: Record<string, any>, at: PageOf): string[] => {
     if (xml) refuse("its pages have no JSON to read a cursor from");
     const cursor =
-      at.fields.find((f) => f.member === p.inputToken) ??
-      refuse(`it does not take ${p.inputToken}`);
+      memberNamed(at.fields, p.inputToken) ?? refuse(`it does not take ${p.inputToken}`);
     const by = pagedBy(p, at);
     const itemsPath: string | undefined =
       p.items ?? (at.strategy === "paginateRender" ? "body" : undefined);
@@ -3938,7 +3942,8 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       return def?.type === "list" ? def.member.target : refuse("its items are not a list");
     };
     const next = by.how === ".LastItem" ? pointerTo(itemOf(), by.next!) : pointer(by.next);
-    const limit = at.fields.find((f) => f.member === by.limit && f.inner === "i64");
+    const sized = memberNamed(at.fields, by.limit);
+    const limit = sized?.inner === "i64" ? sized : undefined;
     const json = (f: Field, base: string): string =>
       f.kind === "plain"
         ? `distilled.to_value(${base}.${f.name})`
@@ -4020,8 +4025,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
 
   const emitTypedPages = (op: OpEntry, p: Record<string, any>, at: PageOf): string[] => {
     const cursor =
-      at.fields.find((f) => f.member === p.inputToken) ??
-      refuse(`it does not take ${p.inputToken}`);
+      memberNamed(at.fields, p.inputToken) ?? refuse(`it does not take ${p.inputToken}`);
     if (cursor.kind !== "option") refuse(`${p.inputToken} is not optional`);
     const mode: string = p.mode ?? "token";
     const page = "page";
