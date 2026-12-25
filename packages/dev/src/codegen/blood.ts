@@ -47,6 +47,8 @@ export interface BloodServiceError {
   readonly throttling: boolean;
   /** The status AWS documents for it. */
   readonly status?: number;
+  /** What its class declares besides a message and a code, as the wire names and Blood types it. */
+  readonly fields?: ReadonlyArray<{ readonly wire: string; readonly type: string }>;
 }
 
 export interface BloodTarget {
@@ -590,6 +592,8 @@ export const generateApiErrors = (
   const codeless =
     root === "aws" ? serviceErrors.findIndex((e) => e.name === "InternalError") + 1 : 0;
   const names = [...serviceErrors.map((e) => e.name), "Unknown"];
+  const fieldsOf = (i: number): Array<{ name: string; type: string; wire: string }> =>
+    (serviceErrors[i]?.fields ?? []).map((f) => ({ ...f, name: ident(f.wire) }));
   const arms = [
     ...serviceErrors.map((e) => `        .${e.name} { .. } => ${isOneOf(e.categories)}`),
     `        .Unknown { response, .. } => category == .Server && response.status >= 500`,
@@ -597,7 +601,12 @@ export const generateApiErrors = (
   return file(root, [
     "/// Errors any operation can return.",
     "pub enum ApiError {",
-    ...names.map((name) => `    ${name} { message: str, response: distilled.Response }`),
+    ...names.map(
+      (name, i) =>
+        `    ${name} { message: str, code: Option<str>, ${fieldsOf(i)
+          .map((f) => `${f.name}: Option<${f.type}>, `)
+          .join("")}response: distilled.Response }`,
+    ),
     "}",
     "",
     "impl distilled.Categorized for ApiError {",
@@ -637,10 +646,16 @@ export const generateApiErrors = (
     "/// The error [[api_match]] numbered `id`.",
     "pub fn api_error(id: u64, f: distilled.Failure) -> ApiError {",
     "    let message = f.message.clone()",
+    "    let code = f.code.clone()",
     "    let response = f.response.clone()",
     "    match id {",
-    ...serviceErrors.map((e, i) => `        ${i + 1} => .${e.name} { message, response }`),
-    "        _ => .Unknown { message, response }",
+    ...serviceErrors.map(
+      (e, i) =>
+        `        ${i + 1} => .${e.name} { message, code, ${fieldsOf(i)
+          .map((x) => `${x.name}: f.field<${x.type}>(${str(x.wire)}), `)
+          .join("")}response }`,
+    ),
+    "        _ => .Unknown { message, code, response }",
     "    }",
     "}",
   ]);
@@ -896,6 +911,18 @@ const awsEndpoint = (
       : []),
   ]);
 };
+
+/** What every error has of its own, or holds in its response. */
+export const OWN_ERROR_FIELDS = new Set([
+  "message",
+  "code",
+  "errors",
+  "body",
+  "headers",
+  "response",
+  "retryafter",
+  "cause",
+]);
 
 /** The registry token scopes an operation of Container Registry needs, as Blood. */
 const registryScopes = (http: any, fields: readonly Field[], link: boolean): string => {
@@ -1195,18 +1222,29 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
 
   const inputs = new Set([...io.values()].map((x) => x.input));
   const fromInputs = reachableFrom(shapes, inputs);
-  const fromOutputs = reachableFrom(
-    shapes,
-    [...io.values()].map((x) => x.output),
-  );
+  /** What the errors of a JSON service say is read as its answers are. */
+  const errorTypes = xml
+    ? []
+    : all.flatMap((op) =>
+        ((op.def.errors ?? []) as any[]).flatMap((e) =>
+          Object.entries<any>(shapes[e.target]?.members ?? {})
+            .filter(([member]) => !OWN_ERROR_FIELDS.has(member.toLowerCase()))
+            .map(([, m]) => m.target as string),
+        ),
+      );
+  const fromOutputs = reachableFrom(shapes, [
+    ...[...io.values()].map((x) => x.output),
+    ...errorTypes,
+  ]);
 
   /** Inputs that other shapes also hold, which need a JSON form of their own. */
   const nested = new Set<string>();
   for (const { output } of io.values()) nested.add(output);
-  for (const id of reachableFrom(
-    shapes,
-    [...io.values()].flatMap((x) => [x.input, x.output]),
-  )) {
+  for (const id of errorTypes) nested.add(id);
+  for (const id of reachableFrom(shapes, [
+    ...[...io.values()].flatMap((x) => [x.input, x.output]),
+    ...errorTypes,
+  ])) {
     const def = shapes[id];
     for (const m of [
       ...Object.values<any>(def.members ?? {}),
@@ -1850,12 +1888,12 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           `        ${given(payload, "v", (v) =>
             kind === "Bytes"
               ? `payload = ${v}.bytes.clone()`
-              : `payload = std.bytes.of_str(${kind === "Text" ? text(payload, v) : `std.json.encode(${v})`})`,
+              : `payload = std.bytes.of_str(${kind === "Text" ? text(payload, v) : `distilled.encode(${v})`})`,
           )}`,
         );
       } else {
         lines.push(
-          `        let payload = std.bytes.of_str(${headers.length ? `distilled.without_members(std.json.encode(v), [${headers.map((h) => str(h.wire)).join(", ")}])` : "std.json.encode(v)"})`,
+          `        let payload = std.bytes.of_str(${headers.length ? `distilled.without_members(distilled.encode(v), [${headers.map((h) => str(h.wire)).join(", ")}])` : "distilled.encode(v)"})`,
         );
       }
       return [
@@ -2002,6 +2040,53 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
   };
 
   // ---- Operations' own errors ----
+  interface ErrorField {
+    readonly member: string;
+    readonly name: string;
+    readonly wire: string;
+    readonly type: string;
+    readonly header: boolean;
+    readonly doc: string | undefined;
+  }
+  const errorFieldCache = new Map<string, ErrorField[]>();
+  /** What an error says besides its message and its code. */
+  const errorFields = (id: string): ErrorField[] => {
+    const cached = errorFieldCache.get(id);
+    if (cached) return cached;
+    const names = new Names();
+    for (const taken of ["message", "code", "response"]) names.take(taken);
+    const out: ErrorField[] = [];
+    for (const [member, m] of Object.entries<any>(shapes[id]?.members ?? {})) {
+      if (OWN_ERROR_FIELDS.has(member.toLowerCase())) continue;
+      const traits: Traits = m.traits ?? {};
+      const header = has(traits, "httpHeader");
+      try {
+        const type =
+          shapes[m.target]?.type === "enum" && (xml || header) ? "str" : typeRef(m.target);
+        const plain = ["str", "i64", "f64", "bool", "distilled.Secret"].includes(type);
+        // An XML error is read as text, and a header is.
+        if (!plain && (xml || header || type.includes("Vec<u8>"))) continue;
+        if (!plain)
+          for (const inner of reachableFrom(shapes, [m.target]))
+            if (emitType(inner) instanceof Unsupported) refuse("a type of an error's");
+        out.push({
+          member,
+          name: names.take(ident(member)),
+          wire: header
+            ? String(traits["smithy.api#httpHeader"])
+            : ((xml ? traitOf(traits, "xmlName") : undefined) ??
+              smithyWireName(traits, member, "other")),
+          type,
+          header,
+          doc: traits["smithy.api#documentation"],
+        });
+      } catch (e) {
+        if (!(e instanceof Unsupported)) throw e;
+      }
+    }
+    errorFieldCache.set(id, out);
+    return out;
+  };
   const opErrors = new Map<string, BloodServiceError>();
   const opError = (id: string): BloodServiceError | undefined => {
     const cached = opErrors.get(id);
@@ -2054,8 +2139,9 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     if (f.inner === "str") return value;
     if (f.inner === "distilled.Secret") return `"\${${value}.expose()}"`;
     if (shapes[f.target]?.type === "enum") return `${value}.to_str()`;
-    if (f.inner === "std.json.Number") return `std.json.encode(${value})`;
+    if (f.inner === "std.json.Number") return `distilled.encode(${value})`;
     if (target.wire?.digits && f.inner === "bool") return `"\${distilled.digit(${value})}"`;
+    if (f.inner === "f64") return `distilled.num_text(${value})`;
     if (isScalar(f.inner)) return `"\${${value}}"`;
     return refuse(`${local(f.target)} has no text form`);
   };
@@ -2296,7 +2382,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
             return [push(text(f, value))];
           }
           if (target.wire?.jsonQuery && !has(f.traits, "commaDelimited")) {
-            return [push(`std.json.encode(${value})`)];
+            return [push(`distilled.encode(${value})`)];
           }
           if (target.wire?.brackets) {
             return [
@@ -2514,7 +2600,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       headerLines.push(
         ...present(f, (v) => {
           if (has(f.traits, "jsonHeader"))
-            return [`    headers.push((${wire}, std.json.encode(${v})))`];
+            return [`    headers.push((${wire}, distilled.encode(${v})))`];
           // A header of a media type of its own is sent as base64.
           if (
             aws &&
@@ -2594,7 +2680,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       if (payload) {
         bodyLines.push(
           '    let data: str = "null"',
-          ...present(payload, (v) => [`    data = std.json.encode(${v})`]),
+          ...present(payload, (v) => [`    data = distilled.encode(${v})`]),
         );
       } else {
         bodyLines.push(
@@ -2602,7 +2688,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           "    w.object { w =>",
           ...bodyFields.map((f) => `        ${writeField(f, `req.${f.name}`)}`),
           "    }",
-          "    let data = std.json.Writer.finish(move w)",
+          "    let data = distilled.finish(move w)",
         );
       }
       bodyExpr = `azure.xml_document(${str(http.xmlRoot)}, ${str(kind)}, data, XML${item ? `, ${str(String(item))}` : ""})`;
@@ -2651,7 +2737,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
               isScalar(f.inner) ||
               def?.type === "enum";
             return [
-              `    form.push(${str(f.wire)}, ${simple ? text(f, v) : `std.json.encode(${v})`})`,
+              `    form.push(${str(f.wire)}, ${simple ? text(f, v) : `distilled.encode(${v})`})`,
             ];
           }),
         );
@@ -2704,7 +2790,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           bodyLines.push(
             '    let data: str = ""',
             ...present(payload, (v) => [
-              `    data = ${verbatim ? `${v}.clone()` : `std.json.encode(${v})`}`,
+              `    data = ${verbatim ? `${v}.clone()` : `distilled.encode(${v})`}`,
             ]),
           );
           const empty =
@@ -2744,8 +2830,8 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
                 : `        ${writeField(f, `req.${f.name}`)}`,
         ),
         "    }",
-        "    let data = std.json.Writer.finish(move w)",
-        ...(payload ? present(payload, (v) => [`    data = std.json.encode(${v})`]) : []),
+        "    let data = distilled.finish(move w)",
+        ...(payload ? present(payload, (v) => [`    data = distilled.encode(${v})`]) : []),
       );
       if (form) {
         say('"application/x-www-form-urlencoded"');
@@ -3087,10 +3173,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     const raise = own.length
       ? [
           "        .Failed { failure, found } => match found.id {",
-          ...errorIds.map(
-            (id, i) =>
-              `            ${1000 + i} => fail ${typeName(id)} { message: failure.message.clone(), response: failure.response.clone() }`,
-          ),
+          ...errorIds.map((id, i) => `            ${1000 + i} => fail ${typeName(id)}.of(failure)`),
           `            _ => fail ${q("api_error")}(found.id, failure)`,
           "        }",
         ]
@@ -3540,6 +3623,8 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     const whole = at.outPayload && at.outType !== typeName(at.output) ? at.outPayload : undefined;
     const pointer = (path: string | undefined): string => {
       if (path === undefined) return "-";
+      if (path.startsWith("resultInfo."))
+        return `@/${path.slice("resultInfo.".length).split(".").map(snake).join("/")}`;
       if (!whole) return pointerTo(at.output, path);
       if (path === whole.member) return "";
       return pointerTo(whole.target, path.replace(`${whole.member}.`, ""));
@@ -3872,7 +3957,8 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       case "i64":
         return same(7);
       case "f64":
-        return same(1.5);
+        // Whole and not: they are written differently.
+        return same(member.length % 2 ? 1.5 : 2);
       case "bool":
         return same(true);
       case "std.json.Value":
@@ -4093,6 +4179,19 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       ]),
     ),
   ];
+  for (const id of reachableFrom(
+    shapes,
+    kept.flatMap((op) =>
+      ((op.def.errors ?? []) as any[])
+        .filter((e) => opErrors.has(e.target))
+        .flatMap((e) =>
+          Object.entries<any>(shapes[e.target].members ?? {})
+            .filter(([member]) => errorFields(e.target).some((f) => f.member === member))
+            .map(([, m]) => m.target as string),
+        ),
+    ),
+  ))
+    if (!used.includes(id)) used.push(id);
   const types = used
     .filter((id) => ["structure", "enum", "union"].includes(shapes[id].type))
     .sort((a, b) => typeName(a).localeCompare(typeName(b)))
@@ -4110,7 +4209,20 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       ...doc(shapes[id].traits?.["smithy.api#documentation"]),
       `pub struct ${typeName(id)} {`,
       "    pub message: str",
+      "    pub code: Option<str>",
+      ...errorFields(id).flatMap((f) => [
+        ...doc(f.doc).map((l) => `    ${l}`),
+        `    pub ${f.name}: Option<${f.type}>`,
+      ]),
       "    pub response: distilled.Response",
+      "}",
+      "",
+      `pub fn ${typeName(id)}.of(f: distilled.Failure) -> ${typeName(id)} {`,
+      `    ${typeName(id)} { message: f.message.clone(), code: f.code.clone(), ${errorFields(id)
+        .map(
+          (f) => `${f.name}: f.${f.header ? "header_field" : "field"}<${f.type}>(${str(f.wire)}), `,
+        )
+        .join("")}response: f.response.clone() }`,
       "}",
       "",
       ...categorized(typeName(id), isOneOf(opErrors.get(id)!.categories)),

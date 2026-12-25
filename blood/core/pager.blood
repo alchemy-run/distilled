@@ -36,7 +36,8 @@ pub struct Pager {
     pub how: Paging
     /// The query parameter of the cursor.
     pub cursor: str
-    /// JSON pointers into a page. "" is the page itself, and "-" is nowhere.
+    /// JSON pointers into a page, or with an `@` before them into what comes beside it. "" is the
+    /// page itself, and "-" is nowhere.
     pub next: str = "-"
     pub items: str = "-"
     pub more: str = "-"
@@ -105,17 +106,23 @@ pub fn Pager.start(mut p: Pager) -> Option<std.json.Value> {
     .Some(p.at.clone())
 }
 
+/// What a page says at `at`, or what came beside it does when that starts with `@`.
+priv fn Pager.told(p: Pager, page: std.json.Value, info: Option<str>, at: str) -> Option<std.json.Value> {
+    if !at.starts_with("@") { return there(page, at) }
+    there(std.json.Value.parse(info ?? "{}") ?? .Null, "${at[1..]}")
+}
+
 /// What follows `page`. `info` is what came beside it: Cloudflare's `result_info`.
 pub fn Pager.step(mut p: Pager, page: std.json.Value, info: Option<str>) -> Step {
     let list = there(page, p.items)
     let count: i64 = if list is .Some(l) && l.is_array() { l.len().to_i64() } else { 0 }
     let here = number(.Some(p.at.clone()))
     let step: Step = match p.how {
-        .Token => p.follow(there(page, p.next))
-        .Relay => if !is_true(there(page, p.more)) || (p.items != "-" && count == 0) { .Last } else { p.follow(there(page, p.next)) }
-        .Graph => if cursor_text(there(page, p.more)) == "" || (p.items != "-" && count == 0) { .Last } else { p.follow(there(page, p.next)) }
+        .Token => p.follow(p.told(page, info, p.next))
+        .Relay => if !is_true(p.told(page, info, p.more)) || (p.items != "-" && count == 0) { .Last } else { p.follow(p.told(page, info, p.next)) }
+        .Graph => if cursor_text(p.told(page, info, p.more)) == "" || (p.items != "-" && count == 0) { .Last } else { p.follow(p.told(page, info, p.next)) }
         .NextUrl => {
-            let found = query_value(cursor_text(there(page, p.next)), p.cursor)
+            let found = query_value(cursor_text(p.told(page, info, p.next)), p.cursor)
             if found is .Some(c) { p.follow(.Some(.Str { value: c.clone() })) } else { .Last }
         }
         .Link => {
@@ -124,7 +131,7 @@ pub fn Pager.step(mut p: Pager, page: std.json.Value, info: Option<str>) -> Step
         }
         .LastItem => {
             let short = if p.limit is .Some(n) { count < n } else { false }
-            if count == 0 || short || (p.more != "-" && !is_true(there(page, p.more))) { .Last }
+            if count == 0 || short || (p.more != "-" && !is_true(p.told(page, info, p.more))) { .Last }
             else if list is .Some(l) && l.at_view((count - 1).to_u64()) is .Some(item) { p.follow(there(item, p.next)) } else { .Last }
         }
         .Number => {
@@ -135,7 +142,7 @@ pub fn Pager.step(mut p: Pager, page: std.json.Value, info: Option<str>) -> Step
                 p.before = text
                 if count == 0 { .Last } else { .Next(whole_number(now + 1)) }
             } else {
-                let said = there(page, p.next)
+                let said = p.told(page, info, p.next)
                 if said is .None || (p.items != "-" && count == 0) { .Last } else {
                     let next = number(said) ?? 0
                     .Next(whole_number(if next > now { next } else { now + 1 }))
@@ -145,8 +152,8 @@ pub fn Pager.step(mut p: Pager, page: std.json.Value, info: Option<str>) -> Step
         .Offset => {
             let next = (here ?? 0) + count
             let short = if p.limit is .Some(n) { count < n } else { false }
-            let done = if number(there(page, p.next)) is .Some(total) { next >= total } else { false }
-            if count == 0 || done || short || is_true(there(page, p.more)) { .Last } else { .Next(whole_number(next)) }
+            let done = if number(p.told(page, info, p.next)) is .Some(total) { next >= total } else { false }
+            if count == 0 || done || short || is_true(p.told(page, info, p.more)) { .Last } else { .Next(whole_number(next)) }
         }
         .ShortPage { usual } => {
             let text = if list is .Some(l) { std.json.Value.encode(l) } else { "" }
@@ -157,13 +164,13 @@ pub fn Pager.step(mut p: Pager, page: std.json.Value, info: Option<str>) -> Step
         }
         .TotalPages => {
             let now = here ?? 1
-            let .Some(last) = number(there(page, p.next)) else { return .Last }
+            let .Some(last) = number(p.told(page, info, p.next)) else { return .Last }
             if now >= last || (p.items != "-" && !(list is .None) && count == 0) { .Last } else { .Next(whole_number(now + 1)) }
         }
         .TotalItems => {
             let now = here ?? 1
             if p.last_page is .None {
-                let total = number(there(page, p.next)) ?? 0
+                let total = number(p.told(page, info, p.next)) ?? 0
                 p.last_page = .Some(if total > 0 && count > 0 { (total + count - 1) / count } else { now })
             }
             if count == 0 || now >= (p.last_page ?? now) { .Last } else { .Next(whole_number(now + 1)) }

@@ -28,7 +28,13 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import type { BloodSdk } from "./blood-sdks.ts";
-import { ident, str, type BloodEndpoint, type BloodServiceError } from "./blood.ts";
+import {
+  ident,
+  OWN_ERROR_FIELDS,
+  str,
+  type BloodEndpoint,
+  type BloodServiceError,
+} from "./blood.ts";
 import { oneLine } from "./naming.ts";
 
 /** Text with configured values in it. */
@@ -288,6 +294,22 @@ export const servedEndpoints = (text: string, namespace: string): ServedEndpoint
     fails: listOf(m[7]).map((n) => (n.includes(".") ? n : `${namespace}.${n}`)),
   }));
 
+/** What a class declares besides what every error has. */
+const declaredFields = (cls: any): Array<{ wire: string; type: string }> =>
+  Object.entries<any>(cls.fields ?? {})
+    .filter(([name]) => !OWN_ERROR_FIELDS.has(name.toLowerCase()) && name !== "_tag")
+    .map(([wire, schema]) => {
+      const ast = schema?.ast;
+      const parts = (ast?._tag === "Union" ? ast.types : [ast])
+        .map((t: any) => t?._tag)
+        .filter((t: string) => t !== "Undefined" && t !== "Null");
+      const type =
+        parts.length === 1
+          ? ({ String: "str", Number: "f64", Boolean: "bool" } as Record<string, string>)[parts[0]]
+          : undefined;
+      return { wire, type: type ?? "std.json.Value" };
+    });
+
 /** The SDK's service errors, from the list its `errors.ts` exports. */
 export const readServiceErrors = async (
   src: string,
@@ -323,6 +345,7 @@ export const describeErrors = (classes: readonly any[]): BloodServiceError[] => 
         categories: Object.keys(marks[categoriesKey] ?? {}),
         transient: isTransientError(marks),
         throttling: isThrottling(marks),
+        fields: declaredFields(cls),
       },
     ];
   });

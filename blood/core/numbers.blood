@@ -1,0 +1,83 @@
+/// Numbers as JavaScript writes them, which is what these APIs are used with: a whole number has no
+/// point, so that `2.0` in a query or a body is `2`. Many servers read an integer no other way.
+namespace distilled
+
+/// `x` as text: `2`, `1.5`, `0.000001`, `1e+21`.
+pub fn num_text(x: f64) -> str {
+    let shown = "$x"
+    let minus = shown.starts_with("-")
+    let text: str = if minus { "${shown[1..]}" } else { shown }
+    if text == "" || text.byte(0) < '0' || text.byte(0) > '9' { return shown }
+    let cut = text.find("e") ?? text.len()
+    let raised: str = if cut < text.len() { "${text[cut + 1..]}" } else { "0" }
+    let power: i64 = std.num.parse_i64(raised.replace("+", "")) ?? 0
+    let point = text[..cut].find(".") ?? cut
+    let digits: str = "${text[..point]}${if point < cut { text[point + 1..cut] } else { "" }}"
+    // Where the point is, counted from the first digit.
+    let at: i64 = point.to_i64() + power
+    let start: u64 = 0
+    while start < digits.len() && digits.byte(start) == '0' { start += 1 }
+    let end = digits.len()
+    while end > start && digits.byte(end - 1) == '0' { end -= 1 }
+    if start == end { return "0" }
+    at -= start.to_i64()
+    let own = "${digits[start..end]}"
+    let n: i64 = own.len().to_i64()
+    let sign: str = if minus { "-" } else { "" }
+    if at > 21 || at <= -6 {
+        let rest: str = if n > 1 { ".${own[1..]}" } else { "" }
+        let e = at - 1
+        return "$sign${own[..1]}${rest}e${if e < 0 { "-" } else { "+" }}${if e < 0 { 0 - e } else { e }}"
+    }
+    if at <= 0 { return "${sign}0.${zeros(0 - at)}$own" }
+    if n <= at { return "$sign$own${zeros(at - n)}" }
+    "$sign${own[..at.to_u64()]}.${own[at.to_u64()..]}"
+}
+
+priv fn zeros(n: i64) -> str {
+    let out: str = ""
+    for _ in 0..n { out.push("0") }
+    out
+}
+
+/// JSON with its numbers that way.
+pub fn plain_numbers(move json: str) -> str {
+    if !json.contains(".0") && !json.contains("e") { return json }
+    let out: str = ""
+    let kept: u64 = 0
+    let i: u64 = 0
+    let n = json.len()
+    while i < n {
+        let b = json.byte(i)
+        if b == '"' {
+            i += 1
+            while i < n && json.byte(i) != '"' { i += if json.byte(i) == '\\' { 2 } else { 1 } }
+            i += 1
+            continue
+        }
+        if b != '-' && (b < '0' || b > '9') { i += 1; continue }
+        let start = i
+        let shaped = false
+        while i < n {
+            let c = json.byte(i)
+            if c == '.' || c == 'e' || c == 'E' { shaped = true } else if c != '-' && c != '+' && (c < '0' || c > '9') { break }
+            i += 1
+        }
+        if !shaped { continue }
+        let token = "${json[start..i]}"
+        if !token.ends_with(".0") && !token.contains("e") && !token.contains("E") { continue }
+        let .Ok(x) = (try std.num.parse_f64(token)) else { continue }
+        out.push("${json[kept..start]}")
+        out.push(num_text(x))
+        kept = i
+    }
+    if kept == 0 { return json }
+    out.push("${json[kept..]}")
+    out
+}
+
+/// `value` as JSON.
+pub fn encode<T: std.Json>(value: T) -> str { plain_numbers(std.json.encode(value)) }
+
+/// What `w` wrote.
+pub fn finish(move w: std.json.Writer) -> str { plain_numbers(std.json.Writer.finish(move w)) }

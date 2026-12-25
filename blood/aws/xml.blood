@@ -118,7 +118,7 @@ pub fn xml_body<T: FromXml>(res: http.ClientResponse, path: Vec<str>) -> Result<
 
 impl ToXml for str { fn write(x: Self, mut out: str) { out.push(distilled.escape_xml(x)) } }
 impl ToXml for i64 { fn write(x: Self, mut out: str) { out.push_i64(x) } }
-impl ToXml for f64 { fn write(x: Self, mut out: str) { out.push("${x}") } }
+impl ToXml for f64 { fn write(x: Self, mut out: str) { out.push(distilled.num_text(x)) } }
 impl ToXml for bool { fn write(x: Self, mut out: str) { out.push(if x { "true" } else { "false" }) } }
 impl ToXml for distilled.Secret { fn write(x: Self, mut out: str) { out.push(distilled.escape_xml("${x.expose()}")) } }
 impl ToXml for distilled.Blob { fn write(x: Self, mut out: str) { out.push(x.to_base64()) } }
@@ -179,7 +179,7 @@ pub fn write_map<T: ToXml>(mut out: str, name: str, entry: str, key: str, value:
 
 impl Query for str { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.clone())) } }
 impl Query for i64 { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), "${x}")) } }
-impl Query for f64 { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), "${x}")) } }
+impl Query for f64 { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), distilled.num_text(x))) } }
 impl Query for bool { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), if x { "true" } else { "false" })) } }
 impl Query for distilled.Secret { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), "${x.expose()}")) } }
 impl Query for distilled.Blob { fn push(x: Self, name: str, mut out: Vec<(str, str)>) { out.push((name.clone(), x.to_base64())) } }

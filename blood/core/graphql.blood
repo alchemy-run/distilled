@@ -117,7 +117,7 @@ pub fn call<T: Selection + std.Json>(service: distilled.Operation, to: distilled
         w.field("variables", values.finish())
         w.field_str("operationName", name)
     }
-    let post = distilled.Call { method: .Post, target: path.clone(), body: http.ClientBody.Json { data: std.json.Writer.finish(move w) } }
+    let post = distilled.Call { method: .Post, target: path.clone(), body: http.ClientBody.Json { data: distilled.finish(move w) } }
     let op = service.clone()
     op.name = "${service.system}.$name"
     op.method = "${service.system}/$name"
@@ -198,7 +198,7 @@ pub fn request<T: Selection>(head: str, root: str, name: str, target: str, varia
         w.field("variables", std.json.Value.parse(variables) ?? std.json.object().finish())
         w.field_str("operationName", name)
     }
-    distilled.Call { method: .Post, target: target.clone(), body: http.ClientBody.Json { data: std.json.Writer.finish(move w) } }
+    distilled.Call { method: .Post, target: target.clone(), body: http.ClientBody.Json { data: distilled.finish(move w) } }
 }
 
 /// A connection of a schema that pages by edges alone. Its nodes are read out of the edges.
@@ -224,11 +224,11 @@ impl<T: std.Json> std.Json for Edges<T> {
         for i in 0..x.nodes.len() {
             if i > 0 { text.push(",") }
             text.push("{\"node\":")
-            text.push(std.json.encode(x.nodes[i]))
+            text.push(distilled.encode(x.nodes[i]))
             text.push("}")
         }
         text.push("],\"pageInfo\":{\"hasNextPage\":${x.page_info.has_next_page},\"endCursor\":")
-        text.push(std.json.encode(x.page_info.end_cursor))
+        text.push(distilled.encode(x.page_info.end_cursor))
         text.push("}}")
         std.json.put_raw_or_null(mut out, mut at, text)
     }

@@ -14,6 +14,9 @@ pub struct Response {
     pub body: str
 }
 
+/// How long the server asks to be left alone, in milliseconds.
+pub fn Response.retry_after_ms(r: Response) -> Option<u64> needs { std.sys.Clock } { Hint.of(r.headers, std.sys.Clock.wall()).at_least_ms }
+
 /// A sensitive string. It prints as `<REDACTED>`; `expose` reads it.
 pub struct Secret { priv value: std.Redacted<str> }
 
@@ -126,7 +129,7 @@ pub fn list_value(items: Vec<std.json.Value>) -> std.json.Value {
 }
 
 /// A value as the JSON it encodes to.
-pub fn to_value<T: std.Json>(value: T) -> std.json.Value { std.json.Value.parse(std.json.encode(value)) ?? .Null }
+pub fn to_value<T: std.Json>(value: T) -> std.json.Value { std.json.Value.parse(encode(value)) ?? .Null }
 
 /// A whole-number response header.
 pub fn header_int(value: Option<str>) -> Option<i64> {
@@ -148,6 +151,45 @@ pub struct Failure {
     pub code: Option<str>
     pub response: Response
     priv json: Option<std.json.Value>
+    /// The objects of the body its error is in, the innermost first.
+    priv inside: Vec<str>
+}
+
+/// What the body says under `name`, beside the message if it is there: `None` when it says nothing,
+/// or not a `T`.
+pub fn Failure.field<T: std.Json>(f: Failure, name: str) -> Option<T> {
+    let .Some(body) = f.json else { return .None }
+    for at in f.inside {
+        let .Some(holder) = value_at(body, at) else { continue }
+        let .Some(found) = holder.get_view(name) else { continue }
+        return read_as<T>(found.to_owned())
+    }
+    .None
+}
+
+/// The response header `name` as a `T`.
+pub fn Failure.header_field<T: std.Json>(f: Failure, name: str) -> Option<T> {
+    let .Some(text) = f.response.headers.get(name) else { return .None }
+    read_as<T>(.Str { value: "$text" })
+}
+
+/// XML and headers hold only text, so text that is a number or a boolean reads as one too.
+priv fn read_as<T: std.Json>(value: std.json.Value) -> Option<T> {
+    if (try std.json.decode<T>(std.json.Value.encode(value))).ok() is .Some(v) { return .Some(v) }
+    if value.as_str() is .Some(text) { (try std.json.decode<T>(text.trim())).ok() } else { .None }
+}
+
+/// The objects that hold what `pointers` point to, and the whole body.
+priv fn holders(pointers: Vec<str>) -> Vec<str> {
+    let out: Vec<str> = []
+    for p in pointers {
+        let end: u64 = 0
+        for i in 0..p.len() { if p.byte(i) == '/' { end = i } }
+        let at = "${p[..end]}"
+        if at != "" && !out.contains(at) { out.push(at) }
+    }
+    out.push("")
+    out
 }
 
 /// Reads a failed response, with its message and code where `from` says they are.
@@ -186,7 +228,7 @@ pub fn Failure.of(res: http.ClientResponse, from: Endpoint) -> Failure {
         .None => .None
     }
     let named: Option<str> = if from.code_header == "" { .None } else { res.headers.get(from.code_header) }
-    Failure { message, code: if named is .None || (from.code_header_last && !(code is .None)) { code } else { named }, response: Response { status, headers: res.headers.clone(), body }, json }
+    Failure { message, code: if named is .None || (from.code_header_last && !(code is .None)) { code } else { named }, response: Response { status, headers: res.headers.clone(), body }, json, inside: holders(from.message_at) }
 }
 
 /// `said`, with what the body's `errors` say of each field.
@@ -208,7 +250,7 @@ pub fn Failure.new(status: u16, message: str, code: str, headers: http.ClientHea
     Failure {
         message: message.clone(), code: .Some(code.clone()),
         response: Response { status, headers: headers.clone(), body: std.json.Value.encode(body) },
-        json: .Some(body.clone()),
+        json: .Some(body.clone()), inside: ["/error", ""],
     }
 }
 

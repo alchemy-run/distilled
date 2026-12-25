@@ -1154,6 +1154,9 @@ const differences = (ours: Sent, theirs: Sent): string[] => {
     say(`header ${name}`, a, b);
   }
   say("body", bodyOf(ours), bodyOf(theirs));
+  // Read as JSON the two are the same number, but not to every server.
+  if (/json|^$/.test(ours.headers["content-type"] ?? ""))
+    say("whole numbers", /[:[,]-?\d+\.0[,}\]]/.exec(ours.body)?.[0], undefined);
   return out;
 };
 
