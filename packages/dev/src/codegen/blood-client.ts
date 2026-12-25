@@ -15,6 +15,7 @@ import * as path from "node:path";
 import { getAnn } from "@distilled.cloud/core/annotations";
 import { categoriesKey, isThrottling, isTransientError } from "@distilled.cloud/core/category";
 import { HTTP_STATUS_MAP } from "@distilled.cloud/core/errors";
+import * as core from "@distilled.cloud/core/pagination";
 import { getPropAnn, getProps } from "@distilled.cloud/core/protocol-http";
 import { getErrorMatchers, headerSymbol, httpSymbol } from "@distilled.cloud/core/trait";
 import * as Cause from "effect/Cause";
@@ -203,6 +204,8 @@ export interface OperationFacts {
   readonly protocol: string | undefined;
   /** Its HTTP binding, with what the package's generate script adds to the model's. */
   readonly http: Readonly<Record<string, unknown>>;
+  /** The function that walks its pages, when it is not core's own. */
+  readonly strategy: string | undefined;
   /** The error classes its service lists. */
   readonly serviceErrors: readonly any[];
 }
@@ -216,6 +219,11 @@ export const operationFacts = async (sdk: BloodSdk): Promise<Map<string, Operati
       if (name.endsWith("Protocol")) names.set(value, name);
     }
   }
+  const strategies = new Map<unknown, string>();
+  const pagination = path.join(sdk.src, "pagination.ts");
+  if (existsSync(pagination))
+    for (const [name, value] of Object.entries(await import(pagination)))
+      if (!Object.values(core).includes(value as any)) strategies.set(value, name);
   const out = new Map<string, OperationFacts>();
   for (const dir of [sdk.services, "unstable-services"]) {
     const at = path.join(sdk.modules, dir);
@@ -234,6 +242,7 @@ export const operationFacts = async (sdk: BloodSdk): Promise<Map<string, Operati
         out.set(`${dir}/${file} ${operationKey(name)}`, {
           protocol: names.get(config.protocol),
           http: http ?? {},
+          strategy: strategies.get(op[OPERATION].strategy),
           serviceErrors: config.serviceErrors ?? [],
         });
       }

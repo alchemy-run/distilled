@@ -62,6 +62,8 @@ export interface BloodTarget {
    * `hasNextPage` member is true (Resend, Stripe).
    */
   readonly lastItemCursor?: boolean;
+  /** The function that walks an operation's pages, when it is not core's own. */
+  readonly strategyOf?: (name: string) => string | undefined;
   /** Whether the service is called without the package's credentials. */
   readonly anonymous?: boolean;
   /** Whether an operation's own errors come before the service's, however exact those are. */
@@ -3198,7 +3200,9 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
 
     const info =
       typeof paginated?.outputToken === "string" && paginated.outputToken.startsWith("resultInfo.");
-    const linked = paginated?.mode === "link" || info;
+    const strategy = target.strategyOf?.(local(op.id));
+    const about_page = strategy === "cloudflarePaginate" && paginated?.mode === "page";
+    const linked = paginated?.mode === "link" || info || about_page;
     const fn = (
       fnName: string,
       vis: string,
@@ -3227,7 +3231,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       lines.push(
         `priv fn ${via}(res: http.ClientResponse, mode: distilled.Mode) -> Result<${pair}, http.ClientError> {`,
         `    let body: Result<${outType}, http.ClientError> = ${inner}`,
-        `    match move body { .Ok(v) => .Ok((v, res.header(${str(info ? "x-distilled-result-info" : "link")}))), .Err(e) => .Err(e) }`,
+        `    match move body { .Ok(v) => .Ok((v, res.header(${str(info || about_page ? "x-distilled-result-info" : "link")}))), .Err(e) => .Err(e) }`,
         "}",
         "",
         ...fn(fetch, "priv", pair, `{ res, mode => ${via}(res, mode) }`, []),
@@ -3331,6 +3335,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     try {
       lines.push(
         ...emitPages(op, paginated, {
+          strategy,
           name,
           fetch,
           linked,
@@ -3352,6 +3357,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
   // ---- Pagination ----
 
   interface PageOf {
+    readonly strategy: string | undefined;
     readonly name: string;
     readonly fetch: string;
     readonly linked: boolean;
@@ -3389,7 +3395,212 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       : { ...inner, expr: `if ${here} is .Some(${bound}) { ${inner.expr} } else { .None }` };
   };
 
+  /** The page's JSON pointer to a dotted path of members. */
+  const pointerTo = (id: string, path: string): string => {
+    const [head, ...rest] = path.split(".");
+    if (shapes[id]?.type !== "structure") return refuse(`${local(id)} has no ${head}`);
+    const f = fieldsOf(id).find((x) => x.member === head) ?? refuse(`${local(id)} has no ${head}`);
+    const here = `/${f.wire.replaceAll("~", "~0").replaceAll("/", "~1")}`;
+    return rest.length ? here + pointerTo(f.target, rest.join(".")) : here;
+  };
+
+  /** A walk that core's `Pager` steers by the JSON of each page. */
+  const pagedBy = (
+    p: Record<string, any>,
+    at: PageOf,
+  ): { how: string; next?: string; more?: string; limit?: string } => {
+    const mode: string = p.mode ?? "token";
+    const more = (path: string): string => p.hasNextPage ?? path;
+    switch (at.strategy) {
+      case "paginateNextPage":
+      case "paginateNextUrl":
+        return { how: ".NextUrl", next: p.outputToken };
+      case "paginateStartAt":
+        return { how: ".Offset", next: p.outputToken, more: "isLast" };
+      case "paginateOffset":
+        return target.root === "auth0"
+          ? { how: ".ShortPage { usual: 50 }", limit: p.pageSize }
+          : {
+              how: ".Offset",
+              next: p.outputToken,
+              limit: p.pageSize ?? (target.root === "mailchimp" ? "count" : "limit"),
+            };
+      case "paginateAfterLastItem":
+        return { how: ".LastItem", next: p.outputToken, limit: p.pageSize };
+      case "paginateStartAfter":
+        return { how: ".LastItem", next: p.outputToken, more: more("has_more") };
+      case "paginateResend":
+        return { how: ".LastItem", next: "id", more: more("has_more") };
+      case "paginateRender":
+        return { how: ".LastItem", next: "cursor" };
+      case "paginateGraph": {
+        const parts = String(p.outputToken).split(".");
+        const cut = parts.lastIndexOf("cursors");
+        return {
+          how: ".Graph",
+          next: p.outputToken,
+          more: more([...parts.slice(0, cut === -1 ? -1 : cut), "next"].join(".")),
+        };
+      }
+      case "paginateTiktok":
+        return { how: ".Relay", next: p.outputToken, more: more("data.has_more") };
+      case "paginatePage":
+        return { how: ".UntilEmpty" };
+      case "paginatePolar":
+      case "paginateByTotalPages":
+        return { how: ".TotalPages", next: p.outputToken };
+      case "paginateByTotalCount":
+        return { how: ".TotalItems", next: p.outputToken };
+      case "cloudflarePaginate":
+        if (mode === "page") return { how: ".ResultInfo", limit: p.pageSize };
+        break;
+      case "stripeSearchPaginate":
+        if (mode === "page") return { how: ".Token", next: p.outputToken };
+        break;
+    }
+    switch (mode) {
+      case "page":
+        return String(p.outputToken).startsWith("resultInfo.")
+          ? { how: ".ResultInfo", limit: p.pageSize }
+          : { how: ".Number", next: p.outputToken };
+      case "keyset":
+        return { how: ".LastItem", next: p.outputToken, limit: p.pageSize };
+      case "link":
+        return { how: ".Link" };
+      case "relay":
+        return {
+          how: ".Relay",
+          next: p.outputToken,
+          more: more([...String(p.outputToken).split(".").slice(0, -1), "hasNextPage"].join(".")),
+        };
+    }
+    return { how: ".Token", next: p.outputToken };
+  };
+
+  const emitPager = (_op: OpEntry, p: Record<string, any>, at: PageOf): string[] => {
+    if (xml) refuse("its pages have no JSON to read a cursor from");
+    const cursor =
+      at.fields.find((f) => f.member === p.inputToken) ??
+      refuse(`it does not take ${p.inputToken}`);
+    const by = pagedBy(p, at);
+    const itemsPath: string | undefined =
+      p.items ?? (at.strategy === "paginateRender" ? "body" : undefined);
+    const whole = at.outPayload && at.outType !== typeName(at.output) ? at.outPayload : undefined;
+    const pointer = (path: string | undefined): string => {
+      if (path === undefined) return "-";
+      if (!whole) return pointerTo(at.output, path);
+      if (path === whole.member) return "";
+      return pointerTo(whole.target, path.replace(`${whole.member}.`, ""));
+    };
+    /** What a pointer names, or nowhere when the page declares no such member. */
+    const declared = (path: string | undefined): string => {
+      try {
+        return pointer(path);
+      } catch (e) {
+        if (!(e instanceof Unsupported)) throw e;
+        return "-";
+      }
+    };
+    // The cursor of the last item is one of the item's members.
+    const itemOf = (): string => {
+      const steps = itemsPath!.split(".");
+      let id = whole ? whole.target : at.output;
+      for (const step of whole && steps[0] === whole.member ? steps.slice(1) : steps)
+        id = fieldsOf(id).find((f) => f.member === step)!.target;
+      const def = shapes[id];
+      return def?.type === "list" ? def.member.target : refuse("its items are not a list");
+    };
+    const next = by.how === ".LastItem" ? pointerTo(itemOf(), by.next!) : pointer(by.next);
+    const limit = at.fields.find((f) => f.member === by.limit && f.inner === "i64");
+    const json = (f: Field, base: string): string =>
+      f.kind === "plain"
+        ? `distilled.to_value(${base}.${f.name})`
+        : `if ${base}.${f.name} is .${f.kind === "patch" ? "Set" : "Some"}(v) { distilled.to_value(v) } else { .Null }`;
+    const set = (value: string): string =>
+      `if distilled.cursor_as<${cursor.inner}>(${value}) is .Some(c) { next.${cursor.name} = ${cursor.kind === "plain" ? "c.clone()" : cursor.kind === "patch" ? ".Set(c.clone())" : ".Some(c.clone())"} }`;
+    const walk = (suffix: string, summary: string, item: string, each: string[]): string[] => [
+      `/// ${summary} \`f\` stops the walk by failing.`,
+      `pub fn ${functions.take(`${at.name}_${suffix}`)}(req: ${typeName(at.input)}, f: (move ${item}) -> () fails E)`,
+      ...at.effects(["E"]),
+      "    let next = req.clone()",
+      `    let pager = distilled.Pager.new(${by.how}, ${str(cursor.wire)}, ${str(next)}, ${str(declared(itemsPath))}, ${str(declared(by.more))}, ${limit ? (limit.kind === "plain" ? `.Some(req.${limit.name})` : `req.${limit.name}`) : ".None"}, ${json(cursor, "req")})`,
+      `    if pager.start() is .Some(first) { ${set("first")} }`,
+      "    loop {",
+      at.linked
+        ? `        let (page, about) = ${at.fetch}(next)?`
+        : `        let page = ${at.fetch}(next)?`,
+      `        let step = pager.step(distilled.to_value(page), ${at.linked ? "about" : ".None"})`,
+      "        if step is .Drop { break }",
+      ...each,
+      `        match step { .Next(at) => { ${set("at")} }, _ => break }`,
+      "    }",
+      "}",
+      "",
+    ];
+    const lines = walk("pages", `Calls \`f\` with every page of \`${at.name}\`.`, at.outType, [
+      "        f(move page)?",
+    ]);
+    const list = ((): { expr: string; type: string } | undefined => {
+      if (!itemsPath) return undefined;
+      try {
+        const found =
+          whole && itemsPath === whole.member
+            ? {
+                expr: whole.kind === "plain" ? ".Some(page.clone())" : "page.clone()",
+                target: whole.target,
+                type: whole.inner,
+              }
+            : whole
+              ? readPath(whole.target, "page", itemsPath.replace(`${whole.member}.`, ""))
+              : readPath(at.output, "page", itemsPath);
+        const def = shapes[found.target];
+        if (def?.type === "list") return found;
+        // A list, or an object that has it when the caller asks for totals.
+        const lists = Object.values<any>(def?.type === "union" ? def.members : {}).filter(
+          (m) => shapes[m.target]?.type === "list",
+        );
+        if (lists.length !== 1) return undefined;
+        const type = typeRef(lists[0].target);
+        return {
+          type,
+          expr: `if ${found.expr.startsWith(".Some(") ? found.expr.slice(6, -1) : `(${found.expr})`} is .List(v) { .Some(v.clone()) } else { .None }`,
+        };
+      } catch (e) {
+        if (!(e instanceof Unsupported)) throw e;
+        return undefined;
+      }
+    })();
+    if (list) {
+      lines.push(
+        ...walk(
+          "items",
+          `Calls \`f\` with every item \`${at.name}\` lists.`,
+          list.type.replace(/^Vec<(.*)>$/, "$1"),
+          [
+            `        let found: Option<${list.type}> = ${list.expr}`,
+            `        let listed: ${list.type} = found ?? []`,
+            "        for item in move listed { f(move item)? }",
+          ],
+        ),
+      );
+    }
+    return lines;
+  };
+
   const emitPages = (op: OpEntry, p: Record<string, any>, at: PageOf): string[] => {
+    const typed = [undefined, "slackPaginate", "stripeSearchPaginate", "cloudflarePaginate"];
+    if (!typed.includes(at.strategy) || (at.strategy === "cloudflarePaginate" && p.mode === "page"))
+      return emitPager(op, p, at);
+    // Core's own walks, over the types themselves where they can be.
+    try {
+      return emitTypedPages(op, p, at);
+    } catch (e) {
+      if (!(e instanceof Unsupported) || xml) throw e;
+      return emitPager(op, p, at);
+    }
+  };
+
+  const emitTypedPages = (op: OpEntry, p: Record<string, any>, at: PageOf): string[] => {
     const cursor =
       at.fields.find((f) => f.member === p.inputToken) ??
       refuse(`it does not take ${p.inputToken}`);
