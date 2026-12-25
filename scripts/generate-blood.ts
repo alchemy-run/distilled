@@ -729,6 +729,8 @@ interface Service {
   readonly resource: string;
   readonly unstable: boolean;
   readonly model: any;
+  /** Types no operation has: the payloads of webhooks. */
+  readonly roots?: readonly string[];
 }
 
 /** With this set, sample calls of each package are written here for `scripts/compare-blood.ts`. */
@@ -798,9 +800,25 @@ const loadServices = async (
       const half = unstable ? halves.unstable : halves.stable;
       if (!half) continue;
       inheritServiceErrors(half.shapes ?? {});
-      if (Object.values<any>(half.shapes ?? {}).some((s) => s?.type === "operation")) {
-        services.push({ resource, unstable, model: half });
+      const shapes = Object.values<any>(half.shapes ?? {});
+      const calls = shapes.some((s) => s?.type === "operation");
+      const roots =
+        unstable || (pkg === "aws" && calls)
+          ? []
+          : [...(options.spec(half).extraRoots?.([], half.shapes) ?? [])].filter(
+              (id) => half.shapes[id],
+            );
+      if (pkg === "resend" && !calls && roots.length) {
+        // Its payloads tell themselves apart by their `type`.
+        const event = `${roots[0].split("#")[0]}#WebhookEvent`;
+        half.shapes[event] = {
+          type: "union",
+          members: Object.fromEntries(roots.map((id) => [id.split("#")[1], { target: id }])),
+          traits: { "smithy.api#documentation": "Every event a webhook delivers, by its `type`." },
+        };
+        roots.push(event);
       }
+      if (calls || roots.length) services.push({ resource, unstable, model: half, roots });
     }
   }
   return {
@@ -830,7 +848,11 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
     ({ serviceErrors, memberName } = await loadServices(sdk, services));
   }
   // A package of one service has no namespace per service.
-  const single = new Set(services.map((s) => s.resource)).size === 1;
+  const calling = services.filter(
+    (s) =>
+      s.model.shapes && Object.values<any>(s.model.shapes).some((x) => x?.type === "operation"),
+  );
+  const single = new Set(calling.map((s) => s.resource)).size === 1;
 
   mkdirSync(out, { recursive: true });
   clean(out);
@@ -942,7 +964,7 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
   if (grpc) write("schema.blood", grpc.schema);
   const omitted: Array<Omission & { service: string }> = [];
   let emitted = 0;
-  for (const { resource, unstable, model } of services) {
+  for (const { resource, unstable, model, roots } of services) {
     const file = `${unstable ? "unstable-services" : sdk.services}/${resource}.ts`;
     for (const [id, shape] of Object.entries<any>(model.shapes)) {
       const http = shape?.type === "operation" && shape.traits?.["smithy.api#http"];
@@ -967,7 +989,10 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
         shape.errors = [...(shape.errors ?? []), { target: own }];
       }
     }
-    const at = [...(single ? [] : [segment(resource)]), ...(unstable ? ["unstable"] : [])];
+    const at = [
+      ...(single && calling.some((s) => s.resource === resource) ? [] : [segment(resource)]),
+      ...(unstable ? ["unstable"] : []),
+    ];
     const module = file;
     const apart = client?.apart.get(module);
     const namespace = [name, ...at].join(".");
@@ -1010,6 +1035,7 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
       wholeBody: (operation) =>
         facts.get(`${module} ${operationKey(operation)}`)?.protocol ===
         "ClickHouseCloudPaginatedProtocol",
+      roots: roots ?? [],
       send: sends ? `${name}.send` : undefined,
       strategyOf: (operation) => facts.get(`${module} ${operationKey(operation)}`)?.strategy,
       lastItemCursor: pkg === "resend" || pkg === "stripe",
@@ -1017,7 +1043,7 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
       ...(SAMPLES ? { samples: { memberName: memberName ?? ((n: string) => n) } } : {}),
     });
     const dir = at.join("/");
-    if (service.emitted > 0) {
+    if (service.emitted > 0 || roots?.length) {
       for (const kind of ["types", "errors", "operations"] as const) {
         if (service[kind].split("\n").length > 4)
           write(path.join(dir, `${kind}.blood`), service[kind]);

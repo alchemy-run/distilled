@@ -1,0 +1,10 @@
+/// Agent37's webhooks, signed the Standard Webhooks way.
+namespace agent37
+
+/// Verifies a delivery with the webhook's `whsec_` secret, and reads its event. `body` is the
+/// request's, as it came; `tolerance_seconds` 0 skips the clock, to replay a stored delivery.
+pub fn read_webhook(body: [u8], headers: Vec<(str, str)>, secret: distilled.Secret, tolerance_seconds: i64 = distilled.WEBHOOK_TOLERANCE_SECONDS) -> agent37.sandbox.WebhookEvent
+    needs { std.sys.Clock } fails { distilled.WebhookError } {
+    distilled.verify_webhook(body, distilled.SignedHeaders.of(headers), [distilled.webhook_key(secret)?], tolerance_seconds)?
+    distilled.delivered<agent37.sandbox.WebhookEvent>(body)?
+}

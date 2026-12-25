@@ -1,0 +1,9 @@
+namespace resend
+
+test "a signed delivery is its event" {
+    provide { std.sys.Clock.Fixed } {
+        let event = read_webhook(std.bytes.of_str("{\"type\":\"contact.deleted\",\"created_at\":\"t\",\"data\":{\"id\":\"c1\",\"audience_id\":\"a\",\"segment_ids\":[],\"created_at\":\"t\",\"updated_at\":\"t\",\"email\":\"e@x.y\",\"unsubscribed\":false}}"), [("Webhook-Id", "msg_1"), ("Webhook-Timestamp", "0"), ("Webhook-Signature", "v1,AAAA v1,oFOhO3B7zEDPCC+jmgXdf7W9J481eAnAKp0pavLD6Qs=")], distilled.Secret.new("whsec_c2VjcmV0LXNlY3JldA=="))?
+        assert event is .ContactDeletedEvent(e) && e.data.email == "e@x.y"
+        assert (try read_webhook(std.bytes.of_str("{\"type\":\"contact.deleted\",\"created_at\":\"t\",\"data\":{\"id\":\"c1\",\"audience_id\":\"a\",\"segment_ids\":[],\"created_at\":\"t\",\"updated_at\":\"t\",\"email\":\"e@x.y\",\"unsubscribed\":false}} "), [("Webhook-Id", "msg_1"), ("Webhook-Timestamp", "0"), ("Webhook-Signature", "v1,AAAA v1,oFOhO3B7zEDPCC+jmgXdf7W9J481eAnAKp0pavLD6Qs=")], distilled.Secret.new("whsec_c2VjcmV0LXNlY3JldA=="))) is .Err(_)
+    }
+}

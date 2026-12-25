@@ -1,0 +1,8 @@
+namespace boat_dev
+
+test "a signed delivery passes" {
+    provide { std.sys.Clock.Fixed } {
+        verify_webhook(std.bytes.of_str("{\"id\":\"evt_1\",\"type\":\"charge.succeeded\",\"created\":5}"), [("X-Ascii-Delivery", "d1"), ("x-ascii-timestamp", "0"), ("x-ascii-signature", "v1=d8abaae31ede58e8454c573250de0c35a60cce3df858cfbe6dd501972bfdfc37")], distilled.Secret.new("whsec_c2VjcmV0LXNlY3JldA=="))?
+        assert (try verify_webhook(std.bytes.of_str("{\"id\":\"evt_1\",\"type\":\"charge.succeeded\",\"created\":5}"), [("X-Ascii-Delivery", "d1"), ("x-ascii-timestamp", "0"), ("x-ascii-signature", "v1=d8abaae31ede58e8454c573250de0c35a60cce3df858cfbe6dd501972bfdfc37")], distilled.Secret.new("other"))) is .Err(_)
+    }
+}

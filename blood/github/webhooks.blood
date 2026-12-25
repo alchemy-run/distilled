@@ -1,0 +1,19 @@
+/// GitHub's webhooks. The payloads are the types of `github.webhooks`: read a delivery with the one
+/// its `X-GitHub-Event` header and `action` name.
+///
+/// ```blood
+/// github.verify_webhook(body, signature, secret)?
+/// let star = distilled.delivered<github.webhooks.StarCreatedEvent>(body)?
+/// ```
+namespace github
+
+/// Verifies a delivery by its `X-Hub-Signature-256` header and the webhook's secret. `body` is the
+/// request's, as it came.
+pub fn verify_webhook(body: [u8], signature: str, secret: distilled.Secret) fails { distilled.WebhookError } {
+    if secret.expose() == "" { fail distilled.WebhookError { message: "the webhook secret is empty" } }
+    if !signature.starts_with("sha256=") { fail distilled.WebhookError { message: "the X-Hub-Signature-256 header is missing or not sha256=<hex>" } }
+    let given = std.enc.hex_decode_vec(signature[7..]) ?? []
+    if !std.crypto.ct_eq(given, distilled.sign_delivery(std.bytes.of_str("${secret.expose()}"), "", body)) {
+        fail distilled.WebhookError { message: "the signature doesn't match the webhook secret" }
+    }
+}

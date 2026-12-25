@@ -81,6 +81,8 @@ export interface BloodTarget {
   readonly endpoint?: string | undefined;
   /** The hand-written endpoint of an operation that does not go to the package's. */
   readonly endpointOf?: (name: string, uri: string, server?: string) => BloodEndpoint | undefined;
+  /** Types to emit though no operation has them. */
+  readonly roots?: readonly string[];
   /** Whether an operation reads the envelope that the others are read from inside of. */
   readonly wholeBody?: (operation: string) => boolean;
   /** The package's own way to send a call, when it does more than core's `execute`: `acme.send`. */
@@ -1236,7 +1238,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
   const fromInputs = reachableFrom(shapes, inputs);
   /** What the errors of a JSON service say is read as its answers are. */
   const errorTypes = xml
-    ? []
+    ? [...(target.roots ?? [])]
     : all.flatMap((op) =>
         ((op.def.errors ?? []) as any[]).flatMap((e) =>
           Object.entries<any>(shapes[e.target]?.members ?? {})
@@ -1244,6 +1246,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
             .map(([, m]) => m.target as string),
         ),
       );
+  if (!xml) errorTypes.push(...(target.roots ?? []));
   const fromOutputs = reachableFrom(shapes, [
     ...[...io.values()].map((x) => x.output),
     ...errorTypes,
@@ -4192,9 +4195,14 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       ]),
     ),
   ];
-  for (const id of reachableFrom(
-    shapes,
-    kept.flatMap((op) =>
+  for (const id of target.roots ?? [])
+    for (const inner of reachableFrom(shapes, [id])) {
+      const lines = emitType(inner);
+      if (lines instanceof Unsupported) throw new Error(`${local(id)}: ${lines.message}`);
+    }
+  for (const id of reachableFrom(shapes, [
+    ...(target.roots ?? []),
+    ...kept.flatMap((op) =>
       ((op.def.errors ?? []) as any[])
         .filter((e) => opErrors.has(e.target))
         .flatMap((e) =>
@@ -4203,7 +4211,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
             .map(([, m]) => m.target as string),
         ),
     ),
-  ))
+  ]))
     if (!used.includes(id)) used.push(id);
   const types = used
     .filter((id) => ["structure", "enum", "union"].includes(shapes[id].type))

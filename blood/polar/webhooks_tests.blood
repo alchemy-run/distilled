@@ -1,0 +1,9 @@
+namespace polar
+
+test "a delivery signed with the secret's key or with its text is its event" {
+    provide { std.sys.Clock.Fixed } {
+        assert read_webhook(std.bytes.of_str("{\"type\":\"order.paid\",\"timestamp\":\"t\",\"data\":{\"id\":\"o\"}}"), [("Webhook-Id", "msg_1"), ("Webhook-Timestamp", "0"), ("Webhook-Signature", "v1,AAAA v1,a2LJT1i4K+/SbOBI3VjndXo26Ie/wagpjhuMV8elBgM=")], distilled.Secret.new("whsec_c2VjcmV0LXNlY3JldA=="))?.r#type == "order.paid"
+        assert read_webhook(std.bytes.of_str("{\"type\":\"order.paid\",\"timestamp\":\"t\",\"data\":{\"id\":\"o\"}}"), [("Webhook-Id", "msg_1"), ("Webhook-Timestamp", "0"), ("Webhook-Signature", "v1,AAAA v1,Rv9iRPC+ZMGml1wSr+BtzwvE7XHYcsr5JCezsKdwafM=")], distilled.Secret.new("whsec_c2VjcmV0LXNlY3JldA=="))?.timestamp == "t"
+        assert (try read_webhook(std.bytes.of_str("{\"type\":\"order.paid\",\"timestamp\":\"t\",\"data\":{\"id\":\"o\"}}"), [("Webhook-Id", "msg_1"), ("Webhook-Timestamp", "0"), ("Webhook-Signature", "v1,AAAA v1,a2LJT1i4K+/SbOBI3VjndXo26Ie/wagpjhuMV8elBgM=")], distilled.Secret.new("other"))) is .Err(_)
+    }
+}

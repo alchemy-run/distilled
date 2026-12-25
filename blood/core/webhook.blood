@@ -3,8 +3,13 @@
 /// a space-separated list of `v1,<base64>`.
 namespace distilled
 
-/// The delivery is unsigned, stale, or signed with another key.
+/// The delivery is unsigned, stale, or signed with another key; or it is signed, and says nothing
+/// the SDK can read.
 pub struct WebhookError { pub message: str }
+
+impl Categorized for WebhookError { fn has(x: Self, category: Category) -> bool { category is .Auth } }
+
+priv fn refused_delivery(message: str) -> WebhookError { WebhookError { message: message.clone() } }
 
 /// Deliveries more than five minutes off the clock are refused.
 pub const WEBHOOK_TOLERANCE_SECONDS: i64 = 300
@@ -13,6 +18,52 @@ pub struct SignedHeaders {
     pub id: str
     pub timestamp: str
     pub signature: str
+}
+
+/// A header by its name in any case, and "" when it is not there.
+pub fn header_named(headers: Vec<(str, str)>, name: str) -> str {
+    for h in headers { if std.text.lower(h.0) == std.text.lower(name) { return h.1.clone() } }
+    ""
+}
+
+/// The three headers of a delivery: `svix-id` and its kind, or `webhook-id`.
+pub fn SignedHeaders.of(headers: Vec<(str, str)>) -> SignedHeaders {
+    SignedHeaders { id: signed_header(headers, "id"), timestamp: signed_header(headers, "timestamp"), signature: signed_header(headers, "signature") }
+}
+
+priv fn signed_header(headers: Vec<(str, str)>, name: str) -> str {
+    let svix = header_named(headers, "svix-$name")
+    if svix == "" { header_named(headers, "webhook-$name") } else { svix }
+}
+
+/// Refuses a delivery that is more than `tolerance_seconds` off the clock. 0 skips the check.
+pub fn check_delivery_time(seconds: i64, tolerance_seconds: i64) needs { std.sys.Clock } fails { WebhookError } {
+    if tolerance_seconds < 0 { fail refused_delivery("the tolerance must be a non-negative number of seconds") }
+    if tolerance_seconds == 0 { return }
+    let now = std.sys.Clock.wall().ns / 1_000_000_000
+    let off = if now > seconds { now - seconds } else { seconds - now }
+    if off > tolerance_seconds { fail refused_delivery("the delivery is more than ${tolerance_seconds} seconds off the current time") }
+}
+
+/// A timestamp header's whole number of seconds.
+pub fn delivery_seconds(text: str) -> i64 fails { WebhookError } {
+    let seconds = std.num.parse_i64(text) ?? -1
+    if seconds < 0 || "$seconds" != text { fail refused_delivery("the timestamp header is not a whole number of seconds") }
+    seconds
+}
+
+/// The HMAC-SHA256 of `before` and the body.
+pub fn sign_delivery(key: [u8], before: str, body: [u8]) -> [u8; 32] {
+    let signed = std.bytes.Bytes.new()
+    signed.push_str(before)
+    signed.push_bytes(body)
+    std.crypto.hmac_sha256(key, signed)
+}
+
+/// The JSON object a verified delivery carries.
+pub fn delivered<T: std.Json>(body: [u8]) -> T fails { WebhookError } {
+    let text = try { std.text.from_utf8(body.to_vec())? } catch { _ => fail refused_delivery("the body is not UTF-8") }
+    try { std.json.decode<T>(text)? } catch { std.json.Bad { field, expected, .. } => fail refused_delivery("the body is not this event: expected $expected${if field is .Some(f) { " at $f" } else { "" }}") }
 }
 
 /// The key of a secret: the base64 after `whsec_`, a prefix that is optional.
@@ -29,29 +80,20 @@ pub fn webhook_key(secret: Secret) -> Vec<u8> fails { WebhookError } {
 pub fn verify_webhook(body: [u8], headers: SignedHeaders, keys: Vec<Vec<u8>>, tolerance_seconds: i64 = WEBHOOK_TOLERANCE_SECONDS)
     needs { std.sys.Clock } fails { WebhookError } {
     if headers.id == "" || headers.timestamp == "" || headers.signature == "" {
-        fail WebhookError { message: "the id, timestamp and signature headers are required" }
+        fail refused_delivery("the id, timestamp and signature headers are required")
     }
-    let seconds = std.num.parse_i64(headers.timestamp) ?? -1
-    if seconds < 0 || "${seconds}" != headers.timestamp {
-        fail WebhookError { message: "the timestamp header is not a whole number of seconds" }
-    }
-    if tolerance_seconds > 0 {
-        let now = std.sys.Clock.wall().ns / 1_000_000_000
-        let off = if now > seconds { now - seconds } else { seconds - now }
-        if off > tolerance_seconds { fail WebhookError { message: "the delivery is more than ${tolerance_seconds} seconds off the clock" } }
-    }
-    let signed = std.bytes.Bytes.new()
-    signed.push_str("${headers.id}.${headers.timestamp}.")
-    signed.push_bytes(body)
+    check_delivery_time(delivery_seconds(headers.timestamp)?, tolerance_seconds)?
+    if keys.len() == 0 { fail refused_delivery("the secret has no signing key") }
     // Every key against every signature: no early exit on a match.
-    let valid = false
+    let (valid, any) = (false, false)
     for entry in headers.signature.split(" ") {
         if !entry.starts_with("v1,") { continue }
         let given = std.enc.base64_decode_vec(entry[3..], .Standard) ?? []
+        any = true
         for key in keys {
-            let mac = std.crypto.hmac_sha256(key, signed)
-            if std.crypto.ct_eq(given, mac) { valid = true }
+            if std.crypto.ct_eq(given, sign_delivery(key, "${headers.id}.${headers.timestamp}.", body)) { valid = true }
         }
     }
-    if !valid { fail WebhookError { message: "no v1 signature matches the secret" } }
+    if !any { fail refused_delivery("the signature header has no v1 signature") }
+    if !valid { fail refused_delivery("no v1 signature matches the secret") }
 }

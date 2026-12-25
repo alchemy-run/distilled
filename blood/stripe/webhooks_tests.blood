@@ -1,0 +1,9 @@
+namespace stripe
+
+test "a signed delivery is its event" {
+    provide { std.sys.Clock.Fixed } {
+        assert read_webhook(std.bytes.of_str("{\"id\":\"evt_1\",\"type\":\"charge.succeeded\",\"created\":5}"), "t=0,v1=00,v1=0da8686b88eaf4caec5694c5747b91e4666a216a135dc679e78a998a24590289,v0=1", distilled.Secret.new("whsec_c2VjcmV0LXNlY3JldA=="))?.r#type == .Some("charge.succeeded")
+        assert (try read_webhook(std.bytes.of_str("{\"id\":\"evt_1\",\"type\":\"charge.succeeded\",\"created\":5}"), "v1=0da8686b88eaf4caec5694c5747b91e4666a216a135dc679e78a998a24590289", distilled.Secret.new("whsec_c2VjcmV0LXNlY3JldA=="))) is .Err(_)
+        assert (try read_webhook(std.bytes.of_str("{\"id\":\"evt_1\",\"type\":\"charge.succeeded\",\"created\":5}"), "t=0,v1=0da8686b88eaf4caec5694c5747b91e4666a216a135dc679e78a998a24590289", distilled.Secret.new("other"))) is .Err(_)
+    }
+}

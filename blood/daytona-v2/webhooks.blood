@@ -1,0 +1,167 @@
+/// Daytona's webhooks, signed the Standard Webhooks way by Svix.
+namespace daytona_v2
+
+/// A sandbox, as an event holds it.
+@derive(std.Json)
+pub struct WebhookSandbox {
+    /// Its ID.
+    pub id: str
+    /// Its name.
+    pub name: str
+    /// `queued`, `pending`, `assigned`, `booting`, `running`, `pausing`, `paused`, `stopping`, `stopped`, `deleting`, `deleted`, `failed` or `lost`.
+    pub status: str
+    /// `linux` or `macos`.
+    @std.Json(rename: "class")
+    pub r#class: str
+    /// The region it runs in.
+    pub region_id: str
+    /// The labels its owner gave it.
+    pub labels: Map<str, str>
+    /// When it was created, in RFC 3339 and UTC.
+    pub created_at: str
+    /// What went wrong, when something did.
+    @std.Json(omit_empty: true)
+    pub error: Option<str> = .None
+}
+
+/// An image, as an event holds it.
+@derive(std.Json)
+pub struct WebhookImage {
+    /// Its ID.
+    pub id: str
+    /// Its name.
+    pub name: str
+    /// `pending`, `building`, `ready` or `failed`.
+    pub status: str
+    /// `registry`, `dockerfile`, `capture`, `windows` or `macos`.
+    pub origin: str
+    /// The class of sandbox it is for.
+    @std.Json(rename: "class")
+    pub r#class: str
+    /// Its home region.
+    pub region_id: str
+    /// When it was created, in RFC 3339 and UTC.
+    pub created_at: str
+    /// What went wrong, when something did.
+    @std.Json(omit_empty: true)
+    pub error: Option<str> = .None
+}
+
+/// A snapshot, as an event holds it.
+@derive(std.Json)
+pub struct WebhookSnapshot {
+    /// Its ID.
+    pub id: str
+    /// Its name, the only one in the project.
+    pub name: str
+    /// `pending`, `building`, `ready` or `failed`.
+    pub status: str
+    /// `full` captures memory and disk.
+    pub kind: str
+    /// The class of the sandbox.
+    @std.Json(rename: "class")
+    pub r#class: str
+    /// Its home region.
+    pub region_id: str
+    /// When it was created, in RFC 3339 and UTC.
+    pub created_at: str
+    /// What went wrong, when something did.
+    @std.Json(omit_empty: true)
+    pub error: Option<str> = .None
+    /// The sandbox it was taken from, while that exists.
+    @std.Json(omit_empty: true)
+    pub sandbox_id: Option<str> = .None
+}
+
+/// A volume, as an event holds it.
+@derive(std.Json)
+pub struct WebhookVolume {
+    /// Its ID.
+    pub id: str
+    /// Its name, the only one in the project.
+    pub name: str
+    /// `disk` or `bucket`.
+    @std.Json(rename: "type")
+    pub r#type: str
+    /// `ready`, `deleting`, `deleted` or `error`.
+    pub status: str
+    /// When it was created, in RFC 3339 and UTC.
+    pub created_at: str
+    /// What went wrong, when something did.
+    @std.Json(omit_empty: true)
+    pub error: Option<str> = .None
+    /// A disk's capacity.
+    @std.Json(omit_empty: true)
+    pub size_gib: Option<i64> = .None
+}
+
+/// The organization's credit, in cents.
+@derive(std.Json)
+pub struct WebhookWallet {
+    /// All there is.
+    pub balance_cents: i64
+    /// What was given.
+    pub free_credits_balance_cents: i64
+    /// What was bought.
+    pub paid_credits_balance_cents: i64
+    /// The lowercase ISO 4217 code.
+    pub currency: str
+}
+
+/// What every event says besides its subject.
+@derive(std.Json)
+pub struct WebhookAbout {
+    /// `v2.sandbox.created`, and so on.
+    @std.Json(rename: "type")
+    pub r#type: str
+    /// When it was sent, in RFC 3339 and UTC.
+    pub timestamp: str
+    /// When it happened. Deliveries come in any order: sort one resource's events by this.
+    pub occurred_at: str
+    pub organization_id: str
+    /// Events of a wallet are of no project.
+    @std.Json(omit_empty: true)
+    pub project_id: Option<str> = .None
+    /// The status before a change.
+    @std.Json(omit_empty: true)
+    pub from_status: Option<str> = .None
+    /// The threshold a low balance crossed, in cents of `currency`.
+    @std.Json(omit_empty: true)
+    pub threshold_cents: Option<i64> = .None
+    @std.Json(omit_empty: true)
+    pub currency: Option<str> = .None
+}
+
+/// A delivered event, by what it is about.
+pub enum WebhookEvent {
+    Sandbox { about: WebhookAbout, sandbox: WebhookSandbox }
+    Volume { about: WebhookAbout, volume: WebhookVolume }
+    Image { about: WebhookAbout, image: WebhookImage }
+    Snapshot { about: WebhookAbout, snapshot: WebhookSnapshot }
+    Wallet { about: WebhookAbout, wallet: WebhookWallet }
+    /// A kind this SDK does not know.
+    Other { kind: str, body: std.json.Value }
+}
+
+priv fn part<T: std.Json>(whole: std.json.Value, name: str) -> T fails { distilled.WebhookError } {
+    let held = if whole.get_view(name) is .Some(v) { std.json.Value.encode(v) } else { fail distilled.WebhookError { message: "the event has no $name" } }
+    distilled.delivered<T>(std.bytes.of_str(held))?
+}
+
+/// Verifies a delivery with the endpoint's `whsec_` secret, and reads its event. `body` is the
+/// request's, as it came; `tolerance_seconds` 0 skips the clock, to replay a stored delivery.
+pub fn read_webhook(body: [u8], headers: Vec<(str, str)>, secret: distilled.Secret, tolerance_seconds: i64 = distilled.WEBHOOK_TOLERANCE_SECONDS) -> WebhookEvent
+    needs { std.sys.Clock } fails { distilled.WebhookError } {
+    distilled.verify_webhook(body, distilled.SignedHeaders.of(headers), [distilled.webhook_key(secret)?], tolerance_seconds)?
+    let whole = distilled.delivered<std.json.Value>(body)?
+    let kind = distilled.text_at(whole, "/type") ?? fail distilled.WebhookError { message: "the event has no type" }
+    if !kind.starts_with("v2.") { return .Other { kind, body: whole } }
+    match kind.split(".")[1] {
+        "sandbox" => .Sandbox { about: distilled.delivered<WebhookAbout>(body)?, sandbox: part<WebhookSandbox>(whole, "sandbox")? }
+        "volume" => .Volume { about: distilled.delivered<WebhookAbout>(body)?, volume: part<WebhookVolume>(whole, "volume")? }
+        "image" => .Image { about: distilled.delivered<WebhookAbout>(body)?, image: part<WebhookImage>(whole, "image")? }
+        "snapshot" => .Snapshot { about: distilled.delivered<WebhookAbout>(body)?, snapshot: part<WebhookSnapshot>(whole, "snapshot")? }
+        "wallet" => .Wallet { about: distilled.delivered<WebhookAbout>(body)?, wallet: part<WebhookWallet>(whole, "wallet")? }
+        _ => .Other { kind, body: whole }
+    }
+}

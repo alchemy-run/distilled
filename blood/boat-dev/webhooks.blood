@@ -1,0 +1,17 @@
+/// Boat's webhooks.
+namespace boat_dev
+
+/// Verifies a delivery with the webhook's secret. `body` is the request's, as it came;
+/// `tolerance_seconds` 0 skips the clock, to replay a stored delivery.
+pub fn verify_webhook(body: [u8], headers: Vec<(str, str)>, secret: distilled.Secret, tolerance_seconds: i64 = distilled.WEBHOOK_TOLERANCE_SECONDS)
+    needs { std.sys.Clock } fails { distilled.WebhookError } {
+    if secret.expose() == "" { fail distilled.WebhookError { message: "the webhook secret is empty" } }
+    let (delivery, timestamp) = (distilled.header_named(headers, "x-ascii-delivery"), distilled.header_named(headers, "x-ascii-timestamp"))
+    let signature = distilled.header_named(headers, "x-ascii-signature").replace("v1=", "")
+    let given = std.enc.hex_decode_vec(signature) ?? []
+    if delivery == "" || timestamp == "" || given.len() != 32 { fail distilled.WebhookError { message: "the x-ascii-delivery, x-ascii-timestamp and x-ascii-signature headers are required" } }
+    distilled.check_delivery_time(distilled.delivery_seconds(timestamp)?, tolerance_seconds)?
+    if !std.crypto.ct_eq(given, distilled.sign_delivery(std.bytes.of_str("${secret.expose()}"), "$delivery.$timestamp.", body)) {
+        fail distilled.WebhookError { message: "the signature doesn't match the webhook secret" }
+    }
+}

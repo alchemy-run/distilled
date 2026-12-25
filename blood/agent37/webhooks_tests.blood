@@ -1,0 +1,8 @@
+namespace agent37
+
+test "a signed delivery is its event" {
+    provide { std.sys.Clock.Fixed } {
+        assert read_webhook(std.bytes.of_str("{\"type\":\"instance.status.updated\",\"timestamp\":\"t\",\"data\":{\"id\":\"i1\",\"status\":\"running\",\"previous_status\":null,\"status_reason\":null,\"name\":null,\"metadata\":null}}"), [("Webhook-Id", "msg_1"), ("Webhook-Timestamp", "0"), ("Webhook-Signature", "v1,AAAA v1,PrPSF82d1aMNsK9rr6vcwOGqrpPD5ImPBLCy9Vg5DJo=")], distilled.Secret.new("whsec_c2VjcmV0LXNlY3JldA=="))?.data.status == "running"
+        assert (try read_webhook(std.bytes.of_str("{\"type\":\"instance.status.updated\",\"timestamp\":\"t\",\"data\":{\"id\":\"i1\",\"status\":\"running\",\"previous_status\":null,\"status_reason\":null,\"name\":null,\"metadata\":null}} "), [("Webhook-Id", "msg_1"), ("Webhook-Timestamp", "0"), ("Webhook-Signature", "v1,AAAA v1,PrPSF82d1aMNsK9rr6vcwOGqrpPD5ImPBLCy9Vg5DJo=")], distilled.Secret.new("whsec_c2VjcmV0LXNlY3JldA=="))) is .Err(_)
+    }
+}
