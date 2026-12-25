@@ -1,0 +1,37 @@
+namespace hashnode
+
+/// What calls are made with. `Config.from_env` reads it from the environment.
+pub struct Config {
+    /// `HASHNODE_API_KEY`. Public queries work without one.
+    pub token: Option<distilled.Secret> = .None
+    /// `HASHNODE_API_URL`
+    pub api_base_url: str = "https://gql-beta.hashnode.com"
+}
+
+pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    let token: Option<distilled.Secret> = if distilled.env("HASHNODE_API_KEY") is .Some(t) { .Some(distilled.Secret.new(t)) } else { .None }
+    Config { token, api_base_url: distilled.env("HASHNODE_API_URL") ?? "https://gql-beta.hashnode.com" }
+}
+
+/// Where every call reads its credentials and endpoint.
+pub shareable service Credentials {
+    fn resolve() -> Config
+}
+
+/// Credentials from a `Config`, read once when the layer is provided.
+pub layer Credentials.Of(move config: Config): Credentials {
+    fn resolve() -> Config { config.clone() }
+}
+
+/// Where requests go. A response with `errors` is a failure, whatever its status.
+pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
+    let config = Credentials.resolve()
+    let headers: Vec<(str, str)> = if config.token is .Some(t) { [("authorization", "${t.expose()}")] } else { [] }
+    distilled.Endpoint {
+        base_url: config.api_base_url.clone(),
+        headers: headers,
+        message_at: ["/errors/0/message", "/message"],
+        code_at: ["/errors/0/extensions/code"],
+        fails_when: .GraphQL { service: "Hashnode" },
+    }
+}

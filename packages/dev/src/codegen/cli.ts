@@ -124,8 +124,31 @@ export interface GeneratorCliOptions {
   readonly spec: (model: any) => SdkSpec;
 }
 
+/** Set while {@link captureGeneratorOptions} loads a package's generate script. */
+let capture: ((options: GeneratorCliOptions) => void) | undefined;
+
+/**
+ * The options a package's `scripts/generate.ts` runs with, without running
+ * it: `load` imports the script. Another target (Blood) generates from the
+ * same options, so a provider is described once.
+ */
+export const captureGeneratorOptions = async (
+  load: () => Promise<unknown>,
+): Promise<GeneratorCliOptions> => {
+  let captured: GeneratorCliOptions | undefined;
+  capture = (options) => (captured = options);
+  try {
+    await load();
+  } finally {
+    capture = undefined;
+  }
+  if (captured === undefined) throw new Error("the script did not call runGeneratorCli");
+  return captured;
+};
+
 /** Run the generator CLI (NodeRuntime main — call at module top level). */
 export const runGeneratorCli = (options: GeneratorCliOptions): void => {
+  if (capture) return capture(options);
   const defaultSmithyDir = options.smithyDir ?? ".generated-specs";
   const defaultOutDir = options.outDir ?? "src/services";
   const command = Command.make(

@@ -1,0 +1,15 @@
+/// Resend's webhooks, signed the Standard Webhooks way.
+///
+/// ```blood
+/// let event = resend.read_webhook(body, headers, secret)?
+/// match event { .EmailBouncedEvent(e) => ..., _ => {} }
+/// ```
+namespace resend
+
+/// Verifies a delivery with the endpoint's `whsec_` secret, and reads its event. `body` is the
+/// request's, as it came; `tolerance_seconds` 0 skips the clock, to replay a stored delivery.
+pub fn read_webhook(body: [u8], headers: Vec<(str, str)>, secret: distilled.Secret, tolerance_seconds: i64 = distilled.WEBHOOK_TOLERANCE_SECONDS) -> resend.webhook_events.WebhookEvent
+    needs { std.sys.Clock } fails { distilled.WebhookError } {
+    distilled.verify_webhook(body, distilled.SignedHeaders.of(headers), [distilled.webhook_key(secret)?], tolerance_seconds)?
+    distilled.delivered<resend.webhook_events.WebhookEvent>(body)?
+}

@@ -1,0 +1,67 @@
+/// OpenSearch: a cluster of your own, or Amazon's, whose requests are signed.
+namespace opensearch
+
+pub enum Auth {
+    Anonymous
+    /// `OPENSEARCH_USERNAME` and `OPENSEARCH_PASSWORD`
+    Basic { username: str, password: distilled.Secret }
+    /// `OPENSEARCH_TOKEN`
+    Bearer(distilled.Secret)
+    /// `OPENSEARCH_AWS_SERVICE`, `es` for a domain or `aoss` for a serverless collection, with
+    /// `AWS_REGION` and AWS's own variables
+    SigV4(distilled.SigV4)
+}
+
+pub struct Config {
+    pub auth: Auth = .Anonymous
+    /// `OPENSEARCH_URL`
+    pub url: str = "http://localhost:9200"
+}
+
+pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    let url = distilled.env("OPENSEARCH_URL") ?? "http://localhost:9200"
+    if distilled.env("OPENSEARCH_AWS_SERVICE") is .Some(name) {
+        if name != "es" && name != "aoss" { fail distilled.ConfigError { message: "OPENSEARCH_AWS_SERVICE must be \"es\" or \"aoss\"", key: .Some("OPENSEARCH_AWS_SERVICE") } }
+        return Config {
+            url,
+            auth: .SigV4(distilled.SigV4 {
+                key_id: distilled.require_secret("AWS_ACCESS_KEY_ID")?, secret: distilled.require_secret("AWS_SECRET_ACCESS_KEY")?,
+                session_token: distilled.secret_env("AWS_SESSION_TOKEN"), aws_region: distilled.env("AWS_REGION") ?? distilled.env("AWS_DEFAULT_REGION") ?? distilled.require_env("AWS_REGION")?,
+                signing_name: name.clone(), hash_payload: name == "aoss",
+            }),
+        }
+    }
+    if distilled.secret_env("OPENSEARCH_TOKEN") is .Some(token) { return Config { url, auth: .Bearer(token.clone()) } }
+    if distilled.env("OPENSEARCH_USERNAME") is .Some(username) { return Config { url, auth: .Basic { username: username.clone(), password: distilled.require_secret("OPENSEARCH_PASSWORD")? } } }
+    Config { url }
+}
+
+/// Where every call reads its credentials.
+pub shareable service Credentials {
+    fn resolve() -> Config fails { distilled.CredentialsError }
+}
+
+/// Credentials from a `Config`, read once when the layer is provided. AWS keys that expire need a
+/// layer of your own, which resolves them for each call.
+pub layer Credentials.Of(move config: Config): Credentials {
+    fn resolve() -> Config { config.clone() }
+}
+
+pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
+    let config = Credentials.resolve()?
+    let to = distilled.Endpoint { base_url: distilled.trim_slashes(config.url), message_at: ["/error/reason", "/error/root_cause/0/reason", "/error", "/message"], code_at: ["/error/type", "/code"] }
+    match config.auth {
+        .Anonymous => {}
+        .Basic { username, password } => { distilled.set_header(mut to, "authorization", distilled.basic_auth(username, "${password.expose()}")) }
+        .Bearer(token) => { distilled.set_header(mut to, "authorization", "Bearer ${token.expose()}") }
+        .SigV4(k) => { to.sign = .SigV4(k.clone()) }
+    }
+    to
+}
+
+/// [[endpoint]], for operations served from the base URL `place`.
+pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
+    let to = endpoint()?
+    if place.starts_with("https://") { to.base_url = place.clone() }
+    to
+}

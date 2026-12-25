@@ -1,0 +1,12 @@
+namespace namespacelabs
+
+test "a token file is read again for each call" {
+    provide { std.sys.MemFs(), Credentials.File("/t.json", Config { token: distilled.Secret.new("") }) } {
+        let missing = try { let _ = Credentials.resolve()?; "" } catch { e => e.message }
+        assert missing == "Namespace token file /t.json could not be read"
+        std.sys.Fs.write("/t.json", std.bytes.of_str("{\"bearer_token\":\"a\"}"))?
+        assert "${Credentials.resolve()?.token.expose()}" == "a"
+        std.sys.Fs.write("/t.json", std.bytes.of_str("{\"bearer_token\":\"b\"}"))?
+        assert "${Credentials.resolve()?.token.expose()}" == "b"
+    }
+}

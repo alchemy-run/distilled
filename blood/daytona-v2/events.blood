@@ -1,0 +1,240 @@
+/// The states of sandboxes as they change, over one WebSocket for each region.
+namespace daytona_v2.events
+
+pub const SUBPROTOCOL: str = "daytona.events.v1"
+pub const MAX_IDS_PER_FRAME: u64 = 1_000
+pub const MAX_FRAME_BYTES: u64 = 65_536
+/// The region of a sandbox whose id names none.
+pub const UNTAGGED_REGION: str = "_"
+
+pub struct EventsError {
+    pub message: str
+    pub code: Option<str> = .None
+    pub close_code: Option<u16> = .None
+}
+
+impl distilled.Categorized for EventsError { fn has(x: Self, category: distilled.Category) -> bool { category is .Server } }
+
+/// The state a wire status is in the words of Daytona's SDKs.
+pub fn sdk_state(status: str) -> str {
+    match status {
+        "queued" => "queued"
+        "pending" | "assigned" => "creating"
+        "booting" => "starting"
+        "running" => "started"
+        "pausing" => "pausing"
+        "paused" => "paused"
+        "stopping" => "stopping"
+        "stopped" => "stopped"
+        "deleting" => "destroying"
+        "deleted" => "destroyed"
+        "failed" | "lost" => "error"
+        _ => "unknown"
+    }
+}
+
+priv fn is_uuid(id: str) -> bool {
+    let b: [u8] = id
+    if b.len() != 36 { return false }
+    for i in 0u64..36 {
+        let dash = i == 8 || i == 13 || i == 18 || i == 23
+        let hex = (b[i] >= 48 && b[i] <= 57) || (b[i] >= 97 && b[i] <= 102) || (b[i] >= 65 && b[i] <= 70)
+        if dash != (b[i] == 45) || (!dash && !hex) { return false }
+    }
+    true
+}
+
+/// The region a sandbox's id ends with, `sbx-us-east-1`, or `_`.
+pub fn region_of(sandbox_id: str) -> str {
+    if is_uuid(sandbox_id) { return UNTAGGED_REGION }
+    let b: [u8] = sandbox_id
+    for i in 0u64..b.len() { if b[i] == 45 { return if i + 1 == b.len() { UNTAGGED_REGION } else { "${sandbox_id[i + 1..sandbox_id.len()]}" } } }
+    UNTAGGED_REGION
+}
+
+/// The state of one sandbox. `version` only goes up.
+@derive(std.Eq, std.Show)
+pub struct SandboxState { pub id: str, pub status: str, pub version: i64, pub error: Option<str> }
+
+@derive(std.Eq, std.Show)
+pub enum ServerFrame {
+    /// The state a sandbox was in when it was subscribed to.
+    Snapshot(SandboxState)
+    Event(SandboxState)
+    /// `NOT_FOUND`, `LIMIT` or `MALFORMED`, and the sandbox it is about.
+    Error { id: Option<str>, code: str, message: Option<str>, was_known: Option<bool> }
+    Pong
+}
+
+@derive(std.Json)
+priv struct Wire {
+    @std.Json(rename: "type")
+    kind: str
+    id: Option<str> = .None
+    status: Option<str> = .None
+    version: Option<i64> = .None
+    error: Option<str> = .None
+    code: Option<str> = .None
+    message: Option<str> = .None
+    was_known: Option<bool> = .None
+}
+
+@derive(std.Json)
+priv struct Known { id: str, known: bool }
+
+@derive(std.Json)
+priv struct Subscribe {
+    @std.Json(rename: "type")
+    kind: str = "subscribe"
+    ids: Vec<Known>
+}
+
+@derive(std.Json)
+priv struct Unsubscribe {
+    @std.Json(rename: "type")
+    kind: str = "unsubscribe"
+    ids: Vec<str>
+}
+
+/// An open stream of events. Close it on every path: `defer events.close()`.
+pub linear struct Events {
+    priv socket: distilled.Socket
+    priv place: str
+    priv versions: Map<str, i64>
+    priv ended: bool
+}
+
+priv fn failed(message: str) -> EventsError { EventsError { message: message.clone() } }
+
+priv fn close_meaning(code: u16) -> str {
+    match code {
+        1000 => ": normal close"
+        1001 => ": going away: pong deadline missed or service restarting - reconnect"
+        1008 => ": policy violation: malformed frames, frame-rate abuse, or a client unable to keep up"
+        1009 => ": message too big - reconnect"
+        1013 => ": try again later: authorization temporarily unavailable - reconnect"
+        4401 => ": credential no longer valid - mint a new ticket before reconnecting"
+        _ => ""
+    }
+}
+
+/// Opens the stream of a region, or of the region the first of `ids` names, and subscribes to
+/// `ids`.
+pub fn connect(place: Option<str>, ids: Vec<str>) -> Events
+    needs { distilled.Runtime, distilled.Sockets, daytona_v2.Credentials }
+    fails {
+        EventsError, daytona_v2.sandboxes.RateLimited, daytona_v2.sandboxes.Overloaded, daytona_v2.sandboxes.LimitExceeded, daytona_v2.sandboxes.DeleteLockTimeout,
+        daytona_v2.ApiError, distilled.InvalidInput, distilled.CredentialsError, http.ClientError,
+    } {
+    let where_ = if place is .Some(p) { p.clone() } else if ids.len() > 0 { region_of(ids[0]) } else { "$UNTAGGED_REGION" }
+    let bytes: [u8] = where_
+    for b in bytes { if b < 32 || b == 127 || b == 47 || b == 63 || b == 35 { fail EventsError { message: "A sandbox events region tag must be one path segment", code: .Some("INVALID_REGION") } } }
+    let ticket = daytona_v2.sandboxes.mint_sandbox_event_ticket(daytona_v2.sandboxes.MintSandboxEventTicketRequest { r#region: where_.clone() })?
+    let path = "/events/"
+    distilled.push_label(mut path, "region", where_)?
+    let to = daytona_v2.endpoint()?
+    let events = open("${distilled.trim_slashes(to.base_url)}$path", [ticket.subprotocol.clone(), "daytona.ticket.${ticket.ticket.expose()}"], where_)?
+    let why: Option<EventsError> = try { events.subscribe(ids)?; .None } catch { e => .Some(e) }
+    if why is .Some(e) { events.close(); fail e.clone() }
+    events
+}
+
+priv fn open(move url: str, move protocols: Vec<str>, place: str) -> Events needs { distilled.Sockets } fails { EventsError } {
+    let socket = try { distilled.Socket.open(url, distilled.SocketOptions { protocols })? } catch { e => fail failed("Daytona sandbox events socket failed (${e.message})") }
+    Events { socket, place: place.clone(), versions: Map.new(), ended: false }
+}
+
+pub fn Events.place(e: Events) -> str { e.place.clone() }
+
+priv fn Events.send(mut e: Events, text: str) needs { distilled.Sockets } fails { EventsError } {
+    try { e.socket.send_text(text)? } catch { why => fail failed("Daytona sandbox events socket failed (${why.message})") }
+}
+
+/// Cuts items into frames of at most 1000 ids and 64 KiB. `size` is what one of them takes, and
+/// `empty` what a frame without any does.
+priv fn frames_of(sizes: Vec<u64>, empty: u64) -> Vec<(u64, u64)> fails { EventsError } {
+    let out: Vec<(u64, u64)> = []
+    let from = 0u64
+    let size = empty
+    for i in 0u64..sizes.len() {
+        if empty + sizes[i] > MAX_FRAME_BYTES { fail EventsError { message: "A sandbox events id does not fit in one $MAX_FRAME_BYTES-byte frame", code: .Some("FRAME_TOO_LARGE") } }
+        let comma: u64 = if i > from { 1 } else { 0 }
+        if i - from >= MAX_IDS_PER_FRAME || size + sizes[i] + comma > MAX_FRAME_BYTES {
+            out.push((from, i))
+            from = i
+            size = empty
+        }
+        size += sizes[i] + (if i > from { 1u64 } else { 0u64 })
+    }
+    if from < sizes.len() { out.push((from, sizes.len())) }
+    out
+}
+
+/// Asks for the state of more daytona_v2.sandboxes. One whose state is held is asked for as known, so that
+/// only a newer one is sent.
+pub fn Events.subscribe(mut e: Events, ids: Vec<str>) needs { distilled.Sockets } fails { EventsError } {
+    let all: Vec<Known> = []
+    let sizes: Vec<u64> = []
+    for id in ids {
+        let one = Known { id: id.clone(), known: e.versions.get_cloned(id) is .Some(_) }
+        sizes.push(std.json.encode(one).len())
+        all.push(one)
+    }
+    let none: Vec<Known> = []
+    for f in frames_of(sizes, std.json.encode(Subscribe { ids: none }).len())? { e.send(std.json.encode(Subscribe { ids: all[f.0..f.1].to_vec() }))? }
+}
+
+pub fn Events.unsubscribe(mut e: Events, ids: Vec<str>) needs { distilled.Sockets } fails { EventsError } {
+    let sizes: Vec<u64> = []
+    for id in ids { sizes.push(std.json.encode(id).len()) }
+    let none: Vec<str> = []
+    for f in frames_of(sizes, std.json.encode(Unsubscribe { ids: none }).len())? {
+        e.send(std.json.encode(Unsubscribe { ids: ids[f.0..f.1].to_vec() }))?
+        for id in ids[f.0..f.1] { let _ = e.versions.remove(id) }
+    }
+}
+
+pub fn Events.ping(mut e: Events) needs { distilled.Sockets } fails { EventsError } { e.send("{\"type\":\"ping\"}")? }
+
+/// The next frame, and nothing once the stream has ended. Pings are answered here, and a state
+/// older than the one held is left out.
+pub fn Events.next(mut e: Events) -> Option<ServerFrame> needs { distilled.Sockets } fails { EventsError } {
+    loop {
+        if e.ended { return .None }
+        let next = try { e.socket.receive(.None)? } catch { why => fail failed("Daytona sandbox events socket failed (${why.message})") }
+        let text = match next {
+            .Text(text) => text.clone()
+            .Binary(data) => std.text.from_utf8_lossy(data.view_of())
+            .Closed { code, reason } => {
+                if code != 1000 { fail EventsError { message: "Daytona sandbox events socket closed with $code $reason${close_meaning(code)}", close_code: .Some(code) } }
+                e.ended = true
+                return .None
+            }
+        }
+        let frame = std.json.decode<Wire>(text) ?? fail failed("Daytona sent a sandbox events frame that can't be read")
+        match frame.kind {
+            "ping" => e.send("{\"type\":\"pong\"}")?
+            "pong" => return .Some(.Pong)
+            "error" => return .Some(.Error { id: frame.id.clone(), code: "${frame.code ?? ""}", message: frame.message.clone(), was_known: frame.was_known })
+            "snapshot" | "event" => {
+                let state = state_of(frame) ?? fail failed("Daytona sent a malformed `${frame.kind}` frame")
+                if e.versions.get_cloned(state.id) is .Some(held) && state.version < held { continue }
+                e.versions.insert(state.id.clone(), state.version)
+                return .Some(if frame.kind == "event" { ServerFrame.Event(state) } else { ServerFrame.Snapshot(state) })
+            }
+            _ => {}
+        }
+    }
+}
+
+priv fn state_of(w: Wire) -> Option<SandboxState> {
+    let .Some(id) = w.id else { return .None }
+    let .Some(status) = w.status else { return .None }
+    let .Some(version) = w.version else { return .None }
+    .Some(SandboxState { id: id.clone(), status: status.clone(), version, error: w.error.clone() })
+}
+
+pub fn Events.close(move e: Events) needs { distilled.Sockets } {
+    let Events { socket, .. } = move e
+    socket.close()
+}

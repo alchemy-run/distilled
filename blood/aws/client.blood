@@ -1,0 +1,218 @@
+/// AWS credentials, and where a service's requests go.
+///
+/// ```blood
+/// provide {
+///     http.DnsLookup, http.ClientFetch(http.ClientFetchConfig.default()), distilled.Defaults,
+///     aws.Credentials.Of(aws.Config.from_env()?),
+/// } {
+///     let caller = aws.sts.get_caller_identity(aws.sts.GetCallerIdentityRequest {})?
+/// }
+/// ```
+namespace aws
+
+pub struct Config {
+    pub access_key_id: distilled.Secret
+    pub secret_access_key: distilled.Secret
+    pub session_token: Option<distilled.Secret> = .None
+    pub aws_region: str
+    /// For the services that take a bearer token in place of a signature, such as CodeCatalyst:
+    /// `AWS_BEARER_TOKEN`
+    pub bearer_token: Option<distilled.Secret> = .None
+    /// Sends every request here instead, such as to an emulator.
+    pub endpoint_url: Option<str> = .None
+    /// Sent with every request.
+    pub headers: Vec<(str, str)> = []
+    /// Sent as `authorization` in place of a signature, to an S3 API that takes its own key.
+    pub authorization: Option<distilled.Secret> = .None
+}
+
+/// Reads `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` (or `AWS_DEFAULT_REGION`),
+/// and the optional `AWS_SESSION_TOKEN` and `AWS_ENDPOINT_URL`. [[Login.from_env]] also finds
+/// profiles, SSO and the roles of machines.
+pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    let place = distilled.env("AWS_REGION") ?? distilled.require_env("AWS_DEFAULT_REGION")?
+    if !distilled.is_host_label(place) { fail distilled.ConfigError { message: "AWS_REGION is not a region name", key: .Some("AWS_REGION") } }
+    Config {
+        access_key_id: distilled.require_secret("AWS_ACCESS_KEY_ID")?,
+        secret_access_key: distilled.require_secret("AWS_SECRET_ACCESS_KEY")?,
+        session_token: distilled.secret_env("AWS_SESSION_TOKEN"),
+        aws_region: place,
+        bearer_token: distilled.secret_env("AWS_BEARER_TOKEN"),
+        endpoint_url: distilled.env("AWS_ENDPOINT_URL"),
+    }
+}
+
+/// Where every call reads its credentials and region.
+pub shareable service Credentials {
+    fn resolve() -> Config fails { distilled.CredentialsError }
+}
+
+/// Credentials from a `Config`, read once when the layer is provided.
+pub layer Credentials.Of(move config: Config): Credentials {
+    fn resolve() -> Config { config.clone() }
+}
+
+/// A service's endpoint. `url` and `signing` hold `{region}` where the region goes.
+pub fn endpoint_at(signing_name: str, url: str, signing: str) -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
+    let config = Credentials.resolve()?
+    let to = distilled.Endpoint {
+        headers: config.headers.clone(), public_headers: names_of(config.headers),
+        own_host: config.endpoint_url is .Some(_),
+        base_url: config.endpoint_url ?? url.replace("{region}", config.aws_region),
+        message_at: ["/message", "/Message", "/errorMessage", "/Error/Message", "/Errors/Error/Message"],
+        code_at: ["/__type", "/code", "/Code", "/Error/Code", "/Errors/Error/Code"],
+        code_header: "x-amzn-errortype", text_codes: true, list_messages: true, cloud_region: config.aws_region.clone(),
+        sign: .SigV4(distilled.SigV4 {
+            key_id: config.access_key_id, secret: config.secret_access_key, session_token: config.session_token,
+            aws_region: signing.replace("{region}", config.aws_region), signing_name: signing_name.clone(),
+        }),
+    }
+    if config.authorization is .Some(key) { to.sign = .None; distilled.set_header(mut to, "authorization", "${key.expose()}") }
+    to
+}
+
+/// The endpoint a service's own rules give for a call.
+pub fn endpoint_by(signing_name: str, rules: str, params: Vec<(str, std.json.Value)>) -> distilled.Endpoint needs { Credentials } fails { distilled.InvalidInput, distilled.CredentialsError } {
+    let config = Credentials.resolve()?
+    let to = endpoint_at(signing_name, "https://unused.invalid", "{region}")?
+    if config.endpoint_url is .Some(_) { return to }
+    let all: Vec<(str, std.json.Value)> = [("Region", .Str { value: config.aws_region.clone() })]
+    for p in params { all.push(p.clone()) }
+    let place = aws.rules.resolve(rules, all)?
+    to.base_url = place.url.clone()
+    if to.sign is .SigV4(k) {
+        to.sign = .SigV4(distilled.SigV4 {
+            signing_name: place.signing_name ?? signing_name.clone(), aws_region: place.signing_region ?? k.aws_region.clone(),
+            region_set: place.regions, ..k.clone()
+        })
+    }
+    to
+}
+
+/// `to` for a service that takes a bearer token: signed, when the caller has none.
+pub fn bearer(move to: distilled.Endpoint) -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
+    if Credentials.resolve()?.bearer_token is .Some(token) { to.sign = .None; distilled.set_header(mut to, "authorization", "Bearer ${token.expose()}") }
+    to
+}
+
+/// `to` signed the way SimpleDB still is.
+pub fn sigv2(move to: distilled.Endpoint) -> distilled.Endpoint {
+    if to.sign is .SigV4(k) { to.sign = .SigV2(distilled.SigV2 { key_id: k.key_id.clone(), secret: k.secret.clone(), session_token: k.session_token.clone() }) }
+    to
+}
+
+/// `to` with each body's hash sent beside its signature.
+pub fn hashed(move to: distilled.Endpoint) -> distilled.Endpoint {
+    distilled.send_body_hash(mut to)
+    to
+}
+
+/// `to` for Glacier, which wants its version named and the body's hash beside its signature.
+pub fn glacier(move to: distilled.Endpoint, version: str) -> distilled.Endpoint {
+    distilled.set_header(mut to, "x-amz-glacier-version", version)
+    hashed(to)
+}
+
+/// `to` for API Gateway, which answers HAL unless it is asked for plain JSON.
+pub fn plain_json(move to: distilled.Endpoint) -> distilled.Endpoint {
+    distilled.set_header(mut to, "accept", "application/json")
+    to
+}
+
+/// `to` for a service whose errors are only read with their code, as the AWS JSON protocols have it.
+pub fn json_rpc(move to: distilled.Endpoint) -> distilled.Endpoint {
+    to.needs_code = true
+    json(to)
+}
+
+/// `to` for a service that speaks the query protocols, whose errors are XML that has a code.
+pub fn query(move to: distilled.Endpoint) -> distilled.Endpoint {
+    to.needs_code = true
+    to.code_header = ""
+    to.code_at = ["/Error/Code", "/Errors/Error/Code"]
+    to
+}
+
+/// [[query]], for EC2's own shape of it.
+pub fn ec2(move to: distilled.Endpoint) -> distilled.Endpoint {
+    let out = query(to)
+    out.code_at = ["/Errors/Error/Code"]
+    out
+}
+
+/// `to` for a service that speaks REST with XML. S3 answers a `HEAD` with a status alone, and a
+/// caller to slow down with a page.
+pub fn rest_xml(move to: distilled.Endpoint) -> distilled.Endpoint {
+    to.code_header = ""
+    to.code_at = ["/Error/Code", "/Code"]
+    to.html_items = true
+    to.empty_codes = [(400, "BadRequest"), (403, "AccessDenied"), (404, "NotFound"), (405, "MethodNotAllowed"), (409, "Conflict"), (412, "PreconditionFailed"), (416, "InvalidRange"), (500, "InternalError"), (503, "ServiceUnavailable")]
+    to
+}
+
+/// `to` for a service that speaks JSON, its errors too.
+pub fn json(move to: distilled.Endpoint) -> distilled.Endpoint {
+    to.xml_is_text = true
+    to
+}
+
+/// `to` for a service that speaks CBOR.
+pub fn cbor(move to: distilled.Endpoint) -> distilled.Endpoint {
+    to.cbor = true
+    to.needs_code = true
+    to.code_header = "x-amzn-query-error"
+    to.code_header_last = true
+    to.code_at = ["/__type"]
+    to
+}
+
+/// The region calls go to.
+pub fn current_region() -> str needs { Credentials } fails { distilled.CredentialsError } { Credentials.resolve()?.aws_region.clone() }
+
+priv fn names_of(headers: Vec<(str, str)>) -> Vec<str> {
+    let out: Vec<str> = []
+    for h in headers { out.push(h.0.clone()) }
+    out
+}
+
+/// The credentials around it, for calls in another region.
+///
+/// ```blood
+/// provide { aws.Credentials.In("us-west-2") } { aws.s3.list_buckets(aws.s3.ListBucketsRequest {})? }
+/// ```
+pub layer Credentials.In(aws_region: str): Credentials needs { Credentials } {
+    fn resolve() -> Config fails { distilled.CredentialsError } {
+        let config = Credentials.resolve()?
+        config.aws_region = aws_region.clone()
+        config
+    }
+}
+
+/// The credentials around it, for calls to one endpoint, such as an emulator's.
+pub layer Credentials.Endpoint(url: str): Credentials needs { Credentials } {
+    fn resolve() -> Config fails { distilled.CredentialsError } {
+        let config = Credentials.resolve()?
+        config.endpoint_url = .Some(url.clone())
+        config
+    }
+}
+
+/// Keys of another provider's S3 API, for `aws.s3`: Cloudflare R2, Prisma, DigitalOcean Spaces,
+/// Archil.
+pub layer Credentials.Keys(move keys: distilled.S3Keys): Credentials {
+    fn resolve() -> Config {
+        Config {
+            access_key_id: keys.access_key_id.clone(), secret_access_key: keys.secret_access_key.clone(), session_token: keys.session_token.clone(),
+            aws_region: keys.aws_region.clone(), endpoint_url: .Some(keys.endpoint.clone()), authorization: keys.authorization.clone(),
+        }
+    }
+}
+
+/// The credentials around it, for calls that also send `headers`. They are signed.
+pub layer Credentials.With(move headers: Vec<(str, str)>): Credentials needs { Credentials } {
+    fn resolve() -> Config fails { distilled.CredentialsError } {
+        let config = Credentials.resolve()?
+        for h in headers { config.headers.push(h.clone()) }
+        config
+    }
+}

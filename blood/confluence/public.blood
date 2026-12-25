@@ -1,0 +1,7 @@
+/// Atlassian's OAuth token endpoint, which reads the app's credentials from the body.
+namespace confluence
+
+/// Serves `ConfluencePublicProtocol`.
+pub fn public_endpoint() -> distilled.Endpoint {
+    distilled.Endpoint { base_url: "https://auth.atlassian.com", message_at: ["/error_description", "/message", "/error"], code_at: ["/error"] }
+}

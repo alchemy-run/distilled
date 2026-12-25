@@ -1,0 +1,9 @@
+namespace daytona_v2
+
+test "a signed delivery is its event" {
+    provide { std.sys.Clock.Fixed } {
+        let event = read_webhook(std.bytes.of_str("{\"type\":\"v2.sandbox.status_changed\",\"timestamp\":\"t\",\"occurred_at\":\"t\",\"organization_id\":\"o\",\"project_id\":\"p\",\"from_status\":\"booting\",\"sandbox\":{\"id\":\"s1\",\"name\":\"n\",\"status\":\"running\",\"class\":\"linux\",\"region_id\":\"eu\",\"labels\":{},\"created_at\":\"t\",\"error\":null}}"), [("Webhook-Id", "msg_1"), ("Webhook-Timestamp", "0"), ("Webhook-Signature", "v1,AAAA v1,2/BTdq1R4RB76pM7jbVwg3PM1ubJjSqnW5pszCpcjwc=")], distilled.Secret.new("whsec_c2VjcmV0LXNlY3JldA=="))?
+        assert event is .Sandbox { about, sandbox } && about.from_status == .Some("booting") && sandbox.status == "running"
+        assert (try read_webhook(std.bytes.of_str("{\"type\":\"v2.sandbox.status_changed\",\"timestamp\":\"t\",\"occurred_at\":\"t\",\"organization_id\":\"o\",\"project_id\":\"p\",\"from_status\":\"booting\",\"sandbox\":{\"id\":\"s1\",\"name\":\"n\",\"status\":\"running\",\"class\":\"linux\",\"region_id\":\"eu\",\"labels\":{},\"created_at\":\"t\",\"error\":null}}"), [("Webhook-Id", "msg_1"), ("Webhook-Timestamp", "0"), ("Webhook-Signature", "v1,AAAA v1,2/BTdq1R4RB76pM7jbVwg3PM1ubJjSqnW5pszCpcjwc=")], distilled.Secret.new("other"))) is .Err(_)
+    }
+}

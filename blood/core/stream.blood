@@ -1,0 +1,314 @@
+/// Responses read as they arrive: server-sent events, newline-delimited JSON and downloads.
+namespace distilled
+
+/// How a server's events become items.
+pub struct SseOptions {
+    /// A `data` value that ends the stream, such as `[DONE]`.
+    pub done: Option<str> = .None
+    /// Events after which the stream ends; the event itself is the last item.
+    pub last: Vec<str> = []
+    /// Events that carry no item, such as `ping`.
+    pub ignore: Vec<str> = []
+    /// Events that report a failure mid-stream.
+    pub error: Vec<str> = []
+    /// Read the whole event, `{ event, data, id? }`, in place of `data` alone.
+    pub envelope: bool = false
+}
+
+pub enum Framing {
+    Sse(SseOptions)
+    Ndjson
+    EventStream(EventStreamOptions)
+    /// Fly's exec frames: byte 1 starts stdout, 2 starts stderr, and 3 is followed by the exit
+    /// code. No length goes with them, so an output byte of 1, 2 or 3 reads as a marker.
+    Exec
+    /// Connect's envelopes, whose last one says how the call ended.
+    Connect
+}
+
+/// The `Accept` a streaming call sends.
+pub fn Framing.media_type(f: Framing) -> str {
+    match f { .Sse(_) => "text/event-stream", .Ndjson => "application/x-ndjson", .EventStream(_) => "", .Exec => "", .Connect => "" }
+}
+
+/// An event that reported a failure after the stream had begun.
+pub struct StreamFailed { pub event: str, pub data: str }
+
+/// The next frame of a stream, as JSON text.
+priv enum Frame { Item(str), Last(str), End, Skip, Failure(StreamFailed) }
+
+priv fn frame_of(e: http.SseEvent, o: SseOptions) -> Frame {
+    if o.ignore.contains(e.event) { return .Skip }
+    if o.error.contains(e.event) { return .Failure(StreamFailed { event: e.event.clone(), data: e.data.clone() }) }
+    if o.done is .Some(d) && d == e.data { return .End }
+    let text: str = if !o.envelope { e.data.clone() } else {
+        let id = if e.id == "" { "" } else { ",\"id\":${std.json.encode(e.id)}" }
+        "{\"event\":${std.json.encode(e.event)}$id,\"data\":${e.data}}"
+    }
+    if o.last.contains(e.event) { .Last(text) } else { .Item(text) }
+}
+
+/// A streamed call up to its response: open, or failed.
+priv linear enum Begun {
+    /// `facts` is what a span that isn't finished yet has recorded.
+    Open { opened: http.OpenedResponse, trace: Trace, facts: Vec<(str, Attr)> }
+    Failed { failure: Failure, found: Match }
+}
+
+/// Sends a call whose body is read as it arrives. Its span covers the call up to the response:
+/// the reader decides how long the rest takes.
+priv fn begin(op: Operation, to: Endpoint, call: Call, read: (Failure) -> Match) -> Begun needs { Runtime } fails { http.ClientError } {
+    let op = op.sending(call)
+    let trace = span_of(op)
+    let record = Record {}
+    try {
+        let req = request_of(op, to, call, trace)?
+        match move attempts(op, trace, req, to, false, mut record, read)? {
+            .Failed { failure, found } => {
+                Telemetry.finish(trace, op, finished(record), .Some(found.name.clone()))
+                .Failed { failure, found }
+            }
+            .Open { opened } => {
+                let facts = finished(record)
+                if !op.until_read { Telemetry.finish(trace, op, facts, .None) }
+                .Open { opened, trace: trace.clone(), facts }
+            }
+            .Whole { .. } => fail http.ClientError.Request { method: call.method, url: without_query(req.url), kind: .Cancelled }
+        }
+    } catch {
+        e => {
+            Telemetry.finish(trace, op, finished(record), .Some(transport_name(e)))
+            fail without_credentials(move e)
+        }
+    }
+}
+
+/// The reading of a stream that its call's span lasts for.
+priv struct Reading { part: Trace, items: u64 = 0, bytes: u64 = 0 }
+
+priv fn reading_of(op: Operation, trace: Trace) -> Reading needs { Telemetry } {
+    Reading { part: if op.until_read { Telemetry.enter(trace, "distilled.read_stream", [("distilled.stream.member", .Str(op.stream_member.clone()))]) } else { Trace {} } }
+}
+
+/// Ends a span that lasts until its stream does.
+priv fn read_to(op: Operation, trace: Trace, facts: Vec<(str, Attr)>, reading: Reading, error: Option<str>) needs { Telemetry } {
+    if !op.until_read { return }
+    let read: Vec<(str, Attr)> = [("distilled.stream.items", .Int(reading.items.to_i64()))]
+    if reading.bytes > 0 { read.push(("distilled.stream.bytes", .Int(reading.bytes.to_i64()))) }
+    Telemetry.leave(reading.part, "distilled.read_stream", read, error)
+    Telemetry.finish(trace, op, facts, error)
+}
+
+/// What an item of a stream tells its span.
+priv fn note_item(op: Operation, mut facts: Vec<(str, Attr)>, text: str, began_ns: u64) needs { std.sys.Clock } {
+    if !op.until_read { return }
+    if op.first_item is .Some(name) {
+        let known = false
+        for f in facts { if f.0 == name { known = true } }
+        if !known { facts.push((name.clone(), .Float(std.u64.saturating_sub(std.sys.Clock.now(), began_ns).to_f64() / 1_000_000_000.0))) }
+    }
+    if op.item_facts.len() == 0 { return }
+    let value = std.json.Value.parse(text) ?? .Null
+    for rule in op.item_facts { push_fact(mut facts, rule.name, value, rule.at, rule.how) }
+}
+
+/// Runs a streaming operation, calling `f` with each item as it arrives. The connection closes
+/// when the stream ends or `f` fails, so failing is how a reader stops early. Retries apply until
+/// the response begins; after that a broken stream is the caller's to resume.
+pub fn stream<T: std.Json>(op: Operation, to: Endpoint, call: Call, read: (Failure) -> Match, framing: Framing, f: (move T) -> () fails E) -> Outcome<http.ClientHeaders>
+    needs { Runtime } fails { http.ClientError, StreamFailed, E } {
+    let framed = call.clone()
+    framed.accept = framing.media_type()
+    let began_ns = std.sys.Clock.now()
+    let (opened, trace, facts) = match move begin(op, to, framed, read)? {
+        .Failed { failure, found } => return .Failed { failure, found }
+        .Open { opened, trace, facts } => (opened, trace, facts)
+    }
+    let reading = reading_of(op, trace)
+    errdefer read_to(op, trace, facts, reading, .Some("_OTHER"))
+    let (status, headers, body) = http.OpenedResponse.into_parts(move opened)
+    defer http.Client.close_body_quiet(move body)
+    let head = http.ClientResponse { status, headers, method: call.method, url: "${to.base_url}${call.target}" }
+    let parser = http.SseParser.new()
+    let line = std.bytes.Bytes.new()
+    let pending: Vec<u8> = []
+    let exec = ExecFrames {}
+    loop {
+        let chunk = try { http.Client.read_body(mut body, http.CLIENT_READ_CHUNK_BYTES)? } catch { e => fail without_credentials(move e) }
+        match framing {
+            .Sse(options) => {
+                let at: u64 = 0
+                loop {
+                    let event = try { parser.step(chunk.data, mut at)? } catch { http.BadReply { .. } => fail undecodable(head, "malformed event stream") }
+                    let .Some(e) = event else { break }
+                    match frame_of(e, options) {
+                        .Skip => {}
+                        .End => { read_to(op, trace, facts, reading, .None); return .Done(head.headers.clone()) }
+                        .Failure(why) => fail why
+                        .Item(text) => { reading.items += 1; note_item(op, mut facts, text, began_ns); f(item<T>(head, text)?)? }
+                        .Last(text) => { reading.items += 1; note_item(op, mut facts, text, began_ns); f(item<T>(head, text)?)?; read_to(op, trace, facts, reading, .None); return .Done(head.headers.clone()) }
+                    }
+                }
+            }
+            .EventStream(options) => {
+                pending.push_bytes(chunk.data)
+                let at: u64 = 0
+                loop {
+                    let got = try { read_message(pending[at..])? } catch { BadMessage { why } => fail undecodable(head, "a message of the stream can't be read: $why") }
+                    let .Some((message, size)) = got else { break }
+                    at += size
+                    match event_frame(message, options) {
+                        .Failure(why) => fail why
+                        .Item(text) | .Last(text) => { reading.items += 1; note_item(op, mut facts, text, began_ns); f(item<T>(head, text)?)? }
+                        .End | .Skip => {}
+                    }
+                }
+                if at > 0 { pending = pending[at..].to_vec() }
+            }
+            .Connect => {
+                pending.push_bytes(chunk.data)
+                let at: u64 = 0
+                while pending.len() - at >= 5 {
+                    let size = (pending[at + 1].to_u64() << 24) | (pending[at + 2].to_u64() << 16) | (pending[at + 3].to_u64() << 8) | pending[at + 4].to_u64()
+                    if size > call.max_response_bytes { fail undecodable(head, "a message of $size bytes is over the limit of ${call.max_response_bytes}") }
+                    if pending.len() - at < 5 + size { break }
+                    let text = std.text.from_utf8_lossy(pending[at + 5..at + 5 + size])
+                    let last = (pending[at] & 2) != 0
+                    at += 5 + size
+                    if !last { f(item<T>(head, text)?)?; continue }
+                    let end = std.json.Value.parse(text) ?? .Null
+                    if value_at(end, "/error") is .Some(_) {
+                        let code = text_at(end, "/error/code") ?? "unknown"
+                        let failure = Failure.new(connect_status(code), text_at(end, "/error/message") ?? code, code, head.headers.clone(), end)
+                        let found = read(failure)
+                        return .Failed { failure, found }
+                    }
+                    read_to(op, trace, facts, reading, .None)
+                    return .Done(head.headers.clone())
+                }
+                if at > 0 { pending = pending[at..].to_vec() }
+            }
+            .Exec => {
+                for text in exec_items(mut exec, chunk.data) { f(item<T>(head, text)?)? }
+            }
+            .Ndjson => {
+                for b in chunk.data {
+                    if b != '\n' { line.push_byte(b); continue }
+                    let text = std.text.from_utf8_lossy(line.view_of())
+                    line.clear()
+                    if text.trim() != "" { f(item<T>(head, text)?)? }
+                }
+            }
+        }
+        if chunk.done { break }
+    }
+    let rest = std.text.from_utf8_lossy(line.view_of())
+    if rest.trim() != "" { f(item<T>(head, rest)?)? }
+    read_to(op, trace, facts, reading, .None)
+    .Done(head.headers.clone())
+}
+
+/// Where a reader of exec frames is.
+priv struct ExecFrames {
+    errors: bool = false
+    exit_next: bool = false
+    /// The start of a character whose end has not come, of each output.
+    out_rest: Vec<u8> = []
+    err_rest: Vec<u8> = []
+}
+
+priv fn exec_items(mut s: ExecFrames, bytes: [u8]) -> Vec<str> {
+    let out: Vec<str> = []
+    let start: u64 = 0
+    for i in 0..bytes.len {
+        let b = bytes[i]
+        if s.exit_next {
+            out.push("{\"type\":\"exit\",\"exit_code\":${b}}")
+            s.exit_next = false
+            start = i + 1
+        } else if b == 1 || b == 2 || b == 3 {
+            push_output(mut s, bytes[start..i], mut out)
+            if b == 3 { s.exit_next = true } else { s.errors = b == 2 }
+            start = i + 1
+        }
+    }
+    if !s.exit_next { push_output(mut s, bytes[start..], mut out) }
+    out
+}
+
+priv fn push_output(mut s: ExecFrames, bytes: [u8], mut out: Vec<str>) {
+    if bytes.len == 0 { return }
+    let all: Vec<u8> = if s.errors { s.err_rest.clone() } else { s.out_rest.clone() }
+    all.push_bytes(bytes)
+    let whole = std.num.min(all.len(), all.len() - cut_character(all))
+    let rest = all[whole..].to_vec()
+    if s.errors { s.err_rest = rest } else { s.out_rest = rest }
+    if whole == 0 { return }
+    out.push("{\"type\":${if s.errors { "\"stderr\"" } else { "\"stdout\"" }},\"data\":${std.json.encode(std.text.from_utf8_lossy(all[..whole]))}}")
+}
+
+/// How many bytes at the end begin a UTF-8 character they do not finish.
+pub fn cut_character(b: [u8]) -> u64 {
+    let back: u64 = 1
+    while back <= 3 && back <= b.len {
+        let c = b[b.len - back]
+        if c >= 0xC0 {
+            let want: u64 = if c >= 0xF0 { 4 } else if c >= 0xE0 { 3 } else { 2 }
+            return if want > back { back } else { 0 }
+        }
+        if c < 0x80 { return 0 }
+        back += 1
+    }
+    0
+}
+
+priv fn item<T: std.Json>(head: http.ClientResponse, text: str) -> T fails { http.ClientError } {
+    try { std.json.decode<T>(text)? } catch { std.json.Bad { .. } => fail undecodable(head, "a frame of the stream is not the item it should be") }
+}
+
+/// Downloads a binary response, calling `f` with each chunk as it arrives. Returns the
+/// response's headers.
+pub fn download(op: Operation, to: Endpoint, call: Call, read: (Failure) -> Match, f: ([u8]) -> () fails E) -> Outcome<http.ClientHeaders>
+    needs { Runtime } fails { http.ClientError, E } {
+    match move begin(op, to, call, read)? {
+        .Failed { failure, found } => .Failed { failure, found }
+        .Open { opened, trace, facts } => {
+            let (_, headers, body) = http.OpenedResponse.into_parts(move opened)
+            defer http.Client.close_body_quiet(move body)
+            let reading = reading_of(op, trace)
+            errdefer read_to(op, trace, facts, reading, .Some("_OTHER"))
+            loop {
+                let chunk = try { http.Client.read_body(mut body, http.CLIENT_READ_CHUNK_BYTES)? } catch { e => fail without_credentials(move e) }
+                if chunk.data.len() > 0 { reading.items += 1; reading.bytes += chunk.data.len(); f(chunk.data)? }
+                if chunk.done { break }
+            }
+            read_to(op, trace, facts, reading, .None)
+            .Done(headers)
+        }
+    }
+}
+
+/// The HTTP status Connect gives each of its codes.
+priv fn connect_status(code: str) -> u16 {
+    match code {
+        "invalid_argument" | "failed_precondition" | "out_of_range" => 400
+        "unauthenticated" => 401
+        "permission_denied" => 403
+        "not_found" => 404
+        "already_exists" | "aborted" => 409
+        "resource_exhausted" => 429
+        "canceled" => 499
+        "unimplemented" => 501
+        "unavailable" => 503
+        "deadline_exceeded" => 504
+        _ => 500
+    }
+}
+
+/// A JSON message in the envelope a Connect stream takes its request in.
+pub fn connect_envelope(message: str) -> Vec<u8> {
+    let size = message.len()
+    let out: Vec<u8> = [0, ((size >> 24) & 255).to_u8(), ((size >> 16) & 255).to_u8(), ((size >> 8) & 255).to_u8(), (size & 255).to_u8()]
+    out.push_bytes(message)
+    out
+}

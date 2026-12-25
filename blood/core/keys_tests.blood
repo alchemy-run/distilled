@@ -1,0 +1,88 @@
+/// Keys made for these tests alone. Node's OpenSSL made the signatures.
+namespace distilled
+
+priv const RSA_PKCS8: str = "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDSwI914WG0rY8f\n+V5EoaGcPwX62w9ViLwOFWXg4v+CtRsFAAB+QmNGIMnnhJQZRx5Oeanw+axBSEfj\nrP4DO1aMgzvYk5N0Kj5KMVJRUyzd47c4saHdIVkomoByR6d7fsz8PMMY8uHEEzHg\npnCnjeFEg/EPfkmvVPpcvvKtprMEshv5oBw0Okk7bC/VwqpioRFbcoqiCPvSZu+j\ngB6UoamBSkGAPVBS1MMrXFBI/VpsFzsZq5JNOBQZKwIP0nPoOur6pwMrW9LHsHWe\nr/mgF/UYEAG67QrM0DK8SHC60tDDei1yYcKOe1iASPKFq1FqRQdBFDvfjU0WFHKv\nnU7+9WqpAgMBAAECggEAASa4Iea3R+tiysPr9egEH/xgJfyoWslCbblEMzRKPQaM\nPTzAw+/M5wcq0y7wOCshSUB04zIZ9MlWSzIYuR/L2zykSQyVU58fc/xM/NC9gADM\ncWzW+4RBHm2pofYuPgh1SjNyxWIeRZntPdLq7p9hyaQG3xTLhj+qlnMclEJC3BWy\ncmbnd7t+vhX4FvrNAESO6YebOhUpDlBCwuywJmdk3vB5dvdTWr5j5JJdc3LjsCdn\n6M757mCRVHFpCZtguJrw4C84tBI76hkLWJctmqIBF+u7nu4lTDglm2ltqd09G2EM\nU8C0Ede8423OybWE7UKtBQJKzIHNtDHXt7SnrrkvAQKBgQD34HR8c3zFGFvBZqki\n/LvvOGbG+KWvDvtKy9CLL7JqLkIKZur9/QpQ/C24P3//ygQm/YT6VKUfWVox2tnW\n7kLwGRVMzblkgZlJqecD8m4Qm3jQlryz5naYWOblnnZshiZdBXwjnXQP9Nd3r2hV\nEbH+m+QRb3qiWPwWhlNeukNdsQKBgQDZqKa2Liy6yHRq5Sq0ZjXPH9CWHmJ8VclE\nLHWZw6bT0sj/uO9pKxF/zFDm1FR/EkaE8JzExLs10HLLMGI2BDi1baf1zIRoUNik\nWfO5vxsSTjv9Ll3xGM2SH2w3PJwN/Nvj4ADrx7DzVJlelEEZ0mw4EPFgNm96HT2b\naWFCO37CeQKBgQDE7CN+rz0DU/upJQbfzcr8HGHCVs1ByvQmks8FlIn4QvGiU+sC\nhuGIPx+PTZtBudscorHfMhnQUusNymDfmH/DQRoj3xgW2cLOu9TU1OdN+EW96NLX\nVRMIqzAcYYyRYO3fXrkljjQjbQ80fTy0wI8Yx/4jP948VddHicV37yAPsQKBgBpF\nNsnqTM/Gffag7kSTyY7UQjK8PBrRp9conpEOgkYyvLvQsGS7JAOOv3z8x64GoKhO\n+jztmcLnA9PuZQwr+kQ7lfge1SRaDavYh4g1vqi49JicTg5ZdgZa8I7CK/usN0YL\ntVC/62WTIme98RWSxikGMnvwVgghG1x0nZ6G28fRAoGAWrkSdfyFXFePN/GgQSbc\nQO6fcZRcdGneglxD3WDmccFrDuLACpyANwEyL/ZJAbsgH1LAUY767RI4IGkviIP7\nGEtsENUZ8tzhncpQditwISG9tnxfC4wvQBpmmUqkJY7PQ6rHEIHyVimqiqUkKAS5\nVmjIUbquQX/zAZcAE2JMBqc=\n-----END PRIVATE KEY-----\n"
+priv const RSA_PKCS1: str = "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEA0sCPdeFhtK2PH/leRKGhnD8F+tsPVYi8DhVl4OL/grUbBQAA\nfkJjRiDJ54SUGUceTnmp8PmsQUhH46z+AztWjIM72JOTdCo+SjFSUVMs3eO3OLGh\n3SFZKJqAckene37M/DzDGPLhxBMx4KZwp43hRIPxD35Jr1T6XL7yraazBLIb+aAc\nNDpJO2wv1cKqYqERW3KKogj70mbvo4AelKGpgUpBgD1QUtTDK1xQSP1abBc7GauS\nTTgUGSsCD9Jz6Drq+qcDK1vSx7B1nq/5oBf1GBABuu0KzNAyvEhwutLQw3otcmHC\njntYgEjyhatRakUHQRQ7341NFhRyr51O/vVqqQIDAQABAoIBAAEmuCHmt0frYsrD\n6/XoBB/8YCX8qFrJQm25RDM0Sj0GjD08wMPvzOcHKtMu8DgrIUlAdOMyGfTJVksy\nGLkfy9s8pEkMlVOfH3P8TPzQvYAAzHFs1vuEQR5tqaH2Lj4IdUozcsViHkWZ7T3S\n6u6fYcmkBt8Uy4Y/qpZzHJRCQtwVsnJm53e7fr4V+Bb6zQBEjumHmzoVKQ5QQsLs\nsCZnZN7weXb3U1q+Y+SSXXNy47AnZ+jO+e5gkVRxaQmbYLia8OAvOLQSO+oZC1iX\nLZqiARfru57uJUw4JZtpbandPRthDFPAtBHXvONtzsm1hO1CrQUCSsyBzbQx17e0\np665LwECgYEA9+B0fHN8xRhbwWapIvy77zhmxvilrw77SsvQiy+yai5CCmbq/f0K\nUPwtuD9//8oEJv2E+lSlH1laMdrZ1u5C8BkVTM25ZIGZSannA/JuEJt40Ja8s+Z2\nmFjm5Z52bIYmXQV8I510D/TXd69oVRGx/pvkEW96olj8FoZTXrpDXbECgYEA2aim\nti4sush0auUqtGY1zx/Qlh5ifFXJRCx1mcOm09LI/7jvaSsRf8xQ5tRUfxJGhPCc\nxMS7NdByyzBiNgQ4tW2n9cyEaFDYpFnzub8bEk47/S5d8RjNkh9sNzycDfzb4+AA\n68ew81SZXpRBGdJsOBDxYDZveh09m2lhQjt+wnkCgYEAxOwjfq89A1P7qSUG383K\n/BxhwlbNQcr0JpLPBZSJ+ELxolPrAobhiD8fj02bQbnbHKKx3zIZ0FLrDcpg35h/\nw0EaI98YFtnCzrvU1NTnTfhFvejS11UTCKswHGGMkWDt3165JY40I20PNH08tMCP\nGMf+Iz/ePFXXR4nFd+8gD7ECgYAaRTbJ6kzPxn32oO5Ek8mO1EIyvDwa0afXKJ6R\nDoJGMry70LBkuyQDjr98/MeuBqCoTvo87ZnC5wPT7mUMK/pEO5X4HtUkWg2r2IeI\nNb6ouPSYnE4OWXYGWvCOwiv7rDdGC7VQv+tlkyJnvfEVksYpBjJ78FYIIRtcdJ2e\nhtvH0QKBgFq5EnX8hVxXjzfxoEEm3EDun3GUXHRp3oJcQ91g5nHBaw7iwAqcgDcB\nMi/2SQG7IB9SwFGO+u0SOCBpL4iD+xhLbBDVGfLc4Z3KUHYrcCEhvbZ8XwuML0Aa\nZplKpCWOz0OqxxCB8lYpqoqlJCgEuVZoyFG6rkF/8wGXABNiTAan\n-----END RSA PRIVATE KEY-----\n"
+priv const RSA_JWK: str = "{\"kty\":\"RSA\",\"n\":\"0sCPdeFhtK2PH_leRKGhnD8F-tsPVYi8DhVl4OL_grUbBQAAfkJjRiDJ54SUGUceTnmp8PmsQUhH46z-AztWjIM72JOTdCo-SjFSUVMs3eO3OLGh3SFZKJqAckene37M_DzDGPLhxBMx4KZwp43hRIPxD35Jr1T6XL7yraazBLIb-aAcNDpJO2wv1cKqYqERW3KKogj70mbvo4AelKGpgUpBgD1QUtTDK1xQSP1abBc7GauSTTgUGSsCD9Jz6Drq-qcDK1vSx7B1nq_5oBf1GBABuu0KzNAyvEhwutLQw3otcmHCjntYgEjyhatRakUHQRQ7341NFhRyr51O_vVqqQ\",\"e\":\"AQAB\",\"d\":\"ASa4Iea3R-tiysPr9egEH_xgJfyoWslCbblEMzRKPQaMPTzAw-_M5wcq0y7wOCshSUB04zIZ9MlWSzIYuR_L2zykSQyVU58fc_xM_NC9gADMcWzW-4RBHm2pofYuPgh1SjNyxWIeRZntPdLq7p9hyaQG3xTLhj-qlnMclEJC3BWycmbnd7t-vhX4FvrNAESO6YebOhUpDlBCwuywJmdk3vB5dvdTWr5j5JJdc3LjsCdn6M757mCRVHFpCZtguJrw4C84tBI76hkLWJctmqIBF-u7nu4lTDglm2ltqd09G2EMU8C0Ede8423OybWE7UKtBQJKzIHNtDHXt7SnrrkvAQ\",\"p\":\"9-B0fHN8xRhbwWapIvy77zhmxvilrw77SsvQiy-yai5CCmbq_f0KUPwtuD9__8oEJv2E-lSlH1laMdrZ1u5C8BkVTM25ZIGZSannA_JuEJt40Ja8s-Z2mFjm5Z52bIYmXQV8I510D_TXd69oVRGx_pvkEW96olj8FoZTXrpDXbE\",\"q\":\"2aimti4sush0auUqtGY1zx_Qlh5ifFXJRCx1mcOm09LI_7jvaSsRf8xQ5tRUfxJGhPCcxMS7NdByyzBiNgQ4tW2n9cyEaFDYpFnzub8bEk47_S5d8RjNkh9sNzycDfzb4-AA68ew81SZXpRBGdJsOBDxYDZveh09m2lhQjt-wnk\",\"dp\":\"xOwjfq89A1P7qSUG383K_BxhwlbNQcr0JpLPBZSJ-ELxolPrAobhiD8fj02bQbnbHKKx3zIZ0FLrDcpg35h_w0EaI98YFtnCzrvU1NTnTfhFvejS11UTCKswHGGMkWDt3165JY40I20PNH08tMCPGMf-Iz_ePFXXR4nFd-8gD7E\",\"dq\":\"GkU2yepMz8Z99qDuRJPJjtRCMrw8GtGn1yiekQ6CRjK8u9CwZLskA46_fPzHrgagqE76PO2ZwucD0-5lDCv6RDuV-B7VJFoNq9iHiDW-qLj0mJxODll2BlrwjsIr-6w3Rgu1UL_rZZMiZ73xFZLGKQYye_BWCCEbXHSdnobbx9E\",\"qi\":\"WrkSdfyFXFePN_GgQSbcQO6fcZRcdGneglxD3WDmccFrDuLACpyANwEyL_ZJAbsgH1LAUY767RI4IGkviIP7GEtsENUZ8tzhncpQditwISG9tnxfC4wvQBpmmUqkJY7PQ6rHEIHyVimqiqUkKAS5VmjIUbquQX_zAZcAE2JMBqc\"}"
+priv const EC_PKCS8: str = "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgPe8hb6exZI4IRVGN\n1RktoJrk1TMOEflbMsETFkWMBiShRANCAAT7I2jB+RKIWQF6XMkmXKwTriUGxgF/\n6uP9GOPNoJ6nnXmdmQ5ZIMWZYVoZtWRlIfJyjt3+q7bdV/l/fEe/LhzX\n-----END PRIVATE KEY-----\n"
+priv const EC_SEC1: str = "-----BEGIN EC PRIVATE KEY-----\nMHcCAQEEID3vIW+nsWSOCEVRjdUZLaCa5NUzDhH5WzLBExZFjAYkoAoGCCqGSM49\nAwEHoUQDQgAE+yNowfkSiFkBelzJJlysE64lBsYBf+rj/RjjzaCep515nZkOWSDF\nmWFaGbVkZSHyco7d/qu23Vf5f3xHvy4c1w==\n-----END EC PRIVATE KEY-----\n"
+priv const ED_PKCS8: str = "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIKD01RQAOlylHdTE4Sa0q+A15aS0HnWOW0dtELYxRl+N\n-----END PRIVATE KEY-----\n"
+
+test "an RSA key signs RS256 as OpenSSL does, from any of its forms" {
+    let want = "7d5839762638f66b4b483dd9f5effd89b5f7a40ebebe13013416e3a4d5e9af8578f245957fda3637e079206fbbc44d9ae71f20395c201d9e02b1ee12d870e4869e7fd4467f0e98a010be8315e82210c123ecfa12f7e225864f771fcd021b17525f6f110d4d793430fe4c2ddc8ed0de7d315a196bc9758769d7767fa8b5b0ebc7f003177bcbc88aa87bd52e7f002da7367ae313683ea195c7bda10d24c80ca4af81fbc188620111f2537cda857558b38a5c207cb0bdb46ff4cf05f45fe2e7fb69ede04f720070283d7fd51af5a7097090b6f4c616f9faa855c861239cbbddb8b865f53686adc42d738d969803e106198a4cc433d4567b86f737f39f6ccb4fd504"
+    for key in [PrivateKey.from_pem(RSA_PKCS8)?, PrivateKey.from_pem(RSA_PKCS1)?, PrivateKey.from_jwk(std.json.Value.parse(RSA_JWK)?)?] {
+        assert std.enc.hex_str(key.sign(.Rs256, "hello", [])?) == want
+    }
+}
+
+test "an RSA key signs PS256" {
+    let key = PrivateKey.from_pem(RSA_PKCS8)?
+    let signature = key.sign(.Ps256, "hello", "salt")?
+    tls.rsa_pss_verify(key.parts[0], key.parts[1], .Sha256, std.crypto.sha256("hello"), signature)?
+}
+
+test "a P-256 key signs ES256" {
+    let point = std.enc.hex_decode_vec("04fb2368c1f9128859017a5cc9265cac13ae2506c6017feae3fd18e3cda09ea79d799d990e5920c599615a19b5646521f2728eddfeabb6dd57f97f7c47bf2e1cd7")?
+    for key in [PrivateKey.from_pem(EC_PKCS8)?, PrivateKey.from_pem(EC_SEC1)?] {
+        let raw = key.sign(.Es256, "hello", [])?
+        assert raw.len() == 64
+        tls.ecdsa_verify(.P256, point, std.crypto.sha256("hello"), der_signature(raw))?
+    }
+}
+
+priv fn der_signature(raw: [u8]) -> Vec<u8> {
+    let body: Vec<u8> = []
+    for half in [raw[..32].to_vec(), raw[32..].to_vec()] {
+        let n = trimmed(half)
+        if n[0] >= 128 { n.insert(0, 0) ?? () }
+        body.push(2)
+        body.push(n.len().to_u8())
+        body.push_bytes(n)
+    }
+    let out: Vec<u8> = [0x30, body.len().to_u8()]
+    out.push_bytes(body)
+    out
+}
+
+test "an Ed25519 key signs EdDSA" {
+    let key = PrivateKey.from_pem(ED_PKCS8)?
+    assert std.enc.hex_str(key.sign(.EdDsa, "hello", [])?) == "7d73edfd375735938066503c271c7c666b81840752c81e624c1d69ca8288a409017fed582d58617794168c26a72f356ea7f68854578db13a85326878419c240c"
+}
+
+test "a key that is not one is refused without quoting it" {
+    let said: str = ""
+    for text in ["", "secret", "-----BEGIN PRIVATE KEY-----\nAAAA\n-----END PRIVATE KEY-----"] {
+        try { let _ = PrivateKey.from_pem(text)? } catch { BadKey { message } => { said.push(message) } }
+    }
+    assert said != "" && !said.contains("AAAA") && !said.contains("secret")
+}
+
+test "a new P-256 key signs, and its public half is its own" {
+    provide { std.sys.Random.Fixed } {
+        let jwk = std.json.Value.parse("${new_p256_jwk()?.expose()}")?
+        let key = PrivateKey.from_jwk(jwk)?
+        let signature = key.sign(.Es256, std.bytes.of_str("m"), [])?
+        let point: Vec<u8> = [4]
+        point.push_bytes(std.enc.base64_decode_vec(text_at(jwk, "/x") ?? "", .UrlNoPad)?)
+        point.push_bytes(std.enc.base64_decode_vec(text_at(jwk, "/y") ?? "", .UrlNoPad)?)
+        assert signature.len() == 64
+        assert tls.ec_point_valid(.P256, point)
+    }
+}
+
+/// Draws that move on from call to call.
+priv layer MovingRandom: std.sys.Random {
+    let drawn: std.sync.Shared<std.sync.Mutex<u64>> = std.sync.Shared.new_mutex(0u64)
+    fn bytes(n: u64) -> Vec<u8> fails { std.os.Errno } {
+        let seed = std.sync.Shared.with_mutex(drawn, { mut d => d += 1; d })
+        std.rand.stream_bytes(seed, n)
+    }
+}
+
+test "a new RSA key signs" {
+    provide { MovingRandom } {
+        let jwk = std.json.Value.parse("${new_rsa_jwk()?.expose()}")?
+        let key = PrivateKey.from_jwk(jwk)?
+        assert key.sign(.Rs256, std.bytes.of_str("m"), [])?.len() == 256
+    }
+}

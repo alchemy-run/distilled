@@ -1,0 +1,43 @@
+namespace distilled
+
+priv fn failure(status: u16, body: str) -> Failure {
+    Failure.of(http.ClientResponse { status, body: std.bytes.of_str(body) }, Endpoint { base_url: "" })
+}
+
+test "a failure reads its message and body by pointer" {
+    let f = failure(404, "{\"name\":\"not_found\",\"message\":\"Gone\",\"errors\":[{\"code\":\"x1\"}]}")
+    assert f.message == "Gone"
+    assert f.body_is("/name", "not_found")
+    assert f.body_is("/errors/0/code", "x1")
+    assert !f.body_is("/errors/1/code", "x1")
+    assert !f.body_is("/errors/code", "x1")
+    assert f.body_has("/message", "on")
+}
+
+test "a failure without a JSON message falls back to the text, then the status" {
+    assert failure(502, " bad gateway\n").message == "bad gateway"
+    assert failure(500, "").message == "HTTP 500"
+    assert failure(500, "{}").message == "HTTP 500"
+}
+
+test "labels are encoded, and one that addresses another resource is refused" {
+    let path: str = "/a/"
+    push_label(mut path, "id", "x/y z")?
+    assert path == "/a/x%2Fy%20z"
+    for bad in ["", ".", ".."] {
+        assert (try push_label(mut path, "id", bad)).is_err()
+    }
+}
+
+test "query values are encoded and joined" {
+    let target: str = "/a"
+    push_query(mut target, "q", "a&b")
+    push_query(mut target, "n", "1")
+    assert target == "/a?q=a%26b&n=1"
+}
+
+test "a secret prints redacted and encodes as its value" {
+    let s = Secret.new("re_1")
+    assert "$s" == "<REDACTED>"
+    assert std.json.encode(s) == "\"re_1\""
+}

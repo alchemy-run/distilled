@@ -1,0 +1,101 @@
+/// Checks the tokens Radar's SDKs give a client that passed a location check, before a server
+/// trusts one.
+namespace radar
+
+/// The token isn't one Radar signed for this request, or it is no longer good.
+pub struct InvalidGeolocationToken { pub message: str }
+
+impl distilled.Categorized for InvalidGeolocationToken { fn has(x: Self, category: distilled.Category) -> bool { category is .Auth } }
+
+@derive(std.Json)
+pub struct GeolocationUser {
+    @std.Json(rename: "userId")
+    pub user_id: Option<str> = .None
+    @std.Json(rename: "deviceId")
+    pub device_id: Option<str> = .None
+    /// `true` for the Live environment, `false` for Test.
+    pub live: Option<bool> = .None
+}
+
+@derive(std.Json)
+pub struct GeolocationToken {
+    /// When Radar issued the token, in seconds since 1970.
+    pub iat: f64
+    /// When it expires, in seconds since 1970.
+    pub exp: f64
+    /// Radar's id of the location check.
+    @std.Json(rename: "_id")
+    pub id: Option<str> = .None
+    /// Whether the user passed all jurisdiction and fraud checks for the product.
+    pub passed: Option<bool> = .None
+    /// `ip` or `precise`.
+    @std.Json(rename: "verificationLevel")
+    pub verification_level: Option<str> = .None
+    /// There when another check is required: refuse the action while it is.
+    @std.Json(rename: "requiredVerificationLevel")
+    pub required_verification_level: Option<str> = .None
+    @std.Json(rename: "failureReasons")
+    pub failure_reasons: Option<Vec<str>> = .None
+    @std.Json(rename: "warningReasons")
+    pub warning_reasons: Option<Vec<str>> = .None
+    @std.Json(rename: "expiresIn")
+    pub expires_in: Option<f64> = .None
+    @std.Json(rename: "expiresAt")
+    pub expires_at: Option<str> = .None
+    pub product: Option<str> = .None
+    @std.Json(rename: "transactionId")
+    pub transaction_id: Option<str> = .None
+    pub user: GeolocationUser
+}
+
+/// What a token has to say, besides being signed. What is left out is not checked.
+pub struct GeolocationExpected {
+    /// The signed-in user of this request.
+    pub user_id: Option<str> = .None
+    pub product: Option<str> = .None
+    pub transaction_id: Option<str> = .None
+    /// Refuses a token of the Test environment.
+    pub require_live: bool = false
+    /// How far clocks may be apart.
+    pub tolerance_seconds: f64 = 5.0
+}
+
+priv fn refused(message: str) -> InvalidGeolocationToken { InvalidGeolocationToken { message: message.clone() } }
+
+priv fn segment(text: str, what: str) -> Vec<u8> fails { InvalidGeolocationToken } {
+    try { std.enc.base64_decode_vec(text, .UrlNoPad)? } catch { _ => fail refused("The token $what is not base64url") }
+}
+
+priv fn object(text: str, what: str) -> std.json.Value fails { InvalidGeolocationToken } {
+    let bytes = segment(text, what)?
+    let value = std.json.Value.parse(std.text.from_utf8_lossy(bytes.view_of())) ?? fail refused("The token $what is not JSON")
+    if value is .Object { .. } { value } else { fail refused("The token $what is not a JSON object") }
+}
+
+/// The payload of a token the client sent, once it is known to be signed with the project's JWT
+/// secret key and to say what `expected` asks. Then look at `passed` and
+/// `required_verification_level`.
+pub fn verify_geolocation_token(token: str, secret: distilled.Secret, expected: GeolocationExpected = GeolocationExpected {}) -> GeolocationToken
+    needs { std.sys.Clock } fails { InvalidGeolocationToken } {
+    if secret.expose() == "" { fail refused("The JWT secret key is empty") }
+    let parts: Vec<str> = []
+    for p in token.split(".") { parts.push("$p") }
+    let whole = parts.len() == 3
+    for p in parts { if p == "" { whole = false } }
+    if !whole { fail refused("The token is not a JWT: it needs three dot-separated segments") }
+    let algorithm = distilled.text_at(object(parts[0], "header")?, "/alg") ?? "none"
+    if algorithm != "HS256" { fail refused("The token algorithm is $algorithm, not HS256") }
+    let signature = segment(parts[2], "signature")?
+    let key = "${secret.expose()}"
+    let signed = std.crypto.hmac_sha256(key, "${parts[0]}.${parts[1]}")
+    if !std.crypto.ct_eq(signed, signature.view_of()) { fail refused("The token signature doesn't match the JWT secret key") }
+    let payload = object(parts[1], "payload")?
+    let found = std.json.decode<GeolocationToken>(std.json.Value.encode(payload)) ?? fail refused("The token payload has no numeric `exp` and `iat`, or no `user` object")
+    let now = std.sys.Clock.wall().ns.to_f64() / 1_000_000_000.0
+    if now >= found.exp + expected.tolerance_seconds { fail refused("The token has expired") }
+    if expected.user_id is .Some(_) && found.user.user_id != expected.user_id { fail refused("The token is for a different user") }
+    if expected.product is .Some(_) && found.product != expected.product { fail refused("The token is for a different product") }
+    if expected.transaction_id is .Some(_) && found.transaction_id != expected.transaction_id { fail refused("The token is for a different transaction") }
+    if expected.require_live && found.user.live != .Some(true) { fail refused("The token is from the Test environment") }
+    found
+}

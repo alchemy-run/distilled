@@ -1,0 +1,277 @@
+/// Requests to a macOS instance's agent: its screen, its keyboard and its apps.
+namespace limrun
+
+/// The instance answered a request with an error.
+pub struct SignalingRequestFailed { pub message: str, pub kind: str }
+/// The instance did not answer in time.
+pub struct SignalingTimeout { pub message: str, pub kind: str }
+
+impl distilled.Categorized for SignalingRequestFailed { fn has(x: Self, category: distilled.Category) -> bool { category is .BadRequest } }
+impl distilled.Categorized for SignalingTimeout { fn has(x: Self, category: distilled.Category) -> bool { category is .Timeout } }
+
+/// A session with the agent. Close it on every path: `defer session.close()`.
+pub linear struct Signaling {
+    priv socket: distilled.Socket
+    priv session: str
+    priv next_id: u64
+}
+
+pub struct SshAccess { pub user: str, pub port: i64 }
+pub struct Screenshot { pub jpeg: Vec<u8>, pub width: i64, pub height: i64 }
+
+@derive(std.Json)
+pub struct InstalledApp {
+    @std.Json(rename: "bundleId")
+    pub bundle_id: str
+    pub name: str
+    @std.Json(rename: "installType")
+    pub install_type: str
+    pub pid: Option<i64> = .None
+    pub icon: Option<str> = .None
+    @std.Json(rename: "installedAt")
+    pub installed_at: Option<f64> = .None
+}
+
+@derive(std.Json)
+pub struct LaunchedApp {
+    @std.Json(rename: "bundleId")
+    pub bundle_id: str
+    pub pid: i64
+    pub launched: bool
+}
+
+@derive(std.Json)
+pub struct InstalledAppResult {
+    @std.Json(rename: "bundleId")
+    pub bundle_id: str
+    pub url: Option<str> = .None
+    @std.Json(rename: "assetName")
+    pub asset_name: Option<str> = .None
+}
+
+/// Whether what is recorded is kept on the instance, and for how long.
+pub enum Persist { No, Yes, For { ttl_seconds: i64 } }
+
+/// Where an app to install is.
+pub enum AppSource { Url(distilled.Secret), Asset(str) }
+
+pub fn open_signaling() -> Signaling
+    needs { GuestSockets } fails { GuestSocketError, macos.InstanceNotRunning, macos.InstanceTokenRejected, ApiError } {
+    let none: Vec<(str, str)> = []
+    let id = try { std.Uuid.v4()?.text() } catch { _ => fail GuestSocketError { path: "/signaling", message: "the system gave no random bytes" } }
+    Signaling { socket: open_guest("/signaling", none)?, session: "distilled-$id", next_id: 1 }
+}
+
+pub fn Signaling.close(move s: Signaling) needs { distilled.Sockets } {
+    let Signaling { socket, .. } = move s
+    socket.close()
+}
+
+/// The fields of a request, each a name and its JSON. One whose JSON is "" is left out.
+priv fn object_of(fields: Vec<(str, str)>) -> str {
+    let all: Vec<str> = []
+    for f in fields { if f.1 != "" { all.push("${std.json.encode(f.0)}:${f.1}") } }
+    std.text.join(all, ",")
+}
+
+priv fn text(value: Option<str>) -> str { match value { .Some(v) => std.json.encode(v), .None => "" } }
+priv fn whole(value: Option<i64>) -> str { match value { .Some(v) => "$v", .None => "" } }
+
+/// Any request of the agent, by its type, with the members of its JSON object. The answer is the
+/// whole message.
+pub fn Signaling.request(mut s: Signaling, kind: str, fields: Vec<(str, str)>, timeout_ms: u64 = 30_000) -> std.json.Value
+    needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    let id = "distilled-${s.next_id}"
+    s.next_id += 1
+    let all = fields.clone()
+    all.push(("type", std.json.encode(kind)))
+    all.push(("id", std.json.encode(id)))
+    write_text(mut s.socket, "/signaling", "{${object_of(all)}}")?
+    let until = http.read_deadline(std.sys.Clock.now(), timeout_ms)
+    let said: Option<str> = .None
+    loop {
+        let now = std.sys.Clock.now()
+        let left = if until > now { (until - now) / 1_000_000 } else { 0u64 }
+        let next = try { frame(mut s.socket, "/signaling", .Some(left))? } catch {
+            e => {
+                // The instance says why before it closes.
+                if said is .Some(why) { fail GuestSocketError { path: e.path, close_code: e.close_code, message: "the instance closed the signaling session: $why" } }
+                fail e
+            }
+        }
+        let body: str = match next {
+            .None => fail SignalingTimeout { kind: kind.clone(), message: "the instance did not answer $kind in time" }
+            .Some(.Text(t)) => t.clone()
+            .Some(.Binary(b)) => std.text.from_utf8_lossy(b.view_of())
+            .Some(_) => ""
+        }
+        let message = std.json.Value.parse(body) ?? fail GuestProtocolError { message: "/signaling sent a message that is not JSON" }
+        if (distilled.text_at(message, "/id") ?? "") != id {
+            // An event, or the answer to a request that was given up on.
+            if distilled.text_at(message, "/type") == .Some("error") { if distilled.text_at(message, "/message") is .Some(why) { said = .Some(why) } }
+            continue
+        }
+        if distilled.text_at(message, "/error") is .Some(why) && why != "" { fail SignalingRequestFailed { kind: kind.clone(), message: why.clone() } }
+        return message
+    }
+}
+
+priv fn read<T: std.Json>(kind: str, message: std.json.Value) -> T fails { GuestProtocolError } {
+    try { std.json.decode<T>(std.json.Value.encode(message))? } catch { _ => fail GuestProtocolError { message: "the answer to $kind is not what it should be" } }
+}
+
+priv fn number(kind: str, message: std.json.Value, at: str) -> i64 fails { GuestProtocolError } {
+    let .Some(v) = distilled.value_at(message, at) else { fail GuestProtocolError { message: "the answer to $kind has no $at" } }
+    std.num.parse_i64(std.json.Value.encode(v)) ?? fail GuestProtocolError { message: "the answer to $kind has no whole $at" }
+}
+
+priv fn named(kind: str, message: std.json.Value, at: str) -> str fails { GuestProtocolError } {
+    distilled.text_at(message, at) ?? fail GuestProtocolError { message: "the answer to $kind has no $at" }
+}
+
+priv fn kept(persist: Persist) -> Vec<(str, str)> {
+    match persist { .No => [], .Yes => [("persist", "true")], .For { ttl_seconds } => [("persist", "true"), ("ttlSeconds", "$ttl_seconds")] }
+}
+
+/// Puts off the instance's shutdown for want of activity.
+pub fn Signaling.keep_alive(mut s: Signaling) needs { distilled.Sockets } fails { GuestSocketError } {
+    write_text(mut s.socket, "/signaling", "{\"type\":\"keepAlive\",\"sessionId\":${std.json.encode(s.session)}}")?
+}
+
+/// Lets `public_key` in over SSH.
+pub fn Signaling.enable_ssh(mut s: Signaling, public_key: str) -> SshAccess needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    let r = s.request("enableSsh", [("publicKey", std.json.encode(public_key))])?
+    SshAccess { user: named("enableSsh", r, "/user")?, port: number("enableSsh", r, "/port")? }
+}
+
+pub fn Signaling.screenshot(mut s: Signaling) -> Screenshot needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    let r = s.request("screenshot", [])?
+    let jpeg = try { std.enc.base64_decode_vec(named("screenshot", r, "/base64")?, .Standard)? } catch { _ => fail GuestProtocolError { message: "the screenshot is not base64" } }
+    Screenshot { jpeg, width: number("screenshot", r, "/width")?, height: number("screenshot", r, "/height")? }
+}
+
+/// Clicks at a point. `button` is `left` or `right`.
+pub fn Signaling.tap(mut s: Signaling, x: f64, y: f64, button: Option<str> = .None) needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    let _ = s.request("tap", [("x", distilled.num_text(x)), ("y", distilled.num_text(y)), ("button", text(button))])?
+}
+
+pub fn Signaling.type_text(mut s: Signaling, words: str) needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    let _ = s.request("typeText", [("text", std.json.encode(words))])?
+}
+
+/// Presses a key with any of `shift`, `control`, `option` and `command`.
+pub fn Signaling.press_key(mut s: Signaling, key: str, modifiers: Vec<str> = []) needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    let _ = s.request("pressKey", [("key", std.json.encode(key)), ("modifiers", if modifiers.len() == 0 { "" } else { std.json.encode(modifiers) })])?
+}
+
+/// Scrolls by `dx` and `dy`, at a point or where the pointer is.
+pub fn Signaling.scroll(mut s: Signaling, dx: f64, dy: f64, at: Option<(f64, f64)> = .None) needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    let point = match at { .Some(p) => "[${distilled.num_text(p.0)},${distilled.num_text(p.1)}]", .None => "" }
+    let _ = s.request("scroll", [("dx", distilled.num_text(dx)), ("dy", distilled.num_text(dy)), ("coordinate", point)])?
+}
+
+pub fn Signaling.drag(mut s: Signaling, from_x: f64, from_y: f64, to_x: f64, to_y: f64, duration_ms: Option<i64> = .None) needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    let _ = s.request("drag", [("fromX", distilled.num_text(from_x)), ("fromY", distilled.num_text(from_y)), ("toX", distilled.num_text(to_x)), ("toY", distilled.num_text(to_y)), ("durationMs", whole(duration_ms))])?
+}
+
+pub fn Signaling.list_apps(mut s: Signaling) -> Vec<InstalledApp> needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    let r = s.request("listApps", [])?
+    // The list is JSON inside a string.
+    try { std.json.decode<Vec<InstalledApp>>(named("listApps", r, "/apps")?)? } catch { _ => fail GuestProtocolError { message: "the answer to listApps is not a list of apps" } }
+}
+
+pub struct LaunchOptions {
+    /// `ForegroundIfRunning` or `RelaunchIfRunning`
+    pub mode: Option<str> = .None
+    pub arguments: Vec<str> = []
+    pub env: Vec<(str, str)> = []
+}
+
+/// Starts an app by its bundle id, its name or its path.
+pub fn Signaling.launch_app(mut s: Signaling, app: str, options: LaunchOptions = LaunchOptions {}) -> LaunchedApp needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    let env: Vec<(str, str)> = []
+    for v in options.env { env.push((v.0.clone(), std.json.encode(v.1))) }
+    let r = s.request("launchApp", [
+        ("bundleId", std.json.encode(app)), ("mode", text(options.mode)), ("args", if options.arguments.len() == 0 { "" } else { std.json.encode(options.arguments) }),
+        ("env", if env.len() == 0 { "" } else { "{${object_of(env)}}" }),
+    ], 90_000)?
+    read<LaunchedApp>("launchApp", r)?
+}
+
+/// Installs an app from a URL or an asset. `launch_mode` also starts it.
+pub fn Signaling.install_app(mut s: Signaling, source: AppSource, md5: Option<str> = .None, launch_mode: Option<str> = .None, timeout_ms: u64 = 600_000) -> InstalledAppResult needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    let from = match source { .Url(url) => ("url", std.json.encode("${url.expose()}")), .Asset(name) => ("assetName", std.json.encode(name)) }
+    let r = s.request("appInstallation", [from, ("md5", text(md5)), ("launchMode", text(launch_mode))], timeout_ms)?
+    read<InstalledAppResult>("appInstallation", r)?
+}
+
+pub fn Signaling.terminate_app(mut s: Signaling, bundle_id: str) needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    let _ = s.request("terminateApp", [("bundleId", std.json.encode(bundle_id))])?
+}
+
+/// The last `lines` lines of an app's log.
+pub fn Signaling.app_log_tail(mut s: Signaling, bundle_id: str, lines: i64) -> str needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    distilled.text_at(s.request("appLogTail", [("bundleId", std.json.encode(bundle_id)), ("lines", "$lines")])?, "/logs") ?? ""
+}
+
+pub struct RecordingOptions {
+    pub recording_id: Option<str> = .None
+    pub quality: Option<i64> = .None
+    pub audio: Option<bool> = .None
+    pub persist: Persist = Persist.No
+}
+
+/// Records the screen, and gives the recording's id.
+pub fn Signaling.start_recording(mut s: Signaling, options: RecordingOptions = RecordingOptions {}) -> str needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    let fields: Vec<(str, str)> = [("recordingId", text(options.recording_id)), ("quality", whole(options.quality)), ("audio", match options.audio { .Some(on) => "$on", .None => "" })]
+    for f in kept(options.persist) { fields.push(f.clone()) }
+    named("startVideoRecordingSession", s.request("startVideoRecordingSession", fields)?, "/recordingId")?
+}
+
+priv fn Signaling.stop(mut s: Signaling, kind: str, fields: Vec<(str, str)>, asked: Option<str>, timeout_ms: u64) -> str needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    let told = distilled.text_at(s.request(kind, fields, timeout_ms)?, "/recordingId") ?? ""
+    if told != "" { return told }
+    asked.clone() ?? fail GuestProtocolError { message: "$kind did not name the recording it stopped" }
+}
+
+/// Stops a recording, or the one that runs, and gives its id. With `presigned_url` it is uploaded
+/// there.
+pub fn Signaling.stop_recording(mut s: Signaling, recording_id: Option<str> = .None, presigned_url: Option<distilled.Secret> = .None) -> str needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    let upload = match presigned_url { .Some(url) => "{\"presignedUrl\":${std.json.encode("${url.expose()}")}}", .None => "" }
+    s.stop("stopVideoRecordingSession", [("recordingId", text(recording_id)), ("upload", upload)], recording_id, 180_000)?
+}
+
+pub fn Signaling.start_speaker_recording(mut s: Signaling, recording_id: Option<str> = .None) -> str needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    named("startSpeakerRecording", s.request("startSpeakerRecording", [("recordingId", text(recording_id))])?, "/recordingId")?
+}
+
+pub fn Signaling.stop_speaker_recording(mut s: Signaling, recording_id: Option<str> = .None) -> str needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    s.stop("stopSpeakerRecording", [("recordingId", text(recording_id))], recording_id, 30_000)?
+}
+
+/// Captures an app's log, and gives the capture's id when it has one.
+pub fn Signaling.start_app_log_capture(mut s: Signaling, bundle_id: str, persist: Persist = Persist.No) -> Option<str> needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    let fields: Vec<(str, str)> = [("bundleId", std.json.encode(bundle_id))]
+    for f in kept(persist) { fields.push(f.clone()) }
+    distilled.text_at(s.request("startAppLogCapture", fields)?, "/captureId")
+}
+
+pub fn Signaling.stop_app_log_capture(mut s: Signaling) needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    let _ = s.request("stopAppLogCapture", [], 300_000)?
+}
+
+pub fn Signaling.start_event_capture(mut s: Signaling, persist: Persist = Persist.No) -> Option<str> needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    distilled.text_at(s.request("startEventCapture", kept(persist))?, "/captureId")
+}
+
+pub fn Signaling.stop_event_capture(mut s: Signaling) needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    let _ = s.request("stopEventCapture", [], 300_000)?
+}
+
+pub fn Signaling.start_performance_capture(mut s: Signaling, ttl_seconds: Option<i64> = .None) needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    let _ = s.request("startPerformanceCapture", [("ttlSeconds", whole(ttl_seconds))])?
+}
+
+pub fn Signaling.stop_performance_capture(mut s: Signaling) needs { distilled.Sockets } fails { GuestSocketError, GuestProtocolError, SignalingRequestFailed, SignalingTimeout } {
+    let _ = s.request("stopPerformanceCapture", [], 300_000)?
+}

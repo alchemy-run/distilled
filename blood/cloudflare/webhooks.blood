@@ -1,0 +1,48 @@
+/// Webhooks of Cloudflare's SIP trunks.
+namespace cloudflare
+
+/// What a call did.
+@derive(std.Json)
+pub struct SipEvent {
+    /// The same as the `Webhook-Id` header.
+    pub id: str
+    /// `sip.incoming_call`, `sip.call_connected`, `sip.call_ended`, or one newer than this SDK.
+    @std.Json(rename: "type")
+    pub r#type: str
+    /// Unix milliseconds.
+    @std.Json(rename: "createdAtMs")
+    pub created_at_ms: i64
+    @std.Json(rename: "appId")
+    pub app_id: str
+    @std.Json(rename: "sipConfigId")
+    pub sip_config_id: str
+    /// For the operations that control the call.
+    @std.Json(rename: "callId")
+    pub call_id: str
+    /// The `destination` parameter of the dialed address, when it has one.
+    @std.Json(omit_empty: true)
+    pub destination: Option<str> = .None
+    /// Why the call ended, such as `caller_bye`.
+    @std.Json(omit_empty: true)
+    pub reason: Option<str> = .None
+}
+
+/// Verifies a delivery with the configuration's `webhook.signingSecret`, and reads its event.
+/// `body` is the request's, as it came; `tolerance_seconds` 0 skips the clock, to replay a stored
+/// delivery.
+pub fn read_sip_webhook(body: [u8], headers: Vec<(str, str)>, secret: distilled.Secret, tolerance_seconds: i64 = distilled.WEBHOOK_TOLERANCE_SECONDS) -> SipEvent
+    needs { std.sys.Clock } fails { distilled.WebhookError } {
+    let own = "${secret.expose()}"
+    if !distilled.matches(own, "^[0-9a-f]{64}$$") { fail distilled.WebhookError { message: "the signing secret is not 64 lowercase hexadecimal characters" } }
+    let (id, timestamp, signature) = (distilled.header_named(headers, "webhook-id"), distilled.header_named(headers, "webhook-timestamp"), distilled.header_named(headers, "webhook-signature"))
+    if id == "" || timestamp == "" || signature == "" { fail distilled.WebhookError { message: "the Webhook-Id, Webhook-Timestamp and Webhook-Signature headers are required" } }
+    let seconds = distilled.delivery_seconds(timestamp)?
+    if !distilled.matches(signature, "^v1=[0-9a-f]{64}$$") { fail distilled.WebhookError { message: "the Webhook-Signature header is not v1=<64 hexadecimal characters>" } }
+    distilled.check_delivery_time(seconds, tolerance_seconds)?
+    // The key is the secret's text, not the bytes its hex spells.
+    let mac = distilled.sign_delivery(std.bytes.of_str(own), "$id.$timestamp.", body)
+    if !std.crypto.ct_eq(std.enc.hex_decode_vec(signature[3..]) ?? [], mac) { fail distilled.WebhookError { message: "the signature doesn't match the signing secret" } }
+    let event = distilled.delivered<SipEvent>(body)?
+    if event.id != id { fail distilled.WebhookError { message: "the event's id is not the signed Webhook-Id" } }
+    event
+}

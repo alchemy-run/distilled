@@ -1,0 +1,5 @@
+/// Questrade's login server, where a refresh token is redeemed.
+namespace questrade
+
+/// Serves `QuestradePublicProtocol`.
+pub fn public_endpoint() -> distilled.Endpoint { distilled.Endpoint { base_url: "https://login.questrade.com" } }

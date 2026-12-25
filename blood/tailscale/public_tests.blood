@@ -1,0 +1,18 @@
+namespace tailscale
+
+fn asked() -> Vec<str> needs { distilled.Runtime, http.ClientStubCtrl, Credentials } {
+    let _: Option<OAuthTokenResponse> = try create_o_auth_token(CreateOAuthTokenRequest { grant_type: "client_credentials", client_id: "c", client_secret: distilled.Secret.new("s") })
+    let out: Vec<str> = []
+    for r in http.ClientStubCtrl.requests() { out.push("${r.url} ${r.headers.get("authorization") ?? "-"}") }
+    out
+}
+
+test "a call that takes no credentials needs none, and signs nothing in" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Retry.Off, distilled.Telemetry.Off, distilled.Validation.Open, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        let alone = provide { Credentials.Of(Config.signed_out()) } { asked() }
+        assert alone.len() == 1 && alone[0].ends_with("/oauth/token -")
+        let config = Config.signed_out()
+        config.auth = .OauthClient { oauth_client_id: distilled.Secret.new("c"), oauth_client_secret: distilled.Secret.new("s"), oauth_scope: .None, tailnet: .None }
+        assert (provide { Credentials.Of(config) } { asked() }).len() == 2
+    }
+}

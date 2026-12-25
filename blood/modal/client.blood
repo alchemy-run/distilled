@@ -1,0 +1,77 @@
+namespace modal
+
+/// What calls are made with. `Config.from_env` reads it from the environment.
+pub struct Config {
+    /// `MODAL_TOKEN_ID`
+    pub token_id: distilled.Secret
+    /// `MODAL_TOKEN_SECRET`
+    pub token_secret: distilled.Secret
+    /// `MODAL_SERVER_URL` or `MODAL_API_URL`
+    pub api_base_url: str = "https://api.modal.com"
+    /// Sent with the token pair to Modal's V2 sandbox calls and its input plane, which need it.
+    /// [[Credentials.WithAuthToken]] fetches it.
+    pub auth_token: Option<distilled.Secret> = .None
+    /// Sent in place of the token pair, to a sandbox's command router: see
+    /// [[Credentials.Router]].
+    pub bearer_token: Option<distilled.Secret> = .None
+    /// Whether calls go over the socket Modal gives each of its containers, which knows the caller:
+    /// see [[Config.in_container]].
+    pub container: bool = false
+}
+
+/// What code in a Modal container calls Modal with: the container's own socket, and no token.
+/// Modal authorizes each call as the container's App and environment. Anywhere else this fails.
+pub fn Config.in_container() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    let url = distilled.env("MODAL_SERVER_URL") ?? ""
+    if !url.starts_with("unix:") { fail distilled.ConfigError { message: "Not in a Modal container: MODAL_SERVER_URL isn't a unix: socket", key: .Some("MODAL_SERVER_URL") } }
+    Config { token_id: distilled.Secret.new(""), token_secret: distilled.Secret.new(""), api_base_url: url, container: true }
+}
+
+pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    Config {
+        token_id: distilled.require_secret("MODAL_TOKEN_ID")?,
+        token_secret: distilled.require_secret("MODAL_TOKEN_SECRET")?,
+        api_base_url: distilled.env("MODAL_SERVER_URL") ?? distilled.env("MODAL_API_URL") ?? "https://api.modal.com",
+    }
+}
+
+/// For a program without credentials: what the operations that take none are called with.
+pub fn Config.signed_out() -> Config { Config { token_id: distilled.Secret.new(""), token_secret: distilled.Secret.new("") } }
+
+/// Where every call reads its credentials and endpoint.
+pub shareable service Credentials {
+    fn resolve() -> Config fails { distilled.CredentialsError }
+}
+
+/// Credentials from a `Config`, read once when the layer is provided.
+pub layer Credentials.Of(move config: Config): Credentials {
+    fn resolve() -> Config { config.clone() }
+}
+
+/// Modal gates features on the client a call says it comes from: the official JavaScript one.
+priv fn client_headers(container: bool = false) -> Vec<(str, str)> {
+    [("x-modal-client-type", if container { "3" } else { "8" }), ("x-modal-client-version", "1.6.3"), ("x-modal-libmodal-version", "modal-js/0.11.1")]
+}
+
+/// Where requests go.
+pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
+    let config = Credentials.resolve()?
+    let headers = client_headers(config.container)
+    if config.bearer_token is .Some(token) {
+        headers.push(("authorization", "Bearer ${token.expose()}"))
+        return distilled.Endpoint { base_url: config.api_base_url.clone(), headers }
+    }
+    if config.auth_token is .Some(token) { headers.push(("x-modal-auth-token", "${token.expose()}")) }
+    if config.container { return distilled.Endpoint { base_url: config.api_base_url.clone(), headers } }
+    headers.push(("x-modal-token-id", "${config.token_id.expose()}"))
+    headers.push(("x-modal-token-secret", "${config.token_secret.expose()}"))
+    distilled.Endpoint { base_url: config.api_base_url.clone(), headers }
+}
+
+/// [[endpoint]], for the browser token flow, which has no credentials yet.
+pub fn public_endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
+    distilled.Endpoint { base_url: Credentials.resolve()?.api_base_url.clone(), headers: client_headers() }
+}
+
+/// Modal's own clients accept messages of 100 MiB.
+pub fn options() -> distilled.grpc.Options { distilled.grpc.Options { max_message_bytes: 104_857_600 } }

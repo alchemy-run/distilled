@@ -1,0 +1,118 @@
+/// Bluesky and the AT Protocol: a session of an account, or the public AppView without one.
+namespace bluesky
+
+pub enum Auth {
+    /// Read-only calls to `https://public.api.bsky.app`, or another AppView.
+    Public
+    /// `BLUESKY_IDENTIFIER`, a handle or a DID, and `BLUESKY_APP_PASSWORD`
+    AppPassword { identifier: str, password: distilled.Secret, auth_factor_token: Option<distilled.Secret> }
+}
+
+pub struct Config {
+    pub auth: Auth
+    /// `BLUESKY_SERVICE`: the server to sign in to.
+    pub service_url: str = "https://bsky.social"
+    /// The service a PDS passes calls on to, `did:web:api.bsky.app#bsky_appview`.
+    pub proxy: Option<str> = .None
+}
+
+pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    Config {
+        auth: .AppPassword { identifier: distilled.require_env("BLUESKY_IDENTIFIER")?, password: distilled.require_secret("BLUESKY_APP_PASSWORD")?, auth_factor_token: .None },
+        service_url: distilled.origin("BLUESKY_SERVICE", distilled.env("BLUESKY_SERVICE") ?? "https://bsky.social")?,
+    }
+}
+
+/// Calls without an account.
+pub fn Config.public() -> Config { Config { auth: .Public, service_url: "https://public.api.bsky.app" } }
+
+/// What a call is made with: the account's own server, and its token.
+pub struct Session {
+    pub url: str
+    pub access_jwt: Option<distilled.Secret> = .None
+    pub did: str = ""
+    pub proxy: Option<str> = .None
+}
+
+/// Where every call reads its session.
+pub shareable service Credentials {
+    fn resolve() -> Session fails { distilled.CredentialsError }
+}
+
+/// Signs in when a call first needs it, and refreshes the session a minute before it ends.
+pub layer Credentials.Of(move config: Config): Credentials needs { http.Client, std.sys.Clock } {
+    let cache: std.sync.Shared<std.sync.Mutex<distilled.TokenState>> = distilled.token_cache()
+    fn resolve() -> Session fails { distilled.CredentialsError } {
+        let .AppPassword { identifier, password, auth_factor_token } = config.auth else {
+            return Session { url: config.service_url.clone(), proxy: config.proxy.clone() }
+        }
+        let t = match distilled.refreshing<distilled.CredentialsError>(cache, { => try { session(config, identifier, password, auth_factor_token, distilled.last_token(cache))? } }) { .Ok(t) => t, .Err(e) => fail e }
+        Session { url: known(t, "url"), access_jwt: .Some(t.secret.clone()), did: known(t, "did"), proxy: config.proxy.clone() }
+    }
+}
+
+priv fn known(t: distilled.Token, name: str) -> str { if t.fields.get_cloned(name) is .Some(v) { "${v.expose()}" } else { "" } }
+
+priv fn session(config: Config, identifier: str, password: distilled.Secret, code: Option<distilled.Secret>, last: Option<distilled.Token>) -> distilled.Token
+    needs { http.Client, std.sys.Clock } fails { distilled.CredentialsError } {
+    if last is .Some(t) && t.fields.get_cloned("refresh_token") is .Some(refresh) {
+        let url = known(t, "url")
+        let headers: Vec<(str, str)> = [("authorization", "Bearer ${refresh.expose()}")]
+        // A refresh token that expired or was revoked: sign in again.
+        if (try issue("The Bluesky session refresh", url, "com.atproto.server.refreshSession", .None, headers)).ok() is .Some(next) { return next.clone() }
+    }
+    let fields: Vec<(str, str)> = [("identifier", identifier.clone()), ("password", "${password.expose()}")]
+    if code is .Some(c) { fields.push(("authFactorToken", "${c.expose()}")) }
+    issue("The Bluesky sign-in", config.service_url, "com.atproto.server.createSession", .Some(distilled.json_fields(fields)), [])?
+}
+
+priv fn issue(step: str, url: str, method: str, body: Option<str>, headers: Vec<(str, str)>) -> distilled.Token needs { http.Client, std.sys.Clock } fails { distilled.CredentialsError } {
+    let place = "${distilled.trim_slashes(url)}/xrpc/$method"
+    let req: http.ClientRequest = if body is .Some(data) { distilled.json_request(place, data, headers) } else {
+        let empty = distilled.get_request(place, headers)
+        empty.method = http.Method.Post
+        empty
+    }
+    let issued = distilled.now_ms()
+    let reply = distilled.ask(step, req)?
+    let (.Some(access), .Some(refresh)) = (reply.text("/accessJwt"), reply.text("/refreshJwt")) else { fail distilled.CredentialsError { message: "$step failed: the response has no session tokens", status: .Some(reply.status) } }
+    let until = if distilled.jwt_expiry(access) is .Some(at) { at - 60_000 } else { issued + 300_000 }
+    let t = distilled.Token { secret: distilled.Secret.new(access.clone()), refresh_at_ms: until }
+    t.fields.insert("refresh_token", distilled.Secret.new(refresh.clone()))
+    t.fields.insert("did", distilled.Secret.new(reply.text("/did") ?? ""))
+    t.fields.insert("url", distilled.Secret.new(pds_of(reply.body) ?? distilled.trim_slashes(url)))
+    t
+}
+
+/// The account's own server, from its DID document.
+priv fn pds_of(body: std.json.Value) -> Option<str> {
+    let .Some(services) = distilled.value_at(body, "/didDoc/service") else { return .None }
+    for i in 0..services.len() {
+        let .Some(s) = services.at_view(i) else { continue }
+        let (id, url) = (s.get_view("id") ?? s, s.get_view("serviceEndpoint") ?? s)
+        if (id.as_str() ?? "").ends_with("#atproto_pds") && url.as_str() is .Some(text) { return (try distilled.origin("PDS", text)).ok() }
+    }
+    .None
+}
+
+pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } { at(Credentials.resolve()?, .None) }
+
+/// [[endpoint]], for operations served from the base URL `place`.
+pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
+    let to = endpoint()?
+    if place.starts_with("https://") { to.base_url = place.clone() }
+    to
+}
+
+priv fn at(s: Session, usual: Option<str>) -> distilled.Endpoint {
+    let to = distilled.Endpoint { base_url: distilled.trim_slashes(s.url), message_at: ["/message", "/error"], code_at: ["/error"] }
+    if s.access_jwt is .Some(token) { distilled.set_header(mut to, "authorization", "Bearer ${token.expose()}") }
+    let proxy = if s.proxy is .None { usual } else { s.proxy }
+    if proxy is .Some(name) { distilled.set_header(mut to, "atproto-proxy", name) }
+    to
+}
+
+/// Serves `BlueskyChatProtocol`.
+pub fn chat_endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
+    at(Credentials.resolve()?, .Some("did:web:api.bsky.chat#bsky_chat"))
+}

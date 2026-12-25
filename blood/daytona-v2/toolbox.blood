@@ -1,0 +1,105 @@
+/// The Toolbox API of one Daytona sandbox.
+namespace daytona_v2
+
+pub struct SandboxConfig {
+    /// `DAYTONA_SANDBOX_ID`
+    pub sandbox_id: str
+    /// `DAYTONA_TOOLBOX_URL`: the id takes the place of `{sandboxId}`, or follows the URL. It is
+    /// the API's own `/toolbox` by default.
+    pub base_url: Option<str> = .None
+    /// The sandbox's own access token, sent in place of the credentials' one.
+    pub token: Option<distilled.Secret> = .None
+}
+
+pub fn SandboxConfig.from_env() -> SandboxConfig needs { std.sys.Env } fails { distilled.ConfigError } {
+    SandboxConfig { sandbox_id: distilled.require_env("DAYTONA_SANDBOX_ID")?, base_url: distilled.env("DAYTONA_TOOLBOX_URL") }
+}
+
+/// The sandbox that toolbox calls go to.
+pub shareable service Sandbox {
+    fn resolve() -> SandboxConfig fails { distilled.CredentialsError }
+}
+
+pub layer Sandbox.Of(move config: SandboxConfig): Sandbox {
+    fn resolve() -> SandboxConfig { config.clone() }
+}
+
+/// What a sandbox's access token may do.
+pub struct SandboxTokenScope {
+    pub sandbox_id: str
+    /// The sandbox's `toolbox_proxy_url`.
+    pub base_url: Option<str> = .None
+    /// Such as `toolbox:exec`, and without it all that the credentials may grant.
+    pub operations: Option<Vec<str>> = .None
+    /// The preview ports it may reach: all of them without it, and none for `[]`.
+    pub ports: Option<Vec<i64>> = .None
+    /// 3600 without it.
+    pub ttl_seconds: Option<i64> = .None
+}
+
+/// Toolbox calls with an access token of the sandbox's own, minted with the credentials and
+/// replaced before it expires. A deployment that mints none is called with the credentials.
+pub layer Sandbox.Scoped(move scope: SandboxTokenScope): Sandbox needs { distilled.Runtime, Credentials } {
+    let cache: std.sync.Shared<std.sync.Mutex<distilled.TokenState>> = distilled.token_cache()
+    fn resolve() -> SandboxConfig fails { distilled.CredentialsError } {
+        let found = match distilled.refreshing<distilled.CredentialsError>(cache, { => try {
+            let t = mint_for_sandbox(scope)?
+            t
+        } }) { .Ok(t) => t, .Err(e) => fail e }
+        let token: Option<distilled.Secret> = if found.secret.expose() == "" { .None } else { .Some(found.secret.clone()) }
+        SandboxConfig { sandbox_id: scope.sandbox_id.clone(), base_url: scope.base_url.clone(), token }
+    }
+}
+
+priv fn patch_of<T: std.Clone>(value: Option<T>) -> std.FieldPatch<T> { match value { .Some(v) => .Set { value: v.clone() }, .None => .Unchanged } }
+
+/// An empty token says that the deployment mints none.
+priv fn mint_for_sandbox(scope: SandboxTokenScope) -> distilled.Token needs { distilled.Runtime, Credentials } fails { distilled.CredentialsError } {
+    let failed = "the access token of sandbox ${scope.sandbox_id}"
+    let target = "/sandboxes/"
+    try { distilled.push_label(mut target, "sandbox_id", scope.sandbox_id)? } catch { e => fail distilled.CredentialsError { message: e.message } }
+    target.push("/access-token")
+    let body = sandboxes.MintSandboxAccessTokenRequest { operations: patch_of(scope.operations), ports: patch_of(scope.ports), ttl_seconds: patch_of(scope.ttl_seconds) }
+    let call = distilled.Call { method: http.Method.Post, target, body: .Json { data: std.json.encode(body) } }
+    let op = distilled.Operation { name: "DaytonaV2.MintSandboxAccessToken", method: "Sandboxes/MintSandboxAccessToken", system: "daytona-v2-api", attributes: [("url.template", .Str("/sandboxes/{sandbox_id}/access-token"))] }
+    if distilled.Telemetry.verbose() { op.tell([("sandbox_id", .Str(scope.sandbox_id.clone()))], [], ["access_token"], []) }
+    let to = endpoint()?
+    let sent = try { distilled.execute(op, to, call, { f => api_match(f) }, { res, _mode => distilled.json_body<sandboxes.SandboxAccessToken>(res, .AdditionalProperties) })? } catch {
+        e => fail distilled.CredentialsError { message: "$failed could not be minted: $e" }
+    }
+    let minted = match move sent {
+        .Done(minted) => minted
+        .Failed { failure, .. } => {
+            let status = failure.status()
+            if status == 405 || status == 501 { return distilled.Token { secret: distilled.Secret.new(""), refresh_at_ms: std.i64.MAX } }
+            fail distilled.CredentialsError { message: "$failed was refused with status $status: ${failure.message}", status: .Some(status) }
+        }
+    }
+    let now = std.sys.Clock.wall().ns / 1_000_000
+    let until = try { std.time.parse_rfc3339(minted.expires_at)?.ns / 1_000_000 } catch { _ => fail distilled.CredentialsError { message: "$failed has an expiry that is no time" } }
+    distilled.Token { secret: minted.access_token.clone(), refresh_at_ms: std.num.max(until - 60_000, now + (until - now) / 2) }
+}
+
+/// Serves `DaytonaProtocol` at `toolbox`.
+pub fn toolbox_endpoint() -> distilled.Endpoint needs { Credentials, Sandbox } fails { distilled.InvalidInput, distilled.CredentialsError } {
+    let config = Sandbox.resolve()?
+    let part: str = ""
+    distilled.push_label(mut part, "sandbox_id", config.sandbox_id)?
+    let to = endpoint()?
+    let slot: str = "{sandboxId}"
+    let base = distilled.trim_slashes(config.base_url ?? "${distilled.trim_slashes(to.base_url)}/toolbox")
+    let snake: str = "{sandbox_id}"
+    to.base_url = if base.contains(slot) || base.contains(snake) { std.text.replace(std.text.replace(base, slot, part), snake, part) } else { "$base/$part" }
+    if config.token is .Some(token) { distilled.set_header(mut to, "authorization", "Bearer ${token.expose()}") }
+    to
+}
+
+/// The region a call goes to when its `x-daytona-region` is left out: the one its body names, or
+/// else the configured one. Blank and `local` are the default region, which no header names.
+pub fn usual_region(named: Option<str>) -> Option<str> needs { Credentials } fails { distilled.CredentialsError } {
+    let picked = std.text.trim((if named is .Some(_) { named.clone() } else { Credentials.resolve()?.r#region.clone() }) ?? "")
+    if picked == "" || std.text.lower(picked) == "local" { return .None }
+    let bytes: [u8] = picked
+    for b in bytes { if b < 33 || b > 126 { return .None } }
+    .Some(picked)
+}

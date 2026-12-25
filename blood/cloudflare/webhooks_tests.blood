@@ -1,0 +1,8 @@
+namespace cloudflare
+
+test "a signed SIP delivery is its event" {
+    provide { std.sys.Clock.Fixed } {
+        assert read_sip_webhook(std.bytes.of_str("{\"id\":\"msg_1\",\"type\":\"sip.call_ended\",\"createdAtMs\":5,\"appId\":\"a\",\"sipConfigId\":\"c\",\"callId\":\"x\",\"reason\":\"caller_bye\"}"), [("webhook-id", "msg_1"), ("webhook-timestamp", "0"), ("webhook-signature", "v1=cbf9ba9641c2a5720e8ce44f485c199a4a74ef84be888ac4b6e2d8d8d385990f")], distilled.Secret.new("abababababababababababababababababababababababababababababababab"))?.reason == .Some("caller_bye")
+        assert (try read_sip_webhook(std.bytes.of_str("{\"id\":\"msg_1\",\"type\":\"sip.call_ended\",\"createdAtMs\":5,\"appId\":\"a\",\"sipConfigId\":\"c\",\"callId\":\"x\",\"reason\":\"caller_bye\"}"), [("webhook-id", "msg_1"), ("webhook-timestamp", "0"), ("webhook-signature", "v1=cbf9ba9641c2a5720e8ce44f485c199a4a74ef84be888ac4b6e2d8d8d385990f")], distilled.Secret.new("other"))) is .Err(_)
+    }
+}

@@ -1,0 +1,98 @@
+/// gRPC-Web calls over `http.Client.Stub`. The native wire is driven by `grpc`'s own suite.
+namespace distilled.grpc.tests
+
+struct Hello { name: str }
+
+impl distilled.grpc.Message for Hello {
+    fn encode(x: Self) -> Vec<u8> {
+        let w = proto.Writer.new()
+        w.string(1, x.name)
+        w.finish()
+    }
+    fn decode(bytes: [u8]) -> Self fails { proto.Error } {
+        let r = proto.Reader.new(bytes, proto.Options.standard())?
+        let out = Hello { name: "" }
+        while r.next(bytes)? is .Some(f) { if f.number() == 1 { out.name = r.string(bytes, f)? } }
+        out
+    }
+}
+
+fn frame(flag: u8, payload: [u8]) -> Vec<u8> {
+    let out: Vec<u8> = [flag, 0, 0, 0, payload.len.to_u8()]
+    out.push_bytes(payload)
+    out
+}
+
+fn reply(names: Vec<str>, trailers: str) needs { http.ClientStubCtrl } {
+    let body: Vec<u8> = []
+    for n in names { body.push_bytes(frame(0, distilled.grpc.Message.encode<Hello>(Hello { name: n.clone() }))) }
+    body.push_bytes(frame(128, trailers))
+    let headers = http.ClientHeaders.new()
+    headers.set("content-type", "application/grpc-web+proto") ?? ()
+    http.ClientStubCtrl.clear_routes()
+    http.ClientStubCtrl.add_route(http.StubRoute.ok(.Post, .Exact { path: "/demo.Greeter/Hello" }, 200, move headers, move body))
+}
+
+fn read(f: distilled.Failure) -> distilled.Match {
+    if f.code_is(14) { return distilled.Match { id: 1, name: "Unavailable", transient: true } }
+    if f.status() == 404 && f.body_is("/status", "NOT_FOUND") { return distilled.Match { id: 2, name: "NotFound" } }
+    distilled.Match { id: 0, name: "Unknown" }
+}
+
+fn op() -> distilled.Operation { distilled.Operation { name: "Demo.Hello", method: "Demo/Hello", system: "grpc" } }
+fn to() -> distilled.Endpoint { distilled.Endpoint { base_url: "https://api.demo.com", headers: [("Authorization", "Bearer k")] } }
+fn web() -> distilled.grpc.Options { distilled.grpc.Options { wire: .Web, timeout_ms: .Some(5_000), max_message_bytes: 64 } }
+
+fn hello() -> str needs { distilled.grpc.Runtime } {
+    match distilled.grpc.call<Hello, Hello>(op(), to(), "/demo.Greeter/Hello", Hello { name: "sam" }, web(), { f => read(f) }) {
+        .Done(h) => h.name.clone()
+        .Failed { failure, found } => "${found.name}: ${failure.message}"
+    }
+}
+
+test "unary calls, their statuses, and retries" {
+    provide { std.sys.Host, http.DnsLookup } { provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        reply(["hi sam"], "grpc-status: 0\r\n")
+        assert hello() == "hi sam"
+        let sent = http.ClientStubCtrl.requests()[0]
+        assert sent.headers.get("grpc-timeout") == .Some("5000m") && sent.headers.get("authorization") == .Some("Bearer k")
+        assert sent.body == http.ClientBody.Bytes { data: [0, 0, 0, 0, 5, 10, 3, 's', 'a', 'm'] }
+        reply([], "grpc-status: 5\r\ngrpc-message: no%20such\r\n")
+        assert hello() == "NotFound: no such"
+        assert http.ClientStubCtrl.request_count() == 2
+        reply([], "grpc-status: 14\r\n")
+        assert hello() == "Unavailable: UNAVAILABLE"
+        assert http.ClientStubCtrl.request_count() == 5
+        reply([], "grpc-status: 0\r\n")
+        assert hello().starts_with("Unknown: expected one response message")
+        reply(["a name so long that its message passes the limit of sixty-four bytes set above"], "grpc-status: 0\r\n")
+        assert hello().contains("over the limit")
+        reply(["hi"], "x: 1\r\n")
+        assert hello().contains("without a grpc-status")
+    } }
+}
+
+test "a stream's messages arrive before its failure" {
+    provide { std.sys.Host, http.DnsLookup } { provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        reply(["a", "b"], "grpc-status: 0\r\n")
+        let seen: Vec<str> = []
+        let out = distilled.grpc.stream<Hello, Hello>(op(), to(), "/demo.Greeter/Hello", Hello { name: "" }, web(), { f => read(f) }, { move h => seen.push(h.name.clone()) })
+        assert out is .Done(_)
+        assert std.text.join(seen, ",") == "a,b"
+    } }
+}
+
+test "status details and long timeouts" {
+    let any = proto.Writer.new()
+    any.string(1, "type.googleapis.com/x")
+    any.bytes(2, b"hi")
+    let status = proto.Writer.new()
+    status.int32(1, 5)
+    status.string(2, "gone")
+    status.message(3, any.finish())
+    let s = grpc.Status.not_found("gone").with_details_bin(status.finish())?
+    let f = distilled.grpc.failure_of(s, http.ClientHeaders.new())
+    assert f.body_is("/details/0/typeUrl", "type.googleapis.com/x") && f.body_is("/details/0/value", "aGk=")
+    assert distilled.grpc.timeout_header(0) == "1m"
+    assert distilled.grpc.timeout_header(100_000_000) == "100000S"
+}

@@ -1,0 +1,34 @@
+/// The Transactional API (formerly Mandrill). It has a key of its own, issued in the
+/// Transactional app and sent in each request's body.
+namespace mailchimp
+
+pub struct TransactionalConfig {
+    /// `MAILCHIMP_TRANSACTIONAL_API_KEY`, or the older `MANDRILL_API_KEY`
+    pub api_key: distilled.Secret
+    pub base_url: str = "https://mandrillapp.com/api/1.0"
+}
+
+pub fn TransactionalConfig.from_env() -> TransactionalConfig needs { std.sys.Env } fails { distilled.ConfigError } {
+    TransactionalConfig {
+        api_key: distilled.secret_env("MAILCHIMP_TRANSACTIONAL_API_KEY") ?? distilled.secret_env("MANDRILL_API_KEY")
+            ?? distilled.require_secret("MAILCHIMP_TRANSACTIONAL_API_KEY")?,
+    }
+}
+
+/// Where Transactional calls read their key.
+pub shareable service TransactionalCredentials {
+    fn resolve() -> TransactionalConfig
+}
+
+pub layer TransactionalCredentials.Of(move config: TransactionalConfig): TransactionalCredentials {
+    fn resolve() -> TransactionalConfig { config.clone() }
+}
+
+/// Serves `MailchimpTransactionalProtocol`.
+pub fn transactional_endpoint() -> distilled.Endpoint needs { TransactionalCredentials } {
+    let config = TransactionalCredentials.resolve()
+    distilled.Endpoint {
+        base_url: config.base_url, body_fields: [("key", config.api_key)],
+        message_at: ["/message", "/name"], code_at: ["/code"], words: .Named, only_when: .Is { at: "/status", is: "\"error\"" },
+    }
+}

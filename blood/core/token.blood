@@ -1,0 +1,78 @@
+/// A token shared by every call on one credentials layer.
+namespace distilled
+
+/// How often a call waiting on another call's mint looks again.
+pub const TOKEN_POLL_MS: i64 = 20
+/// How long a mint may run before a waiting call takes its place.
+pub const TOKEN_MINT_LIMIT_MS: i64 = 61_000
+
+/// What a mint returns: an access token, or a key with its companions.
+pub struct Token {
+    pub secret: Secret
+    /// What goes with it, such as an AWS key id and session token.
+    pub fields: Map<str, Secret> = Map.new()
+    /// Epoch milliseconds after which it is stale.
+    pub refresh_at_ms: i64
+}
+
+/// The tokens of one credentials layer, by what each is for: a scope, or "" when it has one.
+pub struct TokenState { priv by: Map<str, Slot> = Map.new() }
+
+priv struct Slot {
+    token: Option<Token> = .None
+    minting_since: Option<i64> = .None
+    run: u64 = 0
+}
+
+/// Hold one in a layer's `let`, so every call on the layer shares it.
+pub fn token_cache() -> std.sync.Shared<std.sync.Mutex<TokenState>> { std.sync.Shared.new_mutex(TokenState {}) }
+
+priv enum Turn { Fresh(Token), Mint { run: u64 }, Wait }
+
+priv fn turn_of(mut state: TokenState, key: str, now: i64) -> Turn {
+    let s = state.by.get_cloned(key) ?? Slot {}
+    if s.token is .Some(t) && now < t.refresh_at_ms { return .Fresh(t.clone()) }
+    if s.minting_since is .Some(since) && now - since < TOKEN_MINT_LIMIT_MS { return .Wait }
+    s.minting_since = .Some(now)
+    s.run += 1
+    let run = s.run
+    state.by.insert(key.clone(), move s)
+    .Mint { run }
+}
+
+priv fn take_turn(cache: std.sync.Shared<std.sync.Mutex<TokenState>>, key: str, now: i64) -> Turn {
+    std.sync.Shared.with_mutex(cache, { mut s => turn_of(mut s, key, now) })
+}
+
+/// Ends `run`'s turn, with its token when it made one. A run that lost its turn changes nothing.
+priv fn end_turn(cache: std.sync.Shared<std.sync.Mutex<TokenState>>, key: str, run: u64, token: Option<Token>) {
+    std.sync.Shared.with_mutex(cache, { mut state =>
+        let s = state.by.get_cloned(key) ?? Slot {}
+        if s.run == run {
+            s.minting_since = .None
+            if token is .Some(t) { s.token = .Some(t.clone()) }
+            state.by.insert(key.clone(), move s)
+        }
+    })
+}
+
+/// The cached token for `key`, or a new one from `mint`. Calls that find it stale together share
+/// one mint: one runs, and the rest wait without holding a lock. A failed mint is not cached. A
+/// mint that outlives its limit loses its turn, and can no longer write.
+@inline
+pub fn refreshing<E>(cache: std.sync.Shared<std.sync.Mutex<TokenState>>, mint: () -> Result<Token, E>, key: str = "") -> Result<Token, E>
+    needs { std.sys.Clock } {
+    loop {
+        match take_turn(cache, key, std.sys.Clock.wall().ns / 1_000_000) {
+            .Fresh(t) => break .Ok(t)
+            .Wait => std.sys.Clock.sleep(std.time.millis(TOKEN_POLL_MS))
+            .Mint { run } => {
+                let minted = mint()
+                match move minted {
+                    .Ok(t) => { end_turn(cache, key, run, .Some(t.clone())); break .Ok(t) }
+                    .Err(e) => { end_turn(cache, key, run, .None); break .Err(e) }
+                }
+            }
+        }
+    }
+}

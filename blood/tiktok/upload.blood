@@ -1,0 +1,64 @@
+/// Sending a video's bytes to the `upload_url` that starting a post returned.
+namespace tiktok
+
+/// The smallest chunk of several, 5 MiB.
+pub const MIN_CHUNK_SIZE: u64 = 5_242_880
+/// The size of a chunk when a video needs several, 10 MiB.
+pub const DEFAULT_CHUNK_SIZE: u64 = 10_485_760
+/// The most that goes in one chunk, 64 MiB.
+pub const MAX_CHUNK_SIZE: u64 = 67_108_864
+
+/// TikTok refused a chunk.
+pub struct TiktokUploadError { pub message: str, pub status: u16, pub content_range: Option<str> }
+
+impl distilled.Categorized for TiktokUploadError { fn has(x: Self, category: distilled.Category) -> bool { category is .BadRequest } }
+
+pub struct UploadResult {
+    pub status: u16
+    /// Whether TikTok has all of the video. It answers 206 until then.
+    pub complete: bool
+    /// What it has, as `bytes 0-9/10`.
+    pub content_range: Option<str>
+}
+
+priv struct Answered { status: u16, content_range: Option<str>, text: str }
+
+/// Sends one chunk, which starts at `start` in a video of `total` bytes. `content_type` is
+/// `video/mp4`, `video/quicktime` or `video/webm`.
+pub fn upload_video_chunk(upload_url: str, data: [u8], content_type: str, start: u64, total: u64) -> UploadResult
+    needs { distilled.Runtime } fails { TiktokUploadError, distilled.InvalidInput, http.ClientError } {
+    if !upload_url.starts_with("https://") && !upload_url.starts_with("http://") { fail distilled.InvalidInput { member: "upload_url", message: "upload_url must be an absolute http(s) URL" } }
+    if data.len() == 0 { fail distilled.InvalidInput { member: "data", message: "chunk data must not be empty" } }
+    let end = start + data.len() - 1
+    if end >= total { fail distilled.InvalidInput { member: "start", message: "invalid byte range $start-$end/$total" } }
+    // The URL is signed, so it is sent as it is: the endpoint is all of it.
+    let to = distilled.Endpoint { base_url: upload_url.clone(), no_accept: true, message_at: ["/error/message", ""] }
+    let call = distilled.Call { method: http.Method.Put, target: "", accept: "", headers: [("Content-Type", content_type.clone()), ("Content-Range", "bytes $start-$end/$total")], body: .Bytes { data: data.to_vec() } }
+    let op = distilled.Operation { name: "Tiktok.uploadVideoChunk", method: "Tiktok/UploadVideoChunk", system: "tiktok-api", attributes: [] }
+    if distilled.Telemetry.verbose() { op.tell([("upload_url", distilled.told_secret(true)), ("content_type", .Str(content_type.clone())), ("range", .Str("$start-$end/$total"))], [], [], []) }
+    match move distilled.execute(op, to, call, { _ => distilled.Match { id: 0, name: "TiktokUploadError" } }, { res, _mode => .Ok((res.status, res.headers.get("content-range"))) })? {
+        .Done(answer) => UploadResult { status: answer.0, complete: answer.0 != 206, content_range: answer.1 }
+        .Failed { failure, .. } => {
+            let text = std.text.trim(failure.response.body)
+            fail TiktokUploadError { message: if text == "" { "TikTok video upload failed with HTTP ${failure.status()}" } else { text }, status: failure.status(), content_range: failure.response.headers.get("content-range") }
+        }
+    }
+}
+
+/// Sends a whole video, in as many chunks as the post was started with: `total / chunk_size`,
+/// rounded down, whose last one also has what is left. `chunk_size` is by default all of a video
+/// of up to 64 MiB, and 10 MiB of a longer one.
+pub fn upload_video(upload_url: str, data: [u8], content_type: str, chunk_size: Option<u64> = .None) -> UploadResult
+    needs { distilled.Runtime } fails { TiktokUploadError, distilled.InvalidInput, http.ClientError } {
+    let total = data.len()
+    if total == 0 { fail distilled.InvalidInput { member: "data", message: "the video must not be empty" } }
+    let size = chunk_size ?? (if total <= MAX_CHUNK_SIZE { total } else { DEFAULT_CHUNK_SIZE })
+    if size == 0 { fail distilled.InvalidInput { member: "chunk_size", message: "chunk_size must be a positive integer" } }
+    let chunks = if total / size == 0 { 1u64 } else { total / size }
+    let last = UploadResult { status: 206, complete: false, content_range: .None }
+    for i in 0u64..chunks {
+        let end = if i + 1 == chunks { total } else { (i + 1) * size }
+        last = upload_video_chunk(upload_url, data[i * size..end], content_type, i * size, total)?
+    }
+    last
+}

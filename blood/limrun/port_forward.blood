@@ -1,0 +1,107 @@
+/// TCP connections into a macOS instance, over one WebSocket for a port.
+namespace limrun
+
+/// Nothing listens on the port, or what does closed the connection at once.
+pub struct GuestPortRefused { pub message: str, pub port: u16 }
+/// The connection is closed, on either side.
+pub struct GuestConnectionClosed { pub message: str, pub port: u16, pub connection_id: u64 }
+
+impl distilled.Categorized for GuestPortRefused { fn has(x: Self, category: distilled.Category) -> bool { category is .Network } }
+impl distilled.Categorized for GuestConnectionClosed { fn has(x: Self, category: distilled.Category) -> bool { category is .Conflict } }
+
+priv struct Forwarded { id: u64, received: bool = false, ended: bool = false, waiting: Vec<u8> = [] }
+
+/// A port of the guest. Close it on every path: `defer forward.close()`.
+pub linear struct PortForward {
+    priv socket: distilled.Socket
+    priv port: u16
+    priv next_id: u64
+    priv open: Vec<Forwarded>
+}
+
+/// Opens a port of the instance, for as many connections as are made on it.
+pub fn open_port_forward(port: u16) -> PortForward
+    needs { GuestSockets } fails { GuestSocketError, macos.InstanceNotRunning, macos.InstanceTokenRejected, ApiError, distilled.InvalidInput } {
+    if port == 0 { fail distilled.InvalidInput { member: "port", message: "port must be from 1 to 65535" } }
+    let socket = open_guest("/port-forward", [("port", "$port"), ("mode", "multiplexed")])?
+    PortForward { socket, port, next_id: 1, open: [] }
+}
+
+/// A new connection, by an id that the other calls take. Nothing is sent until it is written to.
+pub fn PortForward.connect(mut p: PortForward) -> u64 {
+    let id = p.next_id
+    p.next_id = if id == 0xffff_ffff { 1 } else { id + 1 }
+    p.open.push(Forwarded { id })
+    id
+}
+
+priv fn PortForward.at(p: PortForward, id: u64) -> Option<u64> {
+    for i in 0u64..p.open.len() { if p.open[i].id == id { return .Some(i) } }
+    .None
+}
+
+priv fn gone(port: u16, id: u64) -> GuestConnectionClosed { GuestConnectionClosed { port, connection_id: id, message: "connection $id to guest port $port is closed" } }
+
+pub fn PortForward.write(mut p: PortForward, id: u64, data: [u8]) needs { distilled.Sockets } fails { GuestSocketError, GuestConnectionClosed } {
+    let .Some(i) = p.at(id) else { fail gone(p.port, id) }
+    if p.open[i].ended { fail gone(p.port, id) }
+    if data.len() == 0 { return }
+    write_data(mut p.socket, "/port-forward", id, data)?
+}
+
+/// The next bytes of a connection, and nothing once the guest has closed it. What comes for the
+/// others in the meantime waits for their own `read`.
+pub fn PortForward.read(mut p: PortForward, id: u64) -> Option<Vec<u8>> needs { distilled.Sockets } fails { GuestSocketError, GuestPortRefused, GuestConnectionClosed, GuestProtocolError } {
+    loop {
+        let .Some(i) = p.at(id) else { fail gone(p.port, id) }
+        if p.open[i].waiting.len() > 0 {
+            let data = p.open[i].waiting.clone()
+            p.open[i].waiting = []
+            return .Some(data)
+        }
+        if p.open[i].ended {
+            if p.open[i].received { return .None }
+            fail GuestPortRefused { port: p.port, message: "guest port ${p.port} closed connection $id before sending a byte: nothing listens on it, or it closed at once" }
+        }
+        let next = frame(mut p.socket, "/port-forward", .None)?
+        match next {
+            .Some(.Binary(data)) => {
+                if data.len() < 4 { fail GuestProtocolError { message: "/port-forward sent a ${data.len()}-byte frame" } }
+                if p.at(id_of(data.view_of())) is .Some(k) {
+                    if data.len() == 4 { p.open[k].ended = true } else {
+                        p.open[k].received = true
+                        p.open[k].waiting.push_bytes(data[4..data.len()])
+                    }
+                }
+            }
+            .Some(.Text(_)) => fail GuestProtocolError { message: "/port-forward sent a text frame" }
+            _ => {}
+        }
+    }
+}
+
+/// Sends `data`, and gives all that the guest answers until it closes the connection.
+pub fn PortForward.exchange(mut p: PortForward, id: u64, data: [u8]) -> Vec<u8> needs { distilled.Sockets } fails { GuestSocketError, GuestPortRefused, GuestConnectionClosed, GuestProtocolError } {
+    p.write(id, data)?
+    let all: Vec<u8> = []
+    loop {
+        let .Some(more) = p.read(id)? else { return all }
+        all.push_bytes(more.view_of())
+    }
+}
+
+/// Closes one connection.
+pub fn PortForward.disconnect(mut p: PortForward, id: u64) needs { distilled.Sockets } {
+    let .Some(i) = p.at(id) else { return }
+    let nothing: Vec<u8> = []
+    if !p.open[i].ended { let _: Option<()> = try write_data(mut p.socket, "/port-forward", id, nothing.view_of()) }
+    let kept: Vec<Forwarded> = []
+    for f in p.open { if f.id != id { kept.push(f.clone()) } }
+    p.open = kept
+}
+
+/// Closes the port, and every connection on it.
+pub fn PortForward.close(move p: PortForward) needs { distilled.Sockets } {
+    let PortForward { socket, .. } = move p
+    socket.close()
+}

@@ -1,0 +1,14 @@
+/// E2B's webhooks.
+namespace e2b
+
+/// Verifies a delivery by its `e2b-signature` header and the webhook's signature secret. `body` is
+/// the request's, as it came.
+pub fn verify_webhook(body: [u8], signature: str, secret: distilled.Secret) fails { distilled.WebhookError } {
+    if secret.expose() == "" { fail distilled.WebhookError { message: "the webhook secret is empty" } }
+    if signature == "" { fail distilled.WebhookError { message: "the e2b-signature header is missing" } }
+    let signed = std.bytes.Bytes.new()
+    signed.push_str(secret.expose())
+    signed.push_bytes(body)
+    let want = std.enc.base64_str(std.crypto.sha256(signed), .StandardNoPad)
+    if !std.crypto.ct_eq(std.bytes.of_str(want), std.bytes.of_str(signature)) { fail distilled.WebhookError { message: "the signature doesn't match the webhook secret" } }
+}

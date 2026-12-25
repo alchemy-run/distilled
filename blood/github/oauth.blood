@@ -1,0 +1,85 @@
+/// Tokens of GitHub users who signed in to an App.
+namespace github
+
+/// GitHub refused to trade a code or a refresh token.
+pub enum OAuthError {
+    /// The code is wrong, used already, or older than ten minutes.
+    BadVerificationCode { message: str }
+    IncorrectClientCredentials { message: str }
+    RedirectUriMismatch { message: str }
+    /// The user has no verified primary email address.
+    UnverifiedUserEmail { message: str }
+    BadRefreshToken { message: str }
+    /// Another refusal, by GitHub's own code.
+    Other { code: str, message: str }
+}
+
+impl distilled.Categorized for OAuthError {
+    fn has(x: Self, category: distilled.Category) -> bool { match x { .IncorrectClientCredentials { .. } => category is .Auth, _ => category is .BadRequest } }
+}
+
+pub struct UserAccessToken {
+    pub access_token: distilled.Secret
+    /// `bearer`
+    pub token_type: str
+    /// What the user granted an OAuth App, separated by commas. A GitHub App's has none.
+    pub scopes: str
+    /// Seconds until it expires, when the App has its users' tokens expire.
+    pub expires_in: Option<i64>
+    /// What [[refresh_user_access_token]] takes.
+    pub refresh_token: Option<distilled.Secret>
+    pub refresh_token_expires_in: Option<i64>
+}
+
+/// The App a user signed in to.
+pub struct OAuthApp {
+    pub client_id: str
+    pub client_secret: distilled.Secret
+    /// `https://HOSTNAME` for GitHub Enterprise Server.
+    pub web_url: str = "https://github.com"
+}
+
+priv fn seconds(reply: distilled.TokenReply, at: str) -> Option<i64> {
+    let .Some(v) = distilled.value_at(reply.body, at) else { return .None }
+    (try std.num.parse_i64(std.json.Value.encode(v))).ok()
+}
+
+priv fn trade_code(app: OAuthApp, more: Vec<(str, str)>) -> UserAccessToken needs { http.Client, std.sys.Clock } fails { OAuthError, distilled.CredentialsError } {
+    let fields: Vec<(str, str)> = [("client_id", app.client_id.clone()), ("client_secret", "${app.client_secret.expose()}")]
+    for f in more { fields.push(f.clone()) }
+    let req = distilled.form_request("${distilled.trim_slashes(app.web_url)}/login/oauth/access_token", fields, [("accept", "application/json"), ("user-agent", "distilled-blood")])
+    // GitHub refuses with a 200.
+    let reply = distilled.ask("The GitHub user token exchange", req, distilled.TokenRetry { times: 0 })?
+    if reply.text("/error") is .Some(code) {
+        let message = reply.text("/error_description") ?? code.clone()
+        fail match code {
+            "bad_verification_code" => OAuthError.BadVerificationCode { message }
+            "incorrect_client_credentials" => OAuthError.IncorrectClientCredentials { message }
+            "redirect_uri_mismatch" => OAuthError.RedirectUriMismatch { message }
+            "unverified_user_email" => OAuthError.UnverifiedUserEmail { message }
+            "bad_refresh_token" => OAuthError.BadRefreshToken { message }
+            _ => OAuthError.Other { code: code.clone(), message }
+        }
+    }
+    let .Some(token) = reply.text("/access_token") else { fail distilled.CredentialsError { message: "The GitHub user token exchange failed: the answer has no token", status: .Some(reply.status) } }
+    UserAccessToken {
+        access_token: distilled.Secret.new(token.clone()), token_type: reply.text("/token_type") ?? "bearer", scopes: reply.text("/scope") ?? "",
+        expires_in: seconds(reply, "/expires_in"), refresh_token_expires_in: seconds(reply, "/refresh_token_expires_in"),
+        refresh_token: match reply.text("/refresh_token") { .Some(t) => .Some(distilled.Secret.new(t)), .None => .None },
+    }
+}
+
+/// Trades the `code` GitHub sent a user back with. `redirect_uri` and `code_verifier` are the ones
+/// the sign-in began with, when it had them.
+pub fn exchange_web_flow_code(app: OAuthApp, code: str, redirect_uri: Option<str> = .None, code_verifier: Option<str> = .None) -> UserAccessToken
+    needs { http.Client, std.sys.Clock } fails { OAuthError, distilled.CredentialsError } {
+    let fields: Vec<(str, str)> = [("code", code.clone())]
+    if redirect_uri is .Some(uri) { fields.push(("redirect_uri", uri.clone())) }
+    if code_verifier is .Some(v) { fields.push(("code_verifier", v.clone())) }
+    trade_code(app, fields)?
+}
+
+/// Trades a refresh token, which works once, for a new pair.
+pub fn refresh_user_access_token(app: OAuthApp, refresh_token: distilled.Secret) -> UserAccessToken needs { http.Client, std.sys.Clock } fails { OAuthError, distilled.CredentialsError } {
+    trade_code(app, [("grant_type", "refresh_token"), ("refresh_token", "${refresh_token.expose()}")])?
+}

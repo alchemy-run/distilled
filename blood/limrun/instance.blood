@@ -1,0 +1,44 @@
+/// The APIs of Limrun that take no API key: one macOS instance's guest API, and the token service.
+namespace limrun
+
+/// One instance, as its `status` says.
+pub struct InstanceConfig {
+    /// `status.api_url`
+    pub api_url: str
+    /// `status.token`
+    pub token: distilled.Secret
+}
+
+/// The instance that `macos` calls go to.
+pub shareable service InstanceConnection {
+    fn resolve() -> InstanceConfig
+}
+
+pub layer InstanceConnection.Of(move config: InstanceConfig): InstanceConnection {
+    fn resolve() -> InstanceConfig { config.clone() }
+}
+
+/// Serves `GuestProtocol`.
+pub fn guest_endpoint() -> distilled.Endpoint needs { InstanceConnection } {
+    let config = InstanceConnection.resolve()
+    distilled.Endpoint {
+        base_url: distilled.trim_slashes(config.api_url), headers: [("authorization", "Bearer ${config.token.expose()}")],
+        message_at: ["/reason"],
+    }
+}
+
+/// The token service, which trades a workload's identity token for a Limrun one.
+pub shareable service TokenService {
+    fn base_url() -> str
+}
+
+pub layer TokenService.Of(url: str): TokenService { fn base_url() -> str { distilled.trim_slashes(url) } }
+
+/// `https://sts.limrun.com`
+pub layer TokenService.Standard: TokenService { fn base_url() -> str { "https://sts.limrun.com" } }
+
+/// Serves `StsProtocol`.
+pub fn sts_endpoint() -> distilled.Endpoint needs { TokenService } {
+    distilled.Endpoint { base_url: TokenService.base_url(), message_at: ["/error"], code_at: ["/error"],
+        words: .Listed { place: .Instead, between: "; ", lists: [distilled.Listed { at: "", name: "/error", text: ["/error_description"] }] } }
+}

@@ -1,0 +1,31 @@
+/// One Agent37 instance's own API, at `https://<instance id>.agent37.app`.
+namespace agent37
+
+/// The instance that Agent API calls go to when they name none.
+pub shareable service Instance {
+    fn id() -> Option<str>
+}
+
+pub layer Instance.Of(instance_id: str): Instance { fn id() -> Option<str> { .Some(instance_id.clone()) } }
+
+/// The instance `AGENT37_INSTANCE_ID` names, which the platform sets inside every instance:
+/// `Instance.Maybe(instance_from_env())`.
+pub fn instance_from_env() -> Option<str> needs { std.sys.Env } { distilled.env("AGENT37_INSTANCE_ID") }
+
+pub layer Instance.Maybe(move instance_id: Option<str>): Instance { fn id() -> Option<str> { instance_id.clone() } }
+
+/// No instance: every Agent API call names its own.
+pub layer Instance.PerCall: Instance { fn id() -> Option<str> { .None } }
+
+/// Serves `Agent37AgentProtocol`.
+pub fn agent_endpoint(instance_id: Option<str>) -> distilled.Endpoint needs { Credentials, Instance } fails { distilled.ConfigError, distilled.InvalidInput } {
+    let picked = if instance_id is .Some(_) { instance_id.clone() } else { Instance.id() }
+    let .Some(id) = picked else {
+        fail distilled.ConfigError { message: "no Agent37 instance: set the call's instance_id, or provide agent37.Instance.Of(id)" }
+    }
+    distilled.check_host_label("instance_id", id)?
+    distilled.Endpoint {
+        base_url: "https://$id.agent37.app", headers: [("x-agent37-key", "${Credentials.resolve().api_key.expose()}")],
+        message_at: ["/error/message", "/message", "/error"], code_at: ["/error/code", "/error"],
+    }
+}

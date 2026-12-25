@@ -1,0 +1,485 @@
+/// What generated operations share: secrets, setup errors, request parts and failed responses.
+namespace distilled
+
+/// An input member that no request can carry.
+pub struct InvalidInput {
+    pub member: str
+    pub message: str
+}
+
+/// The response an error was read from.
+pub struct Response {
+    pub status: u16
+    pub headers: http.ClientHeaders
+    pub body: str
+}
+
+/// How long the server asks to be left alone, in milliseconds.
+pub fn Response.retry_after_ms(r: Response) -> Option<u64> needs { std.sys.Clock } { Hint.of(r.headers, std.sys.Clock.wall()).at_least_ms }
+
+/// A sensitive string. It prints as `<REDACTED>`; `expose` reads it.
+pub struct Secret { priv value: std.Redacted<str> }
+
+pub fn Secret.new(move value: str) -> Secret { Secret { value: std.Redacted.new(move value) } }
+
+pub fn Secret.expose(s: Secret) -> view str { s.value.expose() }
+
+impl std.Show for Secret {
+    fn show(x: Self, mut s: str) { s.push("<REDACTED>") }
+}
+
+impl std.Json for Secret {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { std.Json.to_json<str>(x.expose(), mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Self fails { std.json.Bad } {
+        Secret.new(std.Json.from_json<str>(bytes, mut at)?)
+    }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Self fails { std.json.Bad } {
+        Secret.new(std.Json.from_json_at<str>(bytes, mut at, depth)?)
+    }
+    fn absent() -> Self fails { std.json.Bad } { Secret.new(std.Json.absent<str>()?) }
+}
+
+/// The error for a required JSON value that is not there.
+pub fn missing(expected: str) -> std.json.Bad {
+    std.json.Bad { at: 0, field: .None, expected: expected.clone(), found: .Missing }
+}
+
+/// Whether the JSON value at `at` is one of the strings `values`: how a union tells an enum from
+/// other text.
+pub fn text_is(bytes: [u8], at: u64, values: Vec<str>) -> bool {
+    (try std.json.Cursor.new(bytes[at..]).as_str()).ok() is .Some(v) && values.contains(v)
+}
+
+/// A value on the heap, for a type that holds itself.
+pub struct Boxed<T> { priv one: Vec<T> }
+
+pub fn Boxed.of<T>(move value: T) -> Boxed<T> { Boxed<T> { one: [move value] } }
+
+pub fn Boxed.get<T>(b: Boxed<T>) -> view T { b.one[0] }
+
+impl<T: std.Json> std.Json for Boxed<T> {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { std.Json.to_json<T>(x.one[0], mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Self fails { std.json.Bad } { std.Json.from_json_at<Boxed<T>>(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Self fails { std.json.Bad } {
+        Boxed<T> { one: [std.Json.from_json_at<T>(bytes, mut at, depth)?] }
+    }
+    fn absent() -> Self fails { std.json.Bad } { fail missing("Boxed") }
+}
+
+/// A `T` kept as its JSON: how one type holds another inside a large knot of types that all hold
+/// each other. The compiler's checks walk every path through such a knot, and would not end.
+pub struct Encoded<T> {
+    priv json: str
+}
+
+pub fn Encoded.of<T: std.Json>(value: T) -> Encoded<T> { Encoded<T> { json: std.json.encode(value) } }
+
+/// The value. It fails only when a server sent something that is not a `T`.
+pub fn Encoded.read<T: std.Json>(e: Encoded<T>) -> T fails { std.json.Bad } { std.json.decode<T>(e.json)? }
+
+impl<T: std.Json> std.Json for Encoded<T> {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { std.json.put_raw_or_null(mut out, mut at, x.json) }
+    fn from_json(bytes: [u8], mut at: u64) -> Self fails { std.json.Bad } { std.Json.from_json_at<Encoded<T>>(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Self fails { std.json.Bad } {
+        Encoded<T> { json: std.text.from_utf8_lossy(std.json.raw_value_at(bytes, mut at, depth)?) }
+    }
+    fn absent() -> Self fails { std.json.Bad } { fail missing("Encoded") }
+}
+
+/// Bytes that travel as base64 text.
+@derive(std.Eq)
+pub struct Blob { pub bytes: Vec<u8> }
+
+pub fn Blob.of(move bytes: Vec<u8>) -> Blob { Blob { bytes } }
+
+pub fn Blob.to_base64(b: Blob) -> str { std.enc.base64_str(b.bytes, .Standard) }
+
+pub fn Blob.from_base64(text: str) -> Blob fails { std.Malformed } { Blob { bytes: std.enc.base64_decode_vec(text.trim(), .Standard)? } }
+
+impl std.Json for Blob {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { std.Json.to_json<str>(x.to_base64(), mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Self fails { std.json.Bad } { std.Json.from_json_at<Blob>(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Self fails { std.json.Bad } {
+        let start = at
+        let text = std.Json.from_json_at<str>(bytes, mut at, depth)?
+        try { Blob.from_base64(text)? } catch { std.Malformed { .. } => fail std.json.Bad { at: start, field: .None, expected: "base64", found: .Str } }
+    }
+    fn absent() -> Self fails { std.json.Bad } { fail missing("Blob") }
+}
+
+/// The members of a JSON object named `prefix` and a number: `net0`, `net1`.
+pub fn numbered<T: std.Json>(raw: [u8], prefix: str) -> Option<Map<str, T>> fails { std.json.Bad } {
+    let c = std.json.Cursor.new(raw)
+    let out: Map<str, T> = Map.new()
+    while c.next_field()? is .Some(f) {
+        let key = f.key_str()?
+        if key.len() <= prefix.len() || !key.starts_with(prefix) { continue }
+        let digits = true
+        for i in prefix.len()..key.len() { if key.byte(i) < '0' || key.byte(i) > '9' { digits = false } }
+        if digits { out.insert(key.clone(), f.value.decode<T>()?) }
+    }
+    if out.len() == 0 { .None } else { .Some(out) }
+}
+
+/// A JSON list of `items`.
+pub fn list_value(items: Vec<std.json.Value>) -> std.json.Value {
+    let out = std.buf.new<std.json.Value>()
+    for item in items { out.push(item.clone()) }
+    .List { items: out }
+}
+
+/// A value as the JSON it encodes to.
+pub fn to_value<T: std.Json>(value: T) -> std.json.Value { std.json.Value.parse(encode(value)) ?? .Null }
+
+/// A whole-number response header.
+pub fn header_int(value: Option<str>) -> Option<i64> {
+    let .Some(text) = value else { return .None }
+    (try std.num.parse_i64(text.trim())).ok()
+}
+
+/// Whether the JSON object at `at` holds the string `want` under `key`: how a union tells its
+/// cases apart.
+pub fn field_is(bytes: [u8], at: u64, key: str, want: str) -> bool {
+    let found = std.json.Cursor.new(bytes[at..]).opt_str(key) ?? .None
+    found is .Some(v) && v == want
+}
+
+/// A failed response, read once so generated code can match it against typed errors.
+pub struct Failure {
+    pub message: str
+    /// The body's code. A number is its decimal text.
+    pub code: Option<str>
+    pub response: Response
+    priv json: Option<std.json.Value>
+    /// The objects of the body its error is in, the innermost first.
+    priv inside: Vec<str>
+}
+
+/// What the body says under `name`, beside the message if it is there: `None` when it says nothing,
+/// or not a `T`.
+pub fn Failure.field<T: std.Json>(f: Failure, name: str) -> Option<T> {
+    let .Some(body) = f.json else { return .None }
+    for at in f.inside {
+        let .Some(holder) = value_at(body, at) else { continue }
+        let .Some(found) = holder.get_view(name) else { continue }
+        return read_as<T>(found.to_owned())
+    }
+    .None
+}
+
+/// The response header `name` as a `T`.
+pub fn Failure.header_field<T: std.Json>(f: Failure, name: str) -> Option<T> {
+    let .Some(text) = f.response.headers.get(name) else { return .None }
+    read_as<T>(.Str { value: "$text" })
+}
+
+/// XML and headers hold only text, so text that is a number or a boolean reads as one too.
+priv fn read_as<T: std.Json>(value: std.json.Value) -> Option<T> {
+    if (try std.json.decode<T>(std.json.Value.encode(value))).ok() is .Some(v) { return .Some(v) }
+    if value.as_str() is .Some(text) { (try std.json.decode<T>(text.trim())).ok() } else { .None }
+}
+
+/// The objects that hold what `pointers` point to, and the whole body.
+priv fn holders(pointers: Vec<str>) -> Vec<str> {
+    let out: Vec<str> = []
+    for p in pointers {
+        let end: u64 = 0
+        for i in 0..p.len() { if p.byte(i) == '/' { end = i } }
+        let at = "${p[..end]}"
+        if at != "" && !out.contains(at) { out.push(at) }
+    }
+    out.push("")
+    out
+}
+
+/// Reads a failed response, with its message and code where `from` says they are.
+pub fn Failure.of(res: http.ClientResponse, from: Endpoint) -> Failure {
+    let body: str = std.text.from_utf8_lossy(res.bytes())
+    let json: Option<std.json.Value> = if body.trim().starts_with("<") && from.xml_is_text { .None } else if body.trim().starts_with("<") {
+        // An XML error reads as the value of its root element.
+        try { .Some(xml_root(parse_xml(body)?)) } catch { XmlError { .. } => .None }
+    } else { try { .Some(std.json.Value.parse(body)?) } catch { std.json.Bad { .. } => .None } }
+    let problem = (res.headers.get("content-type") ?? "").contains("application/problem+json")
+    let reads = match json { .Some(v) => (!from.problems_only || problem) && (from.only_when is .Never || fails_by(v, from.only_when)), .None => false }
+    let found: Option<str> = match json {
+        .Some(v) => if reads { first_at(v, counted(v, from, from.message_at)) } else { .None }
+        .None => .None
+    }
+    // Words that are not the API's own error are the best there is to say.
+    let plain = json is .None || from.message_at.contains("") || body.trim().starts_with("<")
+    if found is .None && plain && !from.hide_text && !(from.hide_html && body.trim().starts_with("<")) && body.trim() != "" { found = .Some(body.trim()) }
+    if found is .None && reads && from.list_messages && json is .Some(v) {
+        for at in from.message_at { if found is .None && value_at(v, at) is .Some(all) && all.is_array() && texts_of(all).len() == all.len() && all.len() > 0 { found = .Some(std.text.join(texts_of(all), ",")) } }
+    }
+    let status = res.status
+    if found is .None && from.whole_message && !(from.whole_when_known && status > 500 && !(status is 502 | 503 | 504)) {
+        let all = if json is .Some(v) { errors_of(v, from) ?? body.trim() } else { body.trim() }
+        let end = std.text.floor_char_boundary(all, std.num.min(all.len(), 1_000))
+        if all != "" { found = .Some("${all[..end]}") }
+    }
+    if from.words is .Problem && json is .Some(v) && found is .Some(m) { found = .Some(with_fields_said(m, v)) }
+    if from.words is .Named && json is .Some(v) && text_at(v, "/name") is .Some(name) && name != "" && found is .Some(m) && m != name { found = .Some("$name: $m") }
+    if from.words is .Kinded && json is .Some(v) && text_at(v, "/error/kind") is .Some(kind) && found is .Some(m) { found = .Some("$kind: $m") }
+    if from.words is .Listed { lists, place, between } && json is .Some(v) { found = listed(v, found, lists, place, between, from) }
+    let message: str = match found {
+        .Some(m) => m.clone()
+        .None => if from.bare_status { "${status}" } else { "HTTP ${status}" }
+    }
+    let code: Option<str> = match json {
+        .Some(v) => {
+            let hit: Option<str> = .None
+            for at in from.code_at { if reads && hit is .None { hit = if from.text_codes { text_at(v, at) } else { scalar_at(v, at) } } }
+            hit
+        }
+        .None => .None
+    }
+    if from.html_items && std.text.lower(body.trim()).starts_with("<html") {
+        code = .None
+        for item in list_items(body) { if item.0 == "Code" { code = .Some(item.1.clone()) } else if item.0 == "Message" { message = item.1.clone() } }
+    }
+    if from.empty_codes.len() > 0 && body == "" {
+        code = .Some(if status >= 500 && status < 600 { "InternalError" } else { "HttpError$status" })
+        for c in from.empty_codes { if c.0 == status { code = .Some(c.1.clone()) } }
+        if code is .Some(c) { message = c.clone() }
+    }
+    // `Code;Sender`, as the query protocol's own header has it.
+    let named: Option<str> = if from.code_header == "" { .None } else if res.headers.get(from.code_header) is .Some(h) { .Some("${h[..h.find(";") ?? h.len()]}") } else { .None }
+    Failure { message, code: if named is .None || (from.code_header_last && !(code is .None)) { code } else { named }, response: Response { status, headers: res.headers.clone(), body }, json, inside: holders(from.message_at) }
+}
+
+/// The `<li>name: value</li>` items of a page.
+priv fn list_items(page: str) -> Vec<(str, str)> {
+    let out: Vec<(str, str)> = []
+    for part in page.split("<li>") {
+        let end = part.find("<") ?? part.len()
+        let colon = part.find(":") ?? part.len()
+        if colon < end && end < part.len() { out.push(("${part[..colon].trim()}", "${part[colon + 1..end].trim()}")) }
+    }
+    out
+}
+
+/// The pointers of a message that count in this body.
+priv fn counted(body: std.json.Value, from: Endpoint, pointers: Vec<str>) -> Vec<str> {
+    if from.only_with.len() == 0 && from.not_with.len() == 0 { return pointers.clone() }
+    let out: Vec<str> = []
+    for at in pointers {
+        let alone = false
+        for rule in from.not_with { if rule.0 == at && value_at(body, rule.1) is .Some(v) && v.is_array() && v.len() > 0 { alone = true } }
+        for rule in from.only_with { if rule.0 == at && value_at(body, rule.1) is .None { alone = true } }
+        if !alone { out.push(at.clone()) }
+    }
+    out
+}
+
+/// The errors of a body as JSON: a list, or a list of the one there is. "" for an empty list.
+priv fn errors_of(body: std.json.Value, from: Endpoint) -> Option<str> {
+    if from.errors_at != "" && value_at(body, from.errors_at) is .Some(v) && v.is_array() { return .Some(if v.len() == 0 { "" } else { std.json.Value.encode(v) }) }
+    if from.error_at != "" && value_at(body, from.error_at) is .Some(v) && (v.is_array() || v.is_object()) { return .Some("[${std.json.Value.encode(v)}]") }
+    .None
+}
+
+/// The message of a body that says it in parts, whose own is `said`.
+priv fn listed(body: std.json.Value, said: Option<str>, lists: Vec<Listed>, place: Place, between: str, from: Endpoint) -> Option<str> {
+    let parts: Vec<str> = []
+    for list in lists { if value_at(body, list.at) is .Some(v) { push_listed(v, list, mut parts) } }
+    if parts.len() == 0 { return if said is .None && place is .Otherwise { last } { first_at(body, counted(body, from, last)) } else { said.clone() } }
+    let all = std.text.join(parts, between)
+    match place {
+        .Before => .Some(if said is .Some(m) { "$all$between$m" } else { all })
+        .After { usual } => {
+            let head = "${(said ?? usual).trim()}"
+            .Some(if head == "" { all } else { "$head$between$all" })
+        }
+        .Within => .Some(if said is .Some(m) { "$m ($all)" } else { all })
+        .Instead => .Some(all)
+        .Otherwise { .. } => if said is .None { .Some(all) } else { said.clone() }
+    }
+}
+
+priv fn push_listed(v: std.json.Value, list: Listed, mut parts: Vec<str>) {
+    if list.kept_as == .List && !v.is_array() || list.kept_as == .Names && !v.is_object() { return }
+    if v.is_array() {
+        for i in 0..v.len() {
+            let .Some(item) = value_at(v, "/$i") else { continue }
+            if list.entries {
+                if item.as_str() is .Some(t) && said_of(list, .Some("$i"), .Some(t.trim().clone())) is .Some(part) { parts.push(part) }
+                continue
+            }
+            if said_of(list, name_in(item, list.name), text_in_item(item, list.text)) is .Some(part) { parts.push(part) }
+        }
+        return
+    }
+    if !v.is_object() { return }
+    if list.name != "" {
+        let text = text_in_item(v, list.text)
+        // The object is about its name, so without one it says nothing.
+        if value_at(v, list.name) is .Some(name) && name.is_str() && said_of(list, name_in(v, list.name), text) is .Some(part) { parts.push(part) }
+        return
+    }
+    let .Object { keys, .. } = v else { return }
+    for i in 0..keys.len() {
+        let key = keys.get(i)
+        let .Some(held) = v.get_view(key) else { continue }
+        let name: Option<str> = if key == list.unnamed { .None } else { .Some(key.clone()) }
+        let texts: Vec<str> = if held.is_array() { if list.entries { [] } else { texts_of(held) } } else if held.as_str() is .Some(t) { [t.trim().clone()] } else { [] }
+        if texts.len() == 0 { continue }
+        if !list.apart { texts = [std.text.join(texts, ", ")] }
+        for t in texts { if said_of(list, name, .Some(t.clone())) is .Some(part) { parts.push(part) } }
+    }
+}
+
+/// One part: what it is about, and what is said of it.
+priv fn said_of(list: Listed, name: Option<str>, text: Option<str>) -> Option<str> {
+    if text is .Some(t) { return .Some(if name is .Some(n) { "${list.before}$n${list.after}$t" } else { "${list.before}$t" }) }
+    if list.bare_name && name is .Some(n) { .Some("${list.before}$n") } else { .None }
+}
+
+/// The strings of a list.
+priv fn texts_of(v: std.json.Value) -> Vec<str> {
+    let out: Vec<str> = []
+    for i in 0..v.len() { if text_at(v, "/$i") is .Some(t) { out.push(t.trim().clone()) } }
+    out
+}
+
+priv fn name_in(item: std.json.Value, at: str) -> Option<str> {
+    if at == "" { return .None }
+    let .Some(found) = value_at(item, at) else { return .None }
+    if !found.is_array() { return if found.as_str() is .Some(t) && t != "" { .Some(t.clone()) } else { .None } }
+    let steps: Vec<str> = []
+    for i in 0..found.len() { if scalar_at(found, "/$i") is .Some(step) { steps.push(step) } }
+    .Some(std.text.join(steps, "."))
+}
+
+priv fn text_in_item(item: std.json.Value, pointers: Vec<str>) -> Option<str> {
+    if first_at(item, pointers) is .Some(t) { .Some(t.trim().clone()) } else { .None }
+}
+
+/// `said`, with what the body's `errors` say of each field.
+priv fn with_fields_said(said: str, body: std.json.Value) -> str {
+    let parts: Vec<str> = []
+    if value_at(body, "/errors") is .Some(errors) && errors.is_array() {
+        for i in 0..errors.len() {
+            let .Some(e) = errors.at_view(i) else { continue }
+            let .Some(message) = text_at(e, "/message") else { continue }
+            if message == "" { continue }
+            parts.push(if text_at(e, "/field") is .Some(field) && field != "" { "$field: $message" } else { message.clone() })
+        }
+    }
+    if parts.len() == 0 { said.clone() } else { "$said (${std.text.join(parts, "; ")})" }
+}
+
+/// A failure of a protocol other than plain HTTP, worded as one: `body` is what its matchers read.
+pub fn Failure.new(status: u16, message: str, code: str, headers: http.ClientHeaders, body: std.json.Value) -> Failure {
+    Failure {
+        message: message.clone(), code: .Some(code.clone()),
+        response: Response { status, headers: headers.clone(), body: std.json.Value.encode(body) },
+        json: .Some(body.clone()), inside: ["/error", ""],
+    }
+}
+
+pub fn Failure.status(f: Failure) -> u16 { f.response.status }
+
+/// Whether the message matches the regular expression `pattern`.
+pub fn Failure.message_matches(f: Failure, pattern: str) -> bool { matches(f.message, pattern) }
+
+/// Whether the body holds a string matching `pattern` at the JSON pointer `at`.
+pub fn Failure.body_matches(f: Failure, at: str, pattern: str) -> bool { f.body_text(at) is .Some(v) && matches(v, pattern) }
+
+/// Whether the response has the header `name`, matching `pattern`.
+pub fn Failure.header_matches(f: Failure, name: str, pattern: str) -> bool { f.response.headers.get(name) is .Some(v) && matches(v, pattern) }
+
+/// Whether `text` matches the regular expression `pattern`.
+pub fn matches(text: str, pattern: str) -> bool {
+    match (try regex.Matcher.compile(pattern, regex.CompileOptions {})) { .Ok(m) => regex.is_match(m, text), .Err(_) => false }
+}
+
+/// Whether the failure's code is `want`, without the namespace and the URL AWS can put around it:
+/// `com.amazonaws.x#NoSuchThing:http://...`.
+pub fn Failure.code_name(f: Failure, want: str) -> bool {
+    let .Some(code) = f.code else { return false }
+    let hash = code.find("#") ?? code.len()
+    let start = if hash == code.len() { 0 } else { hash + 1 }
+    let end = code.find_from(":", start) ?? code.len()
+    let found = code[start..end]
+    // Some services send `EntityAlreadyExists` for `EntityAlreadyExistsException`.
+    found == want || (want.ends_with("Exception") && found == want[..want.len() - 9]) || (want.ends_with("Error") && found == want[..want.len() - 5])
+}
+
+/// Whether one of the error's `details` has the code `want`.
+pub fn Failure.has_detail(f: Failure, want: str) -> bool {
+    let .Some(body) = f.json else { return false }
+    for at in ["/error/details", "/details"] {
+        let .Some(details) = value_at(body, at) else { continue }
+        for i in 0..details.len() { if details.at_view(i) is .Some(d) && text_at(d, "/code") == .Some(want.clone()) { return true } }
+    }
+    false
+}
+
+/// Whether the body's code is the number `want`.
+pub fn Failure.code_is(f: Failure, want: i64) -> bool { f.code is .Some(c) && c == "${want}" }
+
+/// Whether the response lacks the header `name`.
+pub fn Failure.lacks_header(f: Failure, name: str) -> bool { f.response.headers.get(name) is .None }
+
+/// Whether the response has the header `name`, holding `want`.
+pub fn Failure.header_is(f: Failure, name: str, want: str) -> bool { f.response.headers.get(name) is .Some(v) && v == want }
+
+/// Whether the response has the header `name`, containing `part`.
+pub fn Failure.header_has(f: Failure, name: str, part: str) -> bool { f.response.headers.get(name) is .Some(v) && v.contains(part) }
+
+/// Whether the body holds the JSON scalar written `want` (`404`, `false`, `null`) at `at`.
+pub fn Failure.scalar_is(f: Failure, at: str, want: str) -> bool {
+    match f.json {
+        .Some(v) => value_at(v, at) is .Some(found) && !found.is_str() && std.json.Value.encode(found) == want
+        .None => false
+    }
+}
+
+/// Whether the body holds the string `want` at the JSON pointer `at`.
+pub fn Failure.body_is(f: Failure, at: str, want: str) -> bool {
+    f.body_text(at) is .Some(v) && v == want
+}
+
+/// Whether the body holds a string containing `part` at the JSON pointer `at`.
+pub fn Failure.body_has(f: Failure, at: str, part: str) -> bool {
+    f.body_text(at) is .Some(v) && v.contains(part)
+}
+
+priv fn Failure.body_text(f: Failure, at: str) -> Option<str> {
+    match f.json {
+        .Some(v) => text_at(v, at)
+        .None => .None
+    }
+}
+
+/// The first string at one of `pointers`.
+priv fn first_at(v: std.json.Value, pointers: Vec<str>) -> Option<str> {
+    for at in pointers { if text_at(v, at) is .Some(found) && found != "" { return .Some(found.clone()) } }
+    .None
+}
+
+/// The string at a JSON pointer.
+pub fn text_at(v: std.json.Value, pointer: str) -> Option<str> {
+    if value_at(v, pointer) is .Some(found) { found.as_str() } else { .None }
+}
+
+/// The string or number at a JSON pointer, as text.
+priv fn scalar_at(v: std.json.Value, pointer: str) -> Option<str> {
+    let .Some(found) = value_at(v, pointer) else { return .None }
+    if found.is_str() { found.as_str() } else if found.is_number() { .Some(std.json.Value.encode(found)) } else { .None }
+}
+
+/// The value at an RFC 6901 JSON pointer.
+pub fn value_at(v: std.json.Value, pointer: str) -> Option<std.json.Value> {
+    if pointer == "" { return .Some(v.clone()) }
+    if !pointer.starts_with("/") { return .None }
+    let rest = pointer[1..]
+    let end = rest.find("/") ?? rest.len()
+    let key = "${rest[..end]}".replace("~1", "/").replace("~0", "~")
+    if v.is_array() {
+        if key.len() > 1 && key.starts_with("0") { return .None }
+        let index = std.num.parse_u64(key) ?? std.u64.MAX
+        return if v.at_view(index) is .Some(next) { value_at(next, rest[end..]) } else { .None }
+    }
+    if v.get_view(key) is .Some(next) { value_at(next, rest[end..]) } else { .None }
+}

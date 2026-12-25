@@ -1,0 +1,118 @@
+/// Request signatures that are not a cloud's: a MAC or a private key over the time, the method
+/// and the path, a JWT for each request, and OAuth 1.0a.
+namespace distilled
+
+/// What signs.
+pub enum SigningSecret {
+    /// HMAC-SHA256.
+    Mac(Vec<u8>)
+    /// RSA-PSS or Ed25519, by the key's kind.
+    Key(PrivateKey)
+}
+
+/// `{time}{METHOD}{path}{body?}`, signed into a header.
+pub struct HeaderSigner {
+    pub secret: SigningSecret
+    pub signature_header: str
+    pub time_header: str
+    /// Whether the time is in milliseconds.
+    pub millis: bool = false
+    pub with_body: bool = false
+    /// Whether the signature is base64 with `-` and `_`.
+    pub url_safe: bool = false
+    /// The part of the URL that the signed path leaves out: "" signs the whole path.
+    pub below: str = ""
+}
+
+/// A JWT for each request, which names it: Coinbase's.
+pub struct JwtSigner {
+    pub key: PrivateKey
+    pub key_id: str
+}
+
+/// OAuth 1.0a with HMAC-SHA1 (RFC 5849).
+pub struct OAuth1 {
+    pub consumer_key: Secret
+    pub consumer_secret: Secret
+    pub access_token: Secret
+    pub access_token_secret: Secret
+}
+
+priv fn header_signed(mut req: http.ClientRequest, url: http.Url, k: HeaderSigner, at: std.time.Timestamp, entropy: [u8]) fails { http.InvalidHeader } {
+    let time = if k.millis { "${at.ns / 1_000_000}" } else { "${at.ns / 1_000_000_000}" }
+    let path: str = if k.below != "" && req.url.starts_with(k.below) { "${req.url[k.below.len()..]}" } else { url.target.clone() }
+    let cut = path.find("?") ?? path.len()
+    path = "${path[..cut]}"
+    if !path.starts_with("/") { path = "/$path" }
+    let text = "$time${http.method_name(req.method)}$path"
+    if k.with_body { text.push(std.text.from_utf8_lossy(body_bytes(req.body))) }
+    let signature: Vec<u8> = match k.secret {
+        .Mac(key) => std.crypto.hmac_sha256(key, text).to_vec()
+        .Key(key) => key.sign(if key.kind() is .Rsa { .Ps256 } else { key.alg() }, std.bytes.of_str(text), entropy) ?? []
+    }
+    let words = std.enc.base64_str(signature, .Standard)
+    if k.url_safe { words = words.replace("+", "-").replace("/", "_") }
+    req.headers.set(k.time_header, time)?
+    req.headers.set(k.signature_header, words)?
+}
+
+priv fn jwt_signed(mut req: http.ClientRequest, url: http.Url, k: JwtSigner, at: std.time.Timestamp, entropy: [u8]) fails { http.InvalidHeader } {
+    let now = at.ns / 1_000_000_000
+    let cut = url.target.find("?") ?? url.target.len()
+    let w = std.json.Writer.new()
+    w.object { w =>
+        w.field_str("sub", k.key_id)
+        w.field_str("iss", "cdp")
+        w.field("aud", ["cdp_service"].to_vec())
+        w.field("nbf", now)
+        w.field("exp", now + 120)
+        w.field_str("uri", "${http.method_name(req.method)} ${host_header(url)}${url.target[..cut]}")
+    }
+    let claims = std.json.Value.parse(std.json.Writer.finish(move w)) ?? .Null
+    let nonce = std.enc.hex_str(entropy[..std.num.min(entropy.len, 16)])
+    let jwt: str = try {
+        let token = sign_jwt(k.key, k.key.alg(), [("kid", k.key_id.clone()), ("typ", "JWT"), ("nonce", nonce)], claims, entropy)?
+        "${token.expose()}"
+    } catch { BadKey { .. } => "" }
+    req.headers.set("authorization", "Bearer $jwt")?
+}
+
+priv fn decoded_pairs(query: str) -> Vec<(str, str)> {
+    let out: Vec<(str, str)> = []
+    for pair in query.split("&") {
+        if pair == "" { continue }
+        let eq = pair.find("=") ?? pair.len()
+        let name: str = ""
+        std.enc.push_percent_decode_form_lossy(mut name, pair[..eq])
+        let value: str = ""
+        if eq < pair.len() { std.enc.push_percent_decode_form_lossy(mut value, pair[eq + 1..]) }
+        out.push((name, value))
+    }
+    out
+}
+
+priv fn oauth1_signed(mut req: http.ClientRequest, url: http.Url, k: OAuth1, at: std.time.Timestamp, entropy: [u8]) fails { http.InvalidHeader } {
+    let cut = url.target.find("?") ?? url.target.len()
+    let own: Vec<(str, str)> = [
+        ("oauth_consumer_key", "${k.consumer_key.expose()}"), ("oauth_nonce", std.enc.hex_str(entropy[..std.num.min(entropy.len, 16)])),
+        ("oauth_signature_method", "HMAC-SHA1"), ("oauth_timestamp", "${at.ns / 1_000_000_000}"),
+        ("oauth_token", "${k.access_token.expose()}"), ("oauth_version", "1.0"),
+    ]
+    let all: Vec<(str, str)> = []
+    for p in own { all.push((percent(p.0), percent(p.1))) }
+    if cut < url.target.len() { for p in decoded_pairs(url.target[cut + 1..]) { all.push((percent(p.0), percent(p.1))) } }
+    if std.text.lower(req.headers.get("content-type") ?? "").starts_with("application/x-www-form-urlencoded") {
+        for p in decoded_pairs(std.text.from_utf8_lossy(body_bytes(req.body))) { all.push((percent(p.0), percent(p.1))) }
+    }
+    all.sort_by { a, b => if a.0 == b.0 { a.1.cmp(b.1) } else { a.0.cmp(b.0) } }
+    let words: Vec<str> = []
+    for p in all { words.push("${p.0}=${p.1}") }
+    let place = "${if url.scheme is .Https { "https" } else { "http" }}://${std.text.lower(host_header(url))}${url.target[..cut]}"
+    let text = "${http.method_name(req.method)}&${percent(place)}&${percent(std.text.join(words, "&"))}"
+    let key = "${percent("${k.consumer_secret.expose()}")}&${percent("${k.access_token_secret.expose()}")}"
+    own.push(("oauth_signature", std.enc.base64_str(std.crypto.hmac_sha1(std.bytes.of_str(key), std.bytes.of_str(text)), .Standard)))
+    own.sort_by { a, b => a.0.cmp(b.0) }
+    let header: Vec<str> = []
+    for p in own { header.push("${percent(p.0)}=\"${percent(p.1)}\"") }
+    req.headers.set("authorization", "OAuth ${std.text.join(header, ", ")}")?
+}

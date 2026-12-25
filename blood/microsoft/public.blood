@@ -1,0 +1,7 @@
+/// Microsoft Entra ID's token endpoint, which reads the application's credentials from the body.
+namespace microsoft
+
+/// Serves `MicrosoftGraphPublicProtocol`.
+pub fn public_endpoint() -> distilled.Endpoint {
+    distilled.Endpoint { base_url: "https://login.microsoftonline.com", message_at: ["/error_description", "/error/message", "/error"], code_at: ["/error", "/error/code"], no_accept: true }
+}

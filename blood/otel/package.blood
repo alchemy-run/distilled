@@ -1,0 +1,11 @@
+/// Records distilled calls: OpenTelemetry spans, a duration histogram, and debug logs.
+Package {
+    name: "distilled.otel"
+    version: "0.1.0"
+    deps: [
+        Dep { name: "distilled", caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
+        Dep { name: "otel", source: .Blood, caps: [.Clock, .Env, .Fs, .Net, .Process, .Random, .Scheduler] }
+        Dep { name: "metrics", source: .Blood, caps: [] }
+        Dep { name: "http", source: .Blood, caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
+    ]
+}

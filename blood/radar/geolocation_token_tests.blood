@@ -1,0 +1,23 @@
+namespace radar
+
+priv fn token(payload: str, key: str) -> str {
+    let head = "${std.enc.base64_str("{\"alg\":\"HS256\"}", .UrlNoPad)}.${std.enc.base64_str(payload, .UrlNoPad)}"
+    "$head.${std.enc.base64_str(std.crypto.hmac_sha256(key, head), .UrlNoPad)}"
+}
+
+priv fn verdict(t: str, expected: GeolocationExpected) -> str needs { std.sys.Clock } {
+    try { "passed ${verify_geolocation_token(t, distilled.Secret.new("k"), expected)?.passed ?? false}" } catch { e => e.message }
+}
+
+test "a geolocation token is trusted only when all of it holds" {
+    provide { std.sys.Clock.Fixed } {
+        let good = token("{\"iat\":1,\"exp\":4102444800,\"passed\":true,\"product\":\"p\",\"user\":{\"userId\":\"u\",\"live\":false}}", "k")
+        assert verdict(good, GeolocationExpected { user_id: .Some("u") }) == "passed true"
+        assert verdict(good, GeolocationExpected { user_id: .Some("v") }) == "The token is for a different user"
+        assert verdict(good, GeolocationExpected { product: .Some("q") }) == "The token is for a different product"
+        assert verdict(good, GeolocationExpected { require_live: true }) == "The token is from the Test environment"
+        assert verdict(token("{\"iat\":1,\"exp\":4102444800,\"user\":{}}", "other"), GeolocationExpected {}) == "The token signature doesn't match the JWT secret key"
+        assert verdict(token("{\"iat\":1,\"exp\":-9,\"user\":{}}", "k"), GeolocationExpected {}) == "The token has expired"
+        assert verdict("a.b", GeolocationExpected {}) == "The token is not a JWT: it needs three dot-separated segments"
+    }
+}

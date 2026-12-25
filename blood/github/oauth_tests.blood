@@ -1,0 +1,16 @@
+namespace github
+
+test "GitHub refuses a code with a 200, and trades a good one" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), std.sys.Clock.Fixed } {
+        let app = OAuthApp { client_id: "id", client_secret: distilled.Secret.new("s") }
+        http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, body: std.bytes.of_str("{\"error\":\"bad_verification_code\",\"error_description\":\"expired\"}") }))
+        let why = try { let _ = exchange_web_flow_code(app, "c")?; "" } catch { OAuthError.BadVerificationCode { message } => message, _ => "another failure" }
+        assert why == "expired"
+        http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, body: std.bytes.of_str("{\"access_token\":\"t\",\"scope\":\"repo\",\"expires_in\":28800,\"refresh_token\":\"r\"}") }))
+        let got = refresh_user_access_token(app, distilled.Secret.new("r0"))?
+        assert got.expires_in == .Some(28800) && got.scopes == "repo" && got.token_type == "bearer"
+        let sent = http.ClientStubCtrl.requests()
+        let .Text { data } = sent[sent.len() - 1].body else { assert false; return }
+        assert data == "client_id=id&client_secret=s&grant_type=refresh_token&refresh_token=r0"
+    }
+}

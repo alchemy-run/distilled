@@ -1,0 +1,175 @@
+/// When a failed call is sent again. An operation retries under the `Retry` service: only errors
+/// marked retryable, with capped exponential backoff, the server's own hints, and a budget.
+namespace distilled
+
+/// How far a bounded server hint may lengthen the computed delay.
+pub const BOUNDED_HINT_MAX_EXTRA_MS: u64 = 5_000
+
+/// Capped exponential backoff. Before retry `n` (from 0) a call waits:
+///
+/// - with `full_jitter`, `random * min(cap_ms, base * factor^n)`, where `base` is
+///   `throttling_base_ms` for a throttling error;
+/// - without it, `min(base_ms * factor^n, cap_ms)` plus up to `jitter_ms`.
+///
+/// With `server_hint` the server can lengthen the wait: `x-amz-retry-after` and
+/// `x-distilled-retry-after` by at most 5 seconds, `Retry-After` and `RateLimit` up to
+/// `hint_cap_ms`. A longer hint stops the retries, since an earlier one would fail again.
+@derive(Copy, std.Eq, std.Show)
+pub struct Backoff {
+    pub base_ms: u64 = 50
+    pub throttling_base_ms: u64 = 1_000
+    pub factor: f64 = 2.0
+    pub cap_ms: u64 = 20_000
+    /// `None` retries without a limit.
+    pub max_retries: Option<u64> = .Some(2)
+    pub jitter_ms: u64 = 0
+    pub full_jitter: bool = true
+    pub server_hint: bool = true
+    pub hint_cap_ms: u64 = 60_000
+    /// Draw each retry from the host's budget.
+    pub budget: bool = true
+    /// Wait even when the budget is empty, so a polling loop around the call can't spin.
+    pub long_poll: bool = false
+    /// Retry throttling errors alone.
+    pub throttling_only: bool = false
+}
+
+/// Numbers a model sets for one operation, over the policy in scope.
+@derive(Copy)
+pub struct RetryOverride {
+    pub max_attempts: Option<u64> = .None
+    pub base_ms: Option<u64> = .None
+    pub throttling_base_ms: Option<u64> = .None
+    pub cap_ms: Option<u64> = .None
+    pub factor: Option<f64> = .None
+    pub long_poll: Option<bool> = .None
+}
+
+pub fn Backoff.with(b: Backoff, o: RetryOverride) -> Backoff {
+    Backoff {
+        base_ms: o.base_ms ?? b.base_ms,
+        throttling_base_ms: o.throttling_base_ms ?? b.throttling_base_ms,
+        cap_ms: o.cap_ms ?? b.cap_ms,
+        factor: o.factor ?? b.factor,
+        long_poll: o.long_poll ?? b.long_poll,
+        max_retries: if o.max_attempts is .Some(n) { .Some(std.u64.saturating_sub(n, 1)) } else { b.max_retries },
+        ..b
+    }
+}
+
+/// Retries without a limit, 1 to 5 seconds apart: for deploy tools that wait out an outage.
+pub fn Backoff.patient() -> Backoff {
+    Backoff { base_ms: 1_000, throttling_base_ms: 1_000, cap_ms: 5_000, max_retries: .None, jitter_ms: 50, full_jitter: false, budget: false }
+}
+
+/// The wait before retry `n`, or `None` to stop. `random` is in `[0, 1)`.
+pub fn Backoff.delay_ms(b: Backoff, n: u64, throttling: bool, hint: Hint, random: f64) -> Option<u64> {
+    if b.max_retries is .Some(max) && n >= max { return .None }
+    let base = if throttling && b.full_jitter { b.throttling_base_ms } else { b.base_ms }
+    let grown = base.to_f64() * std.f64.pow(b.factor, n.to_f64())
+    let capped = if grown < b.cap_ms.to_f64() { grown } else { b.cap_ms.to_f64() }
+    let wait = if b.full_jitter { (capped * random).to_u64() } else { capped.to_u64() + (b.jitter_ms.to_f64() * random).to_u64() }
+    if !b.server_hint { return .Some(wait) }
+    if hint.bounded_ms is .Some(ms) { return .Some(std.num.clamp(ms, wait, wait + BOUNDED_HINT_MAX_EXTRA_MS)) }
+    if hint.at_least_ms is .Some(ms) {
+        return if ms > b.hint_cap_ms { .None } else { .Some(std.num.max(ms, wait)) }
+    }
+    .Some(wait)
+}
+
+/// What a failed response says about when to try again.
+@derive(Copy, std.Eq, std.Show)
+pub struct Hint {
+    /// `x-amz-retry-after` or `x-distilled-retry-after`, the larger.
+    pub bounded_ms: Option<u64> = .None
+    /// `Retry-After`, else `RateLimit`.
+    pub at_least_ms: Option<u64> = .None
+}
+
+pub fn Hint.of(headers: http.ClientHeaders, now: std.time.Timestamp) -> Hint {
+    let amz = whole_ms(headers, "x-amz-retry-after")
+    let own = whole_ms(headers, "x-distilled-retry-after")
+    let bounded: Option<u64> = if amz is .None { own } else { .Some(std.num.max(amz ?? 0, own ?? 0)) }
+    // Azure's own, in milliseconds.
+    let exact = whole_ms(headers, "retry-after-ms")
+    if exact is .None { exact = whole_ms(headers, "x-ms-retry-after-ms") }
+    if exact is .Some(_) { return Hint { bounded_ms: bounded, at_least_ms: exact } }
+    let after = retry_after_ms(headers.get("retry-after") ?? "", now)
+    Hint { bounded_ms: bounded, at_least_ms: if after is .None { rate_limit_ms(headers.get("ratelimit") ?? "") } else { after } }
+}
+
+priv fn whole_ms(headers: http.ClientHeaders, name: str) -> Option<u64> {
+    try { .Some(std.num.parse_u64((headers.get(name) ?? "").trim())?) } catch { std.Malformed { .. } | std.Overflow { .. } => .None }
+}
+
+/// `Retry-After` in milliseconds: whole seconds or an HTTP date. A date in the past is 0.
+pub fn retry_after_ms(value: str, now: std.time.Timestamp) -> Option<u64> {
+    let text = value.trim()
+    if text == "" { return .None }
+    let seconds: Option<u64> = try { .Some(std.num.parse_u64(text)?) } catch { std.Malformed { .. } | std.Overflow { .. } => .None }
+    if seconds is .Some(s) { return .Some(std.u64.saturating_mul(s, 1_000)) }
+    let .Some(at) = http.parse_date_at(text, now) else { return .None }
+    .Some(if at.ns > now.ns { ((at.ns - now.ns) / 1_000_000).to_u64() } else { 0 })
+}
+
+/// The reset of an exhausted `RateLimit` header (`limit=100, remaining=0, reset=30`, or
+/// `"default";r=0;t=30`) in milliseconds; `None` while quota remains.
+pub fn rate_limit_ms(value: str) -> Option<u64> {
+    let remaining: Option<f64> = .None
+    let reset: Option<f64> = .None
+    for piece in value.replace(";", ",").split(",") {
+        let eq = piece.find("=") ?? piece.len()
+        if eq == piece.len() { continue }
+        let key = std.text.lower(piece[..eq].trim())
+        let number: Option<f64> = try { .Some(std.num.parse_f64(piece[eq + 1..].trim())?) } catch { std.Malformed { .. } => .None }
+        if number is .None { continue }
+        if key == "r" || key == "remaining" { remaining = number }
+        if key == "t" || key == "reset" { reset = number }
+    }
+    if remaining != .Some(0.0) { return .None }
+    if reset is .Some(s) && s >= 0.0 { .Some((s * 1000.0).to_u64()) } else { .None }
+}
+
+/// The retry policy of every call in scope, and the budget it draws from.
+pub shareable service Retry {
+    fn backoff() -> Backoff
+    /// Takes one retry's cost from `host`'s budget: the cost, or `None` when it can't pay.
+    fn withdraw(host: str, throttling: bool) -> Option<u64>
+    /// Adds what a success earns, and gives back the `cost` of the retry that brought it.
+    fn succeeded(host: str, cost: u64)
+}
+
+/// A budget per host, after the AWS SDKs' retry quota: 500 tokens at most, a transient retry
+/// costs 14, a throttling one 5, and a success earns 1. A host starts with 100, not 500: many
+/// short-lived clients that each start full would together keep a failing service down.
+pub struct Budgets { priv tokens: Map<str, u64> = Map.new() }
+
+const BUDGET_START: u64 = 100
+const BUDGET_MAX: u64 = 500
+const TRANSIENT_COST: u64 = 14
+const THROTTLING_COST: u64 = 5
+
+pub fn Budgets.withdraw(mut b: Budgets, host: str, throttling: bool) -> Option<u64> {
+    let left = b.tokens.lookup(host) ?? BUDGET_START
+    let cost = if throttling { THROTTLING_COST } else { TRANSIENT_COST }
+    if left < cost { return .None }
+    b.tokens.insert(host.clone(), left - cost)
+    .Some(cost)
+}
+
+pub fn Budgets.succeeded(mut b: Budgets, host: str, cost: u64) {
+    let left = b.tokens.lookup(host) ?? BUDGET_START
+    b.tokens.insert(host.clone(), std.num.min(BUDGET_MAX, left + std.num.max(cost, 1)))
+}
+
+/// Retries under `backoff`, with budgets that live as long as the layer.
+pub layer Retry.Of(backoff: Backoff): Retry {
+    let budgets: std.sync.Shared<std.sync.Mutex<Budgets>> = std.sync.Shared.new_mutex(Budgets {})
+    fn backoff() -> Backoff { backoff }
+    fn withdraw(host: str, throttling: bool) -> Option<u64> {
+        std.sync.Shared.with_mutex(budgets, { mut b => b.withdraw(host, throttling) })
+    }
+    fn succeeded(host: str, cost: u64) {
+        std.sync.Shared.with_mutex(budgets, { mut b => b.succeeded(host, cost) })
+    }
+}

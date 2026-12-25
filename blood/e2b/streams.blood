@@ -1,0 +1,167 @@
+/// The calls of a sandbox that answer for as long as something runs: a process, or a watch.
+namespace e2b
+
+/// A command. `cmd` is run directly, with `args`.
+pub struct Command {
+    pub cmd: str
+    pub args: Vec<str> = []
+    pub envs: Vec<(str, str)> = []
+    pub cwd: Option<str> = .None
+    /// Runs it in a terminal of this many columns and rows. Its output comes as `Pty`.
+    pub terminal: Option<(i64, i64)> = .None
+    /// Another way to name the process later.
+    pub tag: Option<str> = .None
+    /// Keeps stdin open for `process.send_process_input`.
+    pub stdin: bool = false
+    /// The Linux user, and the connection's `run_as` without it.
+    pub username: Option<str> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum ProcessEvent {
+    Start { pid: i64 }
+    Stdout(Vec<u8>)
+    Stderr(Vec<u8>)
+    Pty(Vec<u8>)
+    End { exit_code: i64, exited: bool, status: str, error: Option<str> }
+    KeepAlive
+}
+
+pub enum WatchEvent {
+    Start
+    /// `kind` is `EVENT_TYPE_CREATE`, `_WRITE`, `_REMOVE`, `_RENAME` or `_CHMOD`.
+    Changed { name: str, kind: str, entry: Option<std.json.Value> }
+    KeepAlive
+}
+
+/// The sandbox sent something that isn't an event.
+pub struct EventError { pub message: str }
+
+impl distilled.Categorized for EventError { fn has(x: Self, category: distilled.Category) -> bool { category is .Parse } }
+
+priv fn envd_stream(method: str, request: str, username: Option<str>, max_message_bytes: u64, f: (std.json.Value) -> () fails E)
+    needs { distilled.Runtime, SandboxConnection } fails { ApiError, distilled.InvalidInput, distilled.StreamFailed, http.ClientError, E } {
+    let to = envd_endpoint()?
+    if username is .Some(user) { distilled.set_header(mut to, "authorization", distilled.basic_auth(user, "")) }
+    let call = distilled.Call {
+        method: http.Method.Post, target: "/$method", headers: [("Content-Type", "application/connect+json")],
+        body: .Bytes { data: distilled.connect_envelope(request) }, max_response_bytes: max_message_bytes,
+        // A command can be silent for as long as it runs.
+        timeout: http.ClientTimeout { connect_ms: 10_000, headers_ms: 300_000, total_ms: 0, idle_ms: 0 },
+    }
+    let op = distilled.Operation { name: "E2b.$method", method: method.clone(), system: "e2b-api", attributes: [("url.template", .Str("/$method"))] }
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.told(username)), ("request", std.json.Value.parse(request) ?? .Null)], ["envs"], [], []) }
+    match move distilled.stream<std.json.Value>(op, to, call, { failure => api_match(failure) }, .Connect, { move message => f(message)? })? {
+        .Done(_) => {}
+        .Failed { failure, found } => fail api_error(found.id, failure)
+    }
+}
+
+priv fn int_at(value: std.json.Value, at: str) -> i64 {
+    let .Some(found) = distilled.value_at(value, at) else { return 0 }
+    // An int64 is a string in proto JSON.
+    if found.as_str() is .Some(text) { return std.num.parse_i64(text) ?? 0 }
+    std.num.parse_i64(std.json.Value.encode(found)) ?? 0
+}
+
+priv fn bytes_at(value: std.json.Value, at: str) -> Vec<u8> fails { EventError } {
+    let text = distilled.text_at(value, at) ?? ""
+    try { std.enc.base64_decode_vec(text, .Standard)? } catch { _ => fail EventError { message: "output is not base64" } }
+}
+
+priv fn process_event(message: std.json.Value) -> ProcessEvent fails { EventError } {
+    if distilled.value_at(message, "/event/start") is .Some(_) { return .Start { pid: int_at(message, "/event/start/pid") } }
+    if distilled.value_at(message, "/event/data") is .Some(_) {
+        if distilled.value_at(message, "/event/data/stderr") is .Some(_) { return .Stderr(bytes_at(message, "/event/data/stderr")?) }
+        if distilled.value_at(message, "/event/data/pty") is .Some(_) { return .Pty(bytes_at(message, "/event/data/pty")?) }
+        return .Stdout(bytes_at(message, "/event/data/stdout")?)
+    }
+    if distilled.value_at(message, "/event/end") is .Some(end) {
+        return .End { exit_code: int_at(message, "/event/end/exitCode"), exited: end.get_view("exited") is .Some(v) && std.json.Value.encode(v) == "true", status: distilled.text_at(message, "/event/end/status") ?? "", error: distilled.text_at(message, "/event/end/error") }
+    }
+    if distilled.value_at(message, "/event/keepalive") is .Some(_) { return .KeepAlive }
+    fail EventError { message: "unknown process event" }
+}
+
+@derive(std.Json)
+priv struct WireProcess {
+    cmd: str
+    @std.Json(omit_empty: true)
+    args: Option<Vec<str>>
+    @std.Json(omit_empty: true)
+    envs: Option<Map<str, str>>
+    @std.Json(omit_empty: true)
+    cwd: Option<str>
+}
+@derive(std.Json)
+priv struct WireSize { cols: i64, rows: i64 }
+@derive(std.Json)
+priv struct WirePty { size: WireSize }
+@derive(std.Json)
+priv struct WireStart {
+    process: WireProcess
+    @std.Json(omit_empty: true)
+    pty: Option<WirePty>
+    @std.Json(omit_empty: true)
+    tag: Option<str>
+    @std.Json(omit_empty: true)
+    stdin: Option<bool>
+}
+
+/// Runs a command, calling `f` with its events until it ends. Failing in `f` stops reading; the
+/// command goes on.
+pub fn start_process(command: Command, f: (ProcessEvent) -> () fails E, max_message_bytes: u64 = 67_108_864)
+    needs { distilled.Runtime, SandboxConnection } fails { EventError, ApiError, distilled.InvalidInput, distilled.StreamFailed, http.ClientError, E } {
+    let envs: Map<str, str> = Map.new()
+    for v in command.envs { envs.insert(v.0.clone(), v.1.clone()) }
+    let request = WireStart {
+        process: WireProcess {
+            cmd: command.cmd.clone(), args: if command.args.len() == 0 { .None } else { .Some(command.args.clone()) },
+            envs: if command.envs.len() == 0 { .None } else { .Some(envs) }, cwd: command.cwd.clone(),
+        },
+        pty: match command.terminal { .Some(size) => .Some(WirePty { size: WireSize { cols: size.0, rows: size.1 } }), .None => .None },
+        tag: command.tag.clone(), stdin: if command.stdin { .Some(true) } else { .None },
+    }
+    envd_stream("process.Process/Start", std.json.encode(request), command.username, max_message_bytes, { message => f(process_event(message)?)? })?
+}
+
+/// Attaches to a process that runs already, by its pid or its tag: its events from now on.
+pub fn connect_process(selector: process.ProcessSelector, f: (ProcessEvent) -> () fails E, max_message_bytes: u64 = 67_108_864)
+    needs { distilled.Runtime, SandboxConnection } fails { EventError, ApiError, distilled.InvalidInput, distilled.StreamFailed, http.ClientError, E } {
+    envd_stream("process.Process/Connect", "{\"process\":${std.json.encode(selector)}}", .None, max_message_bytes, { message => f(process_event(message)?)? })?
+}
+
+pub struct WatchOptions {
+    pub recursive: bool = false
+    /// Sends what is known of the changed entry, when it is still there.
+    pub include_entry: bool = false
+    /// Allows network mounts, whose events may be unreliable.
+    pub allow_network_mounts: bool = false
+    pub username: Option<str> = .None
+}
+
+@derive(std.Json)
+priv struct WireWatch {
+    path: str
+    @std.Json(omit_empty: true)
+    recursive: Option<bool>
+    @std.Json(rename: "includeEntry", omit_empty: true)
+    include_entry: Option<bool>
+    @std.Json(rename: "allowNetworkMounts", omit_empty: true)
+    allow_network_mounts: Option<bool>
+}
+
+priv fn if_set(on: bool) -> Option<bool> { if on { .Some(true) } else { .None } }
+
+/// Watches a directory, calling `f` with each change until the sandbox ends or `f` fails.
+pub fn watch_dir(path: str, options: WatchOptions, f: (WatchEvent) -> () fails E, max_message_bytes: u64 = 67_108_864)
+    needs { distilled.Runtime, SandboxConnection } fails { EventError, ApiError, distilled.InvalidInput, distilled.StreamFailed, http.ClientError, E } {
+    let request = WireWatch { path: path.clone(), recursive: if_set(options.recursive), include_entry: if_set(options.include_entry), allow_network_mounts: if_set(options.allow_network_mounts) }
+    envd_stream("filesystem.Filesystem/WatchDir", std.json.encode(request), options.username, max_message_bytes, { message =>
+        if message.get_view("start") is .Some(_) { f(.Start)? }
+        else if message.get_view("keepalive") is .Some(_) { f(.KeepAlive)? }
+        else if message.get_view("filesystem") is .Some(_) {
+            f(.Changed { name: distilled.text_at(message, "/filesystem/name") ?? "", kind: distilled.text_at(message, "/filesystem/type") ?? "EVENT_TYPE_UNSPECIFIED", entry: distilled.value_at(message, "/filesystem/entry") })?
+        } else { fail EventError { message: "unknown watch event" } }
+    })?
+}

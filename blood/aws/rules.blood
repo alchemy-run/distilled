@@ -1,0 +1,259 @@
+/// AWS's endpoint rules: how a service that serves its resources from hosts of their own (an S3
+/// bucket, an access point, a Kinesis stream) says where a call goes. A service's rules are its own
+/// JSON, as AWS publishes it.
+namespace aws.rules
+
+/// What the rules say of a call.
+pub struct Place {
+    pub url: str
+    /// How it is signed there, where that differs from the service's usual way.
+    pub signing_name: Option<str> = .None
+    pub signing_region: Option<str> = .None
+    /// The regions of an asymmetric signature, for an endpoint in several of them.
+    pub regions: Vec<str> = []
+}
+
+priv struct Scope { names: Vec<str>, values: Vec<std.json.Value> }
+
+priv fn Scope.get(s: Scope, name: str) -> std.json.Value {
+    let i = s.names.len()
+    while i > 0 {
+        i -= 1
+        if s.names[i] == name { return s.values[i].clone() }
+    }
+    .Null
+}
+
+/// Resolves `rules` for `params`. Fails with what the rules say is wrong with them.
+pub fn resolve(rules: str, params: Vec<(str, std.json.Value)>) -> Place fails { distilled.InvalidInput } {
+    let set = std.json.Value.parse(rules) ?? std.json.Value.Null
+    let scope = Scope { names: [], values: [] }
+    if set.get_view("parameters") is .Some(.Object { keys, values }) {
+        for i in 0..keys.len() {
+            if values[i].get_view("default") is .Some(d) { scope.names.push(keys[i].clone()); scope.values.push(d.to_owned()) }
+        }
+    }
+    for p in params { scope.names.push(p.0.clone()); scope.values.push(p.1.clone()) }
+    let .Some(top) = set.get_view("rules") else { fail refused("the service has no endpoint rules") }
+    match walk(top.to_owned(), scope) {
+        .Some(.Ok(place)) => place
+        .Some(.Err(why)) => fail refused(why)
+        .None => fail refused("no endpoint rule matches")
+    }
+}
+
+priv fn refused(why: str) -> distilled.InvalidInput { distilled.InvalidInput { member: "endpoint", message: why.clone() } }
+
+/// The first of `rules` that applies: a place, or an error. `None` when none does.
+priv fn walk(rules: std.json.Value, scope: Scope) -> Option<Result<Place, str>> {
+    for i in 0..rules.len() {
+        let rule = rules.at_view(i) ?? continue
+        let inner = scope.clone()
+        if !holds(rule.to_owned(), mut inner) { continue }
+        if rule.get_view("rules") is .Some(more) {
+            // A tree whose conditions hold decides, whatever is in it.
+            let found = walk(more.to_owned(), inner)
+            return if found is .Some(_) { found } else { .Some(.Err("no endpoint rule matches")) }
+        }
+        if rule.get_view("error") is .Some(why) { return .Some(.Err(words(eval(why.to_owned(), inner)))) }
+        if rule.get_view("endpoint") is .Some(end) { return .Some(.Ok(place_of(end.to_owned(), inner))) }
+    }
+    .None
+}
+
+priv fn holds(rule: std.json.Value, mut scope: Scope) -> bool {
+    let .Some(conditions) = rule.get_view("conditions") else { return true }
+    for i in 0..conditions.len() {
+        let .Some(c) = conditions.at_view(i) else { continue }
+        let value = call(c.to_owned(), scope)
+        if value.is_null() || value is .Bool { value: false } { return false }
+        if c.get_view("assign") is .Some(name) {
+            scope.names.push(name.as_str() ?? "")
+            scope.values.push(value)
+        }
+    }
+    true
+}
+
+priv fn place_of(end: std.json.Value, scope: Scope) -> Place {
+    let out = Place { url: words(eval(member(end, "url"), scope)) }
+    let schemes = eval(member(member(end, "properties"), "authSchemes"), scope)
+    let .Some(first) = schemes.at_view(0) else { return out }
+    let name = member(first.to_owned(), "signingName")
+    let at = member(first.to_owned(), "signingRegion")
+    if name.is_str() { out.signing_name = name.as_str() }
+    if at.is_str() { out.signing_region = at.as_str() }
+    let plain = false
+    for i in 0..schemes.len() { if schemes.at_view(i) is .Some(s) && words(member(s.to_owned(), "name")) == "sigv4" { plain = true } }
+    if words(member(first.to_owned(), "name")) == "sigv4a" && !plain {
+        let set = member(first.to_owned(), "signingRegionSet")
+        for i in 0..set.len() { if set.at_view(i) is .Some(r) { out.regions.push(words(r.to_owned())) } }
+        if out.regions.len() == 0 { out.regions.push("*") }
+    }
+    out
+}
+
+priv fn member(v: std.json.Value, name: str) -> std.json.Value { if v.get_view(name) is .Some(x) { x.to_owned() } else { .Null } }
+
+priv fn words(v: std.json.Value) -> str { v.as_str() ?? (if v.is_null() { "" } else { std.json.Value.encode(v) }) }
+
+/// The value of an expression: a literal, a reference, a call, or text with `{references}` in it.
+priv fn eval(e: std.json.Value, scope: Scope) -> std.json.Value {
+    match e {
+        .Str { value } => if value.contains("{") { .Str { value: fill(value, scope) } } else { e.clone() }
+        .List { items } => {
+            let out: Vec<std.json.Value> = []
+            for i in 0..items.len() { out.push(eval(items[i], scope)) }
+            distilled.list_value(out)
+        }
+        .Object { keys, values } => {
+            if e.get_view("ref") is .Some(name) { return scope.get(name.as_str() ?? "") }
+            if e.get_view("fn") is .Some(_) { return call(e, scope) }
+            let out = std.json.object()
+            for i in 0..keys.len() { out.push(keys[i], eval(values[i], scope)) }
+            out.finish()
+        }
+        _ => e.clone()
+    }
+}
+
+/// `text` with each `{name}` and `{name#path}` in it replaced. `{{` and `}}` are braces.
+priv fn fill(text: str, scope: Scope) -> str {
+    let out: str = ""
+    let at: u64 = 0
+    while at < text.len() {
+        let open = text.find_from("{", at) ?? text.len()
+        out.push("${text[at..open]}")
+        if open == text.len() { break }
+        if open + 1 < text.len() && text.byte(open + 1) == '{' { out.push("{"); at = open + 2; continue }
+        let close = text.find_from("}", open) ?? text.len()
+        let name = "${text[open + 1..close]}"
+        let hash = name.find("#") ?? name.len()
+        let value = scope.get("${name[..hash]}")
+        out.push(words(if hash < name.len() { attribute(value, "${name[hash + 1..]}") } else { value }))
+        at = std.num.min(close + 1, text.len())
+    }
+    out.replace("}}", "}")
+}
+
+/// The part of a value at `a.b[0]`.
+priv fn attribute(v: std.json.Value, path: str) -> std.json.Value {
+    let at = v.clone()
+    for step in path.replace("[", ".").replace("]", "").split(".") {
+        if step == "" { continue }
+        at = if at.is_array() {
+            let i = std.num.parse_u64(step) ?? std.u64.MAX
+            if at.at_view(i) is .Some(x) { x.to_owned() } else { .Null }
+        } else { member(at, step) }
+    }
+    at
+}
+
+priv fn call(e: std.json.Value, scope: Scope) -> std.json.Value {
+    let args: Vec<std.json.Value> = []
+    let argv = member(e, "argv")
+    for i in 0..argv.len() { if argv.at_view(i) is .Some(a) { args.push(eval(a.to_owned(), scope)) } }
+    let a: std.json.Value = args.get_cloned(0) ?? .Null
+    let b: std.json.Value = args.get_cloned(1) ?? .Null
+    match words(member(e, "fn")) {
+        "isSet" => .Bool { value: !a.is_null() }
+        "not" => .Bool { value: a.is_null() || a is .Bool { value: false } }
+        "booleanEquals" | "stringEquals" => .Bool { value: !a.is_null() && std.json.Value.encode(a) == std.json.Value.encode(b) }
+        "getAttr" => attribute(a, words(b))
+        "isValidHostLabel" => .Bool { value: a.is_str() && distilled.is_host_label(words(a), b is .Bool { value: true }) }
+        "aws.isVirtualHostableS3Bucket" => .Bool { value: a.is_str() && hostable(words(a), b is .Bool { value: true }) }
+        "aws.parseArn" => parse_arn(words(a))
+        "aws.partition" => partition(words(a))
+        "parseURL" => parse_url(words(a))
+        "uriEncode" => .Str { value: encoded(words(a)) }
+        "substring" => {
+            if !a.is_str() { return .Null }
+            let text = words(a)
+            let from = std.num.parse_u64(words(b)) ?? 0
+            let to = std.num.parse_u64(words(args.get_cloned(2) ?? .Null)) ?? 0
+            let back = (args.get_cloned(3) ?? .Null) is .Bool { value: true }
+            if from >= to || to > text.len() { return .Null }
+            .Str { value: if back { "${text[text.len() - to..text.len() - from]}" } else { "${text[from..to]}" } }
+        }
+        _ => .Null
+    }
+}
+
+/// `value` as a path label.
+pub fn encoded(value: str) -> str {
+    let out: str = ""
+    std.enc.push_percent(mut out, value, .Component)
+    out
+}
+
+priv fn hostable(name: str, dotted: bool) -> bool {
+    if dotted {
+        for part in name.split(".") { if !hostable(part, false) { return false } }
+        return true
+    }
+    distilled.is_host_label(name) && name.len() >= 3 && name == std.text.lower(name)
+}
+
+priv fn parse_arn(arn: str) -> std.json.Value {
+    let parts = arn.splitn(":", 6)
+    if parts.len() < 6 || parts[0] != "arn" || parts[1] == "" || parts[2] == "" || parts[5] == "" { return .Null }
+    let resource: Vec<std.json.Value> = []
+    for piece in parts[5].replace(":", "/").split("/") { resource.push(.Str { value: piece.clone() }) }
+    let out = std.json.object()
+    out.push("partition", .Str { value: parts[1].clone() })
+    out.push("service", .Str { value: parts[2].clone() })
+    out.push("region", .Str { value: parts[3].clone() })
+    out.push("accountId", .Str { value: parts[4].clone() })
+    out.push("resourceId", distilled.list_value(resource))
+    out.finish()
+}
+
+priv fn parse_url(text: str) -> std.json.Value {
+    let .Some(url) = (try http.parse_url(text)).ok() else { return .Null }
+    if text.contains("?") { return .Null }
+    let after = (text.find("://") ?? 0) + 3
+    let slash = text.find_from("/", after) ?? text.len()
+    let path = "${text[slash..]}"
+    let out = std.json.object()
+    out.push("scheme", .Str { value: if url.scheme is .Https { "https" } else { "http" } })
+    out.push("authority", .Str { value: "${text[after..slash]}" })
+    out.push("path", .Str { value: path.clone() })
+    let whole = if path == "" { "/" } else if path.ends_with("/") { path } else { "$path/" }
+    out.push("normalizedPath", .Str { value: whole })
+    out.push("isIp", .Bool { value: url.host.starts_with("[") || distilled.matches(url.host, "^(\\d{1,3}\\.){3}\\d{1,3}$$") })
+    out.finish()
+}
+
+/// What AWS says of the partition a region is in.
+pub fn partition(name: str) -> std.json.Value {
+    let all = std.json.Value.parse(PARTITIONS) ?? std.json.Value.Null
+    let usual: std.json.Value = .Null
+    for i in 0..all.len() {
+        let p = if all.at_view(i) is .Some(x) { x.to_owned() } else { continue }
+        if words(member(p, "id")) == "aws" { usual = member(p, "outputs") }
+        let listed = member(p, "regions")
+        for j in 0..listed.len() { if listed.at_view(j) is .Some(r) && r.as_str() == .Some(name.clone()) { return member(p, "outputs") } }
+    }
+    for i in 0..all.len() {
+        let p = if all.at_view(i) is .Some(x) { x.to_owned() } else { continue }
+        if distilled.matches(name, words(member(p, "regionRegex"))) { return member(p, "outputs") }
+    }
+    usual
+}
+
+/// `target` without the first of the labels `named` at its start, when the place already names it: S3 serves
+/// `/bucket/key` as `/key` of the bucket's own host.
+pub fn drop_label(mut target: str, to: distilled.Endpoint, named: Vec<str>) {
+    for value in named { if drop_one(mut target, to, value) { return } }
+}
+
+priv fn drop_one(mut target: str, to: distilled.Endpoint, value: str) -> bool {
+    let start = (to.base_url.find("://") ?? 0) + 3
+    let host = "${to.base_url[start..]}"
+    let label = "/${encoded(value)}"
+    if !host.starts_with("$value.") && !host.ends_with(label) { return false }
+    if !target.starts_with(label) { return false }
+    let rest = "${target[label.len()..]}"
+    target = if rest == "/" || rest == "" { if host.ends_with(label) { "" } else { "/" } } else if rest.starts_with("?") && !host.ends_with(label) { "/$rest" } else { rest }
+    true
+}

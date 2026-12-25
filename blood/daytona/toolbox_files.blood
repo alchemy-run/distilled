@@ -1,0 +1,85 @@
+/// Several files of a sandbox in one request.
+namespace daytona
+
+pub struct UploadEntry {
+    /// Where it goes in the sandbox. Missing parent directories are created.
+    pub path: str
+    pub content: Vec<u8>
+}
+
+@derive(std.Json)
+pub struct UploadedFile { pub path: str = "", pub bytes: i64 = 0 }
+
+@derive(std.Json)
+priv struct Uploaded { files: Option<Vec<UploadedFile>> = .None }
+
+pub struct DownloadedFile { pub path: str, pub content: Vec<u8> }
+
+/// A file that could not be read.
+pub struct DownloadFailure {
+    pub path: str
+    pub status_code: i64
+    pub message: str
+    /// Daytona's error code, such as `FILE_NOT_FOUND`.
+    pub code: Option<str>
+}
+
+pub struct Downloaded { pub files: Vec<DownloadedFile> = [], pub errors: Vec<DownloadFailure> = [] }
+
+@derive(std.Json)
+priv struct FailedPart {
+    @std.Json(rename: "statusCode")
+    status_code: Option<i64> = .None
+    message: Option<str> = .None
+    code: Option<str> = .None
+    path: Option<str> = .None
+}
+
+/// Uploads files, replacing the ones that are there. Returns what was written.
+pub fn upload_files(files: Vec<UploadEntry>) -> Vec<UploadedFile>
+    needs { distilled.Runtime, Credentials, Sandbox }
+    fails { ApiError, http.ClientError, std.os.Errno } {
+    let form = distilled.Multipart.new()?
+    let told: Vec<str> = []
+    for i in 0u64..files.len() {
+        form.push("files[$i].path", files[i].path)
+        told.push(files[i].path.clone())
+        form.push_file("files[$i].file", distilled.File { name: files[i].path.clone(), data: files[i].content.clone() })
+    }
+    let call = distilled.Call { method: http.Method.Post, target: "/files/bulk-upload", headers: [("Content-Type", form.content_type())], body: distilled.Multipart.finish(move form) }
+    let op = distilled.Operation { name: "Daytona.uploadFiles", method: "FileSystem/UploadFiles", system: "daytona-api", attributes: [("url.template", .Str("/files/bulk-upload"))] }
+    if distilled.Telemetry.verbose() { op.tell([("paths", distilled.to_value(told))], [], [], []) }
+    match move distilled.execute(op, toolbox_endpoint(), call, { f => api_match(f) }, { res, mode => distilled.json_body<Uploaded>(res, mode) })? {
+        .Done(done) => done.files ?? []
+        .Failed { failure, found } => fail api_error(found.id, failure)
+    }
+}
+
+@derive(std.Json)
+priv struct Paths { paths: Vec<str> }
+
+/// Downloads files. A path that can't be read is one of `errors`, and doesn't fail the call.
+pub fn download_files(paths: Vec<str>) -> Downloaded
+    needs { distilled.Runtime, Credentials, Sandbox }
+    fails { ApiError, http.ClientError } {
+    let call = distilled.Call { method: http.Method.Post, target: "/files/bulk-download", accept: "", body: .Json { data: std.json.encode(Paths { paths: paths.clone() }) } }
+    let op = distilled.Operation { name: "Daytona.downloadFiles", method: "FileSystem/DownloadFiles", system: "daytona-api", attributes: [("url.template", .Str("/files/bulk-download"))] }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
+    match move distilled.execute(op, toolbox_endpoint(), call, { f => api_match(f) }, { res, _mode => try downloaded(res) })? {
+        .Done(done) => done
+        .Failed { failure, found } => fail api_error(found.id, failure)
+    }
+}
+
+priv fn downloaded(res: http.ClientResponse) -> Downloaded fails { http.ClientError } {
+    let kind = res.header("content-type") ?? ""
+    let .Some(boundary) = distilled.boundary_of(kind) else { fail distilled.undecodable(res, "expected a multipart answer, and got ${if kind == "" { "no content type" } else { kind }}") }
+    let out = Downloaded {}
+    for part in distilled.parse_multipart(res.bytes(), boundary) {
+        let path = "${part.filename ?? ""}"
+        if part.name != .Some("error") { out.files.push(DownloadedFile { path, content: part.data.clone() }); continue }
+        let why = std.json.decode<FailedPart>(std.text.from_utf8_lossy(part.data.view_of())) ?? FailedPart {}
+        out.errors.push(DownloadFailure { path: "${why.path ?? path}", status_code: why.status_code ?? 500, message: "${why.message ?? ""}", code: why.code.clone() })
+    }
+    out
+}

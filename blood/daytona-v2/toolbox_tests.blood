@@ -1,0 +1,140 @@
+namespace daytona_v2
+
+priv fn stub(url: str, kind: str, status: u16, body: str) needs { http.ClientStubCtrl } fails { http.InvalidHeader } {
+    let headers = http.ClientHeaders.new()
+    headers.set("content-type", kind)?
+    http.ClientStubCtrl.add_route(http.StubRoute.any(.Url { url: url.clone() }, .Ok { status, headers, body: std.bytes.of_str(body) }))
+}
+
+/// Runs `what` against a server that gives `answers`: what it was sent, then what came of it.
+priv fn against(what: str, answers: Vec<Vec<distilled.SocketMessage>>) -> Vec<str>
+    needs { distilled.Runtime, distilled.Sockets, http.ClientStubCtrl, std.tasks.Tasks, Credentials, Sandbox } fails { std.sys.IoError } {
+    let listener = std.sys.Net.listen(std.sys.SocketAddr.localhost(0), std.sys.ListenOptions {})?
+    defer std.sys.Net.close_quiet(move listener)
+    let port = std.sys.Net.local_port(listener)?
+    let until = http.read_deadline(std.sys.Clock.now(), 5_000)
+    let config = Config { auth: .ApiKey(distilled.Secret.new("k")), api_url: .Some("https://daytona.test") }
+    config.api_url = .Some("http://127.0.0.1:$port")
+    let token: Option<distilled.Secret> = if what == "attach with a token" { .Some(distilled.Secret.new("st")) } else { .None }
+    http.ClientStubCtrl.add_route(http.StubRoute.any(.Url { url: "http://127.0.0.1:$port/events/us-1/ticket" }, .Ok { status: 200, body: std.bytes.of_str("{\"expires_in_ms\":1,\"subprotocol\":\"daytona.events.v1\",\"ticket\":\"tk\"}") }))
+    provide { Credentials.Of(config), Sandbox.Of(SandboxConfig { sandbox_id: "sb", base_url: .Some("http://127.0.0.1:$port/box"), token }) } {
+        scope {
+            let server: std.tasks.Task<Vec<str>, std.tasks.NoError> = fork { distilled.testing.answer_socket(listener, answers, until) }
+            let seen = result_of(what)
+            let heard: Vec<str> = match std.tasks.Task.join<Vec<str>, std.tasks.NoError>(move server) { .Ok(heard) => heard, .Err { .. } => [] }
+            heard.push(seen)
+            heard
+        }
+    }
+}
+
+priv fn result_of(what: str) -> str needs { distilled.Runtime, distilled.Sockets, Credentials, Sandbox } {
+    try {
+        if what.starts_with("attach") {
+            let pty = attach_pty("p 1", .Some("5"))?
+            defer pty.detach()
+            pty.write("ls")?
+            let out = ""
+            loop {
+                let .Some(bytes) = pty.next()? else { break }
+                out.push(std.text.from_utf8_lossy(bytes.view_of()))
+            }
+            return out
+        }
+        let live = events.connect(.None, ["sbx-us-1"])?
+        defer live.close()
+        let all: Vec<str> = []
+        loop {
+            let .Some(frame) = live.next()? else { break }
+            match frame {
+                .Snapshot(s) => all.push("snapshot ${s.status} ${s.version}")
+                .Event(s) => all.push("event ${s.status} ${s.version}")
+                .Error { code, .. } => all.push("error $code")
+                .Pong => all.push("pong")
+            }
+            live.subscribe(["sbx-us-1"])?
+        }
+        std.text.join(all, ", ")
+    } catch {
+        ToolboxSocketError { message, .. } => "socket: $message"
+        events.EventsError { message, close_code, .. } => "events: $message"
+        _ => "another failure"
+    }
+}
+
+test "logs are followed to their end" {
+    provide { std.sys.Net.Live, std.sys.Poll.Live, std.sys.Clock.Live, std.sys.Random.Live, std.sys.TlsRoots.Empty, http.LiteralLookup, std.tasks.Tasks = std.tasks.PoolTasks, http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, Credentials.Of(Config { auth: .ApiKey(distilled.Secret.new("k")), api_url: .Some("https://daytona.test") }), Sandbox.Of(SandboxConfig { sandbox_id: "sb", base_url: .Some("https://box.test") }) } {
+        let sse = "id: 1\nevent: log\ndata: {\"cursor\":\"1\",\"channel\":\"stdout\",\"timestamp\":5,\"data\":\"hi\"}\n\nevent: state\ndata: {\"cursor\":\"2\",\"id\":\"p\",\"state\":\"exited\",\"exitCode\":3}\n\nevent: other\ndata: {}\n\nevent: eof\ndata: {\"cursor\":\"9\"}\n\nevent: log\ndata: {}\n\n"
+        stub("https://box.test/sb/processes/p/logs?follow=true&cursor=4", "text/event-stream", 200, sse)?
+        let all: Vec<str> = []
+        stream_process_logs("p", FollowOptions { cursor: .Some("4") }, { event, id =>
+            all.push(match event {
+                .Log(f) => "${f.channel} ${f.data} ${id ?? "-"}"
+                .State(s) => "${s.state} ${s.exit_code ?? 0}"
+                .Warning(w) => w.message.clone()
+                .Error(e) => e.message.clone()
+                .Eof { cursor } => "eof $cursor"
+            })
+        })?
+        assert all == ["stdout hi 1", "exited 3", "eof 9"]
+    }
+}
+
+test "a watch ends at its error" {
+    provide { std.sys.Net.Live, std.sys.Poll.Live, std.sys.Clock.Live, std.sys.Random.Live, std.sys.TlsRoots.Empty, http.LiteralLookup, std.tasks.Tasks = std.tasks.PoolTasks, http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, Credentials.Of(Config { auth: .ApiKey(distilled.Secret.new("k")), api_url: .Some("https://daytona.test") }), Sandbox.Of(SandboxConfig { sandbox_id: "sb", base_url: .Some("https://box.test") }) } {
+        stub("https://box.test/sb/files/watch?path=%2Fw&recursive=true", "text/event-stream", 200, "event: start\ndata: {}\n\nevent: fs\ndata: {\"type\":\"CREATE\",\"name\":\"a\",\"isDir\":false,\"timestamp\":1}\n\nevent: error\ndata: {\"code\":\"GONE\",\"message\":\"m\"}\n\n")?
+        let all: Vec<str> = []
+        watch_files("/w", .Some(true), { event =>
+            all.push(match event { .Start => "start", .Change(c) => "${c.kind} ${c.name}", .Overflow { dropped } => "$dropped", .Error(e) => e.code.clone() })
+        })?
+        assert all == ["start", "CREATE a", "GONE"]
+    }
+}
+
+test "a terminal is attached with the caller's token, or the sandbox's own in the URL" {
+    provide { std.sys.Net.Live, std.sys.Poll.Live, std.sys.Clock.Live, std.sys.Random.Live, std.sys.TlsRoots.Empty, http.LiteralLookup, std.tasks.Tasks = std.tasks.PoolTasks, http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, Credentials.Of(Config { auth: .ApiKey(distilled.Secret.new("k")), api_url: .Some("https://daytona.test") }), Sandbox.Of(SandboxConfig { sandbox_id: "sb", base_url: .Some("https://box.test") }) } {
+        let mine = against("attach", [[], [.Binary([104, 105]), .Closed { code: 1000, reason: "" }]])?
+        assert mine == ["GET /box/sb/processes/p%201/attach?cursor=5 HTTP/1.1", "0x6c73", "hi"]
+        let its = against("attach with a token", [[], [.Closed { code: 1008, reason: "" }]])?
+        assert its[0] == "GET /box/sb/processes/p%201/attach?cursor=5&daytona_token=st HTTP/1.1"
+        assert its[2] == "socket: Daytona process p 1 attachment closed by policy (1008): the cursor is invalid or expired"
+    }
+}
+
+test "events are subscribed to, and an older state is left out" {
+    provide { std.sys.Net.Live, std.sys.Poll.Live, std.sys.Clock.Live, std.sys.Random.Live, std.sys.TlsRoots.Empty, http.LiteralLookup, std.tasks.Tasks = std.tasks.PoolTasks, http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, Credentials.Of(Config { auth: .ApiKey(distilled.Secret.new("k")), api_url: .Some("https://daytona.test") }), Sandbox.Of(SandboxConfig { sandbox_id: "sb", base_url: .Some("https://box.test") }) } {
+        let seen = against("events", [[], [.Text("{\"type\":\"snapshot\",\"id\":\"sbx-us-1\",\"status\":\"running\",\"version\":4,\"error\":null}")], [.Text("{\"type\":\"ping\"}")], [.Text("{\"type\":\"event\",\"id\":\"sbx-us-1\",\"status\":\"old\",\"version\":3,\"error\":null}"), .Text("{\"type\":\"event\",\"id\":\"sbx-us-1\",\"status\":\"stopped\",\"version\":5,\"error\":null}")], [.Closed { code: 1000, reason: "" }]])?
+        assert seen == [
+            "GET /events/us-1 HTTP/1.1",
+            "Sec-WebSocket-Protocol: daytona.events.v1, daytona.ticket.tk",
+            "{\"type\":\"subscribe\",\"ids\":[{\"id\":\"sbx-us-1\",\"known\":false}]}",
+            "{\"type\":\"subscribe\",\"ids\":[{\"id\":\"sbx-us-1\",\"known\":true}]}",
+            "{\"type\":\"pong\"}",
+            "{\"type\":\"subscribe\",\"ids\":[{\"id\":\"sbx-us-1\",\"known\":true}]}",
+            "snapshot running 4, event stopped 5",
+        ]
+    }
+}
+
+test "a sandbox is called with a token of its own" {
+    provide { std.sys.Net.Live, std.sys.Poll.Live, std.sys.Clock.Live, std.sys.Random.Live, std.sys.TlsRoots.Empty, http.LiteralLookup, std.tasks.Tasks = std.tasks.PoolTasks, http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, Credentials.Of(Config { auth: .ApiKey(distilled.Secret.new("k")), api_url: .Some("https://daytona.test") }), Sandbox.Of(SandboxConfig { sandbox_id: "sb", base_url: .Some("https://box.test") }) } {
+        stub("https://daytona.test/sandboxes/sb/access-token", "application/json", 200, "{\"access_token\":\"st\",\"token_type\":\"Bearer\",\"expires_at\":\"2099-01-01T00:00:00Z\",\"operations\":[],\"ports\":null}")?
+        stub("https://box.test/sb/files/bulk-upload?atomic=true", "application/json", 200, "{\"files\":[{\"path\":\"/a\",\"bytes\":2}],\"errors\":[]}")?
+        provide { Sandbox.Scoped(SandboxTokenScope { sandbox_id: "sb", base_url: .Some("https://box.test"), ttl_seconds: .Some(60) }) } {
+            assert upload_files([UploadEntry { path: "/a", content: [1, 2] }], .Some(true))?.files[0].bytes == 2
+            assert upload_files([UploadEntry { path: "/a", content: [1, 2] }], .Some(true))?.errors.len() == 0
+        }
+        let sent = http.ClientStubCtrl.requests()
+        assert sent.len() == 3
+        assert sent[0].headers.get("authorization") == .Some("Bearer k")
+        assert sent[1].headers.get("authorization") == .Some("Bearer st")
+    }
+}
+
+test "a download that is cut off fails" {
+    provide { std.sys.Net.Live, std.sys.Poll.Live, std.sys.Clock.Live, std.sys.Random.Live, std.sys.TlsRoots.Empty, http.LiteralLookup, std.tasks.Tasks = std.tasks.PoolTasks, http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, Credentials.Of(Config { auth: .ApiKey(distilled.Secret.new("k")), api_url: .Some("https://daytona.test") }), Sandbox.Of(SandboxConfig { sandbox_id: "sb", base_url: .Some("https://box.test") }) } {
+        stub("https://box.test/sb/files/bulk-download", "multipart/form-data; boundary=B", 200, "--B\r\nContent-Disposition: form-data; name=\"file\"; filename=\"/a\"\r\n\r\nhi\r\n")?
+        let got: Option<Vec<DownloadResult>> = try download_files(["/a"])
+        assert got is .None
+    }
+}

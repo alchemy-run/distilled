@@ -1,0 +1,296 @@
+/// Request signatures, made afresh for each attempt: they carry the time.
+namespace distilled
+
+pub enum Signer {
+    None
+    SigV4(SigV4)
+    Tc3(Tc3)
+    SigV2(SigV2)
+    Header(HeaderSigner)
+    Jwt(JwtSigner)
+    OAuth1(OAuth1)
+}
+
+/// AWS Signature Version 4.
+pub struct SigV4 {
+    pub key_id: Secret
+    pub secret: Secret
+    pub session_token: Option<Secret> = .None
+    pub aws_region: str
+    /// The signing name, such as `s3`.
+    pub signing_name: str
+    /// The regions of an asymmetric signature (SigV4A), which holds in each of them.
+    pub region_set: Vec<str> = []
+    /// Whether the body is left out of the signature.
+    pub unsigned_payload: bool = false
+    /// Whether the body's hash is also sent.
+    pub hash_payload: bool = false
+    /// Whether headers that a proxy can change, such as `content-type`, are signed too.
+    pub all_headers: bool = false
+}
+
+/// Whether a header is left out of a signature: what sends the request, or carries it, can change it.
+priv fn is_unsigned(name: str) -> bool {
+    match name {
+        "authorization" | "content-type" | "content-length" | "user-agent" | "presigned-expires" | "expect" | "x-amzn-trace-id" | "range" | "connection" => true
+        _ => false
+    }
+}
+
+/// AWS Signature Version 2, which SimpleDB still takes: the signature is a field of the form.
+pub struct SigV2 {
+    pub key_id: Secret
+    pub secret: Secret
+    pub session_token: Option<Secret> = .None
+}
+
+/// Tencent Cloud's TC3-HMAC-SHA256. It signs `content-type`, `host` and `x-tc-action`.
+pub struct Tc3 {
+    pub secret_id: Secret
+    pub secret_key: Secret
+    pub signing_name: str
+}
+
+/// `20150830T123600Z`.
+pub fn basic_time(at: std.time.Timestamp) -> str {
+    let text = std.time.format_rfc3339(at)
+    "${text[..4]}${text[5..7]}${text[8..13]}${text[14..16]}${text[17..19]}Z"
+}
+
+priv fn body_bytes(b: http.ClientBody) -> Vec<u8> {
+    match b {
+        .Empty => []
+        .Bytes { data } => data.clone()
+        .Text { data } | .Json { data } => std.bytes.of_str(data)
+    }
+}
+
+priv fn hex_sha256(data: [u8]) -> str { std.enc.hex_str(std.crypto.sha256(data)) }
+
+/// The host as the `Host` header carries it.
+priv fn host_header(u: http.Url) -> str {
+    let standard = u.port == 0 || (u.scheme is .Https && u.port == 443) || (u.scheme is .Http && u.port == 80)
+    if standard { u.host.clone() } else { "${u.host}:${u.port}" }
+}
+
+/// `req` with its signature. `entropy` is 32 random bytes, for a nonce or a salt.
+pub fn signed(move req: http.ClientRequest, signer: Signer, at: std.time.Timestamp, entropy: [u8]) -> http.ClientRequest fails { http.ClientError } {
+    if signer is .None { return req }
+    let url = try { http.parse_url(req.url)? } catch {
+        http.BadUrl { .. } => fail http.ClientError.Request { method: req.method, url: without_query(req.url), kind: .InvalidUrl { detail: "it can't be signed" } }
+    }
+    try {
+        match signer {
+            .None => {}
+            .SigV4(k) => sigv4(mut req, url, k, at)?
+            .Tc3(k) => tc3(mut req, url, k, at)?
+            .SigV2(k) => sigv2(mut req, url, k, at)
+            .Header(k) => header_signed(mut req, url, k, at, entropy)?
+            .Jwt(k) => jwt_signed(mut req, url, k, at, entropy)?
+            .OAuth1(k) => oauth1_signed(mut req, url, k, at, entropy)?
+        }
+    } catch { err => fail http.ClientError.Request { method: req.method, url: without_query(req.url), kind: .InvalidHeader(err) } }
+    req
+}
+
+priv fn sigv4(mut req: http.ClientRequest, url: http.Url, k: SigV4, at: std.time.Timestamp) fails { http.InvalidHeader } {
+    let time = basic_time(at)
+    let date = time[..8]
+    // S3 takes a request with its body unsigned, and only it does.
+    let bare = k.signing_name == "s3" && !k.hash_payload && req.headers.get("x-amz-content-sha256") is .None
+    let payload: str = if k.unsigned_payload || bare { "UNSIGNED-PAYLOAD" } else { req.headers.get("x-amz-content-sha256") ?? hex_sha256(body_bytes(req.body)) }
+    req.headers.set("x-amz-date", time)?
+    if k.session_token is .Some(t) { req.headers.set("x-amz-security-token", t.expose())? }
+    if k.unsigned_payload || k.hash_payload || k.signing_name == "s3" || k.signing_name == "s3express" { req.headers.set("x-amz-content-sha256", payload)? }
+
+    let many = k.region_set.len() > 0
+    if many { req.headers.set("x-amz-region-set", std.text.join(k.region_set, ","))? }
+
+    let lines: Vec<(str, str)> = [("host", host_header(url))]
+    for h in req.headers.entries() {
+        let name = std.text.lower(h.name)
+        if name == "host" || (!k.all_headers && is_unsigned(name)) { continue }
+        lines.push((name, single_spaced(std.text.from_utf8_lossy(h.value))))
+    }
+    lines.sort_by { a, b => a.0.cmp(b.0) }
+    let canonical: str = ""
+    let names: Vec<str> = []
+    for l in lines {
+        canonical.push("${l.0}:${l.1}\n")
+        names.push(l.0.clone())
+    }
+    let signed_names = std.text.join(names, ";")
+
+    let (encoded, query) = canonical_target(url.target, k.signing_name)
+    let request = "${http.method_name(req.method)}\n$encoded\n$query\n$canonical\n$signed_names\n$payload"
+    if many {
+        let scope = "$date/${k.signing_name}/aws4_request"
+        let digest = std.crypto.sha256("AWS4-ECDSA-P256-SHA256\n$time\n$scope\n${hex_sha256(request)}")
+        let signature = std.enc.hex_str(tls.ecdsa_p256_sign(asymmetric_key(k), digest))
+        req.headers.set("authorization", "AWS4-ECDSA-P256-SHA256 Credential=${k.key_id.expose()}/$scope, SignedHeaders=$signed_names, Signature=$signature")?
+        return
+    }
+    let scope = "$date/${k.aws_region}/${k.signing_name}/aws4_request"
+    let to_sign = "AWS4-HMAC-SHA256\n$time\n$scope\n${hex_sha256(request)}"
+    let signature = std.enc.hex_str(std.crypto.hmac_sha256(signing_key(k, date), to_sign))
+    req.headers.set("authorization", "AWS4-HMAC-SHA256 Credential=${k.key_id.expose()}/$scope, SignedHeaders=$signed_names, Signature=$signature")?
+}
+
+/// The path and the query of a target as a signature reads them.
+priv fn canonical_target(target: str, signing_name: str) -> (str, str) {
+    let mark = target.find("?") ?? target.len()
+    let path = "${target[..mark]}"
+    // Every service but S3 signs the path encoded a second time.
+    let encoded: str = ""
+    if signing_name == "s3" || signing_name == "s3express" {
+        // S3 reads the path before it checks it, so a slash in a name is a slash.
+        encoded = path.replace("%2F", "/")
+    } else {
+        let first = true
+        for part in path.split("/") {
+            if !first { encoded.push("/") }
+            first = false
+            std.enc.push_percent(mut encoded, part, .Component)
+        }
+    }
+    // By name, then by value: `domain=` is before `domain-owner=`, though `=` is after `-`.
+    let named: Vec<(str, str)> = []
+    if mark < target.len() {
+        for p in "${target[mark + 1..]}".split("&") {
+            let at_sign = p.find("=") ?? p.len()
+            if at_sign > 0 { named.push(("${p[..at_sign]}", if at_sign < p.len() { "${p[at_sign + 1..]}" } else { "" })) }
+        }
+    }
+    named.sort_by { a, b => a.0.cmp(b.0).then(a.1.cmp(b.1)) }
+    let query: Vec<str> = []
+    for p in named { query.push("${p.0}=${p.1}") }
+    (encoded, std.text.join(query, "&"))
+}
+
+/// The key that signs for one day, region and service.
+pub fn signing_key(k: SigV4, date: str) -> [u8; 32] {
+    let k_date = std.crypto.hmac_sha256("AWS4${k.secret.expose()}", date)
+    let k_region = std.crypto.hmac_sha256(k_date, k.aws_region)
+    let k_service = std.crypto.hmac_sha256(k_region, k.signing_name)
+    std.crypto.hmac_sha256(k_service, "aws4_request")
+}
+
+/// `url` signed in its query, for whoever holds it to send with exactly `headers` until
+/// `expires_in` seconds from now.
+pub fn sign_url(method: str, url: str, headers: Vec<(str, str)>, k: SigV4, at: std.time.Timestamp, expires_in: i64) -> str fails { InvalidInput } {
+    let place = try { http.parse_url(url)? } catch { http.BadUrl { .. } => fail InvalidInput { member: "url", message: "it is not a URL" } }
+    let time = basic_time(at)
+    let date = "${time[..8]}"
+    let scope = "$date/${k.aws_region}/${k.signing_name}/aws4_request"
+    let lines: Vec<(str, str)> = [("host", host_header(place))]
+    let hash: str = "UNSIGNED-PAYLOAD"
+    let stated = false
+    for h in headers {
+        let name = std.text.lower(h.0)
+        if name == "x-amz-content-sha256" { hash = h.1.clone(); stated = true }
+        if name != "host" { lines.push((name, single_spaced(h.1))) }
+    }
+    if k.signing_name != "s3" && !stated { hash = hex_sha256([]) }
+    lines.sort_by { a, b => a.0.cmp(b.0) }
+    let names: Vec<str> = []
+    let canonical: str = ""
+    for l in lines { names.push(l.0.clone()); canonical.push("${l.0}:${l.1}\n") }
+    let signed_names = std.text.join(names, ";")
+    let own = [("X-Amz-Expires", "$expires_in"), ("X-Amz-Date", time.clone()), ("X-Amz-Algorithm", "AWS4-HMAC-SHA256"), ("X-Amz-Credential", "${k.key_id.expose()}/$scope"), ("X-Amz-SignedHeaders", signed_names.clone())]
+    let target = place.target.clone()
+    for p in own { target.push("${if target.contains("?") { "&" } else { "?" }}${p.0}=${percent(p.1)}") }
+    if k.session_token is .Some(t) { target.push("&X-Amz-Security-Token=${percent(t.expose())}") }
+    let (path, query) = canonical_target(target, k.signing_name)
+    let to_sign = "AWS4-HMAC-SHA256\n$time\n$scope\n${hex_sha256("$method\n$path\n$query\n$canonical\n$signed_names\n$hash")}"
+    let signature = std.enc.hex_str(std.crypto.hmac_sha256(signing_key(k, date), to_sign))
+    "${if place.scheme is .Https { "https" } else { "http" }}://${host_header(place)}$target&X-Amz-Signature=$signature"
+}
+
+/// `value` with each run of spaces as one.
+priv fn single_spaced(value: str) -> str {
+    let out: str = ""
+    let space = false
+    let text = value.trim()
+    for i in 0..text.len() {
+        let blank = text.byte(i) == ' ' || text.byte(i) == '\t'
+        if blank && space { continue }
+        space = blank
+        out.push(if blank { " " } else { text[i..i + 1] })
+    }
+    out
+}
+
+/// The P-256 key SigV4A derives from a credential: NIST SP 800-108's counter mode over HMAC-SHA256,
+/// again with the next counter in the rare case that it is out of range.
+priv fn asymmetric_key(k: SigV4) -> [u8; 32] {
+    // The group's order less two, which the key before its increment may not be over.
+    let top: [u8; 32] = [
+        0xff, 0xff, 0xff, 0xff, 0, 0, 0, 0, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+        0xbc, 0xe6, 0xfa, 0xad, 0xa7, 0x17, 0x9e, 0x84, 0xf3, 0xb9, 0xca, 0xc2, 0xfc, 0x63, 0x25, 0x4f,
+    ]
+    loop (counter: u8 = 1) {
+        let input: Vec<u8> = [0, 0, 0, 1]
+        input.push_bytes(std.bytes.of_str("AWS4-ECDSA-P256-SHA256"))
+        input.push(0)
+        input.push_bytes(std.bytes.of_str("${k.key_id.expose()}"))
+        input.push(counter)
+        input.push_bytes([0, 0, 1, 0])
+        let key: [u8; 32] = std.crypto.hmac_sha256("AWS4A${k.secret.expose()}", input)
+        let over = false
+        for i in 0..32 { if key[i] != top[i] { over = key[i] > top[i]; break } }
+        if over && counter < 254 { continue(counter + 1) }
+        for j in 0..32 {
+            let i = 31 - j
+            if key[i] == 255 { key[i] = 0 } else { key[i] = key[i] + 1; break }
+        }
+        break key
+    }
+}
+
+/// Signs with SigV4 without the body, as a stream is.
+pub fn leave_body_unsigned(mut to: Endpoint) {
+    if to.sign is .SigV4(k) { to.sign = .SigV4(SigV4 { unsigned_payload: true, ..k.clone() }) }
+}
+
+/// Also sends the hash of the body, for the services that check the signature by it.
+pub fn send_body_hash(mut to: Endpoint) {
+    if to.sign is .SigV4(k) { to.sign = .SigV4(SigV4 { hash_payload: true, ..k.clone() }) }
+}
+
+priv fn sigv2(mut req: http.ClientRequest, url: http.Url, k: SigV2, at: std.time.Timestamp) {
+    let form: str = match req.body { .Text { data } => data.clone(), _ => "" }
+    let pairs: Vec<str> = []
+    for p in form.split("&") { if p != "" { pairs.push(if p.contains("=") { p.clone() } else { "$p=" }) } }
+    let put = [("AWSAccessKeyId", "${k.key_id.expose()}"), ("SignatureVersion", "2"), ("SignatureMethod", "HmacSHA256"), ("Timestamp", "${std.time.format_rfc3339(at)[..19]}Z")]
+    for p in put { pairs.push("${p.0}=${percent(p.1)}") }
+    if k.session_token is .Some(t) { pairs.push("SecurityToken=${percent(t.expose())}") }
+    pairs.sort()
+    let canonical = std.text.join(pairs, "&")
+    let mark = url.target.find("?") ?? url.target.len()
+    let to_sign = "${http.method_name(req.method)}\n${host_header(url)}\n${url.target[..mark]}\n$canonical"
+    let signature = std.enc.base64_str(std.crypto.hmac_sha256(k.secret.expose(), to_sign), .Standard)
+    req.body = http.ClientBody.Text { data: "$canonical&Signature=${percent(signature)}" }
+}
+
+priv fn percent(value: str) -> str {
+    let out: str = ""
+    std.enc.push_percent(mut out, value, .Component)
+    out
+}
+
+priv fn tc3(mut req: http.ClientRequest, url: http.Url, k: Tc3, at: std.time.Timestamp) fails { http.InvalidHeader } {
+    let seconds = at.ns / 1_000_000_000
+    let date = std.time.format_rfc3339(at)[..10]
+    let kind = std.text.lower(req.headers.get("content-type") ?? "")
+    let action = std.text.lower(req.headers.get("x-tc-action") ?? "")
+    let names = "content-type;host;x-tc-action"
+    let request = "${http.method_name(req.method)}\n/\n\ncontent-type:$kind\nhost:${host_header(url)}\nx-tc-action:$action\n\n$names\n${hex_sha256(body_bytes(req.body))}"
+    let scope = "$date/${k.signing_name}/tc3_request"
+    let to_sign = "TC3-HMAC-SHA256\n${seconds}\n$scope\n${hex_sha256(request)}"
+    let k_date = std.crypto.hmac_sha256("TC3${k.secret_key.expose()}", date)
+    let k_service = std.crypto.hmac_sha256(k_date, k.signing_name)
+    let k_signing = std.crypto.hmac_sha256(k_service, "tc3_request")
+    let signature = std.enc.hex_str(std.crypto.hmac_sha256(k_signing, to_sign))
+    req.headers.set("x-tc-timestamp", "${seconds}")?
+    req.headers.set("authorization", "TC3-HMAC-SHA256 Credential=${k.secret_id.expose()}/$scope, SignedHeaders=$names, Signature=$signature")?
+}

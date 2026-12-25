@@ -1,0 +1,21 @@
+namespace surrealdb_cloud
+
+layer Logins: distilled.AccessTokens {
+    fn load() -> distilled.Token fails { distilled.CredentialsError } { distilled.Token { secret: distilled.Secret.new("stale"), refresh_at_ms: 0 } }
+    fn renew(_last: distilled.Token) -> distilled.Token fails { distilled.CredentialsError } { distilled.Token { secret: distilled.Secret.new("fresh"), refresh_at_ms: std.i64.MAX } }
+}
+
+test "a session is signed in to once, with a login that is renewed" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), std.sys.Clock.Fixed, Logins } {
+        http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, body: std.bytes.of_str("{\"token\":\"sess\"}") }))
+        provide { Credentials.OAuth(Config { cloud_token: distilled.Secret.new("") }) } {
+            let _ = Credentials.resolve()?
+            let config = Credentials.resolve()?
+            assert "${config.cloud_token.expose()}" == "fresh"
+            assert "${(config.cloud_session_token ?? distilled.Secret.new("")).expose()}" == "sess"
+        }
+        let sent = http.ClientStubCtrl.requests()
+        assert sent.len() == 1 && sent[0].url == "https://api.surrealdb.com/api/cloud/v0/signin"
+        assert sent[0].headers.get("authorization") == .Some("Bearer fresh")
+    }
+}

@@ -1,0 +1,489 @@
+/// Messages as their proto3 JSON, over a table of the schema's fields.
+///
+/// Generated SDKs whose API speaks only binary gRPC keep the types their JSON has (64-bit
+/// integers and bytes as text, enums by name, timestamps as RFC 3339) and send them through here.
+namespace distilled.grpc
+
+@derive(Copy, std.Eq)
+pub enum Kind {
+    Double, Float, Int32, Int64, Uint32, Uint64, Bool, String, Bytes, Enum, Message, Map
+    /// `google.protobuf` types with a JSON form of their own.
+    Timestamp, Empty, Struct, Value, StringValue, Any
+}
+
+/// One field. `of` is the message or enum it holds, and for a map its values' one.
+pub struct Field {
+    pub number: proto.FieldNumber
+    pub name: str
+    pub kind: Kind
+    pub of: u32 = 0
+    pub repeated: bool = false
+    /// 0 when a missing field can't be told from its default, 1 for `optional`, 2 and up for a
+    /// oneof's members.
+    pub presence: u32 = 0
+    /// What a map's values are.
+    pub value: Kind = .String
+}
+
+/// A schema's tables: every message's fields, and every enum's values, one after another.
+pub trait Schema {
+    /// Where a message's fields start and end.
+    fn fields(message: u32) -> (u64, u64);
+    fn field(at: u64) -> Field;
+    /// Where an enum's values start and end.
+    fn values(of: u32) -> (u64, u64);
+    fn value(at: u64) -> (str, i32);
+}
+
+/// A message whose bytes are already made.
+priv struct Raw { bytes: Vec<u8> }
+
+impl Message for Raw {
+    fn encode(x: Self) -> Vec<u8> { x.bytes.clone() }
+    fn decode(bytes: [u8]) -> Self fails { proto.Error } { Raw { bytes: std.slice.to_vec(bytes) } }
+}
+
+/// One unary call whose messages are JSON.
+pub fn json_call<S: Schema, T: std.Json>(op: distilled.Operation, to: distilled.Endpoint, path: str, req: str, from: u32, into: u32, options: Options, read: (distilled.Failure) -> distilled.Match) -> distilled.Outcome<T>
+    needs { Runtime } fails { distilled.InvalidInput } {
+    let sent = Raw { bytes: to_wire<S>(from, std.json.Value.parse(req) ?? .Null)? }
+    let outcome = call_showing<Raw, Raw>(op, to, path, sent, options, req, { f => read(f) }, { raw => if (try from_wire<S>(into, raw.bytes)).ok() is .Some(v) { std.json.Value.encode(v) } else { "" } })
+    match move outcome {
+        .Failed { failure, found } => .Failed { failure, found }
+        .Done(raw) => match move json_of<S, T>(into, raw.bytes) {
+            .Some(value) => .Done(value)
+            .None => unreadable(op, { f => read(f) })
+        }
+    }
+}
+
+/// Runs a server-streaming call whose messages are JSON, calling `f` with each as it arrives.
+pub fn json_stream<S: Schema, T: std.Json>(op: distilled.Operation, to: distilled.Endpoint, path: str, req: str, from: u32, into: u32, options: Options, read: (distilled.Failure) -> distilled.Match, f: (move T) -> ()) -> distilled.Outcome<()>
+    needs { Runtime } fails { distilled.InvalidInput } {
+    let sent = Raw { bytes: to_wire<S>(from, std.json.Value.parse(req) ?? .Null)? }
+    let bad = false
+    let outcome = stream<Raw, Raw>(op, to, path, sent, options, { f => read(f) }, { move raw =>
+        match move json_of<S, T>(into, raw.bytes) {
+            .Some(value) => f(move value)
+            .None => { bad = true }
+        }
+    })
+    if bad { return unreadable(op, { f => read(f) }) }
+    outcome
+}
+
+priv fn unreadable<T>(op: distilled.Operation, read: (distilled.Failure) -> distilled.Match) -> distilled.Outcome<T> {
+    let failure = failure_of(grpc.Status.internal("${op.name} answered a message this SDK can't read"), http.ClientHeaders.new())
+    let found = read(failure)
+    .Failed { failure, found }
+}
+
+priv fn json_of<S: Schema, T: std.Json>(message: u32, bytes: Vec<u8>) -> Option<T> {
+    let .Some(value) = (try from_wire<S>(message, bytes)).ok() else { return .None }
+    (try std.json.decode<T>(std.json.Value.encode(value))).ok()
+}
+
+// ---- JSON to protobuf ----
+
+/// The bytes of `value`, a message's proto3 JSON.
+pub fn to_wire<S: Schema>(message: u32, value: std.json.Value) -> Vec<u8> fails { distilled.InvalidInput } {
+    let w = proto.Writer.new()
+    write_message<S>(mut w, message, value, "")?
+    w.finish()
+}
+
+priv fn refuse(at: str, want: str) -> distilled.InvalidInput {
+    distilled.InvalidInput { member: at.clone(), message: "expected $want" }
+}
+
+priv fn write_message<S: Schema>(mut w: proto.Writer, message: u32, value: std.json.Value, at: str) fails { distilled.InvalidInput } {
+    if value.is_null() { return }
+    let .Object { keys, values } = value else { fail refuse(at, "an object") }
+    let (start, end) = S.fields(message)
+    let taken: Set<u32> = Set.new()
+    for i in start..end {
+        let f = S.field(i)
+        let here = if at == "" { f.name.clone() } else { "$at.${f.name}" }
+        let found: Option<u64> = .None
+        for k in 0..keys.len() { if keys[k] == f.name { found = .Some(k) } }
+        let .Some(k) = found else { continue }
+        if values[k].is_null() && f.kind != .Value { continue }
+        if f.presence > 1 && !taken.insert(f.presence) { fail refuse(here, "one member of its oneof") }
+        write_field<S>(mut w, f, values[k], here)?
+    }
+}
+
+priv fn write_field<S: Schema>(mut w: proto.Writer, f: Field, value: std.json.Value, at: str) fails { distilled.InvalidInput } {
+    if f.kind == .Map {
+        let .Object { keys, values } = value else { fail refuse(at, "an object") }
+        for i in 0..keys.len() {
+            let entry = proto.Writer.new()
+            entry.present_string(1, keys[i])
+            write_one<S>(mut entry, 2, f.value, f.of, values[i], "$at.${keys[i]}")?
+            w.message(f.number, entry.finish())
+        }
+        return
+    }
+    if f.repeated {
+        let .List { items } = value else { fail refuse(at, "a list") }
+        for i in 0..items.len() { write_one<S>(mut w, f.number, f.kind, f.of, items[i], "$at.${i}")? }
+        return
+    }
+    // A field without presence is not written at its default.
+    if f.presence == 0 && is_default<S>(f, value) { return }
+    write_one<S>(mut w, f.number, f.kind, f.of, value, at)?
+}
+
+priv fn is_default<S: Schema>(f: Field, value: std.json.Value) -> bool {
+    match f.kind {
+        .String | .Bytes => value.as_str() is .Some(s) && s == ""
+        .Bool => value.as_bool() == .Some(false)
+        .Int64 | .Uint64 | .Int32 | .Uint32 => value.as_i64() == .Some(0) || (value.as_str() is .Some(s) && s == "0")
+        .Double | .Float => value.as_f64() == .Some(0.0)
+        .Enum => value.as_i64() == .Some(0) || (value.as_str() is .Some(s) && enum_number<S>(f.of, s) == .Some(0))
+        _ => false
+    }
+}
+
+priv fn enum_number<S: Schema>(of: u32, name: str) -> Option<i32> {
+    let (start, end) = S.values(of)
+    for i in start..end { let (n, number) = S.value(i); if n == name { return .Some(number) } }
+    .None
+}
+
+/// A whole number, from a JSON number or proto3 JSON's quoted one.
+priv fn whole(value: std.json.Value, at: str) -> i64 fails { distilled.InvalidInput } {
+    if value.as_i64() is .Some(n) { return n }
+    if value.as_str() is .Some(s) { return try { std.num.parse_i64(s)? } catch { _ => fail refuse(at, "a whole number") } }
+    fail refuse(at, "a whole number")
+}
+
+priv fn whole_unsigned(value: std.json.Value, at: str) -> u64 fails { distilled.InvalidInput } {
+    if value.as_u64() is .Some(n) { return n }
+    if value.as_str() is .Some(s) { return try { std.num.parse_u64(s)? } catch { _ => fail refuse(at, "a whole number of 0 or more") } }
+    fail refuse(at, "a whole number of 0 or more")
+}
+
+priv fn number(value: std.json.Value, at: str) -> f64 fails { distilled.InvalidInput } {
+    if value.as_f64() is .Some(n) { return n }
+    match value.as_str() ?? "" {
+        "NaN" => 0.0 / 0.0
+        "Infinity" => 1.0 / 0.0
+        "-Infinity" => -1.0 / 0.0
+        _ => fail refuse(at, "a number")
+    }
+}
+
+/// Writes one value, at its default too.
+priv fn write_one<S: Schema>(mut w: proto.Writer, to: proto.FieldNumber, kind: Kind, of: u32, value: std.json.Value, at: str) fails { distilled.InvalidInput } {
+    match kind {
+        .Double => w.present_double(to, number(value, at)?)
+        .Float => w.present_float(to, number(value, at)?.to_f32())
+        .Int32 => {
+            let n = whole(value, at)?
+            if n < -2147483648 || n > 2147483647 { fail refuse(at, "a 32-bit integer") }
+            w.present_int32(to, n.to_i32())
+        }
+        .Int64 => w.present_int64(to, whole(value, at)?)
+        .Uint32 => {
+            let n = whole_unsigned(value, at)?
+            if n > 4294967295 { fail refuse(at, "a 32-bit integer") }
+            w.present_uint32(to, n.to_u32())
+        }
+        .Uint64 => w.present_uint64(to, whole_unsigned(value, at)?)
+        .Bool => {
+            let .Some(b) = value.as_bool() else { fail refuse(at, "true or false") }
+            w.present_bool(to, b)
+        }
+        .String => {
+            let .Some(s) = value.as_str() else { fail refuse(at, "text") }
+            w.present_string(to, s)
+        }
+        .Bytes => {
+            let .Some(s) = value.as_str() else { fail refuse(at, "base64 text") }
+            let bytes = try { distilled.Blob.from_base64(s)? } catch { _ => fail refuse(at, "base64 text") }
+            w.present_bytes(to, bytes.bytes)
+        }
+        .Enum => {
+            let n: Option<i32> = if value.as_i64() is .Some(i) { .Some(i.to_i32()) } else { enum_number<S>(of, value.as_str() ?? "") }
+            let .Some(known) = n else { fail refuse(at, "one of the enum's values") }
+            w.present_enum_i32(to, known)
+        }
+        .Message => {
+            let inner = proto.Writer.new()
+            write_message<S>(mut inner, of, value, at)?
+            w.message(to, inner.finish())
+        }
+        .Timestamp => {
+            let t = try { std.time.parse_rfc3339(value.as_str() ?? "")? } catch { _ => fail refuse(at, "an RFC 3339 timestamp") }
+            let nanos = t.ns % 1000000000
+            if nanos < 0 { nanos += 1000000000 }
+            let inner = proto.Writer.new()
+            inner.int64(1, (t.ns - nanos) / 1000000000)
+            inner.int32(2, nanos.to_i32())
+            w.message(to, inner.finish())
+        }
+        .StringValue => {
+            let .Some(s) = value.as_str() else { fail refuse(at, "text") }
+            let inner = proto.Writer.new()
+            inner.string(1, s)
+            w.message(to, inner.finish())
+        }
+        .Empty => w.message(to, [])
+        .Struct => w.message(to, struct_bytes(value))
+        .Value => w.message(to, value_bytes(value))
+        .Any => {
+            let inner = proto.Writer.new()
+            let bytes = try { distilled.Blob.from_base64(text_at(value, "/value"))? } catch { _ => fail refuse(at, "base64 text in value") }
+            inner.string(1, text_at(value, "/@type"))
+            inner.bytes(2, bytes.bytes)
+            w.message(to, inner.finish())
+        }
+        .Map => fail refuse(at, "a value that is not a map")
+    }
+}
+
+priv fn text_at(value: std.json.Value, at: str) -> str {
+    let .Some(v) = distilled.value_at(value, at) else { return "" }
+    v.as_str() ?? ""
+}
+
+/// `google.protobuf.Struct`.
+priv fn struct_bytes(value: std.json.Value) -> Vec<u8> {
+    let w = proto.Writer.new()
+    if value is .Object { keys, values } {
+        for i in 0..keys.len() {
+            let entry = proto.Writer.new()
+            entry.present_string(1, keys[i])
+            entry.message(2, value_bytes(values[i]))
+            w.message(1, entry.finish())
+        }
+    }
+    w.finish()
+}
+
+/// `google.protobuf.Value`.
+priv fn value_bytes(value: std.json.Value) -> Vec<u8> {
+    let w = proto.Writer.new()
+    match value {
+        .Null => w.present_enum_i32(1, 0)
+        .Str { value } => w.present_string(3, value)
+        .Object { .. } => w.message(5, struct_bytes(value))
+        .List { items } => {
+            let inner = proto.Writer.new()
+            for i in 0..items.len() { inner.message(1, value_bytes(items[i])) }
+            w.message(6, inner.finish())
+        }
+        _ => if value.as_bool() is .Some(b) { w.present_bool(4, b) } else { w.present_double(2, value.as_f64() ?? 0.0) }
+    }
+    w.finish()
+}
+
+// ---- Protobuf to JSON ----
+
+/// A message's proto3 JSON. A field without presence reads as its default when the message leaves
+/// it out, and unknown fields are skipped.
+pub fn from_wire<S: Schema>(message: u32, bytes: [u8]) -> std.json.Value fails { proto.Error } {
+    let r = proto.Reader.new(bytes, proto.Options.standard())?
+    read_message<S>(mut r, message, bytes)?
+}
+
+/// What was read of one field.
+priv struct Got { values: Vec<std.json.Value> = [], keys: Vec<str> = [] }
+
+priv fn read_message<S: Schema>(mut r: proto.Reader, message: u32, bytes: [u8]) -> std.json.Value fails { proto.Error } {
+    let (start, end) = S.fields(message)
+    let fields: Vec<Field> = []
+    let got: Vec<Got> = []
+    for i in start..end { fields.push(S.field(i)); got.push(Got {}) }
+    while r.next(bytes)? is .Some(part) {
+        for i in 0..fields.len() {
+            if fields[i].number != part.number() { continue }
+            if fields[i].presence > 1 {
+                for j in 0..fields.len() { if j != i && fields[j].presence == fields[i].presence { got[j] = Got {} } }
+            }
+            read_field<S>(r, fields[i], part, bytes, mut got[i])?
+            break
+        }
+    }
+    let out = std.json.object()
+    for i in 0..fields.len() {
+        let f = fields[i]
+        if f.kind == .Map {
+            let map = std.json.object()
+            for j in 0..got[i].keys.len() { map.push(got[i].keys[j], got[i].values[j].clone()) }
+            out.push(f.name, map.finish())
+        } else if f.repeated {
+            out.push(f.name, list_of(got[i].values))
+        } else if got[i].values.len() > 0 {
+            out.push(f.name, got[i].values[got[i].values.len() - 1].clone())
+        } else if f.presence == 0 && default_of<S>(f) is .Some(v) {
+            out.push(f.name, v.clone())
+        }
+    }
+    out.finish()
+}
+
+priv fn default_of<S: Schema>(f: Field) -> Option<std.json.Value> {
+    match f.kind {
+        .Double | .Float | .Int32 | .Uint32 => .Some(std.json.Value.from_i64(0))
+        .Int64 | .Uint64 => .Some(.Str("0"))
+        .Bool => .Some(std.json.Value.Bool { value: false })
+        .String | .Bytes => .Some(.Str(""))
+        .Enum => .Some(enum_name<S>(f.of, 0))
+        _ => .None
+    }
+}
+
+priv fn enum_name<S: Schema>(of: u32, number: i32) -> std.json.Value {
+    let (start, end) = S.values(of)
+    for i in start..end { let (name, n) = S.value(i); if n == number { return .Str(name) } }
+    std.json.Value.from_i64(number.to_i64())
+}
+
+priv fn read_field<S: Schema>(r: proto.Reader, f: Field, part: proto.Field, bytes: [u8], mut into: Got) fails { proto.Error } {
+    if f.kind == .Map {
+        let entry = r.child(bytes, part)?
+        let key: str = ""
+        let value: Option<std.json.Value> = .None
+        while entry.next(bytes)? is .Some(p) {
+            if p.number() == 1 { key = entry.string(bytes, p)? }
+            if p.number() == 2 { value = .Some(read_one<S>(entry, f.value, f.of, p, bytes)?) }
+        }
+        let empty = Field { number: 2, name: "", kind: f.value, of: f.of }
+        let found: std.json.Value = value ?? default_of<S>(empty) ?? std.json.object().finish()
+        for i in 0..into.keys.len() { if into.keys[i] == key { into.values[i] = found.clone(); return } }
+        into.keys.push(key)
+        into.values.push(found)
+        return
+    }
+    let packed = f.repeated && part.wire() == .LengthDelimited && match f.kind { .Double | .Float | .Int32 | .Int64 | .Uint32 | .Uint64 | .Bool | .Enum => true, _ => false }
+    if packed {
+        read_packed<S>(f, part.payload(bytes), mut into)?
+        return
+    }
+    into.values.push(read_one<S>(r, f.kind, f.of, part, bytes)?)
+}
+
+/// A packed list: each element is written as a field of its own, and read as one.
+priv fn read_packed<S: Schema>(f: Field, payload: [u8], mut into: Got) fails { proto.Error } {
+    let width: u64 = match f.kind { .Double => 8, .Float => 4, _ => 0 }
+    let at: u64 = 0
+    while at < payload.len {
+        let end = at + width
+        if width == 0 {
+            while end < payload.len && payload[end] >= 128 { end += 1 }
+            end += 1
+        }
+        if end > payload.len { end = payload.len }
+        let one: Vec<u8> = [match f.kind { .Double => 9, .Float => 13, _ => 8 }]
+        one.push_bytes(payload[at..end])
+        let r = proto.Reader.new(one, proto.Options.standard())?
+        if r.next(one)? is .Some(part) { into.values.push(read_one<S>(r, f.kind, f.of, part, one)?) }
+        at = end
+    }
+}
+
+priv fn read_one<S: Schema>(r: proto.Reader, kind: Kind, of: u32, part: proto.Field, bytes: [u8]) -> std.json.Value fails { proto.Error } {
+    match kind {
+        .Double => json_number(r.double(bytes, part)?)
+        .Float => json_number(r.float(bytes, part)?.to_f64())
+        .Int32 => std.json.Value.from_i64(r.int32(bytes, part)?.to_i64())
+        .Int64 => .Str("${r.int64(bytes, part)?}")
+        .Uint32 => std.json.Value.from_u64(r.uint32(bytes, part)?.to_u64())
+        .Uint64 => .Str("${r.uint64(bytes, part)?}")
+        .Bool => std.json.Value.Bool { value: r.bool(bytes, part)? }
+        .String => .Str(r.string(bytes, part)?)
+        .Bytes => .Str(std.enc.base64_str(r.bytes(bytes, part)?, .Standard))
+        .Enum => enum_name<S>(of, r.enum_i32(bytes, part)?)
+        .Message => {
+            let inner = r.child(bytes, part)?
+            read_message<S>(mut inner, of, bytes)?
+        }
+        .Timestamp => {
+            let inner = r.child(bytes, part)?
+            let seconds: i64 = 0
+            let nanos: i64 = 0
+            while inner.next(bytes)? is .Some(p) {
+                if p.number() == 1 { seconds = inner.int64(bytes, p)? }
+                if p.number() == 2 { nanos = inner.int32(bytes, p)?.to_i64() }
+            }
+            // `std.time` counts nanoseconds in 64 bits: years 1678 to 2262.
+            if seconds > 9223372035 || seconds < -9223372035 { return .Null }
+            .Str(std.time.format_rfc3339(std.time.Timestamp { ns: seconds * 1000000000 + nanos }))
+        }
+        .StringValue => {
+            let inner = r.child(bytes, part)?
+            let text: str = ""
+            while inner.next(bytes)? is .Some(p) { if p.number() == 1 { text = inner.string(bytes, p)? } }
+            .Str(text)
+        }
+        .Empty | .Map => std.json.object().finish()
+        .Struct => {
+            let inner = r.child(bytes, part)?
+            read_struct(mut inner, bytes)?
+        }
+        .Value => {
+            let inner = r.child(bytes, part)?
+            read_value(mut inner, bytes)?
+        }
+        .Any => {
+            let inner = r.child(bytes, part)?
+            let out = std.json.object()
+            while inner.next(bytes)? is .Some(p) {
+                if p.number() == 1 { out.push("@type", .Str(inner.string(bytes, p)?)) }
+                if p.number() == 2 { out.push("value", .Str(std.enc.base64_str(inner.bytes(bytes, p)?, .Standard))) }
+            }
+            out.finish()
+        }
+    }
+}
+
+priv fn list_of(values: Vec<std.json.Value>) -> std.json.Value {
+    let items: buf<std.json.Value> = std.buf.new<std.json.Value>()
+    for v in values { items.push(v.clone()) }
+    .List { items: move items }
+}
+
+priv fn json_number(n: f64) -> std.json.Value {
+    if n != n { return .Str("NaN") }
+    if n == 1.0 / 0.0 { return .Str("Infinity") }
+    if n == -1.0 / 0.0 { return .Str("-Infinity") }
+    std.json.Value.from_f64(n)
+}
+
+priv fn read_struct(mut r: proto.Reader, bytes: [u8]) -> std.json.Value fails { proto.Error } {
+    let out = std.json.object()
+    while r.next(bytes)? is .Some(part) {
+        if part.number() != 1 { continue }
+        let entry = r.child(bytes, part)?
+        let key: str = ""
+        let value: std.json.Value = .Null
+        while entry.next(bytes)? is .Some(p) {
+            if p.number() == 1 { key = entry.string(bytes, p)? }
+            if p.number() == 2 { let inner = entry.child(bytes, p)?; value = read_value(mut inner, bytes)? }
+        }
+        out.push(key, value)
+    }
+    out.finish()
+}
+
+priv fn read_value(mut r: proto.Reader, bytes: [u8]) -> std.json.Value fails { proto.Error } {
+    let out: std.json.Value = .Null
+    while r.next(bytes)? is .Some(p) {
+        out = match p.number() {
+            2 => json_number(r.double(bytes, p)?)
+            3 => .Str(r.string(bytes, p)?)
+            4 => std.json.Value.Bool { value: r.bool(bytes, p)? }
+            5 => { let inner = r.child(bytes, p)?; read_struct(mut inner, bytes)? }
+            6 => {
+                let list = r.child(bytes, p)?
+                let items: Vec<std.json.Value> = []
+                while list.next(bytes)? is .Some(q) { if q.number() == 1 { let inner = list.child(bytes, q)?; items.push(read_value(mut inner, bytes)?) } }
+                list_of(items)
+            }
+            _ => .Null
+        }
+    }
+    out
+}

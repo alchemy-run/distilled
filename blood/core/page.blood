@@ -1,0 +1,101 @@
+/// What pagination loops share. The loops themselves are generated, typed to their operation.
+namespace distilled
+
+/// The cursors a traversal has sent. An API that repeats one would otherwise page forever:
+/// CloudWatch Logs marks the end by echoing the token it was sent.
+pub struct Cursors { priv sent: Set<str> = Set.new() }
+
+pub fn Cursors.new() -> Cursors { Cursors {} }
+
+/// Whether to follow `next`, recording it. An absent or empty cursor ends the traversal.
+pub fn Cursors.follow(mut c: Cursors, next: Option<str>) -> bool {
+    let .Some(cursor) = next else { return false }
+    if cursor == "" { return false }
+    c.sent.insert(cursor.clone())
+}
+
+/// The next page number: the API's own when it moves forward, else one more. Some APIs report
+/// the current page there.
+pub fn next_page(current: i64, reported: Option<i64>) -> i64 {
+    if reported is .Some(n) && n > current { n } else { current + 1 }
+}
+
+/// Whether a page's items are the ones `before` holds, which then holds these.
+pub fn repeats<T: std.Json>(mut before: str, items: Vec<T>) -> bool {
+    let now = std.json.encode(items)
+    let same = items.len() > 0 && now == before
+    before = now
+    same
+}
+
+/// The request for the page at `link`: a GET of that URL with `call`'s headers. The link must
+/// stay on the endpoint's host, as the credentials go with it. `version` is a query parameter
+/// added when the link does not have it.
+pub fn follow_link(mut to: Endpoint, call: Call, link: str, version: str) -> Call fails { InvalidInput } {
+    let scheme_end = to.base_url.find("://") ?? 0
+    let host_start = scheme_end + 3
+    let host_end = to.base_url.find_from("/", host_start) ?? to.base_url.len()
+    let origin = "${to.base_url[..host_end]}"
+    let host = std.text.lower(to.base_url[host_start..host_end])
+    let rest: str = ""
+    if link.starts_with("/") { rest = link.clone() } else {
+        let at = link.find("://") ?? link.len()
+        let end = if at == link.len() { at } else { link.find_from("/", at + 3) ?? link.len() }
+        let own = if at == link.len() { "" } else { std.text.lower(link[at + 3..end]) }
+        // A regional host of the same domain is the provider's own.
+        if own == "" || (own != host && !(own.ends_with(".$host") && !own.contains("@"))) || (link[..at] != "https" && link[..at] != to.base_url[..scheme_end]) {
+            fail InvalidInput { member: "nextLink", message: "it must be a page link on $origin, the only host the credentials are sent to" }
+        }
+        origin = "${link[..end]}"
+        rest = "${link[end..]}"
+    }
+    let name = "${version[..version.find("=") ?? version.len()]}="
+    if version != "" && !rest.contains("?$name") && !rest.contains("&$name") {
+        rest.push(if rest.contains("?") { "&" } else { "?" })
+        rest.push(version)
+    }
+    to.base_url = origin
+    Call { method: .Get, target: rest, headers: call.headers.clone(), timeout: call.timeout, max_response_bytes: call.max_response_bytes }
+}
+
+/// The URL of the `rel="next"` link in a `Link` header (RFC 8288).
+pub fn next_link(header: str) -> Option<str> {
+    let rest: str = header.clone()
+    loop {
+        let open = rest.find("<") ?? rest.len()
+        if open == rest.len() { break .None }
+        let close = rest.find_from(">", open) ?? rest.len()
+        if close == rest.len() { break .None }
+        let end = rest.find_from("<", close) ?? rest.len()
+        for param in "${rest[close + 1..end]}".split(";") {
+            let p = param.trim()
+            let eq = p.find("=") ?? p.len()
+            if eq == p.len() || std.text.lower(p[..eq].trim()) != "rel" { continue }
+            let value = "${p[eq + 1..]}"
+            let rels = std.text.lower(value.replace("\"", " "))
+            if rels.split(" ").contains("next") { return .Some("${rest[open + 1..close]}") }
+        }
+        rest = "${rest[end..]}"
+    }
+}
+
+/// The query parameter `name` of the `rel="next"` link: the next page's token.
+pub fn next_link_token(header: Option<str>, name: str) -> Option<str> {
+    let .Some(h) = header else { return .None }
+    let .Some(url) = next_link(h) else { return .None }
+    let at = url.find("?") ?? url.len()
+    if at == url.len() { return .None }
+    let query = "${url[at + 1..url.find("#") ?? url.len()]}"
+    http.Form.get_cloned(http.Form.parse(query), name)
+}
+
+/// What an envelope says of its page (`result_info`), which [[execute]] hands on as a header.
+priv fn info_at(info: Option<str>, at: str) -> Option<std.json.Value> {
+    let .Some(text) = info else { return .None }
+    let .Some(v) = (try std.json.Value.parse(text)).ok() else { return .None }
+    value_at(v, at)
+}
+
+pub fn info_int(info: Option<str>, at: str) -> Option<i64> { if info_at(info, at) is .Some(v) { v.as_i64() } else { .None } }
+
+pub fn info_text(info: Option<str>, at: str) -> Option<str> { if info_at(info, at) is .Some(v) { v.as_str() } else { .None } }

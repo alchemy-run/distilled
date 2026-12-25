@@ -1,0 +1,191 @@
+/// AWS's event stream encoding (`application/vnd.amazon.eventstream`): framed messages, each with
+/// typed headers, a payload, and two checksums.
+namespace distilled
+
+/// How a service's events become items: each is `{ "<event>": { ... } }`.
+pub struct EventStreamOptions {
+    /// Events whose payload is one member as it is, and not a JSON object of them.
+    pub payloads: Vec<EventPayload> = []
+}
+
+pub struct EventPayload {
+    pub event: str
+    pub member: str
+    pub kind: PayloadKind
+}
+
+@derive(Copy, std.Eq)
+pub enum PayloadKind { Bytes, Text, Json, Xml }
+
+/// One message of a stream.
+pub struct EventMessage {
+    pub headers: Vec<(str, EventHeader)>
+    pub payload: Vec<u8>
+}
+
+pub enum EventHeader {
+    Bool(bool)
+    Int(i64)
+    Long(i64)
+    Bytes(Vec<u8>)
+    Text(str)
+    /// Epoch milliseconds.
+    Time(i64)
+}
+
+priv fn EventMessage.text(m: EventMessage, name: str) -> str {
+    for h in m.headers { if h.0 == name && h.1 is .Text(v) { return v.clone() } }
+    ""
+}
+
+priv fn be(data: [u8], at: u64, n: u64) -> u64 {
+    let out: u64 = 0
+    for i in 0..n { out = (out << 8) | data[at + i].to_u64() }
+    out
+}
+
+priv fn put_be(mut out: Vec<u8>, v: u64, n: u64) {
+    for i in 0..n { out.push(((v >> ((n - 1 - i) * 8)) & 255).to_u8()) }
+}
+
+/// The message at the start of `data` and its length, or `None` until all of it has arrived.
+pub fn read_message(data: [u8]) -> Option<(EventMessage, u64)> fails { BadMessage } {
+    if data.len < 12 { return .None }
+    let total = be(data, 0, 4)
+    let headers = be(data, 4, 4)
+    if std.hash.crc32(data[0..8]).to_u64() != be(data, 8, 4) { fail BadMessage { why: "its prelude's checksum is wrong" } }
+    if total < 16 || headers > total - 16 { fail BadMessage { why: "its lengths don't add up" } }
+    if data.len < total { return .None }
+    if std.hash.crc32(data[0..total - 4]).to_u64() != be(data, total - 4, 4) { fail BadMessage { why: "its checksum is wrong" } }
+    let out = EventMessage { headers: read_headers(data[12..12 + headers])?, payload: data[12 + headers..total - 4].to_vec() }
+    .Some((out, total))
+}
+
+/// A stream whose bytes are not messages.
+pub struct BadMessage { pub why: str }
+
+priv fn read_headers(data: [u8]) -> Vec<(str, EventHeader)> fails { BadMessage } {
+    let out: Vec<(str, EventHeader)> = []
+    let at: u64 = 0
+    let short = BadMessage { why: "a header is cut short" }
+    while at < data.len {
+        let n = data[at].to_u64()
+        if at + 2 + n > data.len { fail short }
+        let name = std.text.from_utf8_lossy(data[at + 1..at + 1 + n])
+        let kind = data[at + 1 + n]
+        at += 2 + n
+        let size: u64 = match kind { 0 | 1 => 0, 2 => 1, 3 => 2, 4 => 4, 5 | 8 => 8, 9 => 16, _ => 2 }
+        if at + size > data.len { fail short }
+        if kind == 6 || kind == 7 {
+            let len = be(data, at, 2)
+            if at + 2 + len > data.len { fail short }
+            let bytes = data[at + 2..at + 2 + len]
+            out.push((name, if kind == 6 { .Bytes(bytes.to_vec()) } else { .Text(std.text.from_utf8_lossy(bytes)) }))
+            at += 2 + len
+            continue
+        }
+        let raw = be(data, at, if size > 8 { 8 } else { size })
+        out.push((name, match kind {
+            0 => .Bool(true)
+            1 => .Bool(false)
+            2 => .Int(signed_of(raw, 8))
+            3 => .Int(signed_of(raw, 16))
+            4 => .Int(signed_of(raw, 32))
+            5 => .Long(signed_of(raw, 64))
+            8 => .Time(signed_of(raw, 64))
+            _ => .Bytes(data[at..at + size].to_vec())
+        }))
+        at += size
+    }
+    out
+}
+
+/// `raw` as a number of `bits` bits, the first of them its sign.
+priv fn signed_of(raw: u64, bits: u64) -> i64 {
+    if bits == 64 { return std.u64.cast_signed(raw) }
+    let top: u64 = 1 << (bits - 1)
+    if raw & top == 0 { raw.to_i64() } else { raw.to_i64() - (top.to_i64() * 2) }
+}
+
+/// A message as it is sent.
+pub fn write_message(m: EventMessage) -> Vec<u8> {
+    let heads: Vec<u8> = []
+    for h in m.headers {
+        heads.push(h.0.len().to_u8())
+        heads.push_bytes(std.bytes.of_str(h.0))
+        match h.1 {
+            .Bool(v) => heads.push(if v { 0 } else { 1 })
+            .Int(v) => { heads.push(4); put_be(mut heads, std.i64.cast_unsigned(v) & 0xffff_ffff, 4) }
+            .Long(v) => { heads.push(5); put_be(mut heads, std.i64.cast_unsigned(v), 8) }
+            .Time(v) => { heads.push(8); put_be(mut heads, std.i64.cast_unsigned(v), 8) }
+            .Bytes(v) => { heads.push(6); put_be(mut heads, v.len(), 2); heads.push_bytes(v) }
+            .Text(v) => { heads.push(7); put_be(mut heads, v.len(), 2); heads.push_bytes(std.bytes.of_str(v)) }
+        }
+    }
+    let out: Vec<u8> = []
+    put_be(mut out, 16 + heads.len() + m.payload.len(), 4)
+    put_be(mut out, heads.len(), 4)
+    let prelude = std.hash.crc32(out).to_u64()
+    put_be(mut out, prelude, 4)
+    out.push_bytes(heads)
+    out.push_bytes(m.payload)
+    let whole = std.hash.crc32(out).to_u64()
+    put_be(mut out, whole, 4)
+    out
+}
+
+/// A JSON object without the members `names`.
+pub fn without_members(json: str, names: Vec<str>) -> str {
+    let .Some(.Object { keys, values }) = (try std.json.Value.parse(json)).ok() else { return json.clone() }
+    let kept: Vec<str> = []
+    for i in 0..keys.len() { if !names.contains(keys[i]) { kept.push("${std.json.encode(keys[i])}:${std.json.Value.encode(values[i])}") } }
+    "{${std.text.join(kept, ",")}}"
+}
+
+/// An event to send: `kind` names it, and `type` is its payload's.
+pub fn event_message(kind: str, r#type: str, headers: Vec<(str, EventHeader)>, move payload: Vec<u8>) -> EventMessage {
+    let all: Vec<(str, EventHeader)> = [(":event-type", .Text(kind.clone())), (":content-type", .Text(r#type.clone())), (":message-type", .Text("event"))]
+    for h in headers { all.push(h.clone()) }
+    EventMessage { headers: all, payload }
+}
+
+/// What a message holds: an item as JSON, or the failure that ends the stream.
+priv fn event_frame(m: EventMessage, o: EventStreamOptions) -> Frame {
+    let body = std.text.from_utf8_lossy(m.payload)
+    match m.text(":message-type") {
+        "exception" => return .Failure(StreamFailed { event: m.text(":exception-type"), data: body })
+        "error" => return .Failure(StreamFailed { event: m.text(":error-code"), data: m.text(":error-message") })
+        _ => {}
+    }
+    let event = m.text(":event-type")
+    let fields: Vec<str> = []
+    for h in m.headers {
+        if h.0.starts_with(":") { continue }
+        let value: str = match h.1 {
+            .Bool(v) => if v { "true" } else { "false" }
+            .Int(v) | .Long(v) => "${v}"
+            .Time(v) => std.json.encode(v.to_f64() / 1000.0)
+            .Bytes(v) => std.json.encode(std.enc.base64_str(v, .Standard))
+            .Text(v) => std.json.encode(v)
+        }
+        fields.push("${std.json.encode(h.0)}:$value")
+    }
+    let own: Option<EventPayload> = .None
+    for p in o.payloads { if p.event == event { own = .Some(p.clone()) } }
+    if own is .Some(p) {
+        let value: str = match p.kind {
+            .Bytes => std.json.encode(std.enc.base64_str(m.payload, .Standard))
+            .Text => std.json.encode(body)
+            .Json => if body.trim() == "" { "null" } else { body.clone() }
+            .Xml => if (try parse_xml(body)).ok() is .Some(v) { std.json.Value.encode(xml_root(v)) } else { "null" }
+        }
+        fields.push("${std.json.encode(p.member)}:$value")
+    } else {
+        let json: str = if m.text(":content-type") == "application/cbor" { cbor_to_json(m.payload) ?? "{}" } else { body.trim() }
+        if json.starts_with("{") && json != "{}" {
+            let inner = json[1..].trim()
+            fields.push("${inner[..inner.len() - 1]}")
+        }
+    }
+    .Item("{${std.json.encode(event)}:{${std.text.join(fields, ",")}}}")
+}

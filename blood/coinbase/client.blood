@@ -1,0 +1,65 @@
+/// Coinbase Developer Platform, which takes a JWT signed for each request.
+namespace coinbase
+
+pub struct Config {
+    /// `CDP_API_KEY_ID`, or the older `CDP_API_KEY_NAME`
+    pub api_key_id: str
+    /// `CDP_API_KEY_SECRET`: an EC private key in PEM form, or an Ed25519 key in base64
+    pub key: distilled.PrivateKey
+    /// `CDP_WALLET_SECRET`
+    pub wallet_secret: Option<distilled.Secret> = .None
+    pub api_base_url: str = "https://api.cdp.coinbase.com/platform"
+}
+
+pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    Config {
+        api_key_id: distilled.env("CDP_API_KEY_ID") ?? distilled.env("CDP_API_KEY_NAME") ?? distilled.require_env("CDP_API_KEY_ID")?,
+        key: read_key(distilled.require_secret("CDP_API_KEY_SECRET")?)?, wallet_secret: distilled.secret_env("CDP_WALLET_SECRET"),
+    }
+}
+
+/// The private key in an API key's secret.
+pub fn read_key(secret: distilled.Secret) -> distilled.PrivateKey fails { distilled.ConfigError } {
+    let text: str = "${secret.expose()}"
+    try {
+        if text.contains("-----BEGIN") { distilled.PrivateKey.from_pem(text)? } else {
+            distilled.PrivateKey.from_seed(std.enc.base64_decode_vec(text.trim(), .Standard) ?? [])?
+        }
+    } catch {
+        distilled.BadKey { message } => fail distilled.ConfigError { message: "Unsupported CDP API Key Secret format, expected EC PEM or Ed25519 base64: $message", key: .Some("CDP_API_KEY_SECRET") }
+    }
+}
+
+/// For a program without credentials: what the operations that take none are called with.
+pub fn Config.signed_out() -> Config fails { distilled.ConfigError } { Config { api_key_id: "", key: read_key(distilled.Secret.new("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="))? } }
+
+/// Where every call reads its credentials.
+pub shareable service Credentials {
+    fn resolve() -> Config
+}
+
+/// Credentials from a `Config`, read once when the layer is provided.
+pub layer Credentials.Of(move config: Config): Credentials {
+    fn resolve() -> Config { config.clone() }
+}
+
+priv fn at(base: str) -> distilled.Endpoint {
+    distilled.Endpoint { base_url: distilled.trim_slashes(base), message_at: ["/errorMessage", ""], only_with: [("/errorMessage", "/errorType")], code_at: ["/errorType"], no_accept: true }
+}
+
+pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
+    let config = Credentials.resolve()
+    let to = at(config.api_base_url)
+    to.sign = .Jwt(distilled.JwtSigner { key: config.key.clone(), key_id: config.api_key_id.clone() })
+    to
+}
+
+/// [[endpoint]], for operations served from the base URL `place`.
+pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials } {
+    let to = endpoint()
+    if place.starts_with("https://") { to.base_url = place.clone() }
+    to
+}
+
+/// Serves `CoinbasePublicProtocol`.
+pub fn public_endpoint() -> distilled.Endpoint { at("https://api.cdp.coinbase.com/platform") }

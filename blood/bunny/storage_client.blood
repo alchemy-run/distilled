@@ -1,0 +1,40 @@
+/// Edge Storage: a storage zone's own password, and a host per region.
+namespace bunny
+
+pub struct StorageConfig {
+    /// The zone's password, or its read-only password: `BUNNYNET_STORAGE_PASSWORD`
+    pub password: distilled.Secret
+    /// The region of a call that names none: `BUNNYNET_STORAGE_REGION`
+    pub zone_region: str = "de"
+    /// An origin every storage call goes to, whatever its region.
+    pub base_url: Option<str> = .None
+}
+
+pub fn StorageConfig.from_env() -> StorageConfig needs { std.sys.Env } fails { distilled.ConfigError } {
+    StorageConfig {
+        password: distilled.require_secret("BUNNYNET_STORAGE_PASSWORD")?,
+        zone_region: distilled.env("BUNNYNET_STORAGE_REGION") ?? "de",
+    }
+}
+
+/// Where storage calls read their password and region.
+pub shareable service StorageCredentials {
+    fn resolve() -> StorageConfig
+}
+
+pub layer StorageCredentials.Of(move config: StorageConfig): StorageCredentials {
+    fn resolve() -> StorageConfig { config.clone() }
+}
+
+/// Serves `BunnyStorageProtocol`.
+pub fn storage_endpoint(r#region: Option<str>) -> distilled.Endpoint needs { StorageCredentials } fails { distilled.InvalidInput } {
+    let config = StorageCredentials.resolve()
+    let at = std.text.lower(r#region ?? config.zone_region.clone())
+    distilled.check_host_label("region", at)?
+    distilled.Endpoint {
+        base_url: config.base_url ?? (if at == "de" { "https://storage.bunnycdn.com" } else { "https://$at.storage.bunnycdn.com" }),
+        headers: [("accesskey", "${config.password.expose()}")],
+        message_at: ["/error/message", "/errorResponse/message", "/Message", "/message", "/detail", "/title", "/error"],
+        code_at: ["/ErrorKey", "/error/errorKey", "/errorResponse/errorKey", "/errorKey", "/code"],
+    }
+}

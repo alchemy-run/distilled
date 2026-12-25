@@ -1,0 +1,25 @@
+/// Polar's webhooks, signed the Standard Webhooks way.
+namespace polar
+
+/// A delivered event: its `type`, when it happened, and the object it is about.
+@derive(std.Json)
+pub struct DeliveredEvent {
+    @std.Json(rename: "type")
+    pub r#type: str
+    pub timestamp: str
+    pub data: std.json.Value
+    @std.Json(omit_empty: true)
+    pub event_id: Option<str> = .None
+    @std.Json(omit_empty: true)
+    pub api_version: Option<str> = .None
+}
+
+/// Verifies a delivery with the endpoint's secret, and reads its event. Polar signed with the text
+/// of a secret before it signed with the key in it, so both pass.
+pub fn read_webhook(body: [u8], headers: Vec<(str, str)>, secret: distilled.Secret, tolerance_seconds: i64 = distilled.WEBHOOK_TOLERANCE_SECONDS) -> DeliveredEvent
+    needs { std.sys.Clock } fails { distilled.WebhookError } {
+    let keys: Vec<Vec<u8>> = [std.bytes.of_str("${secret.expose()}")]
+    if secret.expose().starts_with("whsec_") && (try distilled.webhook_key(secret)).ok() is .Some(key) { keys.push(key.clone()) }
+    distilled.verify_webhook(body, distilled.SignedHeaders.of(headers), keys, tolerance_seconds)?
+    distilled.delivered<DeliveredEvent>(body)?
+}

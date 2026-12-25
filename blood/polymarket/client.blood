@@ -1,0 +1,148 @@
+/// Polymarket's APIs, each with a host and a key of its own. Market data needs no key.
+namespace polymarket
+
+/// An L2 key of the order book, which signs each request.
+pub struct ClobKey {
+    /// `POLY_ADDRESS`
+    pub address: str
+    /// `CLOB_API_KEY`
+    pub api_key: distilled.Secret
+    /// `CLOB_SECRET`
+    pub secret: distilled.Secret
+    /// `CLOB_PASS_PHRASE`
+    pub passphrase: distilled.Secret
+}
+
+pub struct RelayerKey {
+    /// `RELAYER_API_KEY_ADDRESS`
+    pub address: str
+    /// `RELAYER_API_KEY`
+    pub api_key: distilled.Secret
+}
+
+pub struct PerpsKey {
+    /// `POLYMARKET_PROXY`
+    pub proxy: str
+    /// `POLYMARKET_SECRET`
+    pub secret: distilled.Secret
+}
+
+pub struct Config {
+    pub clob: Option<ClobKey> = .None
+    pub relayer: Option<RelayerKey> = .None
+    pub perps: Option<PerpsKey> = .None
+    pub gamma_url: str = "https://gamma-api.polymarket.com"
+    /// `CLOB_API_URL`
+    pub clob_url: str = "https://clob.polymarket.com"
+    pub data_url: str = "https://data-api.polymarket.com"
+    pub relayer_url: str = "https://relayer-v2.polymarket.com"
+    pub bridge_url: str = "https://bridge.polymarket.com"
+    pub combos_rfq_url: str = "https://combos-rfq-api.polymarket.com"
+    pub perps_url: str = "https://api.perpetuals.polymarket.com"
+}
+
+/// Reads each API's key when any part of it is set.
+pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    let config = Config { clob_url: distilled.env("CLOB_API_URL") ?? "https://clob.polymarket.com" }
+    if any(["POLY_ADDRESS", "CLOB_API_KEY", "CLOB_SECRET", "CLOB_PASS_PHRASE"]) {
+        config.clob = .Some(ClobKey {
+            address: distilled.require_env("POLY_ADDRESS")?, api_key: distilled.require_secret("CLOB_API_KEY")?,
+            secret: distilled.require_secret("CLOB_SECRET")?, passphrase: distilled.require_secret("CLOB_PASS_PHRASE")?,
+        })
+    }
+    if any(["RELAYER_API_KEY", "RELAYER_API_KEY_ADDRESS"]) {
+        config.relayer = .Some(RelayerKey { address: distilled.require_env("RELAYER_API_KEY_ADDRESS")?, api_key: distilled.require_secret("RELAYER_API_KEY")? })
+    }
+    if any(["POLYMARKET_PROXY", "POLYMARKET_SECRET"]) {
+        config.perps = .Some(PerpsKey { proxy: distilled.require_env("POLYMARKET_PROXY")?, secret: distilled.require_secret("POLYMARKET_SECRET")? })
+    }
+    config
+}
+
+priv fn any(names: Vec<str>) -> bool needs { std.sys.Env } {
+    for name in names { if distilled.env(name) is .Some(_) { return true } }
+    false
+}
+
+/// Where every call reads its credentials.
+pub shareable service Credentials {
+    fn resolve() -> Config
+}
+
+/// Credentials from a `Config`, read once when the layer is provided.
+pub layer Credentials.Of(move config: Config): Credentials {
+    fn resolve() -> Config { config.clone() }
+}
+
+priv fn at(url: str) -> distilled.Endpoint { distilled.Endpoint { base_url: distilled.trim_slashes(url), message_at: ["/message", "/error"] } }
+
+/// The Gamma API.
+pub fn endpoint() -> distilled.Endpoint needs { Credentials } { at(Credentials.resolve().gamma_url) }
+
+/// [[endpoint]], for operations served from the base URL `place`.
+pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials } {
+    let to = endpoint()
+    if place.starts_with("https://") { to.base_url = place.clone() }
+    to
+}
+
+priv fn l2_signed(config: Config, url: str) -> distilled.Endpoint {
+    let to = at(url)
+    let .Some(k) = config.clob else { return to }
+    distilled.set_header(mut to, "POLY_ADDRESS", k.address)
+    distilled.set_header(mut to, "POLY_API_KEY", "${k.api_key.expose()}")
+    distilled.set_header(mut to, "POLY_PASSPHRASE", "${k.passphrase.expose()}")
+    // The secret is base64 in either alphabet, with or without its padding.
+    let text = std.text.replace(std.text.replace(std.text.replace("${k.secret.expose()}", "+", "-"), "/", "_"), "=", "")
+    to.sign = .Header(distilled.HeaderSigner {
+        secret: .Mac(std.enc.base64_decode_vec(text, .UrlNoPad) ?? []), signature_header: "POLY_SIGNATURE", time_header: "POLY_TIMESTAMP",
+        with_body: true, url_safe: true, below: to.base_url.clone(),
+    })
+    to
+}
+
+/// Serves `GammaProtocol`, `GammaPublicProtocol`.
+pub fn gamma_endpoint() -> distilled.Endpoint needs { Credentials } { at(Credentials.resolve().gamma_url) }
+
+/// Serves `DataProtocol`.
+pub fn data_endpoint() -> distilled.Endpoint needs { Credentials } { at(Credentials.resolve().data_url) }
+
+/// Serves `BridgeProtocol`.
+pub fn bridge_endpoint() -> distilled.Endpoint needs { Credentials } { at(Credentials.resolve().bridge_url) }
+
+/// Serves `ClobProtocol`.
+pub fn clob_endpoint() -> distilled.Endpoint needs { Credentials } { let config = Credentials.resolve(); l2_signed(config, config.clob_url) }
+
+/// Serves `ClobPublicProtocol`.
+pub fn clob_public_endpoint() -> distilled.Endpoint needs { Credentials } { at(Credentials.resolve().clob_url) }
+
+/// Serves `CombosRfqProtocol`.
+pub fn combos_rfq_endpoint() -> distilled.Endpoint needs { Credentials } { let config = Credentials.resolve(); l2_signed(config, config.combos_rfq_url) }
+
+/// Serves `CombosRfqPublicProtocol`.
+pub fn combos_rfq_public_endpoint() -> distilled.Endpoint needs { Credentials } { at(Credentials.resolve().combos_rfq_url) }
+
+/// Serves `RelayerProtocol`.
+pub fn relayer_endpoint() -> distilled.Endpoint needs { Credentials } {
+    let config = Credentials.resolve()
+    let to = at(config.relayer_url)
+    if config.relayer is .Some(k) {
+        distilled.set_header(mut to, "RELAYER_API_KEY", "${k.api_key.expose()}")
+        distilled.set_header(mut to, "RELAYER_API_KEY_ADDRESS", k.address)
+    }
+    to
+}
+
+/// Serves `PerpsProtocol`.
+pub fn perps_endpoint() -> distilled.Endpoint needs { Credentials } {
+    let config = Credentials.resolve()
+    let to = at(config.perps_url)
+    if config.perps is .Some(k) {
+        distilled.set_header(mut to, "POLYMARKET-PROXY", k.proxy)
+        distilled.set_header(mut to, "POLYMARKET-SECRET", "${k.secret.expose()}")
+    }
+    to
+}
+
+/// Serves `PerpsPublicProtocol`.
+pub fn perps_public_endpoint() -> distilled.Endpoint needs { Credentials } { at(Credentials.resolve().perps_url) }

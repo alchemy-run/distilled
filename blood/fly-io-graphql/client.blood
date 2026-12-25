@@ -1,0 +1,36 @@
+namespace fly_io_graphql
+
+/// What calls are made with. `Config.from_env` reads it from the environment.
+pub struct Config {
+    /// `FLY_API_TOKEN`, or `FLY_IO_API_KEY`
+    pub token: distilled.Secret
+}
+
+pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    if distilled.env("FLY_IO_API_KEY") is .Some(key) && distilled.env("FLY_API_TOKEN") is .None {
+        return Config { token: distilled.Secret.new(key) }
+    }
+    Config { token: distilled.require_secret("FLY_API_TOKEN")? }
+}
+
+/// Where every call reads its credentials and endpoint.
+pub shareable service Credentials {
+    fn resolve() -> Config
+}
+
+/// Credentials from a `Config`, read once when the layer is provided.
+pub layer Credentials.Of(move config: Config): Credentials {
+    fn resolve() -> Config { config.clone() }
+}
+
+/// Where requests go. A response with `errors` is a failure, whatever its status.
+pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
+    let config = Credentials.resolve()
+    distilled.Endpoint {
+        base_url: "https://api.fly.io",
+        headers: [("authorization", "Bearer ${config.token.expose()}")],
+        message_at: ["/errors/0/message", "/message", "/error"],
+        code_at: ["/errors/0/extensions/code"],
+        fails_when: .GraphQL { service: "Fly" },
+    }
+}

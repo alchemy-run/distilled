@@ -1,0 +1,37 @@
+/// Expo's push service. A project can ask that senders sign in with an access token.
+namespace expo
+
+pub struct Config {
+    /// `EXPO_TOKEN`
+    pub access_token: Option<distilled.Secret> = .None
+    /// `EXPO_API_URL`
+    pub base_url: str = "https://exp.host"
+}
+
+pub fn Config.from_env() -> Config needs { std.sys.Env } {
+    Config { access_token: distilled.secret_env("EXPO_TOKEN"), base_url: distilled.env("EXPO_API_URL") ?? "https://exp.host" }
+}
+
+/// Where every call reads its credentials.
+pub shareable service Credentials {
+    fn resolve() -> Config
+}
+
+/// Credentials from a `Config`, read once when the layer is provided.
+pub layer Credentials.Of(move config: Config): Credentials {
+    fn resolve() -> Config { config.clone() }
+}
+
+pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
+    let config = Credentials.resolve()
+    let to = distilled.Endpoint { base_url: distilled.trim_slashes(config.base_url), message_at: ["/errors/0/message"], code_at: ["/errors/0/code"] }
+    if config.access_token is .Some(token) { distilled.set_header(mut to, "authorization", "Bearer ${token.expose()}") }
+    to
+}
+
+/// [[endpoint]], for operations served from the base URL `place`.
+pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials } {
+    let to = endpoint()
+    if place.starts_with("https://") { to.base_url = place.clone() }
+    to
+}

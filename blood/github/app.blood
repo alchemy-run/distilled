@@ -1,0 +1,84 @@
+/// Signing in as a GitHub App: the App itself, or one of its installations.
+namespace github
+
+/// The App's own JWT, which lasts nine minutes. It is backdated a minute, for a clock that is
+/// ahead of GitHub's.
+priv fn app_token(app_id: str, private_key: distilled.Secret) -> distilled.Token needs { std.sys.Clock } fails { distilled.CredentialsError } {
+    let issued = distilled.now_ms() / 1_000 - 60
+    let w = std.json.Writer.new()
+    w.object { w =>
+        w.field_str("iss", app_id)
+        w.field("iat", issued)
+        w.field("exp", issued + 600)
+    }
+    let claims = std.json.Value.parse(std.json.Writer.finish(move w)) ?? .Null
+    let jwt = try {
+        let key = distilled.PrivateKey.from_pem("${private_key.expose()}")?
+        distilled.sign_jwt(key, .Rs256, [], claims, [])?
+    } catch { distilled.BadKey { message } => fail distilled.CredentialsError { message: "Could not sign a JWT with the private key of GitHub App $app_id: $message" } }
+    distilled.Token { secret: jwt, refresh_at_ms: (issued + 540) * 1_000 }
+}
+
+priv fn installation_request(base: str, app_id: str, private_key: distilled.Secret, installation: str) -> http.ClientRequest
+    needs { std.sys.Clock } fails { distilled.CredentialsError } {
+    let url = "$base/app/installations/"
+    try { distilled.push_label(mut url, "installation_id", installation)? } catch {
+        distilled.InvalidInput { .. } => fail distilled.CredentialsError { message: "the installation can't be a URL path segment" }
+    }
+    let jwt = app_token(app_id, private_key)?
+    distilled.json_request("$url/access_tokens", "{}", [
+        ("authorization", "Bearer ${jwt.secret.expose()}"), ("accept", "application/vnd.github+json"),
+        ("x-github-api-version", "2022-11-28"), ("user-agent", "distilled-blood"),
+    ])
+}
+
+/// An installation whose token is good for less than the installation is.
+pub struct NarrowInstallation {
+    pub app_id: str
+    pub private_key: distilled.Secret
+    pub installation_id: str
+    /// Only these repositories, by name.
+    pub repositories: Vec<str> = []
+    /// Only these repositories, by id.
+    pub repository_ids: Vec<i64> = []
+    /// Only these permissions, such as `{ "contents": "read" }`.
+    pub permissions: Vec<(str, str)> = []
+}
+
+@derive(std.Json)
+priv struct Narrowed {
+    @std.Json(omit_empty: true)
+    repositories: Option<Vec<str>>
+    @std.Json(omit_empty: true)
+    repository_ids: Option<Vec<i64>>
+    @std.Json(omit_empty: true)
+    permissions: Option<Map<str, str>>
+}
+
+/// Tokens of one installation, narrowed as `to` says and replaced a minute before they expire.
+/// `config` says where calls go; its own sign-in is not used.
+pub layer Credentials.Narrowed(move to: NarrowInstallation, move config: Config): Credentials needs { http.Client, std.sys.Clock } {
+    let cache: std.sync.Shared<std.sync.Mutex<distilled.TokenState>> = distilled.token_cache()
+    fn resolve() -> Config fails { distilled.CredentialsError } {
+        let t = match distilled.refreshing<distilled.CredentialsError>(cache, { => try {
+            let t = narrowed_token(to, config.base())?
+            t
+        } }) { .Ok(t) => t, .Err(e) => fail e }
+        let out = config.clone()
+        out.auth = .Token(t.secret.clone())
+        out
+    }
+}
+
+priv fn narrowed_token(to: NarrowInstallation, base: str) -> distilled.Token needs { http.Client, std.sys.Clock } fails { distilled.CredentialsError } {
+    let permissions: Map<str, str> = Map.new()
+    for p in to.permissions { permissions.insert(p.0.clone(), p.1.clone()) }
+    let body = std.json.encode(Narrowed {
+        repositories: if to.repositories.len() == 0 { .None } else { .Some(to.repositories.clone()) },
+        repository_ids: if to.repository_ids.len() == 0 { .None } else { .Some(to.repository_ids.clone()) },
+        permissions: if to.permissions.len() == 0 { .None } else { .Some(permissions) },
+    })
+    let req = installation_request(base, to.app_id, to.private_key, to.installation_id)?
+    req.body = .Json { data: body }
+    distilled.trade("The GitHub App installation token request", req, distilled.Trade { token_at: "/token" })?
+}

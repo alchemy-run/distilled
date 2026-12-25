@@ -1,0 +1,139 @@
+/// The call, end to end over `http.Client.Stub`.
+namespace distilled.tests
+
+@derive(std.Json)
+struct Thing { id: str }
+
+fn op() -> distilled.Operation { distilled.Operation { name: "Demo.Get", method: "Demo/Get", system: "demo" } }
+fn to() -> distilled.Endpoint { distilled.Endpoint { base_url: "https://api.demo.com", headers: [("x-api-key", "k")] } }
+fn get(target: str) -> distilled.Call { distilled.Call { method: .Get, target: target.clone() } }
+
+/// 503 and 429 are worth another try, except a 429 that says the quota is spent.
+fn read(f: distilled.Failure) -> distilled.Match {
+    if f.body_is("/name", "quota") { return distilled.Match { id: 1, name: "Quota" } }
+    if f.status() == 429 { return distilled.Match { id: 2, name: "TooMany", transient: true, throttling: true } }
+    if f.status() >= 500 { return distilled.Match { id: 3, name: "Server", transient: true } }
+    distilled.Match { id: 0, name: "Unknown" }
+}
+
+/// The id of the thing at `target`, or the name of the error.
+fn run(target: str) -> str needs { distilled.Runtime } {
+    let out = try { distilled.execute(op(), to(), get(target), { f => read(f) }, { r, m => distilled.json_body<Thing>(r, m) })? } catch {
+        http.ClientError.Request { .. } => return "transport"
+        http.ClientError.Response { .. } => return "parse"
+    }
+    match out { .Done(t) => t.id.clone(), .Failed { found, .. } => found.name.clone() }
+}
+
+test "a transient failure is retried twice, then raised" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        http.ClientStubCtrl.on_get("/a", 503, "")
+        assert run("/a") == "Server"
+        assert http.ClientStubCtrl.request_count() == 3
+    }
+}
+
+test "a 429 whose typed error is not transient is not retried" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        http.ClientStubCtrl.on_get("/a", 429, "{\"name\":\"quota\"}")
+        assert run("/a") == "Quota"
+        assert http.ClientStubCtrl.request_count() == 1
+    }
+}
+
+test "a transport error is retried, and Retry.Off stops it" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        http.ClientStubCtrl.on_error(.Get, .Exact { path: "/a" }, .Transport { detail: "reset" })
+        assert run("/a") == "transport"
+        assert http.ClientStubCtrl.request_count() == 3
+        provide { distilled.Retry.Off } { assert run("/a") == "transport" }
+        assert http.ClientStubCtrl.request_count() == 4
+    }
+}
+
+test "a failing host spends its budget, and then fails without retrying" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        http.ClientStubCtrl.on_get("/a", 503, "")
+        for _ in 0..10 { let _ = run("/a") }
+        // 100 tokens pay for 7 retries at 14 each, beside the 10 first attempts.
+        assert http.ClientStubCtrl.request_count() == 17
+    }
+}
+
+test "a body that is not its type fails the call, and strict refuses undeclared keys" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        http.ClientStubCtrl.on_get("/bad", 200, "{\"id\":1}")
+        http.ClientStubCtrl.on_get("/more", 200, "{\"id\":\"x\",\"new\":1,\"gone\":null}")
+        assert run("/bad") == "parse"
+        assert run("/more") == "x"
+        provide { distilled.Validation.Of(.Strict) } { assert run("/more") == "parse" }
+    }
+}
+
+test "an API that reports failure under a 200 fails the call" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        http.ClientStubCtrl.on_get("/a", 200, "{\"success\":false,\"name\":\"quota\"}")
+        let at = distilled.Endpoint { fails_when: .Is { at: "/success", is: "false" }, ..to() }
+        let out = distilled.execute(op(), at, get("/a"), { f => read(f) }, { r, m => distilled.json_body<Thing>(r, m) })?
+        assert out is .Failed { found, .. } && found.name == "Quota"
+    }
+}
+
+test "a redirect to another origin keeps no credential, and one to the same origin keeps all" {
+    let req = http.ClientRequest.post("https://api.demo.com/a?sig=1").with_header("x-api-key", "k")?.with_header("accept", "a/b")?.with_json_body("{}")
+    let away = distilled.next_hop(req, 307, .Some("https://other.com/b")) ?? http.ClientRequest.get("")
+    assert away.url == "https://other.com/b"
+    assert away.headers.get("x-api-key") is .None
+    assert away.headers.get("accept") == .Some("a/b")
+    assert away.method is .Post
+    let home = distilled.next_hop(req, 303, .Some("/c")) ?? http.ClientRequest.get("")
+    assert home.url == "https://api.demo.com/c"
+    assert home.headers.get("x-api-key") == .Some("k")
+    assert home.method is .Get && home.body is .Empty
+    assert distilled.next_hop(req, 304, .Some("/c")) is .None
+}
+
+test "an error's URL leaves out its query" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()) } {
+        let url = try { distilled.send(http.ClientRequest.get("https://api.demo.com/a?token=s"))?.url } catch {
+            http.ClientError.Request { url, .. } => url
+            http.ClientError.Response { url, .. } => url
+        }
+        assert url == "https://api.demo.com/a?<REDACTED>"
+    }
+}
+
+fn collect(body: str, framing: distilled.Framing, chunk: u64) -> Vec<str> needs { distilled.Runtime, http.ClientStubCtrl } {
+    http.ClientStubCtrl.clear_routes()
+    http.ClientStubCtrl.on_get("/s", 200, body)
+    let ids: Vec<str> = []
+    try {
+        let _ = distilled.stream<Thing>(op(), to(), get("/s"), { f => read(f) }, framing, { move t => ids.push(t.id.clone()) })?
+    } catch {
+        distilled.StreamFailed { event, .. } => ids.push("failed $event")
+        http.ClientError.Request { .. } | http.ClientError.Response { .. } => ids.push("parse")
+    }
+    ids
+}
+
+test "server-sent events arrive as items, whatever the chunks" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty().with_chunk_size(3)), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        let body = "event: ping\ndata: {}\n\ndata: {\"id\":\"1\"}\n\n: note\n\ndata: {\"id\":\"2\"}\n\ndata: [DONE]\n\ndata: {\"id\":\"3\"}\n\n"
+        assert std.text.join(collect(body, .Sse(distilled.SseOptions { done: .Some("[DONE]"), ignore: ["ping"] }), 3), ",") == "1,2"
+        assert http.ClientStubCtrl.open_body_count() == 0
+    }
+}
+
+test "an error event ends the stream with its failure" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        let body = "data: {\"id\":\"1\"}\n\nevent: error\ndata: {}\n\n"
+        assert std.text.join(collect(body, .Sse(distilled.SseOptions { error: ["error"] }), 0), ",") == "1,failed error"
+    }
+}
+
+test "NDJSON lines arrive as items, the last without a newline" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty().with_chunk_size(5)), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        assert std.text.join(collect("{\"id\":\"1\"}\n\n{\"id\":\"2\"}", .Ndjson, 5), ",") == "1,2"
+        assert std.text.join(collect("{\"id\":\"1\"}\nnope\n", .Ndjson, 5), ",") == "1,parse"
+    }
+}

@@ -1,0 +1,20 @@
+namespace github
+
+/// A key made for tests, which signs for nothing.
+const APP_KEY: str = "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEA0sCPdeFhtK2PH/leRKGhnD8F+tsPVYi8DhVl4OL/grUbBQAA\nfkJjRiDJ54SUGUceTnmp8PmsQUhH46z+AztWjIM72JOTdCo+SjFSUVMs3eO3OLGh\n3SFZKJqAckene37M/DzDGPLhxBMx4KZwp43hRIPxD35Jr1T6XL7yraazBLIb+aAc\nNDpJO2wv1cKqYqERW3KKogj70mbvo4AelKGpgUpBgD1QUtTDK1xQSP1abBc7GauS\nTTgUGSsCD9Jz6Drq+qcDK1vSx7B1nq/5oBf1GBABuu0KzNAyvEhwutLQw3otcmHC\njntYgEjyhatRakUHQRQ7341NFhRyr51O/vVqqQIDAQABAoIBAAEmuCHmt0frYsrD\n6/XoBB/8YCX8qFrJQm25RDM0Sj0GjD08wMPvzOcHKtMu8DgrIUlAdOMyGfTJVksy\nGLkfy9s8pEkMlVOfH3P8TPzQvYAAzHFs1vuEQR5tqaH2Lj4IdUozcsViHkWZ7T3S\n6u6fYcmkBt8Uy4Y/qpZzHJRCQtwVsnJm53e7fr4V+Bb6zQBEjumHmzoVKQ5QQsLs\nsCZnZN7weXb3U1q+Y+SSXXNy47AnZ+jO+e5gkVRxaQmbYLia8OAvOLQSO+oZC1iX\nLZqiARfru57uJUw4JZtpbandPRthDFPAtBHXvONtzsm1hO1CrQUCSsyBzbQx17e0\np665LwECgYEA9+B0fHN8xRhbwWapIvy77zhmxvilrw77SsvQiy+yai5CCmbq/f0K\nUPwtuD9//8oEJv2E+lSlH1laMdrZ1u5C8BkVTM25ZIGZSannA/JuEJt40Ja8s+Z2\nmFjm5Z52bIYmXQV8I510D/TXd69oVRGx/pvkEW96olj8FoZTXrpDXbECgYEA2aim\nti4sush0auUqtGY1zx/Qlh5ifFXJRCx1mcOm09LI/7jvaSsRf8xQ5tRUfxJGhPCc\nxMS7NdByyzBiNgQ4tW2n9cyEaFDYpFnzub8bEk47/S5d8RjNkh9sNzycDfzb4+AA\n68ew81SZXpRBGdJsOBDxYDZveh09m2lhQjt+wnkCgYEAxOwjfq89A1P7qSUG383K\n/BxhwlbNQcr0JpLPBZSJ+ELxolPrAobhiD8fj02bQbnbHKKx3zIZ0FLrDcpg35h/\nw0EaI98YFtnCzrvU1NTnTfhFvejS11UTCKswHGGMkWDt3165JY40I20PNH08tMCP\nGMf+Iz/ePFXXR4nFd+8gD7ECgYAaRTbJ6kzPxn32oO5Ek8mO1EIyvDwa0afXKJ6R\nDoJGMry70LBkuyQDjr98/MeuBqCoTvo87ZnC5wPT7mUMK/pEO5X4HtUkWg2r2IeI\nNb6ouPSYnE4OWXYGWvCOwiv7rDdGC7VQv+tlkyJnvfEVksYpBjJ78FYIIRtcdJ2e\nhtvH0QKBgFq5EnX8hVxXjzfxoEEm3EDun3GUXHRp3oJcQ91g5nHBaw7iwAqcgDcB\nMi/2SQG7IB9SwFGO+u0SOCBpL4iD+xhLbBDVGfLc4Z3KUHYrcCEhvbZ8XwuML0Aa\nZplKpCWOz0OqxxCB8lYpqoqlJCgEuVZoyFG6rkF/8wGXABNiTAan\n-----END RSA PRIVATE KEY-----\n"
+
+test "an installation's token is asked for with only what it may do" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), std.sys.Clock.Fixed } {
+        http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 201, body: std.bytes.of_str("{\"token\":\"ghs_1\",\"expires_at\":\"2099-01-01T00:00:00Z\"}") }))
+        let to = NarrowInstallation { app_id: "1", private_key: distilled.Secret.new("${APP_KEY}"), installation_id: "2", repositories: ["a"], permissions: [("contents", "read")] }
+        provide { Credentials.Narrowed(move to, Config { auth: .Token(distilled.Secret.new("")) }) } {
+            let .Token(token) = Credentials.resolve()?.auth else { assert false; return }
+            assert "${token.expose()}" == "ghs_1"
+            let _ = Credentials.resolve()?
+        }
+        let sent = http.ClientStubCtrl.requests()
+        assert sent.len() == 1 && sent[0].url == "https://api.github.com/app/installations/2/access_tokens"
+        let .Json { data } = sent[0].body else { assert false; return }
+        assert data == "{\"repositories\":[\"a\"],\"permissions\":{\"contents\":\"read\"}}"
+    }
+}

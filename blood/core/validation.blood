@@ -1,0 +1,43 @@
+/// Whether a response may hold keys its type does not declare.
+///
+/// The Effect SDKs return a mismatched body unchecked by default. Blood can't: a response is
+/// decoded into its type, and one that does not fit fails the call. So there are two modes, not
+/// three.
+namespace distilled
+
+@derive(Copy, std.Eq, std.Show)
+pub enum Mode {
+    /// Keys the type does not declare are ignored.
+    AdditionalProperties
+    /// A key the type does not declare fails the call, at any depth.
+    Strict
+}
+
+pub shareable service Validation { fn mode() -> Mode }
+
+pub layer Validation.Of(mode: Mode): Validation { fn mode() -> Mode { mode } }
+
+/// The path of the first key in `raw` that `typed`, the decoded value encoded again, lacks. A
+/// null is not reported: an optional field reads it as absent.
+pub fn undeclared(raw: std.json.Value, typed: std.json.Value, at: str) -> Option<str> {
+    match raw {
+        .Object { keys, values } => {
+            for i in 0..keys.len() {
+                if values[i].is_null() { continue }
+                let path = "$at/${keys[i]}"
+                let .Some(next) = typed.get_view(keys[i]) else { return .Some(path) }
+                if undeclared(values[i], next, path) is .Some(found) { return .Some(found) }
+            }
+            .None
+        }
+        .List { items } => {
+            for i in 0..items.len() {
+                let path = "$at/${i}"
+                let .Some(next) = typed.at_view(i) else { return .Some(path) }
+                if undeclared(items[i], next, path) is .Some(found) { return .Some(found) }
+            }
+            .None
+        }
+        _ => .None
+    }
+}

@@ -1,0 +1,11 @@
+/// MotherDuck's MCP server, whose tools are called over JSON-RPC.
+namespace motherduck
+
+/// Serves `McpProtocol`.
+pub fn mcp_endpoint() -> distilled.Endpoint needs { Credentials } {
+    let to = endpoint()
+    to.wrap = .Mcp
+    to.message_at = ["/error"]
+    to.code_at = ["/errorType"]
+    to
+}

@@ -1,0 +1,175 @@
+/// gRPC operations with the same errors, retries and spans as HTTP ones.
+///
+/// A message is a struct that implements [[Message]] over `proto`. A failed status becomes the
+/// operation's typed error through the same matchers: the failure's status is the HTTP one
+/// grpc-gateway maps to, and its body is `{ code, status, message, details }`.
+namespace distilled.grpc
+
+/// What a gRPC operation needs besides its provider's credentials.
+pub bundle Runtime = { distilled.Runtime, std.sys.Net, std.sys.Poll, std.sys.TlsRoots, http.HostLookup }
+
+/// A protobuf message.
+pub trait Message {
+    fn encode(x: Self) -> Vec<u8>;
+    fn decode(bytes: [u8]) -> Self from {} fails { proto.Error };
+}
+
+/// How calls travel.
+@derive(Copy, std.Eq)
+pub enum Wire {
+    /// HTTP/2 with trailers.
+    Native
+    /// gRPC-Web, over any `http.Client`.
+    Web
+}
+
+pub struct Options {
+    pub wire: Wire = .Native
+    /// The call's deadline, sent as `grpc-timeout`. The last attempt's is the caller's to add up.
+    pub timeout_ms: Option<u64> = .None
+    /// A larger message fails the call before it is buffered.
+    pub max_message_bytes: u64 = 16_777_216
+    /// Allow a loopback or private address.
+    pub private_ips: bool = false
+}
+
+/// The status names of the gRPC specification, and grpc-gateway's HTTP statuses, by code.
+const NAMES: [str; 17] = [
+    "OK", "CANCELLED", "UNKNOWN", "INVALID_ARGUMENT", "DEADLINE_EXCEEDED", "NOT_FOUND", "ALREADY_EXISTS", "PERMISSION_DENIED",
+    "RESOURCE_EXHAUSTED", "FAILED_PRECONDITION", "ABORTED", "OUT_OF_RANGE", "UNIMPLEMENTED", "INTERNAL", "UNAVAILABLE", "DATA_LOSS", "UNAUTHENTICATED",
+]
+const HTTP_STATUS: [u16; 17] = [200, 499, 500, 400, 504, 404, 409, 403, 429, 400, 409, 400, 501, 500, 503, 500, 401]
+
+/// A failed status as a failure its operation's matchers can read.
+pub fn failure_of(s: grpc.Status, headers: http.ClientHeaders) -> distilled.Failure {
+    let code = s.code.to_u8().to_u64()
+    let message = if s.message == "" { NAMES[code].clone() } else { s.message.clone() }
+    let body = std.json.object()
+    body.push("code", std.json.Value.from_u64(code))
+    body.push("status", .Str(NAMES[code].clone()))
+    body.push("message", .Str(message.clone()))
+    body.push("details", details_of(s.details_wire() ?? []))
+    distilled.Failure.new(HTTP_STATUS[code], message, "${code}", headers, body.finish())
+}
+
+/// The `Any`s of a `google.rpc.Status`, as `{ typeUrl, value }` with base64 bytes. Malformed
+/// details don't hide the status: they read as none.
+priv fn details_of(bytes: Vec<u8>) -> std.json.Value {
+    std.json.Value.parse("[${std.text.join((try any_list(bytes)).ok() ?? [], ",")}]") ?? .Null
+}
+
+priv fn any_list(bytes: Vec<u8>) -> Vec<str> fails { proto.Error } {
+    let out: Vec<str> = []
+    let r = proto.Reader.new(bytes, proto.Options.standard())?
+    while r.next(bytes)? is .Some(f) {
+        if f.number() != 3 { continue }
+        let any = r.child(bytes, f)?
+        let url: str = ""
+        let value: Vec<u8> = []
+        while any.next(bytes)? is .Some(part) {
+            if part.number() == 1 { url = any.string(bytes, part)? }
+            if part.number() == 2 { value = any.bytes(bytes, part)? }
+        }
+        out.push("{\"typeUrl\":${std.json.encode(url)},\"value\":${std.json.encode(std.enc.base64_str(value, .Standard))}}")
+    }
+    out
+}
+
+/// One unary call.
+@inline
+pub fn call<Req: Message, Res: Message>(op: distilled.Operation, to: distilled.Endpoint, path: str, req: Req, options: Options, read: (distilled.Failure) -> distilled.Match) -> distilled.Outcome<Res>
+    needs { Runtime } {
+    call_showing<Req, Res>(op, to, path, req, options, "", { f => read(f) }, { _ => "" })
+}
+
+/// [[call]], whose input and output debug logs can show.
+@inline
+priv fn call_showing<Req: Message, Res: Message>(op: distilled.Operation, to: distilled.Endpoint, path: str, req: Req, options: Options, input: str, read: (distilled.Failure) -> distilled.Match, output: (Res) -> str) -> distilled.Outcome<Res>
+    needs { Runtime } {
+    let bytes = Message.encode<Req>(req)
+    distilled.run<Res>(op, to.base_url, input, { f => read(f) }, { trace => attempt<Res>(op, to, path, bytes, options, trace) }, { value => output(value) })
+}
+
+priv fn attempt<Res: Message>(op: distilled.Operation, to: distilled.Endpoint, path: str, bytes: Vec<u8>, options: Options, trace: distilled.Trace) -> distilled.Tried<Res>
+    needs { Runtime } {
+    let answered: Option<distilled.Response> = .None
+    let got = try collect(op, to, path, bytes, options, trace, mut answered)
+    let result: Result<Res, distilled.Failure> = match move got {
+        .Err(s) => .Err(failed_by(s, answered))
+        .Ok(replies) => if replies.len() == 1 { decoded<Res>(replies[0]) } else {
+            .Err(failure_of(grpc.Status.unimplemented("expected one response message, got ${replies.len()}"), headers_of(answered)))
+        }
+    }
+    distilled.Tried<Res> { result, answered }
+}
+
+/// A failed status, or the HTTP one of a proxy that answered in the server's place.
+priv fn failed_by(s: grpc.Status, answered: Option<distilled.Response>) -> distilled.Failure {
+    if answered is .Some(r) && r.status != 200 { return distilled.Failure.new(r.status, "HTTP ${r.status}", "", r.headers, .Null) }
+    failure_of(s, headers_of(answered))
+}
+
+priv fn headers_of(answered: Option<distilled.Response>) -> http.ClientHeaders {
+    if answered is .Some(r) { r.headers.clone() } else { http.ClientHeaders.new() }
+}
+
+priv fn collect(op: distilled.Operation, to: distilled.Endpoint, path: str, bytes: Vec<u8>, options: Options, trace: distilled.Trace, mut answered: Option<distilled.Response>) -> Vec<Vec<u8>>
+    needs { Runtime } fails { grpc.Status } {
+    let r = open(op, to, path, bytes, options, trace, mut answered)?
+    let out: Vec<Vec<u8>> = []
+    loop {
+        let (rest, got) = next(op, move r, mut answered)
+        r = move rest
+        match move got {
+            .Ok(.Some(m)) => out.push(m)
+            .Ok(.None) => { close(move r); break out }
+            .Err(s) => { close(move r); fail s }
+        }
+    }
+}
+
+priv fn decoded<Res: Message>(bytes: Vec<u8>) -> Result<Res, distilled.Failure> {
+    try { .Ok(Message.decode<Res>(bytes)?) } catch {
+        proto.Error { .. } => .Err(failure_of(grpc.Status.internal("the response message is not the one it should be"), http.ClientHeaders.new()))
+    }
+}
+
+/// Runs a server-streaming call, calling `f` with each message as it arrives. It is sent once:
+/// a stream that breaks is the caller's to resume.
+@inline
+pub fn stream<Req: Message, Res: Message>(op: distilled.Operation, to: distilled.Endpoint, path: str, req: Req, options: Options, read: (distilled.Failure) -> distilled.Match, f: (move Res) -> ()) -> distilled.Outcome<()>
+    needs { Runtime } {
+    let once = op.clone()
+    once.retry.max_attempts = .Some(1)
+    let trace = distilled.Telemetry.start(once)
+    let answered: Option<distilled.Response> = .None
+    let record = distilled.Record {}
+    record.to(to.base_url, "POST")
+    let opened = try open(once, to, path, Message.encode<Req>(req), options, trace, mut answered)
+    let ended: grpc.Status = match move opened {
+        .Err(s) => s
+        .Ok(r) => loop {
+            let (rest, got) = next(once, move r, mut answered)
+            r = move rest
+            let message: Vec<u8> = match move got {
+                .Ok(.Some(m)) => m
+                .Ok(.None) => { close(move r); break grpc.Status.ok() }
+                .Err(s) => { close(move r); break s }
+            }
+            let value = try Message.decode<Res>(message)
+            match move value {
+                .Ok(v) => f(move v)
+                .Err(_) => { close(move r); break grpc.Status.internal("a response message is not the one it should be") }
+            }
+        }
+    }
+    if answered is .Some(answer) { record.answered(once, answer) }
+    if ended.is_ok() {
+        distilled.Telemetry.finish(trace, once, distilled.finished(record), .None)
+        return .Done(())
+    }
+    let failure = failed_by(ended, answered)
+    let found = read(failure)
+    distilled.Telemetry.finish(trace, once, distilled.finished(record), .Some(found.name.clone()))
+    .Failed { failure, found }
+}

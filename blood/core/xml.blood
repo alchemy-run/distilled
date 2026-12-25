@@ -1,0 +1,180 @@
+/// XML bodies as JSON values, the shape the Effect SDKs read them in: an element with only text
+/// is a string; any other is an object of its children by name, its attributes as `@_name`, and
+/// its text as `#text`. A repeated child is a list. DTDs are refused.
+namespace distilled
+
+pub struct XmlError {
+    pub message: str
+    /// Byte offset in the document.
+    pub offset: u64
+}
+
+/// The most elements that may be open at once.
+pub const XML_MAX_DEPTH: u64 = 256
+
+priv struct Element {
+    name: str
+    keys: Vec<str> = []
+    values: Vec<Vec<std.json.Value>> = []
+    text: str = ""
+    children: bool = false
+    attributes: bool = false
+    cdata: bool = false
+}
+
+priv fn add(mut e: Element, name: str, move value: std.json.Value) {
+    for i in 0..e.keys.len() {
+        if e.keys[i] == name { e.values[i].push(move value); return }
+    }
+    e.keys.push(name.clone())
+    e.values.push([move value])
+}
+
+priv fn object_of(e: Element) -> std.json.Value {
+    let o = std.json.object()
+    for i in 0..e.keys.len() {
+        let found = e.values[i]
+        if found.len() == 1 { o.push(e.keys[i], found[0].clone()) } else {
+            let items: buf<std.json.Value> = std.buf.new()
+            for v in found { items.push(v.clone()) }
+            o.push(e.keys[i], .List { items })
+        }
+    }
+    o.finish()
+}
+
+priv fn closed(move e: Element) -> std.json.Value {
+    if !e.children && !e.attributes { return .Str(e.text) }
+    if e.text != "" && (!e.children || e.cdata || e.text.trim() != "") { add(mut e, "#text", .Str(e.text.clone())) }
+    object_of(e)
+}
+
+/// Text with its entity and character references read. An unknown one is refused.
+priv fn unescape(raw: str, at: u64, attribute: bool) -> str fails { XmlError } {
+    let plain = raw.replace("\r\n", "\n").replace("\r", "\n")
+    let rest: str = if attribute { plain.replace("\n", " ").replace("\t", " ") } else { plain }
+    let out: str = ""
+    loop {
+        let amp = rest.find("&") ?? rest.len()
+        out.push(rest[..amp])
+        if amp == rest.len() { break out }
+        let semi = rest.find_from(";", amp) ?? rest.len()
+        if semi == rest.len() { fail XmlError { message: "unterminated entity reference", offset: at } }
+        let name = "${rest[amp + 1..semi]}"
+        match name {
+            "amp" => out.push("&")
+            "lt" => out.push("<")
+            "gt" => out.push(">")
+            "quot" => out.push("\"")
+            "apos" => out.push("'")
+            _ => {
+                let .Some(c) = character(name) else { fail XmlError { message: "unknown or invalid reference &$name;", offset: at } }
+                std.text.push_scalar(mut out, c)
+            }
+        }
+        rest = "${rest[semi + 1..]}"
+    }
+}
+
+/// The scalar of `#65` or `#x41`, when XML allows it.
+priv fn character(name: str) -> Option<u32> {
+    if !name.starts_with("#") || name.len() < 2 { return .None }
+    let hex = name.byte(1) == 'x'
+    let digits = if hex { "${name[2..]}" } else { "${name[1..]}" }
+    if digits == "" || digits.len() > 8 { return .None }
+    let n: u64 = 0
+    for i in 0..digits.len() {
+        let b = digits.byte(i)
+        let d: u64 = if b >= '0' && b <= '9' { (b - '0').to_u64() }
+            else if hex && b >= 'a' && b <= 'f' { (b - 'a').to_u64() + 10 }
+            else if hex && b >= 'A' && b <= 'F' { (b - 'A').to_u64() + 10 }
+            else { return .None }
+        n = n * (if hex { 16 } else { 10 }) + d
+    }
+    let ok = n == 9 || n == 10 || n == 13 || (n >= 0x20 && n <= 0xD7FF) || (n >= 0xE000 && n <= 0xFFFD) || (n >= 0x10000 && n <= 0x10FFFF)
+    if ok { .Some(n.to_u32()) } else { .None }
+}
+
+/// Reads a document. An empty one is an empty object.
+pub fn parse_xml(text: str, max_depth: u64 = XML_MAX_DEPTH) -> std.json.Value fails { XmlError } {
+    let s = xml.Scanner.new()
+    s.push(text)
+    s.finish()
+    let document = Element { name: "" }
+    let open: Vec<Element> = []
+    let rooted = false
+    loop {
+        let at = s.offset()
+        let step = try { s.next()? } catch { _ => fail XmlError { message: "malformed XML", offset: at } }
+        let .Token { token } = step else { break }
+        let depth = open.len()
+        match token.kind {
+            .Text => {
+                let raw = std.text.from_utf8_lossy(token.content(s.buffer()))
+                if depth > 0 { open[depth - 1].text.push(unescape(raw, at, false)?) }
+                else if raw.trim() != "" { fail XmlError { message: "text outside the root element", offset: at } }
+            }
+            .Cdata => {
+                if depth == 0 { fail XmlError { message: "CDATA outside the root element", offset: at } }
+                let raw = std.text.from_utf8_lossy(token.content(s.buffer()))
+                open[depth - 1].text.push(raw.replace("\r\n", "\n").replace("\r", "\n"))
+                open[depth - 1].cdata = true
+            }
+            .StartTag | .EmptyTag => {
+                if depth == 0 {
+                    if rooted { fail XmlError { message: "more than one root element", offset: at } }
+                    rooted = true
+                }
+                if depth >= max_depth { fail XmlError { message: "elements are nested too deeply", offset: at } }
+                let e = Element { name: std.text.from_utf8_lossy(token.qualified(s.buffer())) }
+                let attrs = token.attrs(s.buffer())
+                while attrs.next(s.buffer()) is .Some(a) {
+                    let raw = std.text.from_utf8_lossy(a.raw_value(s.buffer()))
+                    if raw.contains("<") { fail XmlError { message: "an unescaped < in an attribute", offset: at } }
+                    let name = std.text.from_utf8_lossy(a.qualified(s.buffer()))
+                    add(mut e, "@_$name", .Str(unescape(raw, at, true)?))
+                    e.attributes = true
+                }
+                if token.kind is .StartTag { open.push(move e) } else { attach(mut open, mut document, move e) }
+            }
+            .EndTag => {
+                let name = std.text.from_utf8_lossy(token.qualified(s.buffer()))
+                if depth == 0 || open[depth - 1].name != name { fail XmlError { message: "mismatched closing tag", offset: at } }
+                let e = open.pop() ?? Element { name: "" }
+                attach(mut open, mut document, move e)
+            }
+            .Declaration => fail XmlError { message: "DTDs and markup declarations are not supported", offset: at }
+            .Comment | .Pi => {}
+        }
+    }
+    if open.len() > 0 { fail XmlError { message: "an element is not closed", offset: text.len() } }
+    if !rooted && text.trim() != "" { fail XmlError { message: "the document has no root element", offset: text.len() } }
+    object_of(document)
+}
+
+/// The value of a document's root element.
+pub fn xml_root(document: std.json.Value) -> std.json.Value {
+    match document { .Object { keys: _, values } if values.len() > 0 => values[0].clone(), _ => .Str("") }
+}
+
+priv fn attach(mut open: Vec<Element>, mut document: Element, move e: Element) {
+    let name = e.name.clone()
+    let value = closed(move e)
+    let n = open.len()
+    if n == 0 { add(mut document, name, move value) } else {
+        open[n - 1].children = true
+        add(mut open[n - 1], name, move value)
+    }
+}
+
+/// Text escaped for an element or a quoted attribute.
+pub fn escape_xml(s: str) -> str {
+    s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&apos;")
+        .replace("\t", "&#x9;").replace("\n", "&#xA;").replace("\r", "&#xD;")
+}
+
+/// `<tag>content</tag>`, whose content is already XML.
+pub fn wrap_tag(tag: str, content: str, xmlns: str = "") -> str {
+    let ns = if xmlns == "" { "" } else { " xmlns=\"${escape_xml(xmlns)}\"" }
+    "<$tag$ns>$content</$tag>"
+}

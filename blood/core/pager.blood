@@ -1,0 +1,211 @@
+/// Walks a list whose pages say in their own way where the next one is. The walk reads each page
+/// as its JSON, so one reader serves every type of cursor.
+namespace distilled
+
+/// How a list says what comes next.
+pub enum Paging {
+    /// The page holds the next cursor. An absent, empty or repeated one ends the list.
+    Token
+    /// Page numbers. The page says its own or the next, or nothing: then an empty page ends it.
+    Number
+    /// A cursor that counts only while `more` is true, and while the page has items.
+    Relay
+    /// The last item's `next` member is the cursor. With `more`, only while that is true.
+    LastItem
+    /// The page holds the next page's URL, whose query has the cursor.
+    NextUrl
+    /// How many items to skip. `next` is where the page has their total.
+    Offset
+    /// Pages from 0, the last of which is short. `usual` is how many a full one has.
+    ShortPage { usual: u64 }
+    /// Page numbers up to the last, which the page names at `next`.
+    TotalPages
+    /// Page numbers up to the last, which the first page's items and the total at `next` tell.
+    TotalItems
+    /// Page numbers until a page that has no items.
+    UntilEmpty
+    /// A cursor that counts only while the text at `more` is there, and while the page has items.
+    Graph
+    /// Cloudflare's page numbers, which `result_info` describes.
+    ResultInfo
+    /// The `Link` header names the next page, whose query has the cursor (RFC 8288).
+    Link
+}
+
+pub struct Pager {
+    pub how: Paging
+    /// The query parameter of the cursor.
+    pub cursor: str
+    /// JSON pointers into a page, or with an `@` before them into what comes beside it. "" is the
+    /// page itself, and "-" is nowhere.
+    pub next: str = "-"
+    pub items: str = "-"
+    pub more: str = "-"
+    /// How many items the caller asked for.
+    pub limit: Option<i64> = .None
+    /// The cursor of the page being read.
+    pub at: std.json.Value = .Null
+    priv seen: Vec<str> = []
+    priv before: str = ""
+    priv first: Option<i64> = .None
+    priv last_page: Option<i64> = .None
+    priv count: i64 = 0
+}
+
+pub fn Pager.new(move how: Paging, cursor: str, next: str, items: str, more: str, limit: Option<i64>, move at: std.json.Value) -> Pager {
+    Pager { how, cursor: cursor.clone(), next: next.clone(), items: items.clone(), more: more.clone(), limit, at: move at }
+}
+
+/// What to do after a page.
+pub enum Step {
+    /// Ask for the page at this cursor.
+    Next(std.json.Value)
+    Last
+    /// The page repeats the one before: the list had already ended.
+    Drop
+}
+
+priv fn number(v: Option<std.json.Value>) -> Option<i64> {
+    let .Some(n) = v else { return .None }
+    if !n.is_number() { return .None }
+    if (try std.num.parse_f64(std.json.Value.encode(n))).ok() is .Some(f) { .Some(f.to_i64()) } else { .None }
+}
+
+priv fn there(page: std.json.Value, at: str) -> Option<std.json.Value> {
+    if at == "-" { return .None }
+    if value_at(page, at) is .Some(v) && !v.is_null() { .Some(v) } else { .None }
+}
+
+priv fn is_true(v: Option<std.json.Value>) -> bool { v is .Some(.Bool { value: true }) }
+
+/// A cursor as text, to know it again. "" for none.
+priv fn cursor_text(v: Option<std.json.Value>) -> str {
+    let .Some(c) = v else { return "" }
+    c.as_str() ?? (if c.is_null() { "" } else { std.json.Value.encode(c) })
+}
+
+priv fn whole_number(n: i64) -> std.json.Value { std.json.Value.parse("${n}") ?? .Null }
+
+/// The value of `name` in the query of `url`.
+priv fn query_value(url: str, name: str) -> Option<str> {
+    let start = url.find("?") ?? url.len()
+    if start == url.len() { return .None }
+    let end = url.find("#") ?? url.len()
+    http.Form.get_cloned(http.Form.parse(url[start + 1..std.num.max(end, start + 1)]), name)
+}
+
+/// The cursor of the first page, for a list by numbers: the caller's, or the first there is.
+pub fn Pager.start(mut p: Pager) -> Option<std.json.Value> {
+    let first: i64 = match p.how {
+        .Offset | .ShortPage { .. } => 0
+        .Number | .TotalPages | .TotalItems | .UntilEmpty | .ResultInfo => 1
+        _ => return if p.at.is_null() { .None } else { .Some(p.at.clone()) }
+    }
+    if p.at.is_number() { return .Some(p.at.clone()) }
+    p.at = whole_number(first)
+    .Some(p.at.clone())
+}
+
+/// What a page says at `at`, or what came beside it does when that starts with `@`.
+priv fn Pager.told(p: Pager, page: std.json.Value, info: Option<str>, at: str) -> Option<std.json.Value> {
+    if !at.starts_with("@") { return there(page, at) }
+    there(std.json.Value.parse(info ?? "{}") ?? .Null, "${at[1..]}")
+}
+
+/// What follows `page`. `info` is what came beside it: Cloudflare's `result_info`.
+pub fn Pager.step(mut p: Pager, page: std.json.Value, info: Option<str>) -> Step {
+    let list = there(page, p.items)
+    let count: i64 = if list is .Some(l) && l.is_array() { l.len().to_i64() } else { 0 }
+    let here = number(.Some(p.at.clone()))
+    let step: Step = match p.how {
+        .Token => p.follow(p.told(page, info, p.next))
+        .Relay => if !is_true(p.told(page, info, p.more)) || (p.items != "-" && count == 0) { .Last } else { p.follow(p.told(page, info, p.next)) }
+        .Graph => if cursor_text(p.told(page, info, p.more)) == "" || (p.items != "-" && count == 0) { .Last } else { p.follow(p.told(page, info, p.next)) }
+        .NextUrl => {
+            let found = query_value(cursor_text(p.told(page, info, p.next)), p.cursor)
+            if found is .Some(c) { p.follow(.Some(.Str { value: c.clone() })) } else { .Last }
+        }
+        .Link => {
+            let found = next_link_token(info, p.cursor)
+            if found is .Some(c) { p.follow(.Some(.Str { value: c.clone() })) } else { .Last }
+        }
+        .LastItem => {
+            let short = if p.limit is .Some(n) { count < n } else { false }
+            if count == 0 || short || (p.more != "-" && !is_true(p.told(page, info, p.more))) { .Last }
+            else if list is .Some(l) && l.at_view((count - 1).to_u64()) is .Some(item) { p.follow(there(item, p.next)) } else { .Last }
+        }
+        .Number => {
+            let now = here ?? 1
+            if p.next == "-" {
+                let text = if list is .Some(l) { std.json.Value.encode(l) } else { "" }
+                if p.before != "" && p.before == text { return .Drop }
+                p.before = text
+                if count == 0 { .Last } else { .Next(whole_number(now + 1)) }
+            } else {
+                let said = p.told(page, info, p.next)
+                if said is .None || (p.items != "-" && count == 0) { .Last } else {
+                    let next = number(said) ?? 0
+                    .Next(whole_number(if next > now { next } else { now + 1 }))
+                }
+            }
+        }
+        .Offset => {
+            let next = (here ?? 0) + count
+            let short = if p.limit is .Some(n) { count < n } else { false }
+            let done = if number(p.told(page, info, p.next)) is .Some(total) { next >= total } else { false }
+            if count == 0 || done || short || is_true(p.told(page, info, p.more)) { .Last } else { .Next(whole_number(next)) }
+        }
+        .ShortPage { usual } => {
+            let text = if list is .Some(l) { std.json.Value.encode(l) } else { "" }
+            if count > 0 && p.before == text { return .Drop }
+            p.before = text
+            let size: i64 = if p.limit is .Some(n) && n > 0 { n } else { usual.to_i64() }
+            if count < size { .Last } else { .Next(whole_number((here ?? 0) + 1)) }
+        }
+        .TotalPages => {
+            let now = here ?? 1
+            let .Some(last) = number(p.told(page, info, p.next)) else { return .Last }
+            if now >= last || (p.items != "-" && !(list is .None) && count == 0) { .Last } else { .Next(whole_number(now + 1)) }
+        }
+        .TotalItems => {
+            let now = here ?? 1
+            if p.last_page is .None {
+                let total = number(p.told(page, info, p.next)) ?? 0
+                p.last_page = .Some(if total > 0 && count > 0 { (total + count - 1) / count } else { now })
+            }
+            if count == 0 || now >= (p.last_page ?? now) { .Last } else { .Next(whole_number(now + 1)) }
+        }
+        .UntilEmpty => if count == 0 { .Last } else { .Next(whole_number((here ?? 1) + 1)) }
+        .ResultInfo => {
+            let now = here ?? 1
+            let about = std.json.Value.parse(info ?? "{}") ?? .Null
+            let start = p.first ?? now
+            p.first = .Some(start)
+            if now != start && number(there(about, "/page")) is .Some(n) && n != now { return .Drop }
+            p.count += count
+            let per: Option<i64> = number(there(about, "/per_page"))
+            if per is .None { per = p.limit }
+            let by_pages = if number(there(about, "/total_pages")) is .Some(n) { now >= n } else { false }
+            let by_items = if number(there(about, "/total_count")) is .Some(total) && per is .Some(size) { count < size && p.count >= total } else { false }
+            if count == 0 || by_pages || by_items { .Last } else { .Next(whole_number(now + 1)) }
+        }
+    }
+    if step is .Next(c) { p.at = c.clone() }
+    step
+}
+
+/// The step to the cursor `c`, unless the walk has been there.
+priv fn Pager.follow(mut p: Pager, c: Option<std.json.Value>) -> Step {
+    let here = cursor_text(.Some(p.at.clone()))
+    if here != "" { p.seen.push(here) }
+    let next = cursor_text(c)
+    if next == "" || p.seen.contains(next) { .Last } else { .Next(if c is .Some(v) { v.clone() } else { .Null }) }
+}
+
+/// A cursor as the type an operation takes it in: `2` for a page it takes as text, `"2"` for one
+/// it takes as a number.
+pub fn cursor_as<T: std.Json>(v: std.json.Value) -> Option<T> {
+    if (try std.json.decode<T>(std.json.Value.encode(v))).ok() is .Some(own) { return .Some(own) }
+    let other: str = if v.as_str() is .Some(s) { s.clone() } else { std.json.encode(std.json.Value.encode(v)) }
+    (try std.json.decode<T>(other)).ok()
+}

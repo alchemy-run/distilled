@@ -1,0 +1,55 @@
+/// What a command on a macOS instance writes, as it writes it.
+namespace limrun
+
+/// The stream ended before the command did.
+pub struct ExecStreamClosed { pub exec_id: str, pub message: str }
+
+impl distilled.Categorized for ExecStreamClosed { fn has(x: Self, category: distilled.Category) -> bool { category is .Retryable } }
+
+/// Each has an id, which a later call can go on after.
+@derive(std.Eq, std.Show)
+pub enum ExecEvent {
+    Meta { id: i64, exec_id: str, status: str, started_at: str }
+    Command { id: i64, command_line: str }
+    Stdout { id: i64, line: str }
+    Stderr { id: i64, line: str }
+    /// The last one.
+    ExitCode { id: i64, exit_code: i64 }
+    /// One this SDK does not know.
+    Unknown { id: i64, event: str, data: str }
+}
+
+priv fn exec_event(e: http.SseEvent) -> ExecEvent fails { GuestProtocolError } {
+    let id = std.num.parse_i64(e.id) ?? fail GuestProtocolError { message: "event id is not an integer" }
+    match e.event {
+        "meta" => {
+            let meta = std.json.Value.parse(e.data) ?? .Null
+            let (.Some(exec_id), .Some(status), .Some(started_at)) = (distilled.text_at(meta, "/id"), distilled.text_at(meta, "/status"), distilled.text_at(meta, "/startedAt")) else { fail GuestProtocolError { message: "meta is not { id, status, startedAt }" } }
+            .Meta { id, exec_id: exec_id.clone(), status: status.clone(), started_at: started_at.clone() }
+        }
+        "command" => .Command { id, command_line: e.data.clone() }
+        "stdout" => .Stdout { id, line: e.data.clone() }
+        "stderr" => .Stderr { id, line: e.data.clone() }
+        "exitCode" => .ExitCode { id, exit_code: std.num.parse_i64(e.data) ?? fail GuestProtocolError { message: "exitCode is not an integer" } }
+        _ => .Unknown { id, event: e.event.clone(), data: e.data.clone() }
+    }
+}
+
+/// Calls `f` with each event of a command until its exit code.
+pub fn stream_exec_events(req: macos.GetExecEventsRequest, f: (ExecEvent) -> () fails E)
+    needs { distilled.Runtime, InstanceConnection }
+    fails { ExecStreamClosed, GuestProtocolError, macos.ExecNotFound, macos.InstanceNotRunning, macos.InstanceTokenRejected, ApiError, distilled.InvalidInput, http.ClientError, E } {
+    let parser = http.SseParser.new()
+    let exited = false
+    let _ = macos.get_exec_events(req, { chunk =>
+        let at: u64 = 0
+        while !exited {
+            let event = try { parser.step(chunk, mut at)? } catch { http.BadReply { .. } => fail GuestProtocolError { message: "malformed event stream" } }
+            let .Some(e) = event else { break }
+            let told = exec_event(e)?
+            if told is .ExitCode { .. } { exited = true }
+            f(told)?
+        }
+    })?
+    if !exited { fail ExecStreamClosed { exec_id: req.exec_id.clone(), message: "the event stream of execution ${req.exec_id} ended before its exitCode" } }
+}

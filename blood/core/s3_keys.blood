@@ -1,0 +1,20 @@
+/// Object storage that speaks S3 and isn't Amazon's: where it is, and what signs its requests.
+namespace distilled
+
+/// Keys for an S3 API. `aws.Credentials.Keys(keys)` makes `aws.s3` call it:
+///
+/// ```blood
+/// let keys = cloudflare.r2_keys(.None, "default")?
+/// provide { aws.Credentials.Keys(keys) } { aws.s3.list_buckets(aws.s3.ListBucketsRequest {})? }
+/// ```
+pub struct S3Keys {
+    pub access_key_id: Secret
+    pub secret_access_key: Secret
+    pub session_token: Option<Secret> = .None
+    /// The region a signature names.
+    pub aws_region: str
+    /// Such as `https://nyc3.digitaloceanspaces.com`.
+    pub endpoint: str
+    /// Sent as `authorization` in place of a signature, for an API that takes its own key.
+    pub authorization: Option<Secret> = .None
+}

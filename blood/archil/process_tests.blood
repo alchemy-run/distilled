@@ -1,0 +1,71 @@
+namespace archil.process
+
+const SANDBOX: str = "https://archil.test/api/sandboxes/sb/connections"
+
+priv fn told(e: ProcessError) -> str { "${e.message} ${e.error ?? ""}" }
+
+/// What a caller gets from `exec`, on one line.
+priv fn exec_seen() -> str needs { Processes } {
+    try {
+        let done = exec("sb", "make", RunOptions { cwd: .Some("/w"), env: [("A", "1")], terminal: .Some(TerminalSize {}), timeout_seconds: .Some(9) })?
+        "${done.stdout}|${done.stderr}|${done.exit.status}|${done.exit.exit_code ?? -1}|${done.exit.cursor}"
+    } catch {
+        ProcessError { message, error } => told(ProcessError { message, error })
+        _ => "another failure"
+    }
+}
+
+/// Runs `exec` against a server that gives `answers`: what was sent, then what came of it.
+priv fn exec_against(answers: Vec<Vec<distilled.SocketMessage>>) -> Vec<str> needs { Processes, http.ClientStubCtrl, std.tasks.Tasks } fails { std.sys.IoError } {
+    let listener = std.sys.Net.listen(std.sys.SocketAddr.localhost(0), std.sys.ListenOptions {})?
+    defer std.sys.Net.close_quiet(move listener)
+    let port = std.sys.Net.local_port(listener)?
+    let until = http.read_deadline(std.sys.Clock.now(), 5_000)
+    let body = "{\"success\":true,\"data\":{\"url\":\"ws://127.0.0.1:$port/p?t=s\",\"expires_at\":\"x\"}}"
+    http.ClientStubCtrl.add_route(http.StubRoute.any(.Url { url: SANDBOX }, .Ok { status: 200, body: std.bytes.of_str(body) }))
+    scope {
+        let server: std.tasks.Task<Vec<str>, std.tasks.NoError> = fork { distilled.testing.answer_socket(listener, answers, until) }
+        let seen = exec_seen()
+        let heard: Vec<str> = match std.tasks.Task.join<Vec<str>, std.tasks.NoError>(move server) { .Ok(heard) => heard, .Err { .. } => [] }
+        heard.push(seen)
+        heard
+    }
+}
+
+test "a command's output is put together by its offsets" {
+    provide { std.sys.Net.Live, std.sys.Poll.Live, std.sys.Clock.Live, std.sys.Random.Live, std.sys.TlsRoots.Empty, http.LiteralLookup, std.tasks.Tasks = std.tasks.PoolTasks, http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, archil.Credentials.Of(archil.Config { api_key: distilled.Secret.new("k"), api_base_url: .Some("https://archil.test") }) } {
+        let seen = exec_against([[], [
+            .Text("{\"type\":\"started\",\"process_id\":\"p1\"}"),
+            .Binary([1, 0, 0, 0, 0, 0, 0, 0, 0, 104, 105]),
+            .Binary([1, 0, 0, 0, 0, 0, 0, 0, 1, 105, 33]),
+            .Binary([2, 0, 0, 0, 0, 0, 0, 0, 3, 111]),
+            .Text("{\"type\":\"exit\",\"status\":\"exited\",\"exit_code\":2,\"exit_reason\":null,\"cursor\":4}"),
+        ]])?
+        assert seen == [
+            "GET /p?t=s HTTP/1.1",
+            "{\"type\":\"start\",\"command\":\"make\",\"cwd\":\"/w\",\"env\":{\"A\":\"1\"},\"terminal\":{\"cols\":80,\"rows\":24},\"timeout_seconds\":9}",
+            "hi!|o|exited|2|4",
+        ]
+    }
+}
+
+test "what the runtime reports fails the call" {
+    provide { std.sys.Net.Live, std.sys.Poll.Live, std.sys.Clock.Live, std.sys.Random.Live, std.sys.TlsRoots.Empty, http.LiteralLookup, std.tasks.Tasks = std.tasks.PoolTasks, http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, archil.Credentials.Of(archil.Config { api_key: distilled.Secret.new("k"), api_base_url: .Some("https://archil.test") }) } {
+        let seen = exec_against([[], [.Text("{\"type\":\"error\",\"error\":\"bad_cwd\",\"message\":\"no such directory\"}")]])?
+        assert seen[2] == "no such directory bad_cwd"
+    }
+}
+
+test "a socket that closes before the exit fails" {
+    provide { std.sys.Net.Live, std.sys.Poll.Live, std.sys.Clock.Live, std.sys.Random.Live, std.sys.TlsRoots.Empty, http.LiteralLookup, std.tasks.Tasks = std.tasks.PoolTasks, http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, archil.Credentials.Of(archil.Config { api_key: distilled.Secret.new("k"), api_base_url: .Some("https://archil.test") }) } {
+        let seen = exec_against([[], [.Text("{\"type\":\"started\",\"process_id\":\"p1\"}"), .Closed { code: 1011, reason: "" }]])?
+        assert seen[2] == "Process connection closed before exit "
+    }
+}
+
+test "a frame that is no event fails" {
+    provide { std.sys.Net.Live, std.sys.Poll.Live, std.sys.Clock.Live, std.sys.Random.Live, std.sys.TlsRoots.Empty, http.LiteralLookup, std.tasks.Tasks = std.tasks.PoolTasks, http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, archil.Credentials.Of(archil.Config { api_key: distilled.Secret.new("k"), api_base_url: .Some("https://archil.test") }) } {
+        let seen = exec_against([[], [.Text("null")]])?
+        assert seen[2] == "Invalid process event frame: null "
+    }
+}

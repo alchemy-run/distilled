@@ -1,0 +1,58 @@
+/// The applications a UniFi console hosts, reached on its own network or through the cloud.
+namespace unifi
+
+/// Where a console is reached.
+pub enum ConsoleLocation {
+    /// On the local network: a host (`192.168.0.1`, `udm.lan:8443`) or an origin. The console
+    /// serves a self-signed certificate, which the HTTP client has to trust.
+    Local { host: str }
+    /// Through the cloud connector, by the console's ID, as `site_manager` lists it.
+    Remote { console_id: str }
+}
+
+/// `UNIFI_CONSOLE_HOST` (local), or `UNIFI_CONSOLE_ID` (cloud connector).
+pub fn ConsoleLocation.from_env() -> ConsoleLocation needs { std.sys.Env } fails { distilled.ConfigError } {
+    if distilled.env("UNIFI_CONSOLE_HOST") is .Some(host) { return .Local { host } }
+    .Remote { console_id: distilled.require_env("UNIFI_CONSOLE_ID")? }
+}
+
+/// The console that `network`, `protect` and `innerspace` calls go to when they name none.
+pub shareable service Console {
+    fn resolve() -> ConsoleLocation
+}
+
+pub layer Console.Of(move location: ConsoleLocation): Console {
+    fn resolve() -> ConsoleLocation { location.clone() }
+}
+
+/// Serves `UniFiNetworkProtocol`.
+pub fn network_endpoint(console: Option<ConsoleLocation>) -> distilled.Endpoint needs { Credentials, Console } fails { distilled.ConfigError, distilled.InvalidInput } {
+    hosted_by(console, "network")?
+}
+
+/// Serves `UniFiProtectProtocol`.
+pub fn protect_endpoint(console: Option<ConsoleLocation>) -> distilled.Endpoint needs { Credentials, Console } fails { distilled.ConfigError, distilled.InvalidInput } {
+    hosted_by(console, "protect")?
+}
+
+/// Serves `UniFiInnerSpaceProtocol`.
+pub fn innerspace_endpoint(console: Option<ConsoleLocation>) -> distilled.Endpoint needs { Credentials, Console } fails { distilled.ConfigError, distilled.InvalidInput } {
+    hosted_by(console, "innerspace")?
+}
+
+priv fn hosted_by(console: Option<ConsoleLocation>, app: str) -> distilled.Endpoint needs { Credentials, Console } fails { distilled.ConfigError, distilled.InvalidInput } {
+    let to = endpoint()
+    let at = if console is .Some(own) { own.clone() } else { Console.resolve() }
+    let root = match at {
+        .Local { host } => distilled.origin("the UniFi console host", host)?
+        .Remote { console_id } => {
+            let id: str = ""
+            distilled.push_label(mut id, "console", console_id)?
+            // Console IDs are `<hex>:<number>`, and a colon is legal in a path.
+            "${to.base_url}/v1/connector/consoles/${std.text.replace(id, "%3A", ":")}"
+        }
+    }
+    to.base_url = "$root/proxy/$app/integration"
+    distilled.set_header(mut to, "accept", "application/json, image/*")
+    to
+}

@@ -1,0 +1,13 @@
+/// Calls as a Cloudflare user who signed in with OAuth.
+namespace cloudflare
+
+/// Credentials from the program's `distilled.AccessTokens`, renewed when they are stale. `config`
+/// says where calls go; its own sign-in is not used.
+pub layer Credentials.OAuth(move config: Config): Credentials needs { distilled.AccessTokens, std.sys.Clock } {
+    let cache: std.sync.Shared<std.sync.Mutex<distilled.TokenState>> = distilled.token_cache()
+    fn resolve() -> Config fails { distilled.CredentialsError } {
+        let out = config.clone()
+        out.auth = .ApiToken(distilled.access_token(cache)?.secret.clone())
+        out
+    }
+}

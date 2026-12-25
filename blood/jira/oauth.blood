@@ -1,0 +1,7 @@
+/// Atlassian's OAuth token endpoint, which reads the app's credentials from the body.
+namespace jira
+
+/// Serves `JiraOAuthProtocol`.
+pub fn oauth_endpoint() -> distilled.Endpoint {
+    distilled.Endpoint { base_url: "https://auth.atlassian.com", message_at: ["/error_description", "/error"], code_at: ["/error"] }
+}

@@ -1,0 +1,435 @@
+/// The toolbox calls that answer over a WebSocket: the code interpreter, logs as they are
+/// written, and terminals.
+namespace daytona
+
+/// A toolbox socket did not open, broke off, or was closed with an error code.
+pub struct ToolboxSocketError {
+    pub message: str
+    /// The WebSocket close code, when the daemon closed the socket.
+    pub close_code: Option<u16> = .None
+}
+
+/// A code interpreter run took longer than its `timeout`.
+pub struct InterpreterTimeout { pub message: str }
+
+/// The daemon refused a terminal, such as one of an unknown session.
+pub struct PtyConnectionRefused { pub message: str }
+
+impl distilled.Categorized for ToolboxSocketError { fn has(x: Self, category: distilled.Category) -> bool { category is .Server } }
+impl distilled.Categorized for InterpreterTimeout { fn has(x: Self, category: distilled.Category) -> bool { category is .Timeout } }
+impl distilled.Categorized for PtyConnectionRefused { fn has(x: Self, category: distilled.Category) -> bool { category is .BadRequest } }
+
+/// What every toolbox socket needs.
+pub bundle ToolboxSockets = { distilled.Runtime, distilled.Sockets, Credentials, Sandbox }
+
+priv fn socket_failed(e: distilled.SocketError) -> ToolboxSocketError { ToolboxSocketError { message: e.message.clone() } }
+
+priv fn closed_with(code: u16, reason: str) -> ToolboxSocketError {
+    ToolboxSocketError { message: if reason == "" { "the daemon closed the socket with $code" } else { "the daemon closed the socket with $code: $reason" }, close_code: .Some(code) }
+}
+
+priv fn normal(code: u16) -> bool { code == 1000 || code == 1001 }
+
+/// Opens a toolbox path. The daemon takes a preview token of any port in the URL.
+priv fn open_toolbox(path: str, query: Vec<(str, str)>, protocols: Vec<str>) -> distilled.Socket
+    needs { ToolboxSockets }
+    fails { ToolboxSocketError, sandbox.SandboxNotFound, ApiError, distilled.InvalidInput, http.ClientError } {
+    let to = toolbox_endpoint()
+    let preview = sandbox.get_port_preview_url(sandbox.GetPortPreviewUrlRequest { sandbox_id_or_name: Sandbox.resolve().sandbox_id.clone(), port: 1.0 })?
+    let target = path.clone()
+    for q in query { distilled.push_query(mut target, q.0, q.1) }
+    distilled.push_query(mut target, "DAYTONA_SANDBOX_AUTH_KEY", preview.token.expose())
+    let offered: Vec<str> = ["X-Daytona-SDK-Version~${distilled.header_named(to.headers, "x-daytona-sdk-version")}"]
+    for p in protocols { offered.push(p.clone()) }
+    dial_toolbox("${to.base_url}$target", offered)?
+}
+
+priv fn dial_toolbox(move url: str, move protocols: Vec<str>) -> distilled.Socket needs { distilled.Sockets } fails { ToolboxSocketError } {
+    try { distilled.Socket.open(url, distilled.SocketOptions { protocols })? } catch { e => fail socket_failed(e) }
+}
+
+// ---- Code interpreter ----
+
+pub struct InterpreterCode {
+    /// The code to run (Python).
+    pub code: str
+    /// The interpreter context to run in, and the default one without it.
+    pub context_id: Option<str> = .None
+    /// Extra environment variables for the run.
+    pub envs: Vec<(str, str)> = []
+    /// Seconds before the run is stopped, with `InterpreterTimeout`.
+    pub timeout: Option<f64> = .None
+}
+
+/// The exception the code raised.
+@derive(std.Eq, std.Show)
+pub struct Raised { pub name: str, pub value: str, pub traceback: str }
+
+/// One chunk of a run, in the order the daemon sent it.
+@derive(std.Eq, std.Show)
+pub enum InterpreterOutput {
+    Stdout(str)
+    Stderr(str)
+    Error(Raised)
+}
+
+/// A finished run.
+pub struct InterpreterResult { pub stdout: str = "", pub stderr: str = "", pub error: Option<Raised> = .None }
+
+@derive(std.Json)
+priv struct CodeFrame {
+    code: str
+    @std.Json(rename: "contextId", omit_empty: true)
+    context_id: Option<str>
+    @std.Json(omit_empty: true)
+    envs: Option<Map<str, str>>
+    @std.Json(omit_empty: true)
+    timeout: Option<f64>
+}
+
+@derive(std.Json)
+priv struct Chunk {
+    @std.Json(rename: "type")
+    kind: Option<str> = .None
+    text: Option<str> = .None
+    name: Option<str> = .None
+    value: Option<str> = .None
+    traceback: Option<str> = .None
+    status: Option<str> = .None
+    @std.Json(rename: "exitCode")
+    exit_code: Option<i64> = .None
+    @std.Json(rename: "exitReason")
+    exit_reason: Option<str> = .None
+    error: Option<str> = .None
+}
+
+priv fn chunk_of(text: str) -> Option<Chunk> { try { .Some(std.json.decode<Chunk>(text)?) } catch { _ => .None } }
+
+priv fn map_of(pairs: Vec<(str, str)>) -> Option<Map<str, str>> {
+    if pairs.len() == 0 { return .None }
+    let out: Map<str, str> = Map.new()
+    for p in pairs { out.insert(p.0.clone(), p.1.clone()) }
+    .Some(out)
+}
+
+/// Runs code in an interpreter context, calling `f` with its output as it is produced. An
+/// exception the code raises is an `Error` chunk, not a failure.
+pub fn stream_interpreter_code(request: InterpreterCode, f: (InterpreterOutput) -> () fails E)
+    needs { ToolboxSockets }
+    fails { InterpreterTimeout, ToolboxSocketError, sandbox.SandboxNotFound, ApiError, distilled.InvalidInput, http.ClientError, E } {
+    let none: Vec<(str, str)> = []
+    let plain: Vec<str> = []
+    let socket = open_toolbox("/process/interpreter/execute", none, plain)?
+    defer socket.close()
+    let first = CodeFrame { code: request.code.clone(), context_id: request.context_id.clone(), envs: map_of(request.envs), timeout: request.timeout }
+    try { socket.send_text(distilled.encode(first))? } catch { e => fail socket_failed(e) }
+    // After `interrupted` the daemon closes the socket, and the close code says why.
+    let interrupted = false
+    loop {
+        let next = try { socket.receive(if interrupted { .Some(5_000) } else { .None })? } catch {
+            e => { if interrupted && e.timed_out { return }; fail socket_failed(e) }
+        }
+        let text = match next {
+            .Text(text) => text.clone()
+            .Binary(data) => std.text.from_utf8_lossy(data.view_of())
+            .Closed { code, reason } => {
+                if normal(code) { return }
+                if code == 4008 { fail InterpreterTimeout { message: if reason == "" { "Execution timed out" } else { reason.clone() } } }
+                fail closed_with(code, reason)
+            }
+        }
+        let .Some(chunk) = chunk_of(text) else { continue }
+        match chunk.kind ?? "" {
+            "stdout" => f(.Stdout("${chunk.text ?? ""}"))?
+            "stderr" => f(.Stderr("${chunk.text ?? ""}"))?
+            "error" => f(.Error(Raised { name: "${chunk.name ?? ""}", value: "${chunk.value ?? ""}", traceback: "${chunk.traceback ?? ""}" }))?
+            "control" => {
+                if chunk.text == .Some("completed") { return }
+                if chunk.text == .Some("interrupted") { interrupted = true }
+            }
+            _ => {}
+        }
+    }
+}
+
+/// Runs code in an interpreter context and waits for it.
+pub fn execute_interpreter_code(request: InterpreterCode) -> InterpreterResult
+    needs { ToolboxSockets }
+    fails { InterpreterTimeout, ToolboxSocketError, sandbox.SandboxNotFound, ApiError, distilled.InvalidInput, http.ClientError } {
+    let result = InterpreterResult {}
+    stream_interpreter_code(request, { chunk =>
+        match chunk {
+            .Stdout(text) => result.stdout.push(text)
+            .Stderr(text) => result.stderr.push(text)
+            .Error(raised) => { result.error = .Some(raised.clone()) }
+        }
+    })?
+    result
+}
+
+// ---- Logs ----
+
+/// A piece of a command's output, and the stream it came from.
+@derive(std.Eq, std.Show)
+pub enum LogOutput {
+    Stdout(str)
+    Stderr(str)
+}
+
+/// Splits the daemon's log bytes into stdout and stderr. Three `01` bytes start a run of stdout
+/// and three `02` bytes one of stderr. A marker can straddle frames, and so can a character.
+pub struct LogDemuxer {
+    priv pending: Vec<u8> = []
+    priv errors: bool = false
+    priv out_rest: Vec<u8> = []
+    priv err_rest: Vec<u8> = []
+}
+
+priv fn is_mark(b: u8) -> bool { b == 1 || b == 2 }
+
+/// The output that `chunk` completes. The last call says so, and gets what was held back.
+pub fn LogDemuxer.push(mut d: LogDemuxer, chunk: [u8], last: bool) -> Vec<LogOutput> {
+    let bytes = d.pending.clone()
+    bytes.push_bytes(chunk)
+    let out: Vec<LogOutput> = []
+    let start = 0u64
+    let i = 0u64
+    while i + 3 <= bytes.len() {
+        if is_mark(bytes[i]) && bytes[i + 1] == bytes[i] && bytes[i + 2] == bytes[i] {
+            d.say(bytes[start..i], false, mut out)
+            d.errors = bytes[i] == 2
+            i += 3
+            start = i
+        } else { i += 1 }
+    }
+    let end = bytes.len()
+    if !last { while end > start && end + 2 > bytes.len() && is_mark(bytes[end - 1]) { end -= 1 } }
+    d.say(bytes[start..end], false, mut out)
+    d.pending = bytes[end..bytes.len()].to_vec()
+    if last {
+        let nothing: Vec<u8> = []
+        d.errors = false
+        d.say(nothing.view_of(), true, mut out)
+        d.errors = true
+        d.say(nothing.view_of(), true, mut out)
+    }
+    out
+}
+
+priv fn LogDemuxer.say(mut d: LogDemuxer, bytes: [u8], last: bool, mut out: Vec<LogOutput>) {
+    let all = if d.errors { d.err_rest.clone() } else { d.out_rest.clone() }
+    all.push_bytes(bytes)
+    let whole = if last { all.len() } else { all.len() - distilled.cut_character(all.view_of()) }
+    let rest = all[whole..all.len()].to_vec()
+    if d.errors { d.err_rest = rest } else { d.out_rest = rest }
+    if whole == 0 { return }
+    let text = std.text.from_utf8_lossy(all[0..whole])
+    out.push(if d.errors { LogOutput.Stderr(text) } else { LogOutput.Stdout(text) })
+}
+
+priv fn follow_logs(path: str, f: (LogOutput) -> () fails E)
+    needs { ToolboxSockets }
+    fails { ToolboxSocketError, sandbox.SandboxNotFound, ApiError, distilled.InvalidInput, http.ClientError, E } {
+    let plain: Vec<str> = []
+    let socket = open_toolbox(path, [("follow", "true")], plain)?
+    defer socket.close()
+    let demux = LogDemuxer {}
+    loop {
+        let next = try { socket.receive(.None)? } catch { e => fail socket_failed(e) }
+        let bytes: Vec<u8> = match next {
+            .Text(text) => { let b: Vec<u8> = []; b.push_bytes(text); b }
+            .Binary(data) => data.clone()
+            .Closed { code, reason } => {
+                if !normal(code) { fail closed_with(code, reason) }
+                let nothing: Vec<u8> = []
+                for piece in demux.push(nothing.view_of(), true) { f(piece)? }
+                return
+            }
+        }
+        for piece in demux.push(bytes.view_of(), false) { f(piece)? }
+    }
+}
+
+/// Follows a session command's output while it runs, until the command exits.
+pub fn follow_session_command_logs(session_id: str, command_id: str, f: (LogOutput) -> () fails E)
+    needs { ToolboxSockets }
+    fails { ToolboxSocketError, sandbox.SandboxNotFound, ApiError, distilled.InvalidInput, http.ClientError, E } {
+    let path = "/process/session/"
+    distilled.push_label(mut path, "sessionId", session_id)?
+    path.push("/command/")
+    distilled.push_label(mut path, "commandId", command_id)?
+    path.push("/logs")
+    follow_logs(path, f)?
+}
+
+/// Follows the sandbox entrypoint's output, until the entrypoint exits.
+pub fn follow_entrypoint_logs(f: (LogOutput) -> () fails E)
+    needs { ToolboxSockets }
+    fails { ToolboxSocketError, sandbox.SandboxNotFound, ApiError, distilled.InvalidInput, http.ClientError, E } {
+    follow_logs("/process/session/entrypoint/logs", f)?
+}
+
+// ---- Terminals ----
+
+/// How a terminal session ended.
+@derive(std.Eq, std.Show)
+pub struct PtyExit {
+    pub exit_code: i64
+    /// Why it exited, when not cleanly, such as `non-zero exit`.
+    pub reason: Option<str> = .None
+}
+
+/// A connection to a terminal session. `disconnect` it on every path: the session keeps running
+/// until it exits or is killed.
+pub linear struct Pty {
+    priv socket: distilled.Socket
+    priv session: str
+    /// Output that came before the session said it was connected.
+    priv early: Vec<Vec<u8>>
+    priv exit: Option<PtyExit>
+}
+
+pub struct CreatePtyOptions {
+    pub cols: i64 = 80
+    pub rows: i64 = 24
+    /// Working directory.
+    pub cwd: Option<str> = .None
+    /// Environment variables for the shell.
+    pub envs: Vec<(str, str)> = []
+}
+
+/// What a frame of a terminal is.
+priv enum PtyFrame { Connected, Exited(PtyExit), Refused(str), Output(Vec<u8>) }
+
+priv fn frame_of(message: distilled.SocketMessage) -> PtyFrame fails { ToolboxSocketError } {
+    match message {
+        .Binary(data) => .Output(data.clone())
+        .Text(text) => {
+            let b: Vec<u8> = []
+            b.push_bytes(text)
+            let .Some(c) = chunk_of(text) else { return .Output(b) }
+            if c.kind != .Some("control") { return .Output(b) }
+            match c.status ?? "" {
+                "connected" => .Connected
+                "exited" => .Exited(PtyExit { exit_code: c.exit_code ?? 0, reason: c.exit_reason.clone() })
+                "error" => .Refused("${c.error ?? "PTY connection error"}")
+                _ => .Output(b)
+            }
+        }
+        .Closed { code, reason } => {
+            // The close reason carries the exit when no control frame did.
+            if chunk_of(reason) is .Some(c) {
+                if c.exit_code is .Some(exit_code) { return .Exited(PtyExit { exit_code, reason: c.exit_reason.clone() }) }
+                if !normal(code) && c.error is .Some(why) { return .Refused(why.clone()) }
+            }
+            if !normal(code) { fail closed_with(code, reason) }
+            .Exited(PtyExit { exit_code: 0 })
+        }
+    }
+}
+
+priv fn attach_pty(session: str, path: str, query: Vec<(str, str)>, protocols: Vec<str>) -> Pty
+    needs { ToolboxSockets }
+    fails { PtyConnectionRefused, ToolboxSocketError, sandbox.SandboxNotFound, ApiError, distilled.InvalidInput, http.ClientError } {
+    let offered = protocols.clone()
+    offered.push("X-Daytona-Pty-Exit-Control")
+    let pty = Pty { socket: open_toolbox(path, query, offered)?, session: session.clone(), early: [], exit: .None }
+    try { pty.connected()? } catch {
+        PtyConnectionRefused { message } => { pty.disconnect(); fail PtyConnectionRefused { message } }
+        ToolboxSocketError { message, close_code } => { pty.disconnect(); fail ToolboxSocketError { message, close_code } }
+    }
+    pty
+}
+
+/// Reads until the daemon has the terminal, for up to 15 seconds.
+priv fn Pty.connected(mut p: Pty) needs { distilled.Sockets } fails { PtyConnectionRefused, ToolboxSocketError } {
+    let until = http.read_deadline(std.sys.Clock.now(), 15_000)
+    loop {
+        let now = std.sys.Clock.now()
+        let left = if until > now { (until - now) / 1_000_000 } else { 0u64 }
+        let next = try { p.socket.receive(.Some(left))? } catch {
+            e => { if e.timed_out { fail ToolboxSocketError { message: "Timed out waiting for the terminal" } }; fail socket_failed(e) }
+        }
+        match frame_of(next)? {
+            .Connected => return
+            .Exited(exit) => { p.exit = .Some(exit); return }
+            .Refused(message) => fail PtyConnectionRefused { message }
+            .Output(data) => p.early.push(data)
+        }
+    }
+}
+
+/// Creates a terminal session called `id`, and connects to it.
+pub fn create_pty(id: str, options: CreatePtyOptions) -> Pty
+    needs { ToolboxSockets }
+    fails { PtyConnectionRefused, ToolboxSocketError, sandbox.SandboxNotFound, ApiError, distilled.InvalidInput, http.ClientError } {
+    let query: Vec<(str, str)> = [("id", id.clone()), ("cols", "${options.cols}"), ("rows", "${options.rows}")]
+    if options.cwd is .Some(cwd) { query.push(("cwd", cwd.clone())) }
+    let protocols: Vec<str> = []
+    // Environment variables travel as a subprotocol, as Daytona's own SDKs send them.
+    if map_of(options.envs) is .Some(envs) { protocols.push("X-Daytona-Pty-Envs~${std.enc.base64_str(std.json.encode(envs), .UrlNoPad)}") }
+    attach_pty(id, "/process/pty/create-connect", query, protocols)?
+}
+
+/// Connects to a terminal session that is there.
+pub fn connect_pty(session_id: str) -> Pty
+    needs { ToolboxSockets }
+    fails { PtyConnectionRefused, ToolboxSocketError, sandbox.SandboxNotFound, ApiError, distilled.InvalidInput, http.ClientError } {
+    let path = "/process/pty/"
+    distilled.push_label(mut path, "sessionId", session_id)?
+    path.push("/connect")
+    let none: Vec<(str, str)> = []
+    let plain: Vec<str> = []
+    attach_pty(session_id, path, none, plain)?
+}
+
+pub fn Pty.session_id(p: Pty) -> str { p.session.clone() }
+
+/// The next output of the terminal, and nothing once the session has exited.
+pub fn Pty.next(mut p: Pty) -> Option<Vec<u8>> needs { distilled.Sockets } fails { ToolboxSocketError } {
+    if p.early.len() > 0 {
+        let first = p.early[0].clone()
+        p.early = p.early[1..p.early.len()].to_vec()
+        return .Some(first)
+    }
+    loop {
+        if p.exit is .Some(_) { return .None }
+        let next = try { p.socket.receive(.None)? } catch { e => fail socket_failed(e) }
+        match frame_of(next)? {
+            .Connected => {}
+            .Exited(exit) => { p.exit = .Some(exit) }
+            .Refused(message) => fail ToolboxSocketError { message }
+            .Output(data) => return .Some(data)
+        }
+    }
+}
+
+/// Waits for the session to exit, past any output that is left.
+pub fn Pty.wait(mut p: Pty) -> PtyExit needs { distilled.Sockets } fails { ToolboxSocketError } {
+    while p.next()? is .Some(_) {}
+    p.exit.clone() ?? PtyExit { exit_code: 0 }
+}
+
+/// Types into the terminal: keystrokes, commands with `\n`, control bytes.
+pub fn Pty.write(mut p: Pty, data: [u8]) needs { distilled.Sockets } fails { ToolboxSocketError } {
+    try { p.socket.send_binary(data)? } catch { e => fail socket_failed(e) }
+}
+
+pub fn Pty.resize(p: Pty, cols: i64, rows: i64)
+    needs { distilled.Runtime, Credentials, Sandbox }
+    fails { ApiError, distilled.InvalidInput, http.ClientError } {
+    let _ = process.resize_pty_session(process.ResizePtySessionRequest { session_id: p.session.clone(), cols, rows })?
+}
+
+/// Kills the session.
+pub fn Pty.kill(p: Pty)
+    needs { distilled.Runtime, Credentials, Sandbox }
+    fails { ApiError, distilled.InvalidInput, http.ClientError } {
+    let _ = process.delete_pty_session(process.DeletePtySessionRequest { session_id: p.session.clone() })?
+}
+
+/// Closes the connection. The session keeps running.
+pub fn Pty.disconnect(move p: Pty) needs { distilled.Sockets } {
+    let Pty { socket, .. } = move p
+    socket.close()
+}

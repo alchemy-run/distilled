@@ -1,0 +1,32 @@
+/// One Convex deployment's own API: its functions, and what manages it.
+namespace convex
+
+pub struct DeploymentConfig {
+    /// The deployment's URL, such as `https://happy-otter-123.convex.cloud`.
+    pub url: str
+    /// What manages the deployment. Its public functions need none.
+    pub token: Option<distilled.Secret> = .None
+}
+
+/// The deployment that `convex.deployment` and `convex.functions` calls go to.
+pub shareable service Deployment {
+    fn resolve() -> DeploymentConfig
+}
+
+pub layer Deployment.Of(move config: DeploymentConfig): Deployment {
+    fn resolve() -> DeploymentConfig { config.clone() }
+}
+
+/// Serves `ConvexDeploymentProtocol`.
+pub fn deployment_endpoint() -> distilled.Endpoint needs { Deployment } fails { distilled.ConfigError } {
+    let config = Deployment.resolve()
+    let .Some(token) = config.token else { fail distilled.ConfigError { message: "this Convex API needs the deployment's token" } }
+    distilled.Endpoint {
+        base_url: "${distilled.trim_slashes(config.url)}/api/v1", headers: [("authorization", "Convex ${token.expose()}")],
+    }
+}
+
+/// Serves `ConvexFunctionsProtocol`.
+pub fn functions_endpoint() -> distilled.Endpoint needs { Deployment } {
+    distilled.Endpoint { base_url: "${distilled.trim_slashes(Deployment.resolve().url)}/api" }
+}

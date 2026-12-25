@@ -1,0 +1,8 @@
+namespace e2b
+
+test "a signed delivery passes" {
+    provide { std.sys.Clock.Fixed } {
+        verify_webhook(std.bytes.of_str("{\"id\":\"evt_1\",\"type\":\"charge.succeeded\",\"created\":5}"), "P3/2cysIsoULXT2LLybN4v/n4TzKkddyAhLi3cQ4fbU", distilled.Secret.new("whsec_c2VjcmV0LXNlY3JldA=="))?
+        assert (try verify_webhook(std.bytes.of_str("{\"id\":\"evt_1\",\"type\":\"charge.succeeded\",\"created\":5}"), "P3/2cysIsoULXT2LLybN4v/n4TzKkddyAhLi3cQ4fbU", distilled.Secret.new("other"))) is .Err(_)
+    }
+}

@@ -1,0 +1,48 @@
+/// Stripe's webhooks.
+namespace stripe
+
+/// A delivered event. `data` holds the object it is about.
+@derive(std.Json)
+pub struct WebhookEvent {
+    @std.Json(omit_empty: true)
+    pub id: Option<str> = .None
+    @std.Json(omit_empty: true)
+    pub object: Option<str> = .None
+    @std.Json(rename: "type", omit_empty: true)
+    pub r#type: Option<str> = .None
+    @std.Json(omit_empty: true)
+    pub api_version: Option<str> = .None
+    @std.Json(omit_empty: true)
+    pub created: Option<i64> = .None
+    @std.Json(omit_empty: true)
+    pub livemode: Option<bool> = .None
+    @std.Json(omit_empty: true)
+    pub pending_webhooks: Option<i64> = .None
+    @std.Json(omit_empty: true)
+    pub request: Option<std.json.Value> = .None
+    @std.Json(omit_empty: true)
+    pub data: Option<std.json.Value> = .None
+}
+
+/// Verifies a delivery by its `Stripe-Signature` header and the endpoint's secret, and reads its
+/// event. `body` is the request's, as it came; `tolerance_seconds` 0 skips the clock, to replay a
+/// stored delivery.
+pub fn read_webhook(body: [u8], signature: str, secret: distilled.Secret, tolerance_seconds: i64 = distilled.WEBHOOK_TOLERANCE_SECONDS) -> WebhookEvent
+    needs { std.sys.Clock } fails { distilled.WebhookError } {
+    let at: Option<str> = .None
+    let given: Vec<str> = []
+    for part in signature.split(",") {
+        let cut = part.find("=") ?? continue
+        let (name, value) = (part[..cut].trim(), "${part[cut + 1..].trim()}")
+        if name == "t" && at is .None { at = .Some(value) } else if name == "v1" { given.push(value) }
+    }
+    let .Some(timestamp) = at else { fail distilled.WebhookError { message: "the Stripe-Signature header has no timestamp" } }
+    let seconds = distilled.delivery_seconds(timestamp)?
+    if given.len() == 0 { fail distilled.WebhookError { message: "the Stripe-Signature header has no v1 signature" } }
+    let mac = distilled.sign_delivery(std.bytes.of_str("${secret.expose()}"), "$timestamp.", body)
+    let valid = false
+    for g in given { if std.crypto.ct_eq(std.enc.hex_decode_vec(g) ?? [], mac) { valid = true } }
+    if !valid { fail distilled.WebhookError { message: "no v1 signature matches the secret" } }
+    distilled.check_delivery_time(seconds, tolerance_seconds)?
+    distilled.delivered<WebhookEvent>(body)?
+}

@@ -1,0 +1,15 @@
+namespace distilled
+
+test "numbers are written as JavaScript writes them" {
+    let cases: Vec<(f64, str)> = [
+        (0.0, "0"), (2.0, "2"), (-2.0, "-2"), (1.5, "1.5"), (100.0, "100"), (0.05, "0.05"), (0.000001, "0.000001"), (0.0000001, "1e-7"),
+        (0.00000015, "1.5e-7"), (123456789012.0, "123456789012"), (1e20, "100000000000000000000"), (1e21, "1e+21"), (1.25e22, "1.25e+22"), (-0.5, "-0.5"),
+    ]
+    for c in cases { assert num_text(c.0) == c.1 }
+}
+
+test "whole numbers in JSON have no point, and text is left alone" {
+    assert plain_numbers("{\"a\":2.0,\"b\":[1.5,-3.0,1e+21],\"c\":\"2.0 \\\" 3.0\",\"d\":10}") == "{\"a\":2,\"b\":[1.5,-3,1e+21],\"c\":\"2.0 \\\" 3.0\",\"d\":10}"
+    assert plain_numbers("[2.0]") == "[2]"
+    assert plain_numbers("7.0") == "7"
+}

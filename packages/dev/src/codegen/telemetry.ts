@@ -476,7 +476,7 @@ export interface GraphQLTelemetryEntry extends ServiceTrait {
   >;
 }
 
-interface GraphQLClientModelLike {
+export interface GraphQLClientModelLike {
   readonly queryType: string;
   readonly mutationType?: string;
   readonly types: Record<string, { readonly fields?: Record<string, any> }>;

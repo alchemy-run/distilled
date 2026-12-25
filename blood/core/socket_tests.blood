@@ -1,0 +1,41 @@
+namespace distilled
+
+/// What a caller sees of one socket, in the order it sees it.
+priv fn talk(port: u16) -> Vec<distilled.SocketMessage> needs { Sockets } fails { SocketError } {
+    let socket = distilled.Socket.open("http://127.0.0.1:$port/x?token=secret", distilled.SocketOptions { protocols: ["a.v1", "b.v2"] })?
+    defer socket.close()
+    let seen: Vec<distilled.SocketMessage> = [.Text(socket.protocol() ?? "none")]
+    socket.send_text("hello")?
+    seen.push(socket.receive(.Some(5_000))?)
+    socket.send_binary(b"\x01\x02")?
+    seen.push(socket.receive(.Some(5_000))?)
+    socket.send_text("bye")?
+    seen.push(socket.receive(.Some(5_000))?)
+    seen.push(socket.receive(.None)?)
+    seen
+}
+
+test "a socket sends, receives and says how it closed" {
+    provide { std.sys.Net.Live, std.sys.Poll.Live, std.sys.Clock.Live, std.sys.Random.Live, std.sys.TlsRoots.Empty, http.LiteralLookup, std.tasks.Tasks = std.tasks.PoolTasks } {
+        let listener = std.sys.Net.listen(std.sys.SocketAddr.localhost(0), std.sys.ListenOptions {})?
+        defer std.sys.Net.close_quiet(move listener)
+        let port = std.sys.Net.local_port(listener)?
+        let until = http.read_deadline(std.sys.Clock.now(), 5_000)
+        let answers: Vec<Vec<distilled.SocketMessage>> = [[], [.Text("hello")], [.Binary([1, 2])], [.Closed { code: 4001, reason: "done" }]]
+        let (seen, served): (Vec<distilled.SocketMessage>, Vec<str>) = scope {
+            let server: std.tasks.Task<Vec<str>, std.tasks.NoError> = fork { distilled.testing.answer_socket(listener, answers, until) }
+            let seen: Vec<distilled.SocketMessage> = try { talk(port)? } catch { e => [.Text(e.message)] }
+            let served: Vec<str> = match std.tasks.Task.join<Vec<str>, std.tasks.NoError>(move server) { .Ok(heard) => heard, .Err { .. } => [] }
+            (seen, served)
+        }
+        assert seen == [.Text("b.v2"), .Text("hello"), .Binary([1, 2]), .Closed { code: 4001, reason: "done" }, .Closed { code: 4001, reason: "done" }]
+        assert served == ["GET /x?token=secret HTTP/1.1", "Sec-WebSocket-Protocol: a.v1, b.v2", "hello", "0x0102", "bye"]
+    }
+}
+
+test "a socket that doesn't open says why, and never its URL" {
+    provide { std.sys.Net.Live, std.sys.Poll.Live, std.sys.Clock.Live, std.sys.Random.Live, std.sys.TlsRoots.Empty, std.tasks.PoolTasks, http.LiteralLookup } {
+        let why = try { let s = distilled.Socket.open("wss://exa mple/?token=secret", distilled.SocketOptions {})?; s.close(); "" } catch { e => e.message }
+        assert why == "the socket's URL isn't one that can be opened"
+    }
+}

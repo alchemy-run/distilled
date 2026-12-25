@@ -1,0 +1,76 @@
+/// What some of Modal's calls need besides a token pair.
+namespace modal
+
+/// Adds a Modal auth token to the credentials around it, for the V2 sandbox calls and the input
+/// plane. It is fetched when a call first needs it, and again once half its life is over; a fetch
+/// that fails then leaves the token that is still good in use.
+pub layer Credentials.WithAuthToken: Credentials needs { distilled.grpc.Runtime, Credentials } {
+    let cache: std.sync.Shared<std.sync.Mutex<distilled.TokenState>> = distilled.token_cache()
+    fn resolve() -> Config fails { distilled.CredentialsError } {
+        let config = Credentials.resolve()?
+        if config.bearer_token is .Some(_) { return config }
+        // A token is one identity's, so another token pair has another.
+        let t = match distilled.refreshing<distilled.CredentialsError>(cache, { => try {
+            let t = auth_token(distilled.last_token(cache, "${config.token_id.expose()}"))?
+            t
+        } }, "${config.token_id.expose()}") { .Ok(t) => t, .Err(e) => fail e }
+        config.auth_token = .Some(t.secret.clone())
+        config
+    }
+}
+
+priv fn auth_token(last: Option<distilled.Token>) -> distilled.Token needs { distilled.grpc.Runtime, Credentials } fails { distilled.CredentialsError } {
+    let now = distilled.now_ms()
+    let fetched: Result<str, str> = try { .Ok("${(auth.get_auth_token(auth.GetAuthTokenRequest {})?.token ?? distilled.Secret.new("")).expose()}") } catch {
+        distilled.CredentialsError { message, .. } => .Err(message)
+        _ => .Err("Modal refused it")
+    }
+    match fetched {
+        .Ok(token) if token != "" => {
+            let until = distilled.jwt_expiry(token) ?? now + 300_000
+            distilled.Token { secret: distilled.Secret.new(token), refresh_at_ms: now + (until - now) / 2, fields: Map.new() }
+        }
+        other => {
+            // Tried again in ten seconds.
+            if last is .Some(held) && (distilled.jwt_expiry("${held.secret.expose()}") ?? 0) > now {
+                return distilled.Token { secret: held.secret.clone(), refresh_at_ms: now + 10_000 }
+            }
+            fail distilled.CredentialsError { message: "Could not get a Modal auth token: ${match other { .Err(why) => why, .Ok(_) => "Modal returned an empty one" }}" }
+        }
+    }
+}
+
+/// Calls of `task_command_router` go to the sandbox's own router, with the JWT that
+/// `sandbox.sandbox_get_command_router_access` returned beside its `url`.
+pub layer Credentials.Router(url: str, move jwt: distilled.Secret): Credentials needs { Credentials } {
+    fn resolve() -> Config fails { distilled.CredentialsError } {
+        let config = Credentials.resolve()?
+        config.api_base_url = distilled.trim_slashes(url)
+        config.bearer_token = .Some(jwt.clone())
+        config
+    }
+}
+
+/// One parameter of a class, as its constructor takes it.
+pub enum ClassParameter {
+    Text { name: str, value: str }
+    Int { name: str, value: i64 }
+    Bytes { name: str, value: Vec<u8> }
+    Bool { name: str, value: bool }
+}
+
+/// The parameters as `serialized_params` takes them: a `ClassParameterSet` in base64.
+pub fn serialize_class_parameters(parameters: Vec<ClassParameter>) -> str {
+    let set = proto.Writer.new()
+    for p in parameters {
+        let one = proto.Writer.new()
+        match p {
+            .Text { name, value } => { one.string(1, name); one.enum_i32(2, 1); one.present_string(3, value) }
+            .Int { name, value } => { one.string(1, name); one.enum_i32(2, 2); one.present_int64(4, value) }
+            .Bytes { name, value } => { one.string(1, name); one.enum_i32(2, 4); one.present_bytes(6, value) }
+            .Bool { name, value } => { one.string(1, name); one.enum_i32(2, 9); one.present_bool(7, value) }
+        }
+        set.present_bytes(1, one.view_of())
+    }
+    std.enc.base64_str(set.view_of(), .Standard)
+}

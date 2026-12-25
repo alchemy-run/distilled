@@ -1,0 +1,41 @@
+/// Spaces, DigitalOcean's S3-compatible storage.
+namespace digitalocean
+
+/// The endpoint of a Spaces region, such as `https://nyc3.digitaloceanspaces.com`.
+pub fn spaces_endpoint(region_slug: str) -> str fails { distilled.InvalidInput } {
+    distilled.check_host_label("region", region_slug)?
+    "https://$region_slug.digitaloceanspaces.com"
+}
+
+/// Keys that are there already, for a region. Any region signs; the endpoint picks one.
+pub fn spaces_keys(access_key_id: distilled.Secret, secret_access_key: distilled.Secret, region_slug: str) -> distilled.S3Keys fails { distilled.InvalidInput } {
+    distilled.S3Keys { access_key_id: access_key_id.clone(), secret_access_key: secret_access_key.clone(), aws_region: "us-east-1", endpoint: spaces_endpoint(region_slug)? }
+}
+
+/// [[spaces_keys]] from `SPACES_ACCESS_KEY_ID` and `SPACES_SECRET_ACCESS_KEY`, when both are set.
+pub fn spaces_keys_from_env(region_slug: str) -> Option<distilled.S3Keys> needs { std.sys.Env } fails { distilled.InvalidInput } {
+    let .Some(id) = distilled.secret_env_of(["SPACES_ACCESS_KEY_ID", "DIGITALOCEAN_SPACES_ACCESS_KEY_ID"]) else { return .None }
+    let .Some(secret) = distilled.secret_env_of(["SPACES_SECRET_ACCESS_KEY", "DIGITALOCEAN_SPACES_SECRET_ACCESS_KEY"]) else { return .None }
+    .Some(spaces_keys(id, secret, region_slug)?)
+}
+
+/// A key for one bucket, made for as long as a program needs it. `close` deletes it.
+pub linear struct SpacesKey { pub keys: distilled.S3Keys }
+
+/// Makes a key for one bucket with the API token. `permission` is `read` or `readwrite`.
+pub fn open_spaces_key(bucket: str, region_slug: str, permission: str = "readwrite") -> SpacesKey
+    needs { distilled.Runtime, Credentials } fails { digitalocean.digitalocean.BadRequest, ApiError, distilled.InvalidInput, http.ClientError } {
+    let endpoint = spaces_endpoint(region_slug)?
+    let made = digitalocean.digitalocean.create_spaces_key(digitalocean.digitalocean.CreateSpacesKeyRequest {
+        name: .Some("distilled-spaces-$bucket-${std.sys.Clock.wall().ns / 1_000_000}"),
+        grants: .Some([digitalocean.digitalocean.Grant { bucket: bucket.clone(), permission: permission.clone() }]),
+    })?.key
+    SpacesKey { keys: distilled.S3Keys { access_key_id: distilled.Secret.new("${made.access_key}"), secret_access_key: made.secret_key.clone(), aws_region: "us-east-1", endpoint } }
+}
+
+/// Deletes the key, and says whether it could: one that is left works until someone deletes it.
+pub fn SpacesKey.close(move k: SpacesKey) -> bool needs { distilled.Runtime, Credentials } {
+    let SpacesKey { keys } = move k
+    let gone: Option<()> = try digitalocean.digitalocean.delete_spaces_key(digitalocean.digitalocean.DeleteSpacesKeyRequest { access_key: "${keys.access_key_id.expose()}" })
+    gone is .Some(_)
+}

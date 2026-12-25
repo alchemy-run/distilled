@@ -1,0 +1,155 @@
+/// Storage's XML. A service's types carry JSON; its `XML` table says how each is spelled as an
+/// element: `{"m": [[key, name, kind, type, item name]], "open": true}` by type, where a kind is
+/// `a` an attribute, `t` the text, `f` a list repeated in place, `w` a list in an element, or `e`
+/// an element, and a type is `s`, `n`, `b`, `{}`, a type's name, or `[]` before an item's type.
+namespace azure
+
+priv fn table(xml: str) -> std.json.Value { std.json.Value.parse(xml) ?? .Null }
+
+priv fn part(m: std.json.Value, i: u64) -> str { if m.at_view(i) is .Some(v) { v.as_str() ?? "" } else { "" } }
+
+priv fn plain(v: std.json.Value) -> str {
+    let text: str = if v.as_str() is .Some(s) { s.clone() } else { std.json.Value.encode(v) }
+    text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&apos;")
+        .replace("\t", "&#x9;").replace("\n", "&#xA;").replace("\r", "&#xD;")
+}
+
+priv fn write(mut out: str, name: str, kind: str, v: std.json.Value, shapes: std.json.Value) {
+    if v.is_null() { return }
+    if kind.starts_with("[]") {
+        let item = "${kind[2..]}"
+        for i in 0..v.len() { if v.at_view(i) is .Some(one) { write(mut out, name, item, one, shapes) } }
+        return
+    }
+    if !v.is_object() { out.push("<$name>${plain(v)}</$name>"); return }
+    let attributes: str = ""
+    let text: str = ""
+    let children: str = ""
+    let known: Vec<str> = []
+    if shapes.get_view(kind) is .Some(shape) && shape.get_view("m") is .Some(members) {
+        for i in 0..members.len() {
+            let .Some(m) = members.at_view(i) else { continue }
+            let key = part(m, 0)
+            known.push(key.clone())
+            let .Some(given) = v.get_view(key) else { continue }
+            if given.is_null() { continue }
+            let child = part(m, 1)
+            let t = part(m, 3)
+            match part(m, 2) {
+                "a" => attributes.push(" $child=\"${plain(given)}\"")
+                "t" => text.push(plain(given))
+                "w" => {
+                    let named = part(m, 4)
+                    children.push("<$child>")
+                    write(mut children, if named == "" { child } else { named }, t, given, shapes)
+                    children.push("</$child>")
+                }
+                _ => write(mut children, child, t, given, shapes)
+            }
+        }
+    }
+    if v is .Object { keys, values } {
+        for i in 0..keys.len() {
+            if known.contains(keys[i]) || values[i].is_null() || !is_open(kind, shapes) { continue }
+            children.push("<${keys[i]}>${plain(values[i])}</${keys[i]}>")
+        }
+    }
+    out.push("<$name$attributes>$text$children</$name>")
+}
+
+priv fn is_open(kind: str, shapes: std.json.Value) -> bool { kind == "{}" || (shapes.get_view(kind) is .Some(s) && s.get_view("open") is .Some(_)) }
+
+/// `json`, of type `kind`, as an XML document whose root is `root`. A list's items are `item`.
+pub fn xml_document(root: str, kind: str, json: str, xml: str, item: str = "") -> http.ClientBody {
+    let shapes = table(xml)
+    let v = std.json.Value.parse(json) ?? .Null
+    let out: str = "<?xml version=\"1.0\" encoding=\"utf-8\"?>"
+    if kind.starts_with("[]") {
+        out.push("<$root>")
+        write(mut out, if item == "" { root } else { item }, kind, v, shapes)
+        out.push("</$root>")
+    } else if v.is_null() { write(mut out, root, kind, std.json.Value.parse("{}") ?? .Null, shapes) } else { write(mut out, root, kind, v, shapes) }
+    http.ClientBody.Text { data: out }
+}
+
+/// A storage answer whose XML body is `kind` as the JSON of it. Any other body stays as it is.
+pub fn from_xml(res: http.ClientResponse, kind: str, xml: str) -> http.ClientResponse {
+    let out = res.clone()
+    if !std.text.from_utf8_lossy(res.bytes()).trim_start().starts_with("<") && !std.text.from_utf8_lossy(res.bytes()).contains("<?xml") { return out }
+    let document: Option<std.json.Value> = try { .Some(distilled.parse_xml(std.text.from_utf8_lossy(res.bytes()))?) } catch { distilled.XmlError { .. } => .None }
+    let .Some(d) = document else { return out }
+    let v = read(distilled.xml_root(d), kind, table(xml)) ?? std.json.Value.Null
+    out.body = std.bytes.of_str(std.json.Value.encode(v))
+    out
+}
+
+priv fn text_of(v: std.json.Value) -> Option<str> {
+    if v.as_str() is .Some(s) { return .Some(s.clone()) }
+    if !v.is_object() { return .None }
+    .Some(if v.get_view("#text") is .Some(t) { t.as_str() ?? "" } else { "" })
+}
+
+/// The items of the list element `v`, or of whatever children it has when `item` is "".
+priv fn items_of(v: std.json.Value, item: str) -> Vec<std.json.Value> {
+    let .Object { keys, values } = v else { return [] }
+    for i in 0..keys.len() {
+        if if item == "" { keys[i].starts_with("@_") || keys[i] == "#text" } else { keys[i] != item } { continue }
+        return each(values[i])
+    }
+    []
+}
+
+priv fn each(v: std.json.Value) -> Vec<std.json.Value> {
+    if v.as_str() == .Some("") { return [] }
+    let .List { items } = v else { return [v.clone()] }
+    let out: Vec<std.json.Value> = []
+    for i in 0..items.len() { out.push(items[i].clone()) }
+    out
+}
+
+priv fn list_of(found: Vec<std.json.Value>, kind: str, shapes: std.json.Value) -> std.json.Value {
+    let out: Vec<std.json.Value> = []
+    for v in found { if read(v, kind, shapes) is .Some(one) { out.push(one.clone()) } }
+    distilled.list_value(out)
+}
+
+priv fn read(v: std.json.Value, kind: str, shapes: std.json.Value) -> Option<std.json.Value> {
+    if kind.starts_with("[]") { return .Some(list_of(items_of(v, ""), "${kind[2..]}", shapes)) }
+    match kind {
+        "s" => return if text_of(v) is .Some(t) { .Some(.Str { value: t.clone() }) } else { .None }
+        "n" | "b" => {
+            let text = (text_of(v) ?? "").trim()
+            if text == "" { return .None }
+            if kind == "b" { return .Some(.Bool { value: text == "true" }) }
+            return (try std.json.Value.parse(text)).ok()
+        }
+        _ => {}
+    }
+    let o = std.json.object()
+    let taken: Vec<str> = []
+    if shapes.get_view(kind) is .Some(shape) && shape.get_view("m") is .Some(members) {
+        for i in 0..members.len() {
+            let .Some(m) = members.at_view(i) else { continue }
+            let key = part(m, 0)
+            let how = part(m, 2)
+            let name: str = match how { "a" => "@_${part(m, 1)}", "t" => "#text", _ => part(m, 1) }
+            taken.push(name.clone())
+            let t = part(m, 3)
+            let found: Option<std.json.Value> = if how == "t" && v.as_str() is .Some(s) && s != "" { .Some(v.clone()) }
+                else if v.get_view(name) is .Some(x) { .Some(x.to_owned()) } else { .None }
+            match how {
+                // No elements means no items.
+                "f" => o.push(key, if found is .Some(x) { list_of(each(x), t[2..], shapes) } else { distilled.list_value([]) })
+                "w" => if found is .Some(x) { o.push(key, list_of(items_of(x, part(m, 4)), t[2..], shapes)) }
+                _ => if found is .Some(x) && read(x, t, shapes) is .Some(value) { o.push(key, value.clone()) }
+            }
+        }
+    }
+    if is_open(kind, shapes) && v is .Object { keys, values } {
+        for i in 0..keys.len() {
+            if taken.contains(keys[i]) || keys[i].starts_with("@_") || keys[i] == "#text" { continue }
+            o.push(keys[i], if text_of(values[i]) is .Some(t) { .Str { value: t.clone() } } else { values[i].clone() })
+        }
+    }
+    .Some(o.finish())
+}

@@ -1,0 +1,11 @@
+/// Shield, which reports failures inside a 200.
+namespace bunny
+
+/// Serves `BunnyShieldProtocol`.
+pub fn shield_endpoint() -> distilled.Endpoint needs { Credentials } {
+    let to = endpoint()
+    to.fails_when = .Any([
+        .Is { at: "/error/success", is: "false" }, .Is { at: "/errorResponse/success", is: "false" }, .Is { at: "/success", is: "false" },
+    ])
+    to
+}

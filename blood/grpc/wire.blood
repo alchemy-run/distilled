@@ -1,0 +1,149 @@
+/// Sending one gRPC call, over HTTP/2 or gRPC-Web.
+namespace distilled.grpc
+
+/// What the server answered with before any message, once it has.
+priv fn seen(headers: http.ClientHeaders, status: u16) -> Option<distilled.Response> { .Some(distilled.Response { status, headers: headers.clone(), body: "" }) }
+
+/// The headers of a native call's answer that something here reads.
+priv fn native_seen(op: distilled.Operation, channel: grpc.Channel, receiver: grpc.CallReceiver) -> Option<distilled.Response> {
+    let .Some(meta) = grpc.Channel.headers(channel, receiver) else { return .None }
+    let headers = http.ClientHeaders.new()
+    let names: Vec<str> = ["retry-after"]
+    for h in op.response_headers { names.push(h.0.clone()) }
+    for name in names { if meta.get(name) is .Some(v) { headers.set(name, v) ?? () } }
+    seen(headers, 200)
+}
+
+/// A call in progress, read one message at a time.
+priv linear enum Reply {
+    Native { channel: grpc.Channel, receiver: grpc.CallReceiver }
+    Web { messages: Vec<Vec<u8>>, at: u64 }
+}
+
+/// Sends `bytes`. Fails with the call's status when it is already known.
+priv fn open(op: distilled.Operation, to: distilled.Endpoint, path: str, bytes: Vec<u8>, options: Options, trace: distilled.Trace, mut answered: Option<distilled.Response>) -> Reply
+    needs { Runtime } fails { grpc.Status } {
+    if options.wire == .Web { return .Web { messages: web_exchange(op, to, path, bytes, options, trace, mut answered)?, at: 0 } }
+    let limits = grpc.EnvelopeLimits { max_recv_message_bytes: options.max_message_bytes, max_send_message_bytes: std.num.max(4_194_304, bytes.len()) }
+    let meta = grpc.Metadata.new()
+    for h in to.headers { meta.append(std.text.lower(h.0), h.1)? }
+    if trace.header(op.propagation) is .Some(h) { meta.append(std.text.lower(h.0), h.1)? }
+    let opts = grpc.CallOptions { metadata: meta }
+    if options.timeout_ms is .Some(ms) { opts.deadline = .Timeout { ns: std.u64.saturating_mul(ms, 1_000_000) } }
+    let channel = if to.base_url.starts_with("unix:") { open_unix("${to.base_url[5..]}", limits)? } else { grpc.Channel.open(channel_config(to.base_url, options, limits)?)? }
+    let receiver = try { grpc.Channel.server_stream(mut channel, path, bytes, move opts)? } catch {
+        s => {
+            grpc.Channel.close(move channel)
+            fail s
+        }
+    }
+    .Native { channel, receiver }
+}
+
+/// The reply, and its next message: `None` once the call has succeeded, or its status when it
+/// has failed.
+priv fn next(op: distilled.Operation, move r: Reply, mut answered: Option<distilled.Response>) -> (Reply, Result<Option<Vec<u8>>, grpc.Status>) needs { Runtime } {
+    match move r {
+        .Native { channel, receiver } => {
+            let got: Result<Option<Vec<u8>>, grpc.Status> = try grpc.Channel.recv(mut channel, receiver)
+            if answered is .None { answered = native_seen(op, channel, receiver) }
+            (.Native { channel, receiver }, got)
+        }
+        .Web { messages, at } => {
+            let got = messages.get_cloned(at)
+            (.Web { messages, at: at + 1 }, .Ok(got))
+        }
+    }
+}
+
+priv fn close(move r: Reply) needs { Runtime } {
+    match move r {
+        .Native { channel, .. } => grpc.Channel.close(move channel)
+        .Web { .. } => {}
+    }
+}
+
+priv fn unavailable(why: str) -> grpc.Status { grpc.Status.unavailable(why) }
+
+priv fn channel_config(base: str, options: Options, limits: grpc.EnvelopeLimits) -> grpc.ChannelConfig needs { std.sys.TlsRoots } fails { grpc.Status } {
+    let url = try { http.parse_url(base)? } catch { http.BadUrl { .. } => fail grpc.Status.invalid_argument("the endpoint is not a URL") }
+    let c = if base.starts_with("https://") {
+        let roots = try { tls.TrustStore.system()? } catch { _ => fail unavailable("the system's certificate roots can't be read") }
+        grpc.ChannelConfig.tls_url(move url, move roots)?
+    } else { grpc.ChannelConfig.cleartext_url(move url)? }
+    let limited = grpc.ChannelConfig.with_envelope_limits(move c, limits)
+    if options.private_ips { grpc.ChannelConfig.with_private_ips(move limited) } else { limited }
+}
+
+/// `grpc-timeout` allows 8 digits, so a longer one moves to seconds, then hours.
+pub fn timeout_header(ms: u64) -> str {
+    let n = std.num.max(ms, 1)
+    if n < 100_000_000 { return "${n}m" }
+    let seconds = (n + 999) / 1_000
+    if seconds < 100_000_000 { "${seconds}S" } else { "${std.num.min((seconds + 3_599) / 3_600, 99_999_999)}H" }
+}
+
+/// One gRPC-Web call: its messages, once its trailer frame says it succeeded.
+priv fn web_exchange(op: distilled.Operation, to: distilled.Endpoint, path: str, bytes: Vec<u8>, options: Options, trace: distilled.Trace, mut answered: Option<distilled.Response>) -> Vec<Vec<u8>>
+    needs { http.Client } fails { grpc.Status } {
+    let framed: Vec<u8> = [0]
+    for shift in [24u64, 16, 8, 0] { framed.push(((bytes.len() >> shift) & 255).to_u8()) }
+    framed.push_bytes(bytes)
+    let res = try {
+        let req = http.ClientRequest { method: .Post, url: "${to.base_url}$path", body: .Bytes { data: framed } }
+        for h in to.headers { req.headers.set(h.0, h.1)? }
+        if trace.header(op.propagation) is .Some(h) { req.headers.set(h.0, h.1)? }
+        req.headers.set("content-type", "application/grpc-web+proto")?
+        req.headers.set("x-grpc-web", "1")?
+        if options.timeout_ms is .Some(ms) {
+            req.headers.set("grpc-timeout", timeout_header(ms))?
+            req.timeout.total_ms = ms
+        }
+        distilled.send(req)?
+    } catch {
+        http.ClientError.Request { kind: .Timeout { .. }, .. } => fail grpc.Status.deadline_exceeded("Deadline Exceeded")
+        http.ClientError.Request { .. } | http.ClientError.Response { .. } => fail unavailable("the request could not be sent")
+        _ => fail grpc.Status.invalid_argument("a header can't be sent")
+    }
+    answered = seen(res.headers, res.status)
+    let kind = res.header("content-type") ?? ""
+    if res.status != 200 { fail grpc.Status.new(grpc.Code.from_http_status(res.status), "HTTP ${res.status}") }
+    if !kind.starts_with("application/grpc") { fail grpc.Status.unknown("unexpected content-type $kind") }
+    read_web(res, options.max_message_bytes)?
+}
+
+priv fn read_web(res: http.ClientResponse, limit: u64) -> Vec<Vec<u8>> fails { grpc.Status } {
+    let body = res.bytes()
+    let out: Vec<Vec<u8>> = []
+    let trailers = http.ClientHeaders.new()
+    let ended = false
+    let at: u64 = 0
+    while at < body.len {
+        if body.len - at < 5 { fail grpc.Status.internal("truncated gRPC frame") }
+        let flags = body[at]
+        let n = (body[at + 1].to_u64() << 24) | (body[at + 2].to_u64() << 16) | (body[at + 3].to_u64() << 8) | body[at + 4].to_u64()
+        if n > limit { fail grpc.Status.resource_exhausted("a message of ${n} bytes is over the limit of ${limit}") }
+        if body.len - at - 5 < n { fail grpc.Status.internal("truncated gRPC frame") }
+        let payload = body[at + 5..at + 5 + n]
+        if flags & 1 == 1 { fail grpc.Status.internal("compressed gRPC frames are not supported") }
+        if flags & 128 == 128 {
+            ended = true
+            let text = std.text.from_utf8_lossy(payload)
+            for line in text.lines() {
+                let colon = line.find(":") ?? line.len()
+                if colon < line.len() { trailers.set(std.text.lower(line[..colon].trim()), line[colon + 1..].trim()) ?? () }
+            }
+        } else { out.push(payload.to_vec()) }
+        at += 5 + n
+    }
+    // A reply with no body carries its status in its headers.
+    let from = if ended || body.len > 0 { trailers } else { res.headers }
+    let .Some(code) = from.get("grpc-status") else { fail grpc.Status.internal("server ended the call without a grpc-status") }
+    let status = grpc.Code.from_wire(code) ?? grpc.Code.Unknown
+    if status is .Ok { return out }
+    let s = grpc.Status.new(status, grpc.decode_status_message(from.get("grpc-message") ?? ""))
+    if from.get("grpc-status-details-bin") is .Some(raw) {
+        s.details_bin = (try std.enc.base64_decode_vec(raw.replace("=", ""), .StandardNoPad)).ok()
+    }
+    fail s
+}

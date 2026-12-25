@@ -1,0 +1,359 @@
+/// Private keys that sign tokens and requests: RSA, P-256 and Ed25519, from a PEM file or a JWK.
+namespace distilled
+
+/// The key is not one of these kinds, or is damaged. It quotes nothing of the key.
+pub struct BadKey { pub message: str }
+
+pub enum KeyKind { Rsa, P256, Ed25519 }
+
+pub enum Alg {
+    /// RSASSA-PKCS1-v1_5 with SHA-256.
+    Rs256
+    /// RSASSA-PSS with SHA-256 and a 32-byte salt.
+    Ps256
+    /// ECDSA over P-256 with SHA-256, as the 64 bytes `r || s`.
+    Es256
+    EdDsa
+}
+
+pub fn Alg.name(a: Alg) -> str { match a { .Rs256 => "RS256", .Ps256 => "PS256", .Es256 => "ES256", .EdDsa => "EdDSA" } }
+
+/// It prints as nothing: there is no `Show`.
+pub struct PrivateKey {
+    priv kind: KeyKind
+    /// The numbers of an RSA key: n, e, d, p, q, dp, dq, q inverse. The secret alone of the others.
+    priv parts: Vec<Vec<u8>>
+}
+
+pub fn PrivateKey.kind(k: PrivateKey) -> KeyKind { k.kind.clone() }
+
+/// The usual algorithm of the key's kind.
+pub fn PrivateKey.alg(k: PrivateKey) -> Alg { match k.kind { .Rsa => .Rs256, .P256 => .Es256, .Ed25519 => .EdDsa } }
+
+priv fn bad_key(message: str) -> BadKey { BadKey { message: message.clone() } }
+
+/// One DER value: its tag, its content, and where the next begins.
+priv fn der_at(b: [u8], at: u64) -> (u8, Vec<u8>, u64) fails { BadKey } {
+    if at + 2 > b.len { fail bad_key("the key ends early") }
+    let tag = b[at]
+    let first = b[at + 1]
+    let start = at + 2
+    let size: u64 = first.to_u64()
+    if first >= 0x80 {
+        let n: u64 = (first & 0x7F).to_u64()
+        if n == 0 || n > 4 || start + n > b.len { fail bad_key("the key has a length it can't have") }
+        size = 0
+        for i in 0..n { size = size * 256 + b[start + i].to_u64() }
+        start += n
+    }
+    if start + size > b.len { fail bad_key("the key ends early") }
+    (tag, b[start..start + size].to_vec(), start + size)
+}
+
+/// The values inside a DER sequence.
+priv fn der_items(b: [u8]) -> Vec<(u8, Vec<u8>)> fails { BadKey } {
+    let out: Vec<(u8, Vec<u8>)> = []
+    let at: u64 = 0
+    while at < b.len {
+        let (tag, content, next) = der_at(b, at)?
+        out.push((tag, content))
+        at = next
+    }
+    out
+}
+
+/// A number without the zeros before it.
+priv fn trimmed(b: [u8]) -> Vec<u8> {
+    let start: u64 = 0
+    while start < b.len && b[start] == 0 { start += 1 }
+    b[start..].to_vec()
+}
+
+priv fn rsa_of(sequence: [u8]) -> PrivateKey fails { BadKey } {
+    let items = der_items(sequence)?
+    if items.len() < 9 { fail bad_key("it is not a whole RSA private key") }
+    let parts: Vec<Vec<u8>> = []
+    for i in 1..9 { parts.push(trimmed(items[i].1)) }
+    PrivateKey { kind: .Rsa, parts }
+}
+
+priv fn sized(b: [u8], n: u64) -> Vec<u8> fails { BadKey } {
+    let own = trimmed(b)
+    if own.len() > n { fail bad_key("the key is longer than its kind allows") }
+    let out: Vec<u8> = []
+    for _ in own.len()..n { out.push(0) }
+    out.push_bytes(own)
+    out
+}
+
+/// Reads a PEM private key: PKCS #8, or the older forms of RSA and EC.
+pub fn PrivateKey.from_pem(pem: str) -> PrivateKey fails { BadKey } {
+    let text: str = pem.replace("\\n", "\n")
+    let begin = text.find("-----BEGIN ") ?? text.len()
+    if begin == text.len() { fail bad_key("it is not a PEM file") }
+    let label_end = text.find_from("-----", begin + 11) ?? text.len()
+    let body = std.num.min(label_end + 5, text.len())
+    let end = text.find_from("-----END ", body) ?? text.len()
+    if end == text.len() { fail bad_key("it is not a PEM file") }
+    let label = "${text[begin + 11..label_end]}"
+    let joined: str = ""
+    for line in "${text[body..end]}".split("\n") { joined.push(line.trim()) }
+    let der = try { std.enc.base64_decode_vec(joined, .Standard)? } catch { std.Malformed { .. } => fail bad_key("its base64 is damaged") }
+    let (_, whole, _) = der_at(der, 0)?
+    match label {
+        "RSA PRIVATE KEY" => rsa_of(whole)?
+        "EC PRIVATE KEY" => ec_of(whole)?
+        "PRIVATE KEY" => {
+            let items = der_items(whole)?
+            if items.len() < 3 { fail bad_key("it is not a PKCS #8 key") }
+            let kinds = der_items(items[1].1)?
+            let oid = std.enc.hex_str(kinds[0].1)
+            let (_, inner, _) = der_at(items[2].1, 0)?
+            match oid {
+                "2a864886f70d010101" => rsa_of(inner)?
+                "2a8648ce3d0201" => ec_of(inner)?
+                "2b6570" => PrivateKey { kind: .Ed25519, parts: [sized(inner, 32)?] }
+                _ => fail bad_key("it is not an RSA, P-256 or Ed25519 key")
+            }
+        }
+        _ => fail bad_key("it is not a private key")
+    }
+}
+
+priv fn ec_of(sequence: [u8]) -> PrivateKey fails { BadKey } {
+    let items = der_items(sequence)?
+    if items.len() < 2 || items[1].0 != 4 || items[1].1.len() > 32 { fail bad_key("it is not a P-256 key") }
+    PrivateKey { kind: .P256, parts: [sized(items[1].1, 32)?] }
+}
+
+/// An Ed25519 key from its 32-byte seed, or the seed with the public key after it.
+pub fn PrivateKey.from_seed(seed: [u8]) -> PrivateKey fails { BadKey } {
+    if seed.len != 32 && seed.len != 64 { fail bad_key("it is not an Ed25519 seed") }
+    PrivateKey { kind: .Ed25519, parts: [seed[..32].to_vec()] }
+}
+
+/// Reads a JSON Web Key: `RSA`, `EC` on P-256, or `OKP` on Ed25519.
+pub fn PrivateKey.from_jwk(jwk: std.json.Value) -> PrivateKey fails { BadKey } {
+    let names: Vec<str> = match text_at(jwk, "/kty") ?? "" { "RSA" => ["n", "e", "d", "p", "q", "dp", "dq", "qi"], "EC" | "OKP" => ["d"], _ => fail bad_key("the JWK is not RSA, EC or OKP") }
+    let parts: Vec<Vec<u8>> = []
+    for name in names {
+        let .Some(text) = text_at(jwk, "/$name") else { fail bad_key("the JWK has no $name") }
+        let bytes = try { std.enc.base64_decode_vec(text, .UrlNoPad)? } catch { std.Malformed { .. } => fail bad_key("the JWK's $name is not base64url") }
+        parts.push(if names.len() == 1 { sized(bytes, 32)? } else { trimmed(bytes) })
+    }
+    let kind: KeyKind = match text_at(jwk, "/kty") ?? "" { "RSA" => .Rsa, "EC" => .P256, _ => .Ed25519 }
+    PrivateKey { kind, parts }
+}
+
+/// `r || s` from the DER an ECDSA signature comes in.
+priv fn raw_signature(der: [u8]) -> Vec<u8> fails { BadKey } {
+    let (_, whole, _) = der_at(der, 0)?
+    let items = der_items(whole)?
+    let out = sized(items[0].1, 32)?
+    out.push_bytes(sized(items[1].1, 32)?)
+    out
+}
+
+priv fn big(b: [u8]) -> std.bigint.BigInt { std.bigint.BigInt.parse_radix(std.enc.hex_str(b), 16) ?? std.bigint.BigInt.zero() }
+
+priv fn big_bytes(n: std.bigint.BigInt, size: u64) -> Vec<u8> fails { BadKey } {
+    let hex = n.to_str_radix(16)
+    let even: str = if hex.len() % 2 == 1 { "0$hex" } else { hex }
+    let bytes = try { std.enc.hex_decode_vec(even)? } catch { std.Malformed { .. } => fail bad_key("the key can't sign") }
+    sized(bytes, size)?
+}
+
+priv fn mod_pow(base: std.bigint.BigInt, exponent: [u8], modulus: std.bigint.BigInt) -> std.bigint.BigInt fails { std.DivByZero } {
+    let out = std.bigint.BigInt.one()
+    let b = base.rem(modulus)?
+    for byte in exponent {
+        for bit in [7u8, 6, 5, 4, 3, 2, 1, 0] {
+            out = out.mul(out).rem(modulus)?
+            if (byte >> bit) & 1 == 1 { out = out.mul(b).rem(modulus)? }
+        }
+    }
+    out
+}
+
+/// The RSA private operation by the Chinese remainder theorem, checked with the public key.
+priv fn rsa_sha256(k: PrivateKey, message: [u8]) -> Vec<u8> fails { BadKey } {
+    let n = k.parts[0].clone()
+    let digest = std.crypto.sha256(message)
+    let info = std.enc.hex_decode_vec("3031300d060960864801650304020105000420") ?? []
+    if n.len() < 64 { fail bad_key("the RSA key is too short") }
+    let block: Vec<u8> = [0, 1]
+    for _ in 0..n.len() - info.len() - digest.len - 3 { block.push(255) }
+    block.push(0)
+    block.push_bytes(info)
+    block.push_bytes(digest)
+    let signature = try {
+        let m = big(block)
+        let (p, q) = (big(k.parts[3]), big(k.parts[4]))
+        let a = mod_pow(m, k.parts[5], p)?
+        let b = mod_pow(m, k.parts[6], q)?
+        let h = a.sub(b).mul(big(k.parts[7])).rem(p)?
+        if h.is_neg() { h = h.add(p) }
+        big_bytes(b.add(h.mul(q)), n.len())?
+    } catch { std.DivByZero { .. } => fail bad_key("the RSA key is damaged"), BadKey { message } => fail BadKey { message } }
+    try { tls.rsa_pkcs1_verify(n, k.parts[1], .Sha256, digest, signature)? } catch { tls.BadSignature { .. } => fail bad_key("the RSA key is damaged") }
+    signature
+}
+
+/// Signs `message`. `salt` is 32 random bytes, which PS256 alone reads.
+pub fn PrivateKey.sign(k: PrivateKey, alg: Alg, message: [u8], salt: [u8]) -> Vec<u8> fails { BadKey } {
+    match (k.kind, alg) {
+        (.Rsa, .Rs256) => rsa_sha256(k, message)?
+        (.Rsa, .Ps256) => {
+            let key = try { tls.ServerKey.rsa(k.parts[0], k.parts[1], k.parts[2], k.parts[3], k.parts[4], k.parts[5], k.parts[6], k.parts[7])? } catch { _ => fail bad_key("the RSA key is damaged") }
+            defer tls.ServerKey.wipe(move key)
+            try { tls.rsa_pss_sign(key, .Sha256, std.crypto.sha256(message), std.crypto.sha256(salt))? } catch { tls.BadSignature { .. } => fail bad_key("the RSA key can't sign") }
+        }
+        (.P256, .Es256) => {
+            let d: [u8; 32] = [0; 32]
+            for i in 0..32 { d[i] = k.parts[0][i] }
+            raw_signature(tls.ecdsa_p256_sign(d, std.crypto.sha256(message)))?
+        }
+        (.Ed25519, .EdDsa) => {
+            let seed: [u8; 32] = [0; 32]
+            for i in 0..32 { seed[i] = k.parts[0][i] }
+            std.crypto.ed25519_sign_bytes(seed, message).to_vec()
+        }
+        _ => fail bad_key("the key is of another kind than ${alg.name()}")
+    }
+}
+
+/// The public half as a JSON Web Key, with its members in RFC 7638's order.
+pub fn PrivateKey.public_jwk(k: PrivateKey) -> std.json.Value fails { BadKey } {
+    let out = std.json.object()
+    match k.kind {
+        .Rsa => { out.push("e", .Str { value: base64url(k.parts[1]) }); out.push("kty", .Str { value: "RSA" }); out.push("n", .Str { value: base64url(k.parts[0]) }) }
+        .P256 => {
+            let d: [u8; 32] = [0; 32]
+            for i in 0..32 { d[i] = k.parts[0][i] }
+            if !tls.p256_scalar_valid(d) { fail bad_key("it is not a P-256 key") }
+            let point: [u8; 65] = [0; 65]
+            tls.p256_public_into(d, mut point[..])
+            out.push("crv", .Str { value: "P-256" })
+            out.push("kty", .Str { value: "EC" })
+            out.push("x", .Str { value: base64url(point[1..33]) })
+            out.push("y", .Str { value: base64url(point[33..65]) })
+        }
+        .Ed25519 => fail bad_key("the public half of an Ed25519 key is not kept")
+    }
+    out.finish()
+}
+
+pub fn base64url(bytes: [u8]) -> str { std.enc.base64_str(bytes, .UrlNoPad) }
+
+/// A signed JWT with `claims`. `header` is what its header has besides `alg`: a `typ` among it takes the usual one's place.
+pub fn sign_jwt(k: PrivateKey, alg: Alg, header: Vec<(str, str)>, claims: std.json.Value, salt: [u8]) -> Secret fails { BadKey } {
+    let typed = false
+    for h in header { if h.0 == "typ" { typed = true } }
+    let head: str = "{\"alg\":\"${alg.name()}\"${if typed { "" } else { ",\"typ\":\"JWT\"" }}"
+    for h in header { head.push(",${std.json.encode(h.0)}:${std.json.encode(h.1)}") }
+    head.push("}")
+    let signed = "${base64url(std.bytes.of_str(head))}.${base64url(std.bytes.of_str(std.json.Value.encode(claims)))}"
+    Secret.new("$signed.${base64url(k.sign(alg, std.bytes.of_str(signed), salt)?)}")
+}
+
+/// A new P-256 key as a private JSON Web Key.
+pub fn new_p256_jwk() -> Secret needs { std.sys.Random } fails { std.os.Errno } {
+    loop {
+        let some = std.sys.Random.bytes(32)?
+        let d: [u8; 32] = [0; 32]
+        for i in 0..32 { d[i] = some[i] }
+        if !tls.p256_scalar_valid(d) { continue }
+        let point: [u8; 65] = [0; 65]
+        tls.p256_public_into(d, mut point[..])
+        break Secret.new("{\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"${base64url(point[1..33])}\",\"y\":\"${base64url(point[33..65])}\",\"d\":\"${base64url(d)}\"}")
+    }
+}
+
+/// The primes below 2000, to rule most candidates out by.
+priv fn small_primes() -> Vec<u64> {
+    let out: Vec<u64> = []
+    for n in 3..2000u64 {
+        let whole = true
+        for p in out { if p * p > n { break }; if n % p == 0 { whole = false; break } }
+        if whole && n % 2 == 1 { out.push(n) }
+    }
+    out
+}
+
+const RSA_E: u64 = 65537
+
+priv fn small_mod(n: std.bigint.BigInt, m: u64) -> u64 fails { std.DivByZero } { n.rem(std.bigint.BigInt.from_u64(m))?.to_u64_wrapping() }
+
+/// A prime of `size` bytes, with its top two bits set, that is 3 more than a multiple of 4 and one
+/// more than no multiple of the public exponent.
+priv fn new_prime(size: u64, primes: Vec<u64>) -> std.bigint.BigInt needs { std.sys.Random } fails { std.os.Errno, std.DivByZero } {
+    loop {
+        let some = std.sys.Random.bytes(size)?
+        some[0] = some[0] | 0xC0
+        some[size - 1] = some[size - 1] | 3
+        let start = big(some)
+        let left: Vec<u64> = []
+        for p in primes { left.push(small_mod(start, p)?) }
+        let found: Option<std.bigint.BigInt> = .None
+        for k in 0..4000u64 {
+            let divides = false
+            for i in 0..primes.len() { if (left[i] + 4 * k) % primes[i] == 0 { divides = true; break } }
+            if divides { continue }
+            let n = start.add(std.bigint.BigInt.from_u64(4 * k))
+            if small_mod(n, RSA_E)? == 1 || !is_prime(n, size)? { continue }
+            found = .Some(n)
+            break
+        }
+        if found is .Some(n) && n.bit_len() == size * 8 { break n.clone() }
+    }
+}
+
+/// Miller and Rabin's test of an `n` that is 3 more than a multiple of 4, where each round is one
+/// power.
+priv fn is_prime(n: std.bigint.BigInt, size: u64) -> bool needs { std.sys.Random } fails { std.os.Errno, std.DivByZero } {
+    let one = std.bigint.BigInt.one()
+    let last = n.sub(one)
+    let half = bytes_of(last.shr(1))
+    for round in 0..8u64 {
+        let base = if round == 0 { std.bigint.BigInt.from_u64(2) } else { big(std.sys.Random.bytes(size - 1)?).add(std.bigint.BigInt.from_u64(2)) }
+        let power = mod_pow(base, half, n)?
+        if !power.sub(one).is_zero() && !power.sub(last).is_zero() { return false }
+    }
+    true
+}
+
+priv fn bytes_of(n: std.bigint.BigInt) -> Vec<u8> {
+    let hex = n.to_str_radix(16)
+    let even: str = if hex.len() % 2 == 1 { "0$hex" } else { hex }
+    std.enc.hex_decode_vec(even) ?? []
+}
+
+/// The inverse of the public exponent modulo `m`, which it does not divide: `(k * m + 1) / e`.
+priv fn inverse_e(m: std.bigint.BigInt) -> std.bigint.BigInt fails { std.DivByZero } {
+    let left = small_mod(m, RSA_E)?
+    // The exponent is prime, so a power is `left`'s inverse.
+    let inverse: u64 = 1
+    for _ in 0..RSA_E - 2 { inverse = inverse * left % RSA_E }
+    m.mul(std.bigint.BigInt.from_u64(RSA_E - inverse)).add(std.bigint.BigInt.one()).div(std.bigint.BigInt.from_u64(RSA_E))?
+}
+
+/// A new RSA key of `bits` bits as a private JSON Web Key, with 65537 as its public exponent.
+pub fn new_rsa_jwk(bits: u64 = 2048) -> Secret needs { std.sys.Random } fails { std.os.Errno, BadKey } {
+    let primes = small_primes()
+    let size = std.num.max(bits, 2048) / 16
+    try {
+        let one = std.bigint.BigInt.one()
+        let p = new_prime(size, primes)?
+        let q = new_prime(size, primes)?
+        while p.sub(q).is_zero() { q = new_prime(size, primes)? }
+        let (p1, q1) = (p.sub(one), q.sub(one))
+        let parts = [
+            ("n", p.mul(q)), ("e", std.bigint.BigInt.from_u64(RSA_E)), ("d", inverse_e(p1.mul(q1))?), ("p", p.clone()), ("q", q.clone()),
+            ("dp", inverse_e(p1)?), ("dq", inverse_e(q1)?), ("qi", mod_pow(q, bytes_of(p1.sub(one)), p)?),
+        ]
+        let out: str = "{\"kty\":\"RSA\""
+        for x in parts { out.push(",\"${x.0}\":\"${base64url(bytes_of(x.1))}\"") }
+        out.push("}")
+        Secret.new(out)
+    } catch { std.DivByZero { .. } => fail bad_key("no RSA key could be made"), std.os.Errno { code } => fail std.os.Errno { code } }
+}

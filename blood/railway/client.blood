@@ -1,0 +1,43 @@
+namespace railway
+
+/// What calls are made with. `Config.from_env` reads it from the environment.
+pub struct Config {
+    /// `RAILWAY_TOKEN` (a project token), or `RAILWAY_API_TOKEN` (an account or workspace token)
+    pub token: distilled.Secret
+    /// Whether `token` is scoped to one project environment, and sent in its own header.
+    pub project: bool = false
+    /// `RAILWAY_API_URL`
+    pub api_base_url: str = "https://backboard.railway.com"
+}
+
+pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    let base = distilled.env("RAILWAY_API_URL") ?? "https://backboard.railway.com"
+    // As the Railway CLI reads them: a project token wins when both are set.
+    if distilled.env("RAILWAY_TOKEN") is .Some(token) {
+        return Config { token: distilled.Secret.new(token), project: true, api_base_url: base }
+    }
+    Config { token: distilled.require_secret("RAILWAY_API_TOKEN")?, api_base_url: base }
+}
+
+/// Where every call reads its credentials and endpoint.
+pub shareable service Credentials {
+    fn resolve() -> Config
+}
+
+/// Credentials from a `Config`, read once when the layer is provided.
+pub layer Credentials.Of(move config: Config): Credentials {
+    fn resolve() -> Config { config.clone() }
+}
+
+/// Where requests go. A response with `errors` is a failure, whatever its status.
+pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
+    let config = Credentials.resolve()
+    let token = "${config.token.expose()}"
+    distilled.Endpoint {
+        base_url: config.api_base_url.clone(),
+        headers: [("accept", "application/graphql-response+json, application/json"), if config.project { ("project-access-token", token) } else { ("authorization", "Bearer $token") }],
+        message_at: ["/errors/0/message"],
+        code_at: ["/errors/0/extensions/code"],
+        fails_when: .GraphQL { service: "Railway" },
+    }
+}
