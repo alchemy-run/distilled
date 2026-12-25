@@ -270,7 +270,7 @@ pub fn list_databases_pages(req: ListDatabasesRequest, f: (move ListDatabasesRes
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -288,7 +288,7 @@ pub fn list_databases_items(req: ListDatabasesRequest, f: (move Database) -> () 
         let found: Option<Vec<Database>> = page.databases.clone()
         let listed: Vec<Database> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -336,7 +336,7 @@ pub fn list_database_users_pages(req: ListDatabaseUsersRequest, f: (move ListDat
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -354,7 +354,7 @@ pub fn list_database_users_items(req: ListDatabaseUsersRequest, f: (move Databas
         let found: Option<Vec<DatabaseUser>> = page.users.clone()
         let listed: Vec<DatabaseUser> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

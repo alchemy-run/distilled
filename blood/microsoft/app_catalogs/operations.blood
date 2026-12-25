@@ -339,7 +339,7 @@ pub fn list_app_definitions_pages(req: ListAppDefinitionsRequest, f: (move ListA
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -357,7 +357,7 @@ pub fn list_app_definitions_items(req: ListAppDefinitionsRequest, f: (move Teams
         let found: Option<Vec<TeamsAppDefinition>> = page.value.clone()
         let listed: Vec<TeamsAppDefinition> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -421,7 +421,7 @@ pub fn list_teams_apps_pages(req: ListTeamsAppsRequest, f: (move ListTeamsAppsRe
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -439,7 +439,7 @@ pub fn list_teams_apps_items(req: ListTeamsAppsRequest, f: (move TeamsApp) -> ()
         let found: Option<Vec<TeamsApp>> = page.value.clone()
         let listed: Vec<TeamsApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

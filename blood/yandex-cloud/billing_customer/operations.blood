@@ -104,7 +104,7 @@ pub fn list_customers_pages(req: ListCustomersRequest, f: (move ListCustomersRes
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -122,7 +122,7 @@ pub fn list_customers_items(req: ListCustomersRequest, f: (move Customer) -> () 
         let found: Option<Vec<Customer>> = page.customers.clone()
         let listed: Vec<Customer> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

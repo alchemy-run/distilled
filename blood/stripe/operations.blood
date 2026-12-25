@@ -9955,7 +9955,7 @@ pub fn get_charges_search_pages(req: GetChargesSearchRequest, f: (move GetCharge
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -9973,7 +9973,7 @@ pub fn get_charges_search_items(req: GetChargesSearchRequest, f: (move Charge) -
         let found: Option<Vec<Charge>> = .Some(page.data.clone())
         let listed: Vec<Charge> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -11190,7 +11190,7 @@ pub fn get_customers_search_pages(req: GetCustomersSearchRequest, f: (move GetCu
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -11208,7 +11208,7 @@ pub fn get_customers_search_items(req: GetCustomersSearchRequest, f: (move Custo
         let found: Option<Vec<Customer>> = .Some(page.data.clone())
         let listed: Vec<Customer> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -12259,7 +12259,7 @@ pub fn get_invoices_search_pages(req: GetInvoicesSearchRequest, f: (move GetInvo
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -12277,7 +12277,7 @@ pub fn get_invoices_search_items(req: GetInvoicesSearchRequest, f: (move Invoice
         let found: Option<Vec<Invoice>> = .Some(page.data.clone())
         let listed: Vec<Invoice> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -13372,7 +13372,7 @@ pub fn get_payment_intents_search_pages(req: GetPaymentIntentsSearchRequest, f: 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -13390,7 +13390,7 @@ pub fn get_payment_intents_search_items(req: GetPaymentIntentsSearchRequest, f: 
         let found: Option<Vec<PaymentIntent>> = .Some(page.data.clone())
         let listed: Vec<PaymentIntent> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -13901,7 +13901,7 @@ pub fn get_prices_search_pages(req: GetPricesSearchRequest, f: (move GetPricesSe
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -13919,7 +13919,7 @@ pub fn get_prices_search_items(req: GetPricesSearchRequest, f: (move Price) -> (
         let found: Option<Vec<Price>> = .Some(page.data.clone())
         let listed: Vec<Price> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14131,7 +14131,7 @@ pub fn get_products_search_pages(req: GetProductsSearchRequest, f: (move GetProd
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14149,7 +14149,7 @@ pub fn get_products_search_items(req: GetProductsSearchRequest, f: (move Product
         let found: Option<Vec<Product>> = .Some(page.data.clone())
         let listed: Vec<Product> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15255,7 +15255,7 @@ pub fn get_subscriptions_search_pages(req: GetSubscriptionsSearchRequest, f: (mo
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15273,7 +15273,7 @@ pub fn get_subscriptions_search_items(req: GetSubscriptionsSearchRequest, f: (mo
         let found: Option<Vec<Subscription>> = .Some(page.data.clone())
         let listed: Vec<Subscription> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

@@ -86,7 +86,7 @@ pub fn aggregated_projects_jobs_pages(req: AggregatedProjectsJobsRequest, f: (mo
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -788,7 +788,7 @@ pub fn get_execution_details_projects_locations_jobs_pages(req: GetExecutionDeta
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -853,7 +853,7 @@ pub fn get_execution_details_projects_locations_jobs_stages_pages(req: GetExecut
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1611,7 +1611,7 @@ pub fn list_folders_locations_config_store_settings_pages(req: ListFoldersLocati
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1662,7 +1662,7 @@ pub fn list_organizations_locations_config_store_settings_pages(req: ListOrganiz
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1750,7 +1750,7 @@ pub fn list_projects_jobs_pages(req: ListProjectsJobsRequest, f: (move ListJobsR
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1820,7 +1820,7 @@ pub fn list_projects_jobs_messages_pages(req: ListProjectsJobsMessagesRequest, f
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1871,7 +1871,7 @@ pub fn list_projects_locations_config_store_settings_pages(req: ListProjectsLoca
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1958,7 +1958,7 @@ pub fn list_projects_locations_jobs_pages(req: ListProjectsLocationsJobsRequest,
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2027,7 +2027,7 @@ pub fn list_projects_locations_jobs_messages_pages(req: ListProjectsLocationsJob
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

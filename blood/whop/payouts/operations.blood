@@ -371,7 +371,7 @@ pub fn list_payout_methods_pages(req: ListPayoutMethodsRequest, f: (move ListPay
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -389,7 +389,7 @@ pub fn list_payout_methods_items(req: ListPayoutMethodsRequest, f: (move ListPay
         let found: Option<Vec<ListPayoutMethodsResponseDataItem>> = .Some(page.data.clone())
         let listed: Vec<ListPayoutMethodsResponseDataItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -467,7 +467,7 @@ pub fn list_payouts_pages(req: ListPayoutsRequest, f: (move ListPayoutsResponse)
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -485,7 +485,7 @@ pub fn list_payouts_items(req: ListPayoutsRequest, f: (move ListPayoutsResponseD
         let found: Option<Vec<ListPayoutsResponseDataItem>> = .Some(page.data.clone())
         let listed: Vec<ListPayoutsResponseDataItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -570,7 +570,7 @@ pub fn list_supported_payout_methods_pages(req: ListSupportedPayoutMethodsReques
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -588,7 +588,7 @@ pub fn list_supported_payout_methods_items(req: ListSupportedPayoutMethodsReques
         let found: Option<Vec<ListSupportedPayoutMethodsResponseDataItem>> = .Some(page.data.clone())
         let listed: Vec<ListSupportedPayoutMethodsResponseDataItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

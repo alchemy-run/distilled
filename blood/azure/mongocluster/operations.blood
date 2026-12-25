@@ -339,7 +339,7 @@ pub fn list_firewall_rule_by_mongo_cluster_pages(req: ListFirewallRuleByMongoClu
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -357,7 +357,7 @@ pub fn list_firewall_rule_by_mongo_cluster_items(req: ListFirewallRuleByMongoClu
         let found: Option<Vec<FirewallRule>> = .Some(page.value.clone())
         let listed: Vec<FirewallRule> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -393,7 +393,7 @@ pub fn list_mongo_cluster_by_resource_group_pages(req: ListMongoClusterByResourc
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -411,7 +411,7 @@ pub fn list_mongo_cluster_by_resource_group_items(req: ListMongoClusterByResourc
         let found: Option<Vec<MongoCluster>> = .Some(page.value.clone())
         let listed: Vec<MongoCluster> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -467,7 +467,7 @@ pub fn list_mongo_clusters_pages(req: ListMongoClustersRequest, f: (move MongoCl
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -485,7 +485,7 @@ pub fn list_mongo_clusters_items(req: ListMongoClustersRequest, f: (move MongoCl
         let found: Option<Vec<MongoCluster>> = .Some(page.value.clone())
         let listed: Vec<MongoCluster> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -517,7 +517,7 @@ pub fn list_operations_pages(req: ListOperationsRequest, f: (move ListOperations
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -535,7 +535,7 @@ pub fn list_operations_items(req: ListOperationsRequest, f: (move Operation) -> 
         let found: Option<Vec<Operation>> = page.value.clone()
         let listed: Vec<Operation> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -573,7 +573,7 @@ pub fn list_private_endpoint_connection_by_mongo_cluster_pages(req: ListPrivateE
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -591,7 +591,7 @@ pub fn list_private_endpoint_connection_by_mongo_cluster_items(req: ListPrivateE
         let found: Option<Vec<PrivateEndpointConnectionResource>> = .Some(page.value.clone())
         let listed: Vec<PrivateEndpointConnectionResource> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -629,7 +629,7 @@ pub fn list_private_link_by_mongo_cluster_pages(req: ListPrivateLinkByMongoClust
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -647,7 +647,7 @@ pub fn list_private_link_by_mongo_cluster_items(req: ListPrivateLinkByMongoClust
         let found: Option<Vec<PrivateLinkResource>> = .Some(page.value.clone())
         let listed: Vec<PrivateLinkResource> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -685,7 +685,7 @@ pub fn list_replicas_by_parent_pages(req: ListReplicasByParentRequest, f: (move 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -703,7 +703,7 @@ pub fn list_replicas_by_parent_items(req: ListReplicasByParentRequest, f: (move 
         let found: Option<Vec<Replica>> = .Some(page.value.clone())
         let listed: Vec<Replica> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -741,7 +741,7 @@ pub fn list_user_by_mongo_cluster_pages(req: ListUserByMongoClusterRequest, f: (
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -759,7 +759,7 @@ pub fn list_user_by_mongo_cluster_items(req: ListUserByMongoClusterRequest, f: (
         let found: Option<Vec<User>> = .Some(page.value.clone())
         let listed: Vec<User> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

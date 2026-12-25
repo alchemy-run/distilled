@@ -61,7 +61,7 @@ pub fn search_public_records_pages(req: SearchPublicRecordsRequest, f: (move Sea
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -79,6 +79,6 @@ pub fn search_public_records_items(req: SearchPublicRecordsRequest, f: (move Pub
         let found: Option<Vec<PublicRecord>> = .Some(page.records.clone())
         let listed: Vec<PublicRecord> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }

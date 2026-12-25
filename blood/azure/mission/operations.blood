@@ -947,7 +947,7 @@ pub fn list_approval_by_parent_pages(req: ListApprovalByParentRequest, f: (move 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -965,7 +965,7 @@ pub fn list_approval_by_parent_items(req: ListApprovalByParentRequest, f: (move 
         let found: Option<Vec<ApprovalResource>> = .Some(page.value.clone())
         let listed: Vec<ApprovalResource> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1001,7 +1001,7 @@ pub fn list_community_by_resource_group_pages(req: ListCommunityByResourceGroupR
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1019,7 +1019,7 @@ pub fn list_community_by_resource_group_items(req: ListCommunityByResourceGroupR
         let found: Option<Vec<CommunityResource>> = .Some(page.value.clone())
         let listed: Vec<CommunityResource> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1053,7 +1053,7 @@ pub fn list_community_by_subscription_pages(req: ListCommunityBySubscriptionRequ
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1071,7 +1071,7 @@ pub fn list_community_by_subscription_items(req: ListCommunityBySubscriptionRequ
         let found: Option<Vec<CommunityResource>> = .Some(page.value.clone())
         let listed: Vec<CommunityResource> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1109,7 +1109,7 @@ pub fn list_community_endpoint_by_community_resource_pages(req: ListCommunityEnd
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1127,7 +1127,7 @@ pub fn list_community_endpoint_by_community_resource_items(req: ListCommunityEnd
         let found: Option<Vec<CommunityEndpointResource>> = .Some(page.value.clone())
         let listed: Vec<CommunityEndpointResource> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1163,7 +1163,7 @@ pub fn list_community_endpoint_by_subscription_pages(req: ListCommunityEndpointB
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1181,7 +1181,7 @@ pub fn list_community_endpoint_by_subscription_items(req: ListCommunityEndpointB
         let found: Option<Vec<CommunityEndpointResource>> = .Some(page.value.clone())
         let listed: Vec<CommunityEndpointResource> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1219,7 +1219,7 @@ pub fn list_dedicated_hub_by_community_resource_pages(req: ListDedicatedHubByCom
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1237,7 +1237,7 @@ pub fn list_dedicated_hub_by_community_resource_items(req: ListDedicatedHubByCom
         let found: Option<Vec<DedicatedHubResource>> = .Some(page.value.clone())
         let listed: Vec<DedicatedHubResource> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1273,7 +1273,7 @@ pub fn list_dedicated_hub_by_subscription_pages(req: ListDedicatedHubBySubscript
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1291,7 +1291,7 @@ pub fn list_dedicated_hub_by_subscription_items(req: ListDedicatedHubBySubscript
         let found: Option<Vec<DedicatedHubResource>> = .Some(page.value.clone())
         let listed: Vec<DedicatedHubResource> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1327,7 +1327,7 @@ pub fn list_enclave_connection_by_resource_group_pages(req: ListEnclaveConnectio
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1345,7 +1345,7 @@ pub fn list_enclave_connection_by_resource_group_items(req: ListEnclaveConnectio
         let found: Option<Vec<EnclaveConnectionResource>> = .Some(page.value.clone())
         let listed: Vec<EnclaveConnectionResource> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1379,7 +1379,7 @@ pub fn list_enclave_connection_by_subscription_pages(req: ListEnclaveConnectionB
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1397,7 +1397,7 @@ pub fn list_enclave_connection_by_subscription_items(req: ListEnclaveConnectionB
         let found: Option<Vec<EnclaveConnectionResource>> = .Some(page.value.clone())
         let listed: Vec<EnclaveConnectionResource> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1435,7 +1435,7 @@ pub fn list_enclave_endpoint_by_enclave_resource_pages(req: ListEnclaveEndpointB
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1453,7 +1453,7 @@ pub fn list_enclave_endpoint_by_enclave_resource_items(req: ListEnclaveEndpointB
         let found: Option<Vec<EnclaveEndpointResource>> = .Some(page.value.clone())
         let listed: Vec<EnclaveEndpointResource> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1489,7 +1489,7 @@ pub fn list_enclave_endpoint_by_subscription_pages(req: ListEnclaveEndpointBySub
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1507,7 +1507,7 @@ pub fn list_enclave_endpoint_by_subscription_items(req: ListEnclaveEndpointBySub
         let found: Option<Vec<EnclaveEndpointResource>> = .Some(page.value.clone())
         let listed: Vec<EnclaveEndpointResource> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1539,7 +1539,7 @@ pub fn list_operations_pages(req: ListOperationsRequest, f: (move ListOperations
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1557,7 +1557,7 @@ pub fn list_operations_items(req: ListOperationsRequest, f: (move Operation) -> 
         let found: Option<Vec<Operation>> = page.value.clone()
         let listed: Vec<Operation> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1595,7 +1595,7 @@ pub fn list_transit_hub_by_community_resource_pages(req: ListTransitHubByCommuni
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1613,7 +1613,7 @@ pub fn list_transit_hub_by_community_resource_items(req: ListTransitHubByCommuni
         let found: Option<Vec<TransitHubResource>> = .Some(page.value.clone())
         let listed: Vec<TransitHubResource> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1649,7 +1649,7 @@ pub fn list_transit_hub_by_subscription_pages(req: ListTransitHubBySubscriptionR
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1667,7 +1667,7 @@ pub fn list_transit_hub_by_subscription_items(req: ListTransitHubBySubscriptionR
         let found: Option<Vec<TransitHubResource>> = .Some(page.value.clone())
         let listed: Vec<TransitHubResource> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1703,7 +1703,7 @@ pub fn list_virtual_enclave_by_resource_group_pages(req: ListVirtualEnclaveByRes
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1721,7 +1721,7 @@ pub fn list_virtual_enclave_by_resource_group_items(req: ListVirtualEnclaveByRes
         let found: Option<Vec<EnclaveResource>> = .Some(page.value.clone())
         let listed: Vec<EnclaveResource> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1755,7 +1755,7 @@ pub fn list_virtual_enclave_by_subscription_pages(req: ListVirtualEnclaveBySubsc
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1773,7 +1773,7 @@ pub fn list_virtual_enclave_by_subscription_items(req: ListVirtualEnclaveBySubsc
         let found: Option<Vec<EnclaveResource>> = .Some(page.value.clone())
         let listed: Vec<EnclaveResource> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1811,7 +1811,7 @@ pub fn list_workload_by_enclave_resource_pages(req: ListWorkloadByEnclaveResourc
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1829,7 +1829,7 @@ pub fn list_workload_by_enclave_resource_items(req: ListWorkloadByEnclaveResourc
         let found: Option<Vec<WorkloadResource>> = .Some(page.value.clone())
         let listed: Vec<WorkloadResource> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1865,7 +1865,7 @@ pub fn list_workload_by_subscription_pages(req: ListWorkloadBySubscriptionReques
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1883,7 +1883,7 @@ pub fn list_workload_by_subscription_items(req: ListWorkloadBySubscriptionReques
         let found: Option<Vec<WorkloadResource>> = .Some(page.value.clone())
         let listed: Vec<WorkloadResource> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

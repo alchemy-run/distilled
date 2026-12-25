@@ -492,7 +492,7 @@ pub fn list_datastores_pages(req: ListDatastoresRequest, f: (move ListDatastores
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -510,7 +510,7 @@ pub fn list_datastores_items(req: ListDatastoresRequest, f: (move DatastoreSumma
         let found: Option<Vec<DatastoreSummary>> = page.datastore_summaries.clone()
         let listed: Vec<DatastoreSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -575,7 +575,7 @@ pub fn list_dicom_import_jobs_pages(req: ListDICOMImportJobsRequest, f: (move Li
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -593,7 +593,7 @@ pub fn list_dicom_import_jobs_items(req: ListDICOMImportJobsRequest, f: (move DI
         let found: Option<Vec<DICOMImportJobSummary>> = .Some(page.job_summaries.clone())
         let listed: Vec<DICOMImportJobSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -660,7 +660,7 @@ pub fn list_image_set_versions_pages(req: ListImageSetVersionsRequest, f: (move 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -678,7 +678,7 @@ pub fn list_image_set_versions_items(req: ListImageSetVersionsRequest, f: (move 
         let found: Option<Vec<ImageSetProperties>> = .Some(page.image_set_properties_list.clone())
         let listed: Vec<ImageSetProperties> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -790,7 +790,7 @@ pub fn search_image_sets_pages(req: SearchImageSetsRequest, f: (move SearchImage
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -808,7 +808,7 @@ pub fn search_image_sets_items(req: SearchImageSetsRequest, f: (move ImageSetsMe
         let found: Option<Vec<ImageSetsMetadataSummary>> = .Some(page.image_sets_metadata_summaries.clone())
         let listed: Vec<ImageSetsMetadataSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

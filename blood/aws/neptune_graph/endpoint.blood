@@ -3,12 +3,12 @@ namespace aws.neptune_graph
 
 /// Where the service is in the caller's region.
 pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } fails { distilled.CredentialsError } {
-    aws.endpoint_at("neptune-graph", "https://neptune-graph.{region}.amazonaws.com", "{region}")?
+    aws.json(aws.endpoint_at("neptune-graph", "https://neptune-graph.{region}.amazonaws.com", "{region}")?)
 }
 
 /// Where a call goes, by what it names: the service's own rules.
 pub fn endpoint_for(params: Vec<(str, std.json.Value)>) -> distilled.Endpoint needs { aws.Credentials } fails { distilled.InvalidInput, distilled.CredentialsError } {
-    aws.endpoint_by("neptune-graph", RULES, params)?
+    aws.json(aws.endpoint_by("neptune-graph", RULES, params)?)
 }
 
 /// AWS's rules for this service's endpoints.

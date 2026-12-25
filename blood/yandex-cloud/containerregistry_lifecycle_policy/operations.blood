@@ -117,7 +117,7 @@ pub fn list_dry_run_result_affected_images_pages(req: ListDryRunResultAffectedIm
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -135,7 +135,7 @@ pub fn list_dry_run_result_affected_images_items(req: ListDryRunResultAffectedIm
         let found: Option<Vec<Image>> = page.affected_images.clone()
         let listed: Vec<Image> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -180,7 +180,7 @@ pub fn list_dry_run_results_pages(req: ListDryRunResultsRequest, f: (move ListDr
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -198,7 +198,7 @@ pub fn list_dry_run_results_items(req: ListDryRunResultsRequest, f: (move DryRun
         let found: Option<Vec<DryRunLifecyclePolicyResult>> = page.dry_run_lifecycle_policy_results.clone()
         let listed: Vec<DryRunLifecyclePolicyResult> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -246,7 +246,7 @@ pub fn list_lifecycle_policies_pages(req: ListLifecyclePoliciesRequest, f: (move
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -264,7 +264,7 @@ pub fn list_lifecycle_policies_items(req: ListLifecyclePoliciesRequest, f: (move
         let found: Option<Vec<LifecyclePolicy>> = page.lifecycle_policies.clone()
         let listed: Vec<LifecyclePolicy> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

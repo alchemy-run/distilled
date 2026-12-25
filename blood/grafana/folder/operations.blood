@@ -259,7 +259,7 @@ pub fn list_folders_pages(req: ListFoldersRequest, f: (move FolderList) -> () fa
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -277,7 +277,7 @@ pub fn list_folders_items(req: ListFoldersRequest, f: (move Folder) -> () fails 
         let found: Option<Vec<Folder>> = .Some(page.items.clone())
         let listed: Vec<Folder> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

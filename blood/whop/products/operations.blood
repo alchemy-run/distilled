@@ -203,7 +203,7 @@ pub fn list_products_pages(req: ListProductsRequest, f: (move ListProductsRespon
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -221,7 +221,7 @@ pub fn list_products_items(req: ListProductsRequest, f: (move ProductListItem) -
         let found: Option<Vec<ProductListItem>> = .Some(page.data.clone())
         let listed: Vec<ProductListItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

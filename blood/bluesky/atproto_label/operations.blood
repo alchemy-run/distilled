@@ -48,7 +48,7 @@ pub fn query_labels_pages(req: QueryLabelsRequest, f: (move QueryLabelsResponse)
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -66,6 +66,6 @@ pub fn query_labels_items(req: QueryLabelsRequest, f: (move Label) -> () fails E
         let found: Option<Vec<Label>> = .Some(page.labels.clone())
         let listed: Vec<Label> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }

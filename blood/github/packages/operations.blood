@@ -247,7 +247,7 @@ pub fn get_all_package_versions_for_package_owned_by_authenticated_user_pages(re
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -265,7 +265,7 @@ pub fn get_all_package_versions_for_package_owned_by_authenticated_user_items(re
         let found: Option<Vec<PackageVersion>> = .Some(page.clone())
         let listed: Vec<PackageVersion> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -327,7 +327,7 @@ pub fn get_all_package_versions_for_package_owned_by_org_pages(req: GetAllPackag
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -345,7 +345,7 @@ pub fn get_all_package_versions_for_package_owned_by_org_items(req: GetAllPackag
         let found: Option<Vec<PackageVersion>> = .Some(page.clone())
         let listed: Vec<PackageVersion> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -632,7 +632,7 @@ pub fn list_packages_for_authenticated_user_pages(req: ListPackagesForAuthentica
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -650,7 +650,7 @@ pub fn list_packages_for_authenticated_user_items(req: ListPackagesForAuthentica
         let found: Option<Vec<Package>> = .Some(page.clone())
         let listed: Vec<Package> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -706,7 +706,7 @@ pub fn list_packages_for_organization_pages(req: ListPackagesForOrganizationRequ
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -724,7 +724,7 @@ pub fn list_packages_for_organization_items(req: ListPackagesForOrganizationRequ
         let found: Option<Vec<Package>> = .Some(page.clone())
         let listed: Vec<Package> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -780,7 +780,7 @@ pub fn list_packages_for_user_pages(req: ListPackagesForUserRequest, f: (move Ve
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -798,7 +798,7 @@ pub fn list_packages_for_user_items(req: ListPackagesForUserRequest, f: (move Pa
         let found: Option<Vec<Package>> = .Some(page.clone())
         let listed: Vec<Package> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

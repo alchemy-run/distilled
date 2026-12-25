@@ -3,5 +3,5 @@ namespace aws.agent_registry
 
 /// Where the service is in the caller's region.
 pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } fails { distilled.CredentialsError } {
-    aws.endpoint_at("agent-registry", "https://agent-registry.{region}.api.aws", "{region}")?
+    aws.json(aws.endpoint_at("agent-registry", "https://agent-registry.{region}.api.aws", "{region}")?)
 }

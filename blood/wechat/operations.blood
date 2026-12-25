@@ -20,7 +20,7 @@ priv fn described(move op: distilled.Operation) -> distilled.Operation {
 pub fn add_conditional_menu(req: AddConditionalMenuRequest) -> AddConditionalMenuResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/menu/addconditional"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -46,7 +46,7 @@ pub fn add_conditional_menu(req: AddConditionalMenuRequest) -> AddConditionalMen
 pub fn add_draft(req: AddDraftRequest) -> AddDraftResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/draft/add"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -69,7 +69,7 @@ pub fn add_draft(req: AddDraftRequest) -> AddDraftResponse
 pub fn addentityshop(req: AddentityshopRequest) -> AddentityshopResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/wxa/add_store"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -103,7 +103,7 @@ pub fn addentityshop(req: AddentityshopRequest) -> AddentityshopResponse
 pub fn addkfaccount(req: AddkfaccountRequest) -> AddkfaccountResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/customservice/kfaccount/add"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -129,7 +129,7 @@ pub fn addkfaccount(req: AddkfaccountRequest) -> AddkfaccountResponse
 pub fn add_material(req: AddMaterialRequest) -> AddMaterialResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/material/add_material"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -156,7 +156,7 @@ pub fn add_material(req: AddMaterialRequest) -> AddMaterialResponse
 pub fn add_qrcode_jump(req: AddQrcodeJumpRequest) -> AddQrcodeJumpResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/wxopen/qrcodejumpadd"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -186,7 +186,7 @@ pub fn add_qrcode_jump(req: AddQrcodeJumpRequest) -> AddQrcodeJumpResponse
 pub fn add_template(req: AddTemplateRequest) -> AddTemplateResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/template/api_add_template"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -210,7 +210,7 @@ pub fn add_template(req: AddTemplateRequest) -> AddTemplateResponse
 pub fn add_voice_toreco_for_text(req: AddVoiceTorecoForTextRequest) -> AddVoiceTorecoForTextResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/media/voice/addvoicetorecofortext"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -239,7 +239,7 @@ pub fn add_voice_toreco_for_text(req: AddVoiceTorecoForTextRequest) -> AddVoiceT
 pub fn addwxanewtemplate(req: AddwxanewtemplateRequest) -> AddwxanewtemplateResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/wxaapi/newtmpl/addtemplate"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -266,7 +266,7 @@ pub fn addwxanewtemplate(req: AddwxanewtemplateRequest) -> AddwxanewtemplateResp
 pub fn applywxastore(req: ApplywxastoreRequest) -> ApplywxastoreResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/wxa/apply_merchant"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -296,7 +296,7 @@ pub fn applywxastore(req: ApplywxastoreRequest) -> ApplywxastoreResponse
 pub fn bankcard_ocr(req: BankcardOcrRequest) -> BankcardOcrResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cv/ocr/bankcard"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -323,7 +323,7 @@ pub fn bankcard_ocr(req: BankcardOcrRequest) -> BankcardOcrResponse
 pub fn batch_blacklist(req: BatchBlacklistRequest) -> BatchBlacklistResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/tags/members/batchblacklist"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -348,7 +348,7 @@ pub fn batch_blacklist(req: BatchBlacklistRequest) -> BatchBlacklistResponse
 pub fn batch_get_material(req: BatchGetMaterialRequest) -> BatchGetMaterialResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/material/batchget_material"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -373,7 +373,7 @@ pub fn batch_get_material(req: BatchGetMaterialRequest) -> BatchGetMaterialRespo
 pub fn batch_tagging(req: BatchTaggingRequest) -> BatchTaggingResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/tags/members/batchtagging"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -398,7 +398,7 @@ pub fn batch_tagging(req: BatchTaggingRequest) -> BatchTaggingResponse
 pub fn batch_unblacklist(req: BatchUnblacklistRequest) -> BatchUnblacklistResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/tags/members/batchunblacklist"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -421,7 +421,7 @@ pub fn batch_unblacklist(req: BatchUnblacklistRequest) -> BatchUnblacklistRespon
 pub fn batch_untagging(req: BatchUntaggingRequest) -> BatchUntaggingResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/tags/members/batchuntagging"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -446,7 +446,7 @@ pub fn batch_untagging(req: BatchUntaggingRequest) -> BatchUntaggingResponse
 pub fn batch_userinfo(req: BatchUserinfoRequest) -> BatchUserinfoResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/user/info/batchget"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -470,7 +470,7 @@ pub fn batch_userinfo(req: BatchUserinfoRequest) -> BatchUserinfoResponse
 pub fn bizlicense_ocr(req: BizlicenseOcrRequest) -> BizlicenseOcrResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cv/ocr/bizlicense"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -517,7 +517,7 @@ pub fn bizlicense_ocr(req: BizlicenseOcrRequest) -> BizlicenseOcrResponse
 pub fn changeopenid(req: ChangeopenidRequest) -> ChangeopenidResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/changeopenid"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -544,7 +544,7 @@ pub fn changeopenid(req: ChangeopenidRequest) -> ChangeopenidResponse
 pub fn check_callback(req: CheckCallbackRequest) -> CheckCallbackResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/callback/check"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -571,7 +571,7 @@ pub fn check_callback(req: CheckCallbackRequest) -> CheckCallbackResponse
 pub fn cityservice_sendchannelmsg(req: CityserviceSendchannelmsgRequest) -> CityserviceSendchannelmsgResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cityservice/sendchannelmsg"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -601,7 +601,7 @@ pub fn cityservice_sendchannelmsg(req: CityserviceSendchannelmsgRequest) -> City
 pub fn clear_api_quota(req: ClearApiQuotaRequest) -> ClearApiQuotaResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/openapi/quota/clear"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -627,7 +627,7 @@ pub fn clear_api_quota(req: ClearApiQuotaRequest) -> ClearApiQuotaResponse
 pub fn clear_quota(req: ClearQuotaRequest) -> ClearQuotaResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/clear_quota"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -676,7 +676,7 @@ pub fn clear_quota_by_app_secret(req: ClearQuotaByAppSecretRequest) -> ClearQuot
 pub fn closecomment(req: ClosecommentRequest) -> ClosecommentResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/comment/close"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -700,7 +700,7 @@ pub fn closecomment(req: ClosecommentRequest) -> ClosecommentResponse
 pub fn close_session(req: CloseSessionRequest) -> CloseSessionResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/customservice/kfsession/close"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -724,7 +724,7 @@ pub fn close_session(req: CloseSessionRequest) -> CloseSessionResponse
 pub fn commocr(req: CommocrRequest) -> CommocrResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cv/ocr/comm"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -753,7 +753,7 @@ pub fn commocr(req: CommocrRequest) -> CommocrResponse
 pub fn create_custom_menu(req: CreateCustomMenuRequest) -> CreateCustomMenuResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/menu/create"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -778,7 +778,7 @@ pub fn create_custom_menu(req: CreateCustomMenuRequest) -> CreateCustomMenuRespo
 pub fn createkfsession(req: CreatekfsessionRequest) -> CreatekfsessionResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/customservice/kfsession/create"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -802,7 +802,7 @@ pub fn createkfsession(req: CreatekfsessionRequest) -> CreatekfsessionResponse
 pub fn createnewpoid(req: CreatenewpoidRequest) -> CreatenewpoidResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/wxa/create_map_poi"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -849,7 +849,7 @@ pub fn createnewpoid(req: CreatenewpoidRequest) -> CreatenewpoidResponse
 pub fn create_qr_code(req: CreateQRCodeRequest) -> CreateQRCodeResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/qrcode/create"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -877,7 +877,7 @@ pub fn create_qr_code(req: CreateQRCodeRequest) -> CreateQRCodeResponse
 pub fn create_tag(req: CreateTagRequest) -> CreateTagResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/tags/create"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -900,7 +900,7 @@ pub fn create_tag(req: CreateTagRequest) -> CreateTagResponse
 pub fn delcomment(req: DelcommentRequest) -> DelcommentResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/comment/delete"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -925,7 +925,7 @@ pub fn delcomment(req: DelcommentRequest) -> DelcommentResponse
 pub fn delete_conditional_menu(req: DeleteConditionalMenuRequest) -> DeleteConditionalMenuResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/menu/delconditional"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -949,7 +949,7 @@ pub fn delete_conditional_menu(req: DeleteConditionalMenuRequest) -> DeleteCondi
 pub fn delete_draft(req: DeleteDraftRequest) -> DeleteDraftResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/draft/delete"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -973,7 +973,7 @@ pub fn delete_draft(req: DeleteDraftRequest) -> DeleteDraftResponse
 pub fn delete_freepublish(req: DeleteFreepublishRequest) -> DeleteFreepublishResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/freepublish/delete"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -998,7 +998,7 @@ pub fn delete_freepublish(req: DeleteFreepublishRequest) -> DeleteFreepublishRes
 pub fn delete_mass_msg(req: DeleteMassMsgRequest) -> DeleteMassMsgResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/message/mass/delete"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1024,7 +1024,7 @@ pub fn delete_mass_msg(req: DeleteMassMsgRequest) -> DeleteMassMsgResponse
 pub fn delete_menu(req: DeleteMenuRequest) -> DeleteMenuResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/menu/delete"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1041,7 +1041,7 @@ pub fn delete_menu(req: DeleteMenuRequest) -> DeleteMenuResponse
 pub fn delete_qrcode_jump(req: DeleteQrcodeJumpRequest) -> DeleteQrcodeJumpResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/wxopen/qrcodejumpdelete"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1067,7 +1067,7 @@ pub fn delete_qrcode_jump(req: DeleteQrcodeJumpRequest) -> DeleteQrcodeJumpRespo
 pub fn delete_tag(req: DeleteTagRequest) -> DeleteTagResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/tags/delete"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1090,7 +1090,7 @@ pub fn delete_tag(req: DeleteTagRequest) -> DeleteTagResponse
 pub fn delete_template(req: DeleteTemplateRequest) -> DeleteTemplateResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/template/del_private_template"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1113,7 +1113,7 @@ pub fn delete_template(req: DeleteTemplateRequest) -> DeleteTemplateResponse
 pub fn delkfaccount(req: DelkfaccountRequest) -> DelkfaccountResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/customservice/kfaccount/del"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1138,7 +1138,7 @@ pub fn delkfaccount(req: DelkfaccountRequest) -> DelkfaccountResponse
 pub fn del_material(req: DelMaterialRequest) -> DelMaterialResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/material/del_material"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1161,7 +1161,7 @@ pub fn del_material(req: DelMaterialRequest) -> DelMaterialResponse
 pub fn delreplycomment(req: DelreplycommentRequest) -> DelreplycommentResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/comment/reply/delete"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1186,7 +1186,7 @@ pub fn delreplycomment(req: DelreplycommentRequest) -> DelreplycommentResponse
 pub fn delwxanewtemplate(req: DelwxanewtemplateRequest) -> DelwxanewtemplateResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/wxaapi/newtmpl/deltemplate"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1209,7 +1209,7 @@ pub fn delwxanewtemplate(req: DelwxanewtemplateRequest) -> DelwxanewtemplateResp
 pub fn draft_batchget(req: DraftBatchgetRequest) -> DraftBatchgetResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/draft/batchget"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1235,7 +1235,7 @@ pub fn draft_batchget(req: DraftBatchgetRequest) -> DraftBatchgetResponse
 pub fn draft_count(req: DraftCountRequest) -> DraftCountResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/draft/count"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1268,7 +1268,7 @@ pub fn draft_count(req: DraftCountRequest) -> DraftCountResponse
 pub fn draft_switch(req: DraftSwitchRequest) -> DraftSwitchResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/draft/switch"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1288,7 +1288,7 @@ pub fn draft_switch(req: DraftSwitchRequest) -> DraftSwitchResponse
 pub fn drivinglicenseocr(req: DrivinglicenseocrRequest) -> DrivinglicenseocrResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cv/ocr/drivinglicense"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1314,7 +1314,7 @@ pub fn drivinglicenseocr(req: DrivinglicenseocrRequest) -> DrivinglicenseocrResp
 pub fn drivingocr(req: DrivingocrRequest) -> DrivingocrResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cv/ocr/driving"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1343,7 +1343,7 @@ pub fn drivingocr(req: DrivingocrRequest) -> DrivingocrResponse
 pub fn ecsgetproductcardinfo(req: EcsgetproductcardinfoRequest) -> EcsgetproductcardinfoResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/channels/ec/service/product/getcardinfo"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1368,7 +1368,7 @@ pub fn ecsgetproductcardinfo(req: EcsgetproductcardinfoRequest) -> Ecsgetproduct
 pub fn electcomment(req: ElectcommentRequest) -> ElectcommentResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/comment/markelect"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1395,7 +1395,7 @@ pub fn electcomment(req: ElectcommentRequest) -> ElectcommentResponse
 pub fn fetch_shorten(req: FetchShortenRequest) -> FetchShortenResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/shorten/fetch"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1419,7 +1419,7 @@ pub fn fetch_shorten(req: FetchShortenRequest) -> FetchShortenResponse
 pub fn freepublish_batchget(req: FreepublishBatchgetRequest) -> FreepublishBatchgetResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/freepublish/batchget"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1444,7 +1444,7 @@ pub fn freepublish_batchget(req: FreepublishBatchgetRequest) -> FreepublishBatch
 pub fn freepublish_getarticle(req: FreepublishGetarticleRequest) -> FreepublishGetarticleResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/freepublish/getarticle"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1469,7 +1469,7 @@ pub fn freepublish_getarticle(req: FreepublishGetarticleRequest) -> FreepublishG
 pub fn gen_short_key(req: GenShortKeyRequest) -> GenShortKeyResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/shorten/gen"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1525,7 +1525,7 @@ pub fn get_access_token(req: GetAccessTokenRequest) -> GetAccessTokenResponse
 pub fn get_all_templates(req: GetAllTemplatesRequest) -> GetAllTemplatesResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/template/get_all_private_template"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1546,7 +1546,7 @@ pub fn get_all_templates(req: GetAllTemplatesRequest) -> GetAllTemplatesResponse
 pub fn get_api_domain_ip(req: GetApiDomainIpRequest) -> GetApiDomainIpResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/get_api_domain_ip"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1567,7 +1567,7 @@ pub fn get_api_domain_ip(req: GetApiDomainIpRequest) -> GetApiDomainIpResponse
 pub fn get_api_quota(req: GetApiQuotaRequest) -> GetApiQuotaResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/openapi/quota/get"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1591,7 +1591,7 @@ pub fn get_api_quota(req: GetApiQuotaRequest) -> GetApiQuotaResponse
 pub fn getarticleread(req: GetarticlereadRequest) -> GetarticlereadResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/datacube/getarticleread"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1616,7 +1616,7 @@ pub fn getarticleread(req: GetarticlereadRequest) -> GetarticlereadResponse
 pub fn getarticleshare(req: GetarticleshareRequest) -> GetarticleshareResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/datacube/getarticleshare"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1642,7 +1642,7 @@ pub fn getarticleshare(req: GetarticleshareRequest) -> GetarticleshareResponse
 pub fn getarticlesummary(req: GetarticlesummaryRequest) -> GetarticlesummaryResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/datacube/getarticlesummary"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1668,7 +1668,7 @@ pub fn getarticlesummary(req: GetarticlesummaryRequest) -> GetarticlesummaryResp
 pub fn getarticletotal(req: GetarticletotalRequest) -> GetarticletotalResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/datacube/getarticletotal"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1696,7 +1696,7 @@ pub fn getarticletotal(req: GetarticletotalRequest) -> GetarticletotalResponse
 pub fn getarticletotaldetail(req: GetarticletotaldetailRequest) -> GetarticletotaldetailResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/datacube/getarticletotaldetail"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1723,7 +1723,7 @@ pub fn getarticletotaldetail(req: GetarticletotaldetailRequest) -> Getarticletot
 pub fn getbizsummary(req: GetbizsummaryRequest) -> GetbizsummaryResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/datacube/getbizsummary"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1749,7 +1749,7 @@ pub fn getbizsummary(req: GetbizsummaryRequest) -> GetbizsummaryResponse
 pub fn get_blacklist(req: GetBlacklistRequest) -> GetBlacklistResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/tags/members/getblacklist"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1776,7 +1776,7 @@ pub fn get_blacklist(req: GetBlacklistRequest) -> GetBlacklistResponse
 pub fn get_callback_ip(req: GetCallbackIpRequest) -> GetCallbackIpResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/getcallbackip"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1794,7 +1794,7 @@ pub fn get_callback_ip(req: GetCallbackIpRequest) -> GetCallbackIpResponse
 pub fn get_category(req: GetCategoryRequest) -> GetCategoryResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/wxaapi/newtmpl/getcategory"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1824,7 +1824,7 @@ pub fn get_category(req: GetCategoryRequest) -> GetCategoryResponse
 pub fn get_current_autoreply_info(req: GetCurrentAutoreplyInfoRequest) -> GetCurrentAutoreplyInfoResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/get_current_autoreply_info"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1844,7 +1844,7 @@ pub fn get_current_autoreply_info(req: GetCurrentAutoreplyInfoRequest) -> GetCur
 pub fn get_current_selfmenu_info(req: GetCurrentSelfmenuInfoRequest) -> GetCurrentSelfmenuInfoResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/get_current_selfmenu_info"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1862,7 +1862,7 @@ pub fn get_current_selfmenu_info(req: GetCurrentSelfmenuInfoRequest) -> GetCurre
 pub fn getdistrictlist(req: GetdistrictlistRequest) -> GetdistrictlistResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/wxa/get_district"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1879,7 +1879,7 @@ pub fn getdistrictlist(req: GetdistrictlistRequest) -> GetdistrictlistResponse
 pub fn get_draft(req: GetDraftRequest) -> GetDraftResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/draft/get"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1904,7 +1904,7 @@ pub fn get_draft(req: GetDraftRequest) -> GetDraftResponse
 pub fn get_fans(req: GetFansRequest) -> GetFansResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/user/get"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1924,7 +1924,7 @@ pub fn get_fans(req: GetFansRequest) -> GetFansResponse
 pub fn get_freepublish(req: GetFreepublishRequest) -> GetFreepublishResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/freepublish/get"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1951,7 +1951,7 @@ pub fn get_freepublish(req: GetFreepublishRequest) -> GetFreepublishResponse
 pub fn get_hd_voice(req: GetHDVoiceRequest) -> GetHDVoiceResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/media/get/jssdk"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1970,7 +1970,7 @@ pub fn get_hd_voice(req: GetHDVoiceRequest) -> GetHDVoiceResponse
 pub fn get_industry(req: GetIndustryRequest) -> GetIndustryResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/template/get_industry"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -1988,7 +1988,7 @@ pub fn get_industry(req: GetIndustryRequest) -> GetIndustryResponse
 pub fn getinterfacesummary(req: GetinterfacesummaryRequest) -> GetinterfacesummaryResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/datacube/getinterfacesummary"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2013,7 +2013,7 @@ pub fn getinterfacesummary(req: GetinterfacesummaryRequest) -> Getinterfacesumma
 pub fn getinterfacesummaryhour(req: GetinterfacesummaryhourRequest) -> GetinterfacesummaryhourResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/datacube/getinterfacesummaryhour"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2030,7 +2030,7 @@ pub fn getinterfacesummaryhour(req: GetinterfacesummaryhourRequest) -> Getinterf
 pub fn getkflist(req: GetkflistRequest) -> GetkflistResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/customservice/getkflist"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2051,7 +2051,7 @@ pub fn getkflist(req: GetkflistRequest) -> GetkflistResponse
 pub fn getkfsession(req: GetkfsessionRequest) -> GetkfsessionResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/customservice/kfsession/getsession"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2070,7 +2070,7 @@ pub fn getkfsession(req: GetkfsessionRequest) -> GetkfsessionResponse
 pub fn getkfsessionlist(req: GetkfsessionlistRequest) -> GetkfsessionlistResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/customservice/kfsession/getsessionlist"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2089,7 +2089,7 @@ pub fn getkfsessionlist(req: GetkfsessionlistRequest) -> GetkfsessionlistRespons
 pub fn get_material(req: GetMaterialRequest) -> GetMaterialResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/material/get_material"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2113,7 +2113,7 @@ pub fn get_material(req: GetMaterialRequest) -> GetMaterialResponse
 pub fn get_material_count(req: GetMaterialCountRequest) -> GetMaterialCountResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/material/get_materialcount"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2131,7 +2131,7 @@ pub fn get_material_count(req: GetMaterialCountRequest) -> GetMaterialCountRespo
 pub fn get_media(req: GetMediaRequest) -> GetMediaResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/media/get"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2150,7 +2150,7 @@ pub fn get_media(req: GetMediaRequest) -> GetMediaResponse
 pub fn get_menu(req: GetMenuRequest) -> GetMenuResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/menu/get"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2171,7 +2171,7 @@ pub fn get_menu(req: GetMenuRequest) -> GetMenuResponse
 pub fn get_msg_list(req: GetMsgListRequest) -> GetMsgListResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/customservice/msgrecord/getmsglist"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2189,7 +2189,7 @@ pub fn get_msg_list(req: GetMsgListRequest) -> GetMsgListResponse
 pub fn getonlinekflist(req: GetonlinekflistRequest) -> GetonlinekflistResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/customservice/getonlinekflist"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2210,7 +2210,7 @@ pub fn getonlinekflist(req: GetonlinekflistRequest) -> GetonlinekflistResponse
 pub fn getpubnewtemplatekeywords(req: GetpubnewtemplatekeywordsRequest) -> GetpubnewtemplatekeywordsResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/wxaapi/newtmpl/getpubtemplatekeywords"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2229,7 +2229,7 @@ pub fn getpubnewtemplatekeywords(req: GetpubnewtemplatekeywordsRequest) -> Getpu
 pub fn get_pub_new_templatetitles(req: GetPubNewTemplatetitlesRequest) -> GetPubNewTemplatetitlesResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/wxaapi/newtmpl/getpubtemplatetitles"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2249,7 +2249,7 @@ pub fn get_pub_new_templatetitles(req: GetPubNewTemplatetitlesRequest) -> GetPub
 pub fn get_qrcode_jump(req: GetQrcodeJumpRequest) -> GetQrcodeJumpResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/wxopen/qrcodejumpget"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2281,7 +2281,7 @@ pub fn get_qrcode_jump(req: GetQrcodeJumpRequest) -> GetQrcodeJumpResponse
 pub fn get_rid_info(req: GetRidInfoRequest) -> GetRidInfoResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/openapi/rid/get"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2304,7 +2304,7 @@ pub fn get_rid_info(req: GetRidInfoRequest) -> GetRidInfoResponse
 pub fn get_speed(req: GetSpeedRequest) -> GetSpeedResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/message/mass/speed/get"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2363,7 +2363,7 @@ pub fn get_stable_access_token(req: GetStableAccessTokenRequest) -> GetStableAcc
 pub fn get_tag_fans(req: GetTagFansRequest) -> GetTagFansResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/user/tag/get"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2387,7 +2387,7 @@ pub fn get_tag_fans(req: GetTagFansRequest) -> GetTagFansResponse
 pub fn get_tagid_list(req: GetTagidListRequest) -> GetTagidListResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/tags/getidlist"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2412,7 +2412,7 @@ pub fn get_tagid_list(req: GetTagidListRequest) -> GetTagidListResponse
 pub fn get_tags(req: GetTagsRequest) -> GetTagsResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/tags/get"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2430,7 +2430,7 @@ pub fn get_tags(req: GetTagsRequest) -> GetTagsResponse
 pub fn get_ticket(req: GetTicketRequest) -> GetTicketResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/ticket/getticket"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2449,7 +2449,7 @@ pub fn get_ticket(req: GetTicketRequest) -> GetTicketResponse
 pub fn getupstreammsg(req: GetupstreammsgRequest) -> GetupstreammsgResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/datacube/getupstreammsg"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2474,7 +2474,7 @@ pub fn getupstreammsg(req: GetupstreammsgRequest) -> GetupstreammsgResponse
 pub fn getupstreammsgdist(req: GetupstreammsgdistRequest) -> GetupstreammsgdistResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/datacube/getupstreammsgdist"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2499,7 +2499,7 @@ pub fn getupstreammsgdist(req: GetupstreammsgdistRequest) -> GetupstreammsgdistR
 pub fn getupstreammsgdistmonth(req: GetupstreammsgdistmonthRequest) -> GetupstreammsgdistmonthResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/datacube/getupstreammsgdistmonth"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2524,7 +2524,7 @@ pub fn getupstreammsgdistmonth(req: GetupstreammsgdistmonthRequest) -> Getupstre
 pub fn getupstreammsgdistweek(req: GetupstreammsgdistweekRequest) -> GetupstreammsgdistweekResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/datacube/getupstreammsgdistweek"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2549,7 +2549,7 @@ pub fn getupstreammsgdistweek(req: GetupstreammsgdistweekRequest) -> Getupstream
 pub fn getupstreammsghour(req: GetupstreammsghourRequest) -> GetupstreammsghourResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/datacube/getupstreammsghour"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2578,7 +2578,7 @@ pub fn getupstreammsghour(req: GetupstreammsghourRequest) -> GetupstreammsghourR
 pub fn getupstreammsgmonth(req: GetupstreammsgmonthRequest) -> GetupstreammsgmonthResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/datacube/getupstreammsgmonth"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2607,7 +2607,7 @@ pub fn getupstreammsgmonth(req: GetupstreammsgmonthRequest) -> Getupstreammsgmon
 pub fn getupstreammsgweek(req: GetupstreammsgweekRequest) -> GetupstreammsgweekResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/datacube/getupstreammsgweek"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2631,7 +2631,7 @@ pub fn getupstreammsgweek(req: GetupstreammsgweekRequest) -> GetupstreammsgweekR
 pub fn getusercumulate(req: GetusercumulateRequest) -> GetusercumulateResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/datacube/getusercumulate"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2660,7 +2660,7 @@ pub fn getusercumulate(req: GetusercumulateRequest) -> GetusercumulateResponse
 pub fn getuserread(req: GetuserreadRequest) -> GetuserreadResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/datacube/getuserread"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2686,7 +2686,7 @@ pub fn getuserread(req: GetuserreadRequest) -> GetuserreadResponse
 pub fn getuserreadhour(req: GetuserreadhourRequest) -> GetuserreadhourResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/datacube/getuserreadhour"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2712,7 +2712,7 @@ pub fn getuserreadhour(req: GetuserreadhourRequest) -> GetuserreadhourResponse
 pub fn getusershare(req: GetusershareRequest) -> GetusershareResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/datacube/getusershare"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2738,7 +2738,7 @@ pub fn getusershare(req: GetusershareRequest) -> GetusershareResponse
 pub fn getusersharehour(req: GetusersharehourRequest) -> GetusersharehourResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/datacube/getusersharehour"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2763,7 +2763,7 @@ pub fn getusersharehour(req: GetusersharehourRequest) -> GetusersharehourRespons
 pub fn getusersummary(req: GetusersummaryRequest) -> GetusersummaryResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/datacube/getusersummary"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2788,7 +2788,7 @@ pub fn getusersummary(req: GetusersummaryRequest) -> GetusersummaryResponse
 pub fn getwaitcase(req: GetwaitcaseRequest) -> GetwaitcaseResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/customservice/kfsession/getwaitcase"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2806,7 +2806,7 @@ pub fn getwaitcase(req: GetwaitcaseRequest) -> GetwaitcaseResponse
 pub fn getwxapubnewtemplate(req: GetwxapubnewtemplateRequest) -> GetwxapubnewtemplateResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/wxaapi/newtmpl/gettemplate"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2824,7 +2824,7 @@ pub fn getwxapubnewtemplate(req: GetwxapubnewtemplateRequest) -> Getwxapubnewtem
 pub fn getwxastoreauditinfo(req: GetwxastoreauditinfoRequest) -> GetwxastoreauditinfoResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/wxa/get_merchant_audit_info"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2843,7 +2843,7 @@ pub fn getwxastoreauditinfo(req: GetwxastoreauditinfoRequest) -> Getwxastoreaudi
 pub fn getwxastorecatelist(req: GetwxastorecatelistRequest) -> GetwxastorecatelistResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/wxa/get_merchant_category"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2868,7 +2868,7 @@ pub fn getwxastorecatelist(req: GetwxastorecatelistRequest) -> Getwxastorecateli
 pub fn idcard_ocr(req: IdcardOcrRequest) -> IdcardOcrResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cv/ocr/idcard"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2897,7 +2897,7 @@ pub fn idcard_ocr(req: IdcardOcrRequest) -> IdcardOcrResponse
 pub fn img_ai_crop(req: ImgAiCropRequest) -> ImgAiCropResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cv/img/aicrop"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2928,7 +2928,7 @@ pub fn img_ai_crop(req: ImgAiCropRequest) -> ImgAiCropResponse
 pub fn img_qrcode(req: ImgQrcodeRequest) -> ImgQrcodeResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cv/img/qrcode"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2964,7 +2964,7 @@ pub fn img_qrcode(req: ImgQrcodeRequest) -> ImgQrcodeResponse
 pub fn insertinvoice(req: InsertinvoiceRequest) -> InsertinvoiceResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/card/invoice/insert"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -2991,7 +2991,7 @@ pub fn insertinvoice(req: InsertinvoiceRequest) -> InsertinvoiceResponse
 pub fn intp_marketcode_applycode(req: IntpMarketcodeApplycodeRequest) -> IntpMarketcodeApplycodeResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/intp/marketcode/applycode"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3015,7 +3015,7 @@ pub fn intp_marketcode_applycode(req: IntpMarketcodeApplycodeRequest) -> IntpMar
 pub fn intp_marketcode_applycodedownload(req: IntpMarketcodeApplycodedownloadRequest) -> IntpMarketcodeApplycodedownloadResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/intp/marketcode/applycodedownload"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3040,7 +3040,7 @@ pub fn intp_marketcode_applycodedownload(req: IntpMarketcodeApplycodedownloadReq
 pub fn intp_marketcode_applycodequery(req: IntpMarketcodeApplycodequeryRequest) -> IntpMarketcodeApplycodequeryResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/intp/marketcode/applycodequery"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3064,7 +3064,7 @@ pub fn intp_marketcode_applycodequery(req: IntpMarketcodeApplycodequeryRequest) 
 pub fn intp_marketcode_codeactive(req: IntpMarketcodeCodeactiveRequest) -> IntpMarketcodeCodeactiveResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/intp/marketcode/codeactive"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3096,7 +3096,7 @@ pub fn intp_marketcode_codeactive(req: IntpMarketcodeCodeactiveRequest) -> IntpM
 pub fn intp_marketcode_codeactivequery(req: IntpMarketcodeCodeactivequeryRequest) -> IntpMarketcodeCodeactivequeryResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/intp/marketcode/codeactivequery"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3146,7 +3146,7 @@ pub fn intp_marketcode_tickettocode(req: IntpMarketcodeTickettocodeRequest) -> I
 pub fn invitekfworker(req: InvitekfworkerRequest) -> InvitekfworkerResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/customservice/kfaccount/inviteworker"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3171,7 +3171,7 @@ pub fn invitekfworker(req: InvitekfworkerRequest) -> InvitekfworkerResponse
 pub fn invoice_biz_get_auth_data(req: InvoiceBizGetAuthDataRequest) -> InvoiceBizGetAuthDataResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/card/invoice/getauthdata"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3215,7 +3215,7 @@ pub fn invoice_biz_get_auth_data(req: InvoiceBizGetAuthDataRequest) -> InvoiceBi
 pub fn invoicebizgetauthurl(req: InvoicebizgetauthurlRequest) -> InvoicebizgetauthurlResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/card/invoice/getauthurl"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3247,7 +3247,7 @@ pub fn invoicebizgetauthurl(req: InvoicebizgetauthurlRequest) -> Invoicebizgetau
 pub fn invoicebizgetselecttitleurl(req: InvoicebizgetselecttitleurlRequest) -> InvoicebizgetselecttitleurlResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/card/invoice/biz/getselecttitleurl"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3272,7 +3272,7 @@ pub fn invoicebizgetselecttitleurl(req: InvoicebizgetselecttitleurlRequest) -> I
 pub fn invoicebizgetusertitleurl(req: InvoicebizgetusertitleurlRequest) -> InvoicebizgetusertitleurlResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/card/invoice/biz/getusertitleurl"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3308,7 +3308,7 @@ pub fn invoicebizgetusertitleurl(req: InvoicebizgetusertitleurlRequest) -> Invoi
 pub fn invoicebizrejectinsert(req: InvoicebizrejectinsertRequest) -> InvoicebizrejectinsertResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/card/invoice/rejectinsert"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3346,7 +3346,7 @@ pub fn invoicebizrejectinsert(req: InvoicebizrejectinsertRequest) -> Invoicebizr
 pub fn invoicebizsetattr(req: InvoicebizsetattrRequest) -> InvoicebizsetattrResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/card/invoice/setbizattr"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3375,7 +3375,7 @@ pub fn invoicebizsetattr(req: InvoicebizsetattrRequest) -> InvoicebizsetattrResp
 pub fn invoicebxgetinvoice(req: InvoicebxgetinvoiceRequest) -> InvoicebxgetinvoiceResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/card/invoice/reimburse/getinvoiceinfo"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3403,7 +3403,7 @@ pub fn invoicebxgetinvoice(req: InvoicebxgetinvoiceRequest) -> Invoicebxgetinvoi
 pub fn invoicebxupdatainvoicestatus(req: InvoicebxupdatainvoicestatusRequest) -> InvoicebxupdatainvoicestatusResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/card/invoice/reimburse/updateinvoicestatus"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3429,7 +3429,7 @@ pub fn invoicebxupdatainvoicestatus(req: InvoicebxupdatainvoicestatusRequest) ->
 pub fn invoicekpupdatainvoicestatus(req: InvoicekpupdatainvoicestatusRequest) -> InvoicekpupdatainvoicestatusResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/card/invoice/platform/updatestatus"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3458,7 +3458,7 @@ pub fn invoicekpupdatainvoicestatus(req: InvoicekpupdatainvoicestatusRequest) ->
 pub fn invoiceplatformcreatecard(req: InvoiceplatformcreatecardRequest) -> InvoiceplatformcreatecardResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/card/invoice/platform/createcard"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3482,7 +3482,7 @@ pub fn invoiceplatformcreatecard(req: InvoiceplatformcreatecardRequest) -> Invoi
 pub fn invoiceplatformgetpdf(req: InvoiceplatformgetpdfRequest) -> InvoiceplatformgetpdfResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/card/invoice/platform/getpdf"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3512,7 +3512,7 @@ pub fn invoiceplatformgetpdf(req: InvoiceplatformgetpdfRequest) -> Invoiceplatfo
 pub fn invoiceplatformsetpdf(req: InvoiceplatformsetpdfRequest) -> InvoiceplatformsetpdfResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/card/invoice/platform/setpdf"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3536,7 +3536,7 @@ pub fn invoiceplatformsetpdf(req: InvoiceplatformsetpdfRequest) -> Invoiceplatfo
 pub fn invoicereimbursegetinvoicebatch(req: InvoicereimbursegetinvoicebatchRequest) -> InvoicereimbursegetinvoicebatchResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/card/invoice/reimburse/getinvoicebatch"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3566,7 +3566,7 @@ pub fn invoicereimbursegetinvoicebatch(req: InvoicereimbursegetinvoicebatchReque
 pub fn invoicereimburseupdatestatusbatch(req: InvoicereimburseupdatestatusbatchRequest) -> InvoicereimburseupdatestatusbatchResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/card/invoice/reimburse/updatestatusbatch"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3593,7 +3593,7 @@ pub fn invoicereimburseupdatestatusbatch(req: InvoicereimburseupdatestatusbatchR
 pub fn invoicescantitle(req: InvoicescantitleRequest) -> InvoicescantitleResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/card/invoice/scantitle"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3617,7 +3617,7 @@ pub fn invoicescantitle(req: InvoicescantitleRequest) -> InvoicescantitleRespons
 pub fn list_comment(req: ListCommentRequest) -> ListCommentResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/comment/list"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3649,7 +3649,7 @@ pub fn list_comment(req: ListCommentRequest) -> ListCommentResponse
 pub fn massmsgget(req: MassmsggetRequest) -> MassmsggetResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/message/mass/get"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3672,7 +3672,7 @@ pub fn massmsgget(req: MassmsggetRequest) -> MassmsggetResponse
 pub fn menu_ocr(req: MenuOcrRequest) -> MenuOcrResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cv/ocr/menu"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3700,7 +3700,7 @@ pub fn menu_ocr(req: MenuOcrRequest) -> MenuOcrResponse
 pub fn modifywxastore(req: ModifywxastoreRequest) -> ModifywxastoreResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/wxa/modify_merchant"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3724,7 +3724,7 @@ pub fn modifywxastore(req: ModifywxastoreRequest) -> ModifywxastoreResponse
 pub fn newdelpoi(req: NewdelpoiRequest) -> NewdelpoiResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/wxa/del_store"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3747,7 +3747,7 @@ pub fn newdelpoi(req: NewdelpoiRequest) -> NewdelpoiResponse
 pub fn newgetpoi(req: NewgetpoiRequest) -> NewgetpoiResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/wxa/get_store_info"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3770,7 +3770,7 @@ pub fn newgetpoi(req: NewgetpoiRequest) -> NewgetpoiResponse
 pub fn newgetpoilist(req: NewgetpoilistRequest) -> NewgetpoilistResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/wxa/get_store_list"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3794,7 +3794,7 @@ pub fn newgetpoilist(req: NewgetpoilistRequest) -> NewgetpoilistResponse
 pub fn newupdatepoi(req: NewupdatepoiRequest) -> NewupdatepoiResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/wxa/update_store"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3822,7 +3822,7 @@ pub fn newupdatepoi(req: NewupdatepoiRequest) -> NewupdatepoiResponse
 pub fn nontaxdownloadbill(req: NontaxdownloadbillRequest) -> NontaxdownloadbillResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/nontax/downloadbill"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3848,7 +3848,7 @@ pub fn nontaxdownloadbill(req: NontaxdownloadbillRequest) -> NontaxdownloadbillR
 pub fn nontaxgetorder(req: NontaxgetorderRequest) -> NontaxgetorderResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/nontax/getorder"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3874,7 +3874,7 @@ pub fn nontaxgetorder(req: NontaxgetorderRequest) -> NontaxgetorderResponse
 pub fn nontaxgetorderlist(req: NontaxgetorderlistRequest) -> NontaxgetorderlistResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/nontax/getorderlist"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3905,7 +3905,7 @@ pub fn nontaxgetorderlist(req: NontaxgetorderlistRequest) -> NontaxgetorderlistR
 pub fn nontaxmicropay(req: NontaxmicropayRequest) -> NontaxmicropayResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/nontax/micropay"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3950,7 +3950,7 @@ pub fn nontaxmicropay(req: NontaxmicropayRequest) -> NontaxmicropayResponse
 pub fn nontaxmocknotification(req: NontaxmocknotificationRequest) -> NontaxmocknotificationResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/nontax/mocknotification"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -3979,7 +3979,7 @@ pub fn nontaxmocknotification(req: NontaxmocknotificationRequest) -> Nontaxmockn
 pub fn nontaxmockqueryfee(req: NontaxmockqueryfeeRequest) -> NontaxmockqueryfeeResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/nontax/mockqueryfee"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4007,7 +4007,7 @@ pub fn nontaxmockqueryfee(req: NontaxmockqueryfeeRequest) -> NontaxmockqueryfeeR
 pub fn nontaxnotifyinconsistentorder(req: NontaxnotifyinconsistentorderRequest) -> NontaxnotifyinconsistentorderResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/nontax/notifyinconsistentorder"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4032,7 +4032,7 @@ pub fn nontaxnotifyinconsistentorder(req: NontaxnotifyinconsistentorderRequest) 
 pub fn nontaxqueryfee(req: NontaxqueryfeeRequest) -> NontaxqueryfeeResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/nontax/queryfee"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4061,7 +4061,7 @@ pub fn nontaxqueryfee(req: NontaxqueryfeeRequest) -> NontaxqueryfeeResponse
 pub fn nontaxrefund(req: NontaxrefundRequest) -> NontaxrefundResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/nontax/refund"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4089,7 +4089,7 @@ pub fn nontaxrefund(req: NontaxrefundRequest) -> NontaxrefundResponse
 pub fn nontaxunifiedorder(req: NontaxunifiedorderRequest) -> NontaxunifiedorderResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/nontax/unifiedorder"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4138,7 +4138,7 @@ pub fn nontaxunifiedorder(req: NontaxunifiedorderRequest) -> NontaxunifiedorderR
 pub fn notaxinvoicecreatecard(req: NotaxinvoicecreatecardRequest) -> NotaxinvoicecreatecardResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/nontax/createbillcard"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4163,7 +4163,7 @@ pub fn notaxinvoicecreatecard(req: NotaxinvoicecreatecardRequest) -> Notaxinvoic
 pub fn notaxinvoicegetauthurl(req: NotaxinvoicegetauthurlRequest) -> NotaxinvoicegetauthurlResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/nontax/getbillauthurl"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4194,7 +4194,7 @@ pub fn notaxinvoicegetauthurl(req: NotaxinvoicegetauthurlRequest) -> Notaxinvoic
 pub fn notaxinvoiceinsert(req: NotaxinvoiceinsertRequest) -> NotaxinvoiceinsertResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/nontax/insertbill"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4221,7 +4221,7 @@ pub fn notaxinvoiceinsert(req: NotaxinvoiceinsertRequest) -> NotaxinvoiceinsertR
 pub fn open_article_comment(req: OpenArticleCommentRequest) -> OpenArticleCommentResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/comment/open"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4245,7 +4245,7 @@ pub fn open_article_comment(req: OpenArticleCommentRequest) -> OpenArticleCommen
 pub fn poilistsearch(req: PoilistsearchRequest) -> PoilistsearchResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/wxa/search_map_poi"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4270,7 +4270,7 @@ pub fn poilistsearch(req: PoilistsearchRequest) -> PoilistsearchResponse
 pub fn preview(req: PreviewRequest) -> PreviewResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/message/mass/preview"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4305,7 +4305,7 @@ pub fn preview(req: PreviewRequest) -> PreviewResponse
 pub fn publish_qrcode_jump(req: PublishQrcodeJumpRequest) -> PublishQrcodeJumpResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/wxopen/qrcodejumppublish"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4328,7 +4328,7 @@ pub fn publish_qrcode_jump(req: PublishQrcodeJumpRequest) -> PublishQrcodeJumpRe
 pub fn query_block_tmpl_msg(req: QueryBlockTmplMsgRequest) -> QueryBlockTmplMsgResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/wxa/sec/queryblocktmplmsg"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4354,7 +4354,7 @@ pub fn query_block_tmpl_msg(req: QueryBlockTmplMsgRequest) -> QueryBlockTmplMsgR
 pub fn query_reco_result_for_text(req: QueryRecoResultForTextRequest) -> QueryRecoResultForTextResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/media/voice/queryrecoresultfortext"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4375,7 +4375,7 @@ pub fn query_reco_result_for_text(req: QueryRecoResultForTextRequest) -> QueryRe
 pub fn replycomment(req: ReplycommentRequest) -> ReplycommentResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/comment/reply/add"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4424,7 +4424,7 @@ pub fn replycomment(req: ReplycommentRequest) -> ReplycommentResponse
 pub fn send_all(req: SendAllRequest) -> SendAllResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/message/mass/sendall"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4465,7 +4465,7 @@ pub fn send_all(req: SendAllRequest) -> SendAllResponse
 pub fn send_custom_message(req: SendCustomMessageRequest) -> SendCustomMessageResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/message/custom/send"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4524,7 +4524,7 @@ pub fn send_custom_message(req: SendCustomMessageRequest) -> SendCustomMessageRe
 pub fn send_mass(req: SendMassRequest) -> SendMassResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/message/mass/send"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4556,7 +4556,7 @@ pub fn send_mass(req: SendMassRequest) -> SendMassResponse
 pub fn send_new_subscribe_msg(req: SendNewSubscribeMsgRequest) -> SendNewSubscribeMsgResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/message/subscribe/bizsend"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4584,7 +4584,7 @@ pub fn send_new_subscribe_msg(req: SendNewSubscribeMsgRequest) -> SendNewSubscri
 pub fn send_template_message(req: SendTemplateMessageRequest) -> SendTemplateMessageResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/message/template/send"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4614,7 +4614,7 @@ pub fn send_template_message(req: SendTemplateMessageRequest) -> SendTemplateMes
 pub fn set_industry(req: SetIndustryRequest) -> SetIndustryResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/template/api_set_industry"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4642,7 +4642,7 @@ pub fn set_industry(req: SetIndustryRequest) -> SetIndustryResponse
 pub fn setinvoiceurl(req: SetinvoiceurlRequest) -> SetinvoiceurlResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/card/invoice/seturl"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4659,7 +4659,7 @@ pub fn setinvoiceurl(req: SetinvoiceurlRequest) -> SetinvoiceurlResponse
 pub fn set_speed(req: SetSpeedRequest) -> SetSpeedResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/message/mass/speed/set"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4707,7 +4707,7 @@ pub fn sns_access_token(req: SnsAccessTokenRequest) -> SnsAccessTokenResponse
 pub fn sns_auth(req: SnsAuthRequest) -> SnsAuthResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/sns/auth"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4748,7 +4748,7 @@ pub fn sns_refresh_token(req: SnsRefreshTokenRequest) -> SnsRefreshTokenResponse
 pub fn sns_user_info(req: SnsUserInfoRequest) -> SnsUserInfoResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/sns/userinfo"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4770,7 +4770,7 @@ pub fn sns_user_info(req: SnsUserInfoRequest) -> SnsUserInfoResponse
 pub fn submit_freepublish(req: SubmitFreepublishRequest) -> SubmitFreepublishResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/freepublish/submit"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4794,7 +4794,7 @@ pub fn submit_freepublish(req: SubmitFreepublishRequest) -> SubmitFreepublishRes
 pub fn subscribe_template(req: SubscribeTemplateRequest) -> SubscribeTemplateResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/message/template/subscribe"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4823,7 +4823,7 @@ pub fn subscribe_template(req: SubscribeTemplateRequest) -> SubscribeTemplateRes
 pub fn translate_content(req: TranslateContentRequest) -> TranslateContentResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/media/voice/translatecontent"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4848,7 +4848,7 @@ pub fn translate_content(req: TranslateContentRequest) -> TranslateContentRespon
 pub fn try_match_menu(req: TryMatchMenuRequest) -> TryMatchMenuResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/menu/trymatch"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4874,7 +4874,7 @@ pub fn try_match_menu(req: TryMatchMenuRequest) -> TryMatchMenuResponse
 pub fn typing(req: TypingRequest) -> TypingResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/message/custom/typing"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4899,7 +4899,7 @@ pub fn typing(req: TypingRequest) -> TypingResponse
 pub fn unelectcomment(req: UnelectcommentRequest) -> UnelectcommentResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/comment/unmarkelect"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4924,7 +4924,7 @@ pub fn unelectcomment(req: UnelectcommentRequest) -> UnelectcommentResponse
 pub fn update_draft(req: UpdateDraftRequest) -> UpdateDraftResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/draft/update"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4950,7 +4950,7 @@ pub fn update_draft(req: UpdateDraftRequest) -> UpdateDraftResponse
 pub fn updatekfaccount(req: UpdatekfaccountRequest) -> UpdatekfaccountResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/customservice/kfaccount/update"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -4975,7 +4975,7 @@ pub fn updatekfaccount(req: UpdatekfaccountRequest) -> UpdatekfaccountResponse
 pub fn update_remark(req: UpdateRemarkRequest) -> UpdateRemarkResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/user/info/updateremark"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -5002,7 +5002,7 @@ pub fn update_remark(req: UpdateRemarkRequest) -> UpdateRemarkResponse
 pub fn update_tag(req: UpdateTagRequest) -> UpdateTagResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/tags/update"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -5026,7 +5026,7 @@ pub fn update_tag(req: UpdateTagRequest) -> UpdateTagResponse
 pub fn upload_image(req: UploadImageRequest) -> UploadImageResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/media/uploadimg"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -5049,7 +5049,7 @@ pub fn upload_image(req: UploadImageRequest) -> UploadImageResponse
 pub fn uploadkfheadimg(req: UploadkfheadimgRequest) -> UploadkfheadimgResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/customservice/kfaccount/uploadheadimg"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -5075,7 +5075,7 @@ pub fn uploadkfheadimg(req: UploadkfheadimgRequest) -> UploadkfheadimgResponse
 pub fn uploadnewsmsg(req: UploadnewsmsgRequest) -> UploadnewsmsgResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/media/uploadnews"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -5098,7 +5098,7 @@ pub fn uploadnewsmsg(req: UploadnewsmsgRequest) -> UploadnewsmsgResponse
 pub fn upload_temp_media(req: UploadTempMediaRequest) -> UploadTempMediaResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, std.os.Errno, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/media/upload"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")
@@ -5126,7 +5126,7 @@ pub fn upload_temp_media(req: UploadTempMediaRequest) -> UploadTempMediaResponse
 pub fn user_info(req: UserInfoRequest) -> UserInfoResponse
     needs { distilled.Runtime, wechat.Credentials }
     fails { wechat.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = wechat.endpoint()?
+    let to = wechat.endpoint_with(req.access_token)?
     let target: str = "/cgi-bin/user/info"
     if req.access_token is .Some(v) {
         distilled.push_query(mut target, "access_token", "${v.expose()}")

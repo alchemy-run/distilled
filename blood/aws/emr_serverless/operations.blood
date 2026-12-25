@@ -405,7 +405,7 @@ pub fn list_applications_pages(req: ListApplicationsRequest, f: (move ListApplic
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -423,7 +423,7 @@ pub fn list_applications_items(req: ListApplicationsRequest, f: (move Applicatio
         let found: Option<Vec<ApplicationSummary>> = .Some(page.applications.clone())
         let listed: Vec<ApplicationSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -479,7 +479,7 @@ pub fn list_job_run_attempts_pages(req: ListJobRunAttemptsRequest, f: (move List
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -497,7 +497,7 @@ pub fn list_job_run_attempts_items(req: ListJobRunAttemptsRequest, f: (move JobR
         let found: Option<Vec<JobRunAttemptSummary>> = .Some(page.job_run_attempts.clone())
         let listed: Vec<JobRunAttemptSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -560,7 +560,7 @@ pub fn list_job_runs_pages(req: ListJobRunsRequest, f: (move ListJobRunsResponse
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -578,7 +578,7 @@ pub fn list_job_runs_items(req: ListJobRunsRequest, f: (move JobRunSummary) -> (
         let found: Option<Vec<JobRunSummary>> = .Some(page.job_runs.clone())
         let listed: Vec<JobRunSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -642,7 +642,7 @@ pub fn list_sessions_pages(req: ListSessionsRequest, f: (move ListSessionsRespon
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -660,7 +660,7 @@ pub fn list_sessions_items(req: ListSessionsRequest, f: (move SessionSummary) ->
         let found: Option<Vec<SessionSummary>> = .Some(page.sessions.clone())
         let listed: Vec<SessionSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

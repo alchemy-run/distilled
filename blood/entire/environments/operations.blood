@@ -216,7 +216,7 @@ pub fn list_project_environments_pages(req: ListProjectEnvironmentsRequest, f: (
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -234,7 +234,7 @@ pub fn list_project_environments_items(req: ListProjectEnvironmentsRequest, f: (
         let found: Option<Vec<Environment>> = page.items.clone()
         let listed: Vec<Environment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -279,7 +279,7 @@ pub fn list_project_environment_versions_pages(req: ListProjectEnvironmentVersio
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -297,7 +297,7 @@ pub fn list_project_environment_versions_items(req: ListProjectEnvironmentVersio
         let found: Option<Vec<EnvironmentVersion>> = page.items.clone()
         let listed: Vec<EnvironmentVersion> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

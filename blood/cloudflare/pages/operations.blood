@@ -584,7 +584,7 @@ pub fn list_deployments_pages(req: ListDeploymentsRequest, f: (move Option<Vec<P
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -602,7 +602,7 @@ pub fn list_deployments_items(req: ListDeploymentsRequest, f: (move PagesDeploym
         let found: Option<Vec<PagesDeployment>> = page.clone()
         let listed: Vec<PagesDeployment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -693,7 +693,7 @@ pub fn list_pages_pages(req: ListPagesRequest, f: (move Option<Vec<PagesProject>
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -711,7 +711,7 @@ pub fn list_pages_items(req: ListPagesRequest, f: (move PagesProject) -> () fail
         let found: Option<Vec<PagesProject>> = page.clone()
         let listed: Vec<PagesProject> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

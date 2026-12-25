@@ -296,7 +296,7 @@ pub fn converse_stream(req: ConverseStreamRequest, f: (move ConverseStreamOutput
     if req.guardrail_config is .Some(v) {
         distilled.push_fact(mut facts, "aws.bedrock.guardrail.id", distilled.to_value(v), "/guardrailIdentifier", .Plain)
     }
-    let op = described(distilled.Operation { name: distilled.span_name("chat {gen_ai.request.model}", facts) ?? "BedrockRuntime.ConverseStream", method: "BedrockRuntime/ConverseStream", system: "aws-api", attributes: facts, until_read: true, first_item: .Some("gen_ai.response.time_to_first_chunk"), item_facts: [distilled.ItemFact { at: "/metadata/usage/inputTokens", name: "gen_ai.usage.input_tokens", how: .Plain }, distilled.ItemFact { at: "/metadata/usage/outputTokens", name: "gen_ai.usage.output_tokens", how: .Plain }, distilled.ItemFact { at: "/metadata/usage/cacheReadInputTokens", name: "gen_ai.usage.cache_read.input_tokens", how: .NonZero }, distilled.ItemFact { at: "/metadata/usage/cacheWriteInputTokens", name: "gen_ai.usage.cache_write.input_tokens", how: .NonZero }, distilled.ItemFact { at: "/messageStop/stopReason", name: "gen_ai.response.finish_reasons", how: .List }] })
+    let op = described(distilled.Operation { name: distilled.span_name("chat {gen_ai.request.model}", facts) ?? "BedrockRuntime.ConverseStream", method: "BedrockRuntime/ConverseStream", system: "aws-api", attributes: facts, until_read: true, stream_member: "stream", first_item: .Some("gen_ai.response.time_to_first_chunk"), item_facts: [distilled.ItemFact { at: "/metadata/usage/inputTokens", name: "gen_ai.usage.input_tokens", how: .Plain }, distilled.ItemFact { at: "/metadata/usage/outputTokens", name: "gen_ai.usage.output_tokens", how: .Plain }, distilled.ItemFact { at: "/metadata/usage/cacheReadInputTokens", name: "gen_ai.usage.cache_read.input_tokens", how: .NonZero }, distilled.ItemFact { at: "/metadata/usage/cacheWriteInputTokens", name: "gen_ai.usage.cache_write.input_tokens", how: .NonZero }, distilled.ItemFact { at: "/messageStop/stopReason", name: "gen_ai.response.finish_reasons", how: .List }] })
     match move distilled.stream<ConverseStreamOutput>(op, to, call, { f => converse_stream_match(f) }, .EventStream(distilled.EventStreamOptions { payloads: [] }), { move item => f(move item)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -794,7 +794,7 @@ pub fn list_async_invokes_pages(req: ListAsyncInvokesRequest, f: (move ListAsync
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -812,7 +812,7 @@ pub fn list_async_invokes_items(req: ListAsyncInvokesRequest, f: (move AsyncInvo
         let found: Option<Vec<AsyncInvokeSummary>> = page.async_invoke_summaries.clone()
         let listed: Vec<AsyncInvokeSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

@@ -237,7 +237,7 @@ pub fn list_repo_commits_pages(req: ListRepoCommitsRequest, f: (move RepoCommits
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -255,7 +255,7 @@ pub fn list_repo_commits_items(req: ListRepoCommitsRequest, f: (move RepoCommitL
         let found: Option<Vec<RepoCommitListItem>> = page.commits.clone()
         let listed: Vec<RepoCommitListItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

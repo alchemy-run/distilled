@@ -141,7 +141,7 @@ pub fn get_clips_pages(req: GetClipsRequest, f: (move GetClipsResponse) -> () fa
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -159,7 +159,7 @@ pub fn get_clips_items(req: GetClipsRequest, f: (move GetClipsResponseDataItem) 
         let found: Option<Vec<GetClipsResponseDataItem>> = page.data.clone()
         let listed: Vec<GetClipsResponseDataItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

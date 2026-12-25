@@ -799,7 +799,7 @@ pub fn get_group_service_account_personal_access_tokens_pages(req: GetGroupServi
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -817,7 +817,7 @@ pub fn get_group_service_account_personal_access_tokens_items(req: GetGroupServi
         let found: Option<Vec<APIEntitiesPersonalAccessToken>> = .Some(page.clone())
         let listed: Vec<APIEntitiesPersonalAccessToken> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -924,7 +924,7 @@ pub fn get_personal_access_tokens_pages(req: GetPersonalAccessTokensRequest, f: 
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -942,7 +942,7 @@ pub fn get_personal_access_tokens_items(req: GetPersonalAccessTokensRequest, f: 
         let found: Option<Vec<APIEntitiesPersonalAccessToken>> = .Some(page.clone())
         let listed: Vec<APIEntitiesPersonalAccessToken> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1139,7 +1139,7 @@ pub fn get_project_service_account_personal_access_tokens_pages(req: GetProjectS
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1157,7 +1157,7 @@ pub fn get_project_service_account_personal_access_tokens_items(req: GetProjectS
         let found: Option<Vec<APIEntitiesPersonalAccessToken>> = .Some(page.clone())
         let listed: Vec<APIEntitiesPersonalAccessToken> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1266,7 +1266,7 @@ pub fn get_user_impersonation_tokens_pages(req: GetUserImpersonationTokensReques
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1284,6 +1284,6 @@ pub fn get_user_impersonation_tokens_items(req: GetUserImpersonationTokensReques
         let found: Option<Vec<APIEntitiesImpersonationToken>> = .Some(page.clone())
         let listed: Vec<APIEntitiesImpersonationToken> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }

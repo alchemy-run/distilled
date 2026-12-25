@@ -81,7 +81,7 @@ pub fn query_session_events_pages(req: QuerySessionEventsRequest, f: (move Query
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.start_cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.start_cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -99,7 +99,7 @@ pub fn query_session_events_items(req: QuerySessionEventsRequest, f: (move Query
         let found: Option<Vec<QuerySessionEventsResponseResultsItem>> = .Some(page.results.clone())
         let listed: Vec<QuerySessionEventsResponseResultsItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.start_cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.start_cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -139,7 +139,7 @@ pub fn query_sessions_pages(req: QuerySessionsRequest, f: (move QuerySessionsRes
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.start_cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.start_cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -157,7 +157,7 @@ pub fn query_sessions_items(req: QuerySessionsRequest, f: (move QuerySessionsRes
         let found: Option<Vec<QuerySessionsResponseResultsItem>> = .Some(page.results.clone())
         let listed: Vec<QuerySessionsResponseResultsItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.start_cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.start_cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

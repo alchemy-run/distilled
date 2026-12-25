@@ -762,7 +762,7 @@ pub fn describe_access_points_pages(req: DescribeAccessPointsRequest, f: (move D
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -780,7 +780,7 @@ pub fn describe_access_points_items(req: DescribeAccessPointsRequest, f: (move A
         let found: Option<Vec<AccessPointDescription>> = page.access_points.clone()
         let listed: Vec<AccessPointDescription> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -954,7 +954,7 @@ pub fn describe_file_systems_pages(req: DescribeFileSystemsRequest, f: (move Des
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -972,7 +972,7 @@ pub fn describe_file_systems_items(req: DescribeFileSystemsRequest, f: (move Fil
         let found: Option<Vec<FileSystemDescription>> = page.file_systems.clone()
         let listed: Vec<FileSystemDescription> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1079,7 +1079,7 @@ pub fn describe_mount_targets_pages(req: DescribeMountTargetsRequest, f: (move D
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1097,7 +1097,7 @@ pub fn describe_mount_targets_items(req: DescribeMountTargetsRequest, f: (move M
         let found: Option<Vec<MountTargetDescription>> = page.mount_targets.clone()
         let listed: Vec<MountTargetDescription> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1197,7 +1197,7 @@ pub fn describe_replication_configurations_pages(req: DescribeReplicationConfigu
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1215,7 +1215,7 @@ pub fn describe_replication_configurations_items(req: DescribeReplicationConfigu
         let found: Option<Vec<ReplicationConfigurationDescription>> = page.replications.clone()
         let listed: Vec<ReplicationConfigurationDescription> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1274,7 +1274,7 @@ pub fn describe_tags_pages(req: DescribeTagsRequest, f: (move DescribeTagsRespon
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1292,7 +1292,7 @@ pub fn describe_tags_items(req: DescribeTagsRequest, f: (move Tag) -> () fails E
         let found: Option<Vec<Tag>> = .Some(page.tags.clone())
         let listed: Vec<Tag> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1348,7 +1348,7 @@ pub fn list_tags_for_resource_pages(req: ListTagsForResourceRequest, f: (move Li
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

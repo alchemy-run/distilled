@@ -53,6 +53,7 @@ pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
         message_at: ["/status_message", "/message", "/error"],
         code_at: ["/code"],
         fails_when: .Not { at: "/status", ok: ["0"] },
+        only_with: [("/status_message", "/status")],
     }
     distilled.add_headers(mut to, config.headers)
     to

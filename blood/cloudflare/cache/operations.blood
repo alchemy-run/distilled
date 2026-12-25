@@ -798,7 +798,7 @@ pub fn list_origin_cloud_regions_pages(req: ListOriginCloudRegionsRequest, f: (m
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -816,7 +816,7 @@ pub fn list_origin_cloud_regions_items(req: ListOriginCloudRegionsRequest, f: (m
         let found: Option<Vec<OriginCloudRegionV2Entry>> = page.clone()
         let listed: Vec<OriginCloudRegionV2Entry> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

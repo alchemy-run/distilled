@@ -368,7 +368,7 @@ pub fn datastore_query_pages(req: DatastoreQueryRequest, f: (move DatastoreQuery
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -386,7 +386,7 @@ pub fn datastore_query_items(req: DatastoreQueryRequest, f: (move Map<str, std.j
         let found: Option<Vec<Map<str, std.json.Value>>> = page.items.clone()
         let listed: Vec<Map<str, std.json.Value>> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -743,7 +743,7 @@ pub fn list_activities_pages(req: ListActivitiesRequest, f: (move ListActivities
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -761,7 +761,7 @@ pub fn list_activities_items(req: ListActivitiesRequest, f: (move std.json.Value
         let found: Option<Vec<std.json.Value>> = .Some(page.activities.clone())
         let listed: Vec<std.json.Value> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -807,7 +807,7 @@ pub fn list_collaborators_pages(req: ListCollaboratorsRequest, f: (move ListColl
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -825,7 +825,7 @@ pub fn list_collaborators_items(req: ListCollaboratorsRequest, f: (move ListColl
         let found: Option<Vec<ListCollaboratorsResponseCollaboratorsItem>> = page.collaborators.clone()
         let listed: Vec<ListCollaboratorsResponseCollaboratorsItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -870,7 +870,7 @@ pub fn list_event_authorizations_pages(req: ListEventAuthorizationsRequest, f: (
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -888,7 +888,7 @@ pub fn list_event_authorizations_items(req: ListEventAuthorizationsRequest, f: (
         let found: Option<Vec<ListEventAuthorizationsResponseAuthorizationsItem>> = .Some(page.authorizations.clone())
         let listed: Vec<ListEventAuthorizationsResponseAuthorizationsItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

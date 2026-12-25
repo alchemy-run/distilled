@@ -114,7 +114,9 @@ impl distilled.Categorized for TooManyRequestsException {
 
 /// <p>The operation failed because one of the input parameters was invalid.</p>
 pub struct ValidationException {
+    /// `<redacted>`: the API marks what it says here as sensitive. See `secret_message`.
     pub message: str
+    pub secret_message: distilled.Secret
     pub code: Option<str>
     /// <p>The reason that validation failed.</p>
     pub reason: Option<str>
@@ -124,7 +126,7 @@ pub struct ValidationException {
 }
 
 pub fn ValidationException.of(f: distilled.Failure) -> ValidationException {
-    ValidationException { message: f.message.clone(), code: f.code.clone(), reason: f.field<str>("reason"), field_list: f.field<Vec<ValidationExceptionField>>("fieldList"), response: f.response.clone() }
+    ValidationException { message: "<redacted>", secret_message: distilled.Secret.new(f.message.clone()), code: f.code.clone(), reason: f.field<str>("reason"), field_list: f.field<Vec<ValidationExceptionField>>("fieldList"), response: f.response.clone() }
 }
 
 impl distilled.Categorized for ValidationException {

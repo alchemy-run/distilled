@@ -3,13 +3,15 @@ namespace aws.proton
 
 /// <p>There <i>isn't</i> sufficient access for performing this action.</p>
 pub struct AccessDeniedException {
+    /// `<redacted>`: the API marks what it says here as sensitive. See `secret_message`.
     pub message: str
+    pub secret_message: distilled.Secret
     pub code: Option<str>
     pub response: distilled.Response
 }
 
 pub fn AccessDeniedException.of(f: distilled.Failure) -> AccessDeniedException {
-    AccessDeniedException { message: f.message.clone(), code: f.code.clone(), response: f.response.clone() }
+    AccessDeniedException { message: "<redacted>", secret_message: distilled.Secret.new(f.message.clone()), code: f.code.clone(), response: f.response.clone() }
 }
 
 impl distilled.Categorized for AccessDeniedException {
@@ -18,13 +20,15 @@ impl distilled.Categorized for AccessDeniedException {
 
 /// <p>The request <i>couldn't</i> be made due to a conflicting operation or resource.</p>
 pub struct ConflictException {
+    /// `<redacted>`: the API marks what it says here as sensitive. See `secret_message`.
     pub message: str
+    pub secret_message: distilled.Secret
     pub code: Option<str>
     pub response: distilled.Response
 }
 
 pub fn ConflictException.of(f: distilled.Failure) -> ConflictException {
-    ConflictException { message: f.message.clone(), code: f.code.clone(), response: f.response.clone() }
+    ConflictException { message: "<redacted>", secret_message: distilled.Secret.new(f.message.clone()), code: f.code.clone(), response: f.response.clone() }
 }
 
 impl distilled.Categorized for ConflictException {
@@ -33,13 +37,15 @@ impl distilled.Categorized for ConflictException {
 
 /// <p>The request failed to register with the service.</p>
 pub struct InternalServerException {
+    /// `<redacted>`: the API marks what it says here as sensitive. See `secret_message`.
     pub message: str
+    pub secret_message: distilled.Secret
     pub code: Option<str>
     pub response: distilled.Response
 }
 
 pub fn InternalServerException.of(f: distilled.Failure) -> InternalServerException {
-    InternalServerException { message: f.message.clone(), code: f.code.clone(), response: f.response.clone() }
+    InternalServerException { message: "<redacted>", secret_message: distilled.Secret.new(f.message.clone()), code: f.code.clone(), response: f.response.clone() }
 }
 
 impl distilled.Categorized for InternalServerException {
@@ -48,13 +54,15 @@ impl distilled.Categorized for InternalServerException {
 
 /// <p>The requested resource <i>wasn't</i> found.</p>
 pub struct ResourceNotFoundException {
+    /// `<redacted>`: the API marks what it says here as sensitive. See `secret_message`.
     pub message: str
+    pub secret_message: distilled.Secret
     pub code: Option<str>
     pub response: distilled.Response
 }
 
 pub fn ResourceNotFoundException.of(f: distilled.Failure) -> ResourceNotFoundException {
-    ResourceNotFoundException { message: f.message.clone(), code: f.code.clone(), response: f.response.clone() }
+    ResourceNotFoundException { message: "<redacted>", secret_message: distilled.Secret.new(f.message.clone()), code: f.code.clone(), response: f.response.clone() }
 }
 
 impl distilled.Categorized for ResourceNotFoundException {
@@ -65,13 +73,15 @@ impl distilled.Categorized for ResourceNotFoundException {
 /// href="https://docs.aws.amazon.com/proton/latest/userguide/ag-limits.html">Proton Quotas</a> in
 /// the <i>Proton User Guide</i>.</p>
 pub struct ServiceQuotaExceededException {
+    /// `<redacted>`: the API marks what it says here as sensitive. See `secret_message`.
     pub message: str
+    pub secret_message: distilled.Secret
     pub code: Option<str>
     pub response: distilled.Response
 }
 
 pub fn ServiceQuotaExceededException.of(f: distilled.Failure) -> ServiceQuotaExceededException {
-    ServiceQuotaExceededException { message: f.message.clone(), code: f.code.clone(), response: f.response.clone() }
+    ServiceQuotaExceededException { message: "<redacted>", secret_message: distilled.Secret.new(f.message.clone()), code: f.code.clone(), response: f.response.clone() }
 }
 
 impl distilled.Categorized for ServiceQuotaExceededException {
@@ -80,13 +90,15 @@ impl distilled.Categorized for ServiceQuotaExceededException {
 
 /// <p>The request was denied due to request throttling.</p>
 pub struct ThrottlingException {
+    /// `<redacted>`: the API marks what it says here as sensitive. See `secret_message`.
     pub message: str
+    pub secret_message: distilled.Secret
     pub code: Option<str>
     pub response: distilled.Response
 }
 
 pub fn ThrottlingException.of(f: distilled.Failure) -> ThrottlingException {
-    ThrottlingException { message: f.message.clone(), code: f.code.clone(), response: f.response.clone() }
+    ThrottlingException { message: "<redacted>", secret_message: distilled.Secret.new(f.message.clone()), code: f.code.clone(), response: f.response.clone() }
 }
 
 impl distilled.Categorized for ThrottlingException {
@@ -95,13 +107,15 @@ impl distilled.Categorized for ThrottlingException {
 
 /// <p>The input is invalid or an out-of-range value was supplied for the input parameter.</p>
 pub struct ValidationException {
+    /// `<redacted>`: the API marks what it says here as sensitive. See `secret_message`.
     pub message: str
+    pub secret_message: distilled.Secret
     pub code: Option<str>
     pub response: distilled.Response
 }
 
 pub fn ValidationException.of(f: distilled.Failure) -> ValidationException {
-    ValidationException { message: f.message.clone(), code: f.code.clone(), response: f.response.clone() }
+    ValidationException { message: "<redacted>", secret_message: distilled.Secret.new(f.message.clone()), code: f.code.clone(), response: f.response.clone() }
 }
 
 impl distilled.Categorized for ValidationException {

@@ -230,7 +230,7 @@ pub fn list_results_pages(req: ListResultsRequest, f: (move ListResultsResponse)
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -248,7 +248,7 @@ pub fn list_results_items(req: ListResultsRequest, f: (move ResultMetadata) -> (
         let found: Option<Vec<ResultMetadata>> = page.results.clone()
         let listed: Vec<ResultMetadata> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

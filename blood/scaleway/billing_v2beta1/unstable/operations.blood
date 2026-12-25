@@ -188,7 +188,7 @@ pub fn list_consumptions_pages(req: ListConsumptionsRequest, f: (move ListConsum
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -206,7 +206,7 @@ pub fn list_consumptions_items(req: ListConsumptionsRequest, f: (move ListConsum
         let found: Option<Vec<ListConsumptionsResponseConsumption>> = page.consumptions.clone()
         let listed: Vec<ListConsumptionsResponseConsumption> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -244,7 +244,7 @@ pub fn list_discount_lines_pages(req: ListDiscountLinesRequest, f: (move ListDis
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -262,7 +262,7 @@ pub fn list_discount_lines_items(req: ListDiscountLinesRequest, f: (move Discoun
         let found: Option<Vec<DiscountLine>> = page.discount_lines.clone()
         let listed: Vec<DiscountLine> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -309,7 +309,7 @@ pub fn list_discounts_pages(req: ListDiscountsRequest, f: (move ListDiscountsRes
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -327,7 +327,7 @@ pub fn list_discounts_items(req: ListDiscountsRequest, f: (move Discount) -> () 
         let found: Option<Vec<Discount>> = page.discounts.clone()
         let listed: Vec<Discount> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -365,7 +365,7 @@ pub fn list_invoice_lines_pages(req: ListInvoiceLinesRequest, f: (move ListInvoi
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -383,7 +383,7 @@ pub fn list_invoice_lines_items(req: ListInvoiceLinesRequest, f: (move InvoiceLi
         let found: Option<Vec<InvoiceLine>> = page.invoice_lines.clone()
         let listed: Vec<InvoiceLine> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -435,7 +435,7 @@ pub fn list_invoices_pages(req: ListInvoicesRequest, f: (move ListInvoicesRespon
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -453,7 +453,7 @@ pub fn list_invoices_items(req: ListInvoicesRequest, f: (move Invoice) -> () fai
         let found: Option<Vec<Invoice>> = page.invoices.clone()
         let listed: Vec<Invoice> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -497,7 +497,7 @@ pub fn list_taxes_pages(req: ListTaxesRequest, f: (move ListTaxesResponse) -> ()
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -515,7 +515,7 @@ pub fn list_taxes_items(req: ListTaxesRequest, f: (move ListTaxesResponseTax) ->
         let found: Option<Vec<ListTaxesResponseTax>> = page.taxes.clone()
         let listed: Vec<ListTaxesResponseTax> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

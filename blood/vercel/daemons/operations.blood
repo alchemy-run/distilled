@@ -65,7 +65,7 @@ pub fn get_project_boxes_pages(req: GetProjectBoxesRequest, f: (move GetProjectB
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -83,7 +83,7 @@ pub fn get_project_boxes_items(req: GetProjectBoxesRequest, f: (move GetProjectB
         let found: Option<Vec<GetProjectBoxesResponseDaemonsItem>> = .Some(page.daemons.clone())
         let listed: Vec<GetProjectBoxesResponseDaemonsItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

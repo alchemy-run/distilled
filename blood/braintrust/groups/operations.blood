@@ -125,7 +125,7 @@ pub fn get_group_pages(req: GetGroupRequest, f: (move GetGroupResponse) -> () fa
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -143,7 +143,7 @@ pub fn get_group_items(req: GetGroupRequest, f: (move Group) -> () fails E)
         let found: Option<Vec<Group>> = .Some(page.objects.clone())
         let listed: Vec<Group> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

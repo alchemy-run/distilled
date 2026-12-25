@@ -1364,7 +1364,7 @@ pub fn list_certificate_packs_pages(req: ListCertificatePacksRequest, f: (move O
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1382,7 +1382,7 @@ pub fn list_certificate_packs_items(req: ListCertificatePacksRequest, f: (move C
         let found: Option<Vec<CertificatePack>> = page.clone()
         let listed: Vec<CertificatePack> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1449,7 +1449,7 @@ pub fn list_client_certificates_pages(req: ListClientCertificatesRequest, f: (mo
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1467,7 +1467,7 @@ pub fn list_client_certificates_items(req: ListClientCertificatesRequest, f: (mo
         let found: Option<Vec<ClientCertificate>> = page.clone()
         let listed: Vec<ClientCertificate> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1536,7 +1536,7 @@ pub fn list_custom_certificates_pages(req: ListCustomCertificatesRequest, f: (mo
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1554,7 +1554,7 @@ pub fn list_custom_certificates_items(req: ListCustomCertificatesRequest, f: (mo
         let found: Option<Vec<CustomCertificate>> = page.clone()
         let listed: Vec<CustomCertificate> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1696,7 +1696,7 @@ pub fn list_origin_ca_certificates_pages(req: ListOriginCaCertificatesRequest, f
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1714,7 +1714,7 @@ pub fn list_origin_ca_certificates_items(req: ListOriginCaCertificatesRequest, f
         let found: Option<Vec<TlsCertificatesAndHostnamesCertificates>> = page.clone()
         let listed: Vec<TlsCertificatesAndHostnamesCertificates> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1767,7 +1767,7 @@ pub fn list_origin_tls_client_auth_hostname_associations_pages(req: ListOriginTl
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1785,7 +1785,7 @@ pub fn list_origin_tls_client_auth_hostname_associations_items(req: ListOriginTl
         let found: Option<Vec<HostnameAssocObject>> = page.clone()
         let listed: Vec<HostnameAssocObject> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

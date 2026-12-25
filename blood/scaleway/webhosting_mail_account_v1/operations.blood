@@ -116,7 +116,7 @@ pub fn list_mail_accounts_pages(req: ListMailAccountsRequest, f: (move ListMailA
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -134,7 +134,7 @@ pub fn list_mail_accounts_items(req: ListMailAccountsRequest, f: (move MailAccou
         let found: Option<Vec<MailAccount>> = page.mail_accounts.clone()
         let listed: Vec<MailAccount> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

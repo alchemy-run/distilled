@@ -51,7 +51,7 @@ pub fn list_consumption_limits_pages(req: ListConsumptionLimitsRequest, f: (move
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -69,7 +69,7 @@ pub fn list_consumption_limits_items(req: ListConsumptionLimitsRequest, f: (move
         let found: Option<Vec<ConsumptionLimitsResponse>> = page.consumption_limits.clone()
         let listed: Vec<ConsumptionLimitsResponse> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

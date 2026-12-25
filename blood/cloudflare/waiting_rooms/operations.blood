@@ -493,7 +493,7 @@ pub fn list_events_pages(req: ListEventsRequest, f: (move Option<Vec<EventResult
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -511,7 +511,7 @@ pub fn list_events_items(req: ListEventsRequest, f: (move EventResult) -> () fai
         let found: Option<Vec<EventResult>> = page.clone()
         let listed: Vec<EventResult> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -586,7 +586,7 @@ pub fn list_waiting_rooms_for_account_pages(req: ListWaitingRoomsForAccountReque
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -604,7 +604,7 @@ pub fn list_waiting_rooms_for_account_items(req: ListWaitingRoomsForAccountReque
         let found: Option<Vec<Waitingroom>> = page.clone()
         let listed: Vec<Waitingroom> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -661,7 +661,7 @@ pub fn list_waiting_rooms_for_zone_pages(req: ListWaitingRoomsForZoneRequest, f:
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -679,7 +679,7 @@ pub fn list_waiting_rooms_for_zone_items(req: ListWaitingRoomsForZoneRequest, f:
         let found: Option<Vec<Waitingroom>> = page.clone()
         let listed: Vec<Waitingroom> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

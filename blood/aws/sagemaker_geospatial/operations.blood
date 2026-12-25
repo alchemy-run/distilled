@@ -427,7 +427,7 @@ pub fn list_earth_observation_jobs_pages(req: ListEarthObservationJobInput, f: (
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Secret>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Secret>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -445,7 +445,7 @@ pub fn list_earth_observation_jobs_items(req: ListEarthObservationJobInput, f: (
         let found: Option<Vec<ListEarthObservationJobOutputConfig>> = .Some(page.earth_observation_job_summaries.clone())
         let listed: Vec<ListEarthObservationJobOutputConfig> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Secret>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Secret>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -503,7 +503,7 @@ pub fn list_raster_data_collections_pages(req: ListRasterDataCollectionsInput, f
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Secret>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Secret>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -521,7 +521,7 @@ pub fn list_raster_data_collections_items(req: ListRasterDataCollectionsInput, f
         let found: Option<Vec<RasterDataCollectionMetadata>> = .Some(page.raster_data_collection_summaries.clone())
         let listed: Vec<RasterDataCollectionMetadata> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Secret>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Secret>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -620,7 +620,7 @@ pub fn list_vector_enrichment_jobs_pages(req: ListVectorEnrichmentJobInput, f: (
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Secret>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Secret>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -638,7 +638,7 @@ pub fn list_vector_enrichment_jobs_items(req: ListVectorEnrichmentJobInput, f: (
         let found: Option<Vec<ListVectorEnrichmentJobOutputConfig>> = .Some(page.vector_enrichment_job_summaries.clone())
         let listed: Vec<ListVectorEnrichmentJobOutputConfig> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Secret>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Secret>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -699,7 +699,7 @@ pub fn search_raster_data_collection_pages(req: SearchRasterDataCollectionInput,
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Secret>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Secret>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

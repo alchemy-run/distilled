@@ -466,7 +466,7 @@ pub fn list_managed_microvm_images_pages(req: ListManagedMicrovmImagesInput, f: 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -484,7 +484,7 @@ pub fn list_managed_microvm_images_items(req: ListManagedMicrovmImagesInput, f: 
         let found: Option<Vec<ManagedMicrovmImageSummary>> = .Some(page.items.clone())
         let listed: Vec<ManagedMicrovmImageSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -545,7 +545,7 @@ pub fn list_managed_microvm_image_versions_pages(req: ListManagedMicrovmImageVer
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -563,7 +563,7 @@ pub fn list_managed_microvm_image_versions_items(req: ListManagedMicrovmImageVer
         let found: Option<Vec<ManagedMicrovmImageVersion>> = .Some(page.items.clone())
         let listed: Vec<ManagedMicrovmImageVersion> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -635,7 +635,7 @@ pub fn list_microvm_image_builds_pages(req: ListMicrovmImageBuildsInput, f: (mov
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -653,7 +653,7 @@ pub fn list_microvm_image_builds_items(req: ListMicrovmImageBuildsInput, f: (mov
         let found: Option<Vec<MicrovmImageBuildSummary>> = .Some(page.items.clone())
         let listed: Vec<MicrovmImageBuildSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -712,7 +712,7 @@ pub fn list_microvm_images_pages(req: ListMicrovmImagesRequest, f: (move ListMic
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -730,7 +730,7 @@ pub fn list_microvm_images_items(req: ListMicrovmImagesRequest, f: (move Microvm
         let found: Option<Vec<MicrovmImageSummary>> = .Some(page.items.clone())
         let listed: Vec<MicrovmImageSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -791,7 +791,7 @@ pub fn list_microvm_image_versions_pages(req: ListMicrovmImageVersionsInput, f: 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -809,7 +809,7 @@ pub fn list_microvm_image_versions_items(req: ListMicrovmImageVersionsInput, f: 
         let found: Option<Vec<MicrovmImageVersionSummary>> = .Some(page.items.clone())
         let listed: Vec<MicrovmImageVersionSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -874,7 +874,7 @@ pub fn list_microvms_pages(req: ListMicrovmsRequest, f: (move ListMicrovmsRespon
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -892,7 +892,7 @@ pub fn list_microvms_items(req: ListMicrovmsRequest, f: (move MicrovmItem) -> ()
         let found: Option<Vec<MicrovmItem>> = .Some(page.items.clone())
         let listed: Vec<MicrovmItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

@@ -307,7 +307,7 @@ pub fn get_deploy_keys_pages(req: GetDeployKeysRequest, f: (move Vec<APIEntities
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -325,7 +325,7 @@ pub fn get_deploy_keys_items(req: GetDeployKeysRequest, f: (move APIEntitiesDepl
         let found: Option<Vec<APIEntitiesDeployKey>> = .Some(page.clone())
         let listed: Vec<APIEntitiesDeployKey> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -375,7 +375,7 @@ pub fn get_deploy_tokens_pages(req: GetDeployTokensRequest, f: (move Vec<APIEnti
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -393,7 +393,7 @@ pub fn get_deploy_tokens_items(req: GetDeployTokensRequest, f: (move APIEntities
         let found: Option<Vec<APIEntitiesDeployToken>> = .Some(page.clone())
         let listed: Vec<APIEntitiesDeployToken> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -465,7 +465,7 @@ pub fn get_group_deploy_tokens_pages(req: GetGroupDeployTokensRequest, f: (move 
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -483,7 +483,7 @@ pub fn get_group_deploy_tokens_items(req: GetGroupDeployTokensRequest, f: (move 
         let found: Option<Vec<APIEntitiesDeployToken>> = .Some(page.clone())
         let listed: Vec<APIEntitiesDeployToken> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -551,7 +551,7 @@ pub fn get_project_deploy_keys_pages(req: GetProjectDeployKeysRequest, f: (move 
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -569,7 +569,7 @@ pub fn get_project_deploy_keys_items(req: GetProjectDeployKeysRequest, f: (move 
         let found: Option<Vec<APIEntitiesDeployKeysProject>> = .Some(page.clone())
         let listed: Vec<APIEntitiesDeployKeysProject> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -779,7 +779,7 @@ pub fn get_project_deployment_merge_requests_pages(req: GetProjectDeploymentMerg
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -797,7 +797,7 @@ pub fn get_project_deployment_merge_requests_items(req: GetProjectDeploymentMerg
         let found: Option<Vec<APIEntitiesMergeRequestBasic>> = .Some(page.clone())
         let listed: Vec<APIEntitiesMergeRequestBasic> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -876,7 +876,7 @@ pub fn get_project_deployments_pages(req: GetProjectDeploymentsRequest, f: (move
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -894,7 +894,7 @@ pub fn get_project_deployments_items(req: GetProjectDeploymentsRequest, f: (move
         let found: Option<Vec<APIEntitiesDeployment>> = .Some(page.clone())
         let listed: Vec<APIEntitiesDeployment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -965,7 +965,7 @@ pub fn get_project_deploy_tokens_pages(req: GetProjectDeployTokensRequest, f: (m
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -983,7 +983,7 @@ pub fn get_project_deploy_tokens_items(req: GetProjectDeployTokensRequest, f: (m
         let found: Option<Vec<APIEntitiesDeployToken>> = .Some(page.clone())
         let listed: Vec<APIEntitiesDeployToken> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1034,7 +1034,7 @@ pub fn get_user_project_deploy_keys_pages(req: GetUserProjectDeployKeysRequest, 
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1052,7 +1052,7 @@ pub fn get_user_project_deploy_keys_items(req: GetUserProjectDeployKeysRequest, 
         let found: Option<Vec<APIEntitiesDeployKey>> = .Some(page.clone())
         let listed: Vec<APIEntitiesDeployKey> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

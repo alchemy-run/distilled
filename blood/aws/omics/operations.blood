@@ -3322,7 +3322,7 @@ pub fn list_annotation_import_jobs_pages(req: ListAnnotationImportJobsRequest, f
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3340,7 +3340,7 @@ pub fn list_annotation_import_jobs_items(req: ListAnnotationImportJobsRequest, f
         let found: Option<Vec<AnnotationImportJobItem>> = page.annotation_import_jobs.clone()
         let listed: Vec<AnnotationImportJobItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3412,7 +3412,7 @@ pub fn list_annotation_stores_pages(req: ListAnnotationStoresRequest, f: (move L
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3430,7 +3430,7 @@ pub fn list_annotation_stores_items(req: ListAnnotationStoresRequest, f: (move A
         let found: Option<Vec<AnnotationStoreItem>> = page.annotation_stores.clone()
         let listed: Vec<AnnotationStoreItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3498,7 +3498,7 @@ pub fn list_annotation_store_versions_pages(req: ListAnnotationStoreVersionsRequ
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3516,7 +3516,7 @@ pub fn list_annotation_store_versions_items(req: ListAnnotationStoreVersionsRequ
         let found: Option<Vec<AnnotationStoreVersionItem>> = page.annotation_store_versions.clone()
         let listed: Vec<AnnotationStoreVersionItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3586,7 +3586,7 @@ pub fn list_batch_pages(req: ListBatchRequest, f: (move ListBatchResponse) -> ()
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3604,7 +3604,7 @@ pub fn list_batch_items(req: ListBatchRequest, f: (move BatchListItem) -> () fai
         let found: Option<Vec<BatchListItem>> = page.items.clone()
         let listed: Vec<BatchListItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3673,7 +3673,7 @@ pub fn list_configurations_pages(req: ListConfigurationsRequest, f: (move ListCo
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3691,7 +3691,7 @@ pub fn list_configurations_items(req: ListConfigurationsRequest, f: (move Config
         let found: Option<Vec<ConfigurationListItem>> = page.items.clone()
         let listed: Vec<ConfigurationListItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3765,7 +3765,7 @@ pub fn list_multipart_read_set_uploads_pages(req: ListMultipartReadSetUploadsReq
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3783,7 +3783,7 @@ pub fn list_multipart_read_set_uploads_items(req: ListMultipartReadSetUploadsReq
         let found: Option<Vec<MultipartReadSetUploadListItem>> = page.uploads.clone()
         let listed: Vec<MultipartReadSetUploadListItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3856,7 +3856,7 @@ pub fn list_read_set_activation_jobs_pages(req: ListReadSetActivationJobsRequest
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3874,7 +3874,7 @@ pub fn list_read_set_activation_jobs_items(req: ListReadSetActivationJobsRequest
         let found: Option<Vec<ActivateReadSetJobItem>> = page.activation_jobs.clone()
         let listed: Vec<ActivateReadSetJobItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3947,7 +3947,7 @@ pub fn list_read_set_export_jobs_pages(req: ListReadSetExportJobsRequest, f: (mo
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3965,7 +3965,7 @@ pub fn list_read_set_export_jobs_items(req: ListReadSetExportJobsRequest, f: (mo
         let found: Option<Vec<ExportReadSetJobDetail>> = page.export_jobs.clone()
         let listed: Vec<ExportReadSetJobDetail> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4036,7 +4036,7 @@ pub fn list_read_set_import_jobs_pages(req: ListReadSetImportJobsRequest, f: (mo
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4054,7 +4054,7 @@ pub fn list_read_set_import_jobs_items(req: ListReadSetImportJobsRequest, f: (mo
         let found: Option<Vec<ImportReadSetJobItem>> = page.import_jobs.clone()
         let listed: Vec<ImportReadSetJobItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4126,7 +4126,7 @@ pub fn list_read_sets_pages(req: ListReadSetsRequest, f: (move ListReadSetsRespo
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4144,7 +4144,7 @@ pub fn list_read_sets_items(req: ListReadSetsRequest, f: (move ReadSetListItem) 
         let found: Option<Vec<ReadSetListItem>> = .Some(page.read_sets.clone())
         let listed: Vec<ReadSetListItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4225,7 +4225,7 @@ pub fn list_read_set_upload_parts_pages(req: ListReadSetUploadPartsRequest, f: (
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4243,7 +4243,7 @@ pub fn list_read_set_upload_parts_items(req: ListReadSetUploadPartsRequest, f: (
         let found: Option<Vec<ReadSetUploadPartListItem>> = page.parts.clone()
         let listed: Vec<ReadSetUploadPartListItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4314,7 +4314,7 @@ pub fn list_reference_import_jobs_pages(req: ListReferenceImportJobsRequest, f: 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4332,7 +4332,7 @@ pub fn list_reference_import_jobs_items(req: ListReferenceImportJobsRequest, f: 
         let found: Option<Vec<ImportReferenceJobItem>> = page.import_jobs.clone()
         let listed: Vec<ImportReferenceJobItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4406,7 +4406,7 @@ pub fn list_references_pages(req: ListReferencesRequest, f: (move ListReferences
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4424,7 +4424,7 @@ pub fn list_references_items(req: ListReferencesRequest, f: (move ReferenceListI
         let found: Option<Vec<ReferenceListItem>> = .Some(page.references.clone())
         let listed: Vec<ReferenceListItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4493,7 +4493,7 @@ pub fn list_reference_stores_pages(req: ListReferenceStoresRequest, f: (move Lis
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4511,7 +4511,7 @@ pub fn list_reference_stores_items(req: ListReferenceStoresRequest, f: (move Ref
         let found: Option<Vec<ReferenceStoreDetail>> = .Some(page.reference_stores.clone())
         let listed: Vec<ReferenceStoreDetail> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4580,7 +4580,7 @@ pub fn list_run_caches_pages(req: ListRunCachesRequest, f: (move ListRunCachesRe
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4598,7 +4598,7 @@ pub fn list_run_caches_items(req: ListRunCachesRequest, f: (move RunCacheListIte
         let found: Option<Vec<RunCacheListItem>> = page.items.clone()
         let listed: Vec<RunCacheListItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4670,7 +4670,7 @@ pub fn list_run_groups_pages(req: ListRunGroupsRequest, f: (move ListRunGroupsRe
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4688,7 +4688,7 @@ pub fn list_run_groups_items(req: ListRunGroupsRequest, f: (move RunGroupListIte
         let found: Option<Vec<RunGroupListItem>> = page.items.clone()
         let listed: Vec<RunGroupListItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4775,7 +4775,7 @@ pub fn list_runs_pages(req: ListRunsRequest, f: (move ListRunsResponse) -> () fa
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4793,7 +4793,7 @@ pub fn list_runs_items(req: ListRunsRequest, f: (move RunListItem) -> () fails E
         let found: Option<Vec<RunListItem>> = page.items.clone()
         let listed: Vec<RunListItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4875,7 +4875,7 @@ pub fn list_runs_in_batch_pages(req: ListRunsInBatchRequest, f: (move ListRunsIn
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4893,7 +4893,7 @@ pub fn list_runs_in_batch_items(req: ListRunsInBatchRequest, f: (move RunBatchLi
         let found: Option<Vec<RunBatchListItem>> = page.runs.clone()
         let listed: Vec<RunBatchListItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4968,7 +4968,7 @@ pub fn list_run_tasks_pages(req: ListRunTasksRequest, f: (move ListRunTasksRespo
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4986,7 +4986,7 @@ pub fn list_run_tasks_items(req: ListRunTasksRequest, f: (move TaskListItem) -> 
         let found: Option<Vec<TaskListItem>> = page.items.clone()
         let listed: Vec<TaskListItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5055,7 +5055,7 @@ pub fn list_sequence_stores_pages(req: ListSequenceStoresRequest, f: (move ListS
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5073,7 +5073,7 @@ pub fn list_sequence_stores_items(req: ListSequenceStoresRequest, f: (move Seque
         let found: Option<Vec<SequenceStoreDetail>> = .Some(page.sequence_stores.clone())
         let listed: Vec<SequenceStoreDetail> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5147,7 +5147,7 @@ pub fn list_shares_pages(req: ListSharesRequest, f: (move ListSharesResponse) ->
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5165,7 +5165,7 @@ pub fn list_shares_items(req: ListSharesRequest, f: (move ShareDetails) -> () fa
         let found: Option<Vec<ShareDetails>> = .Some(page.shares.clone())
         let listed: Vec<ShareDetails> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5285,7 +5285,7 @@ pub fn list_variant_import_jobs_pages(req: ListVariantImportJobsRequest, f: (mov
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5303,7 +5303,7 @@ pub fn list_variant_import_jobs_items(req: ListVariantImportJobsRequest, f: (mov
         let found: Option<Vec<VariantImportJobItem>> = page.variant_import_jobs.clone()
         let listed: Vec<VariantImportJobItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5375,7 +5375,7 @@ pub fn list_variant_stores_pages(req: ListVariantStoresRequest, f: (move ListVar
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5393,7 +5393,7 @@ pub fn list_variant_stores_items(req: ListVariantStoresRequest, f: (move Variant
         let found: Option<Vec<VariantStoreItem>> = page.variant_stores.clone()
         let listed: Vec<VariantStoreItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5471,7 +5471,7 @@ pub fn list_workflows_pages(req: ListWorkflowsRequest, f: (move ListWorkflowsRes
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5489,7 +5489,7 @@ pub fn list_workflows_items(req: ListWorkflowsRequest, f: (move WorkflowListItem
         let found: Option<Vec<WorkflowListItem>> = page.items.clone()
         let listed: Vec<WorkflowListItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5569,7 +5569,7 @@ pub fn list_workflow_versions_pages(req: ListWorkflowVersionsRequest, f: (move L
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5587,7 +5587,7 @@ pub fn list_workflow_versions_items(req: ListWorkflowVersionsRequest, f: (move W
         let found: Option<Vec<WorkflowVersionListItem>> = page.items.clone()
         let listed: Vec<WorkflowVersionListItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

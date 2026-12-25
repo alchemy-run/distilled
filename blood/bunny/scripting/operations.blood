@@ -553,7 +553,7 @@ pub fn list_edge_script_releases_pages(req: ListEdgeScriptReleasesRequest, f: (m
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -571,7 +571,7 @@ pub fn list_edge_script_releases_items(req: ListEdgeScriptReleasesRequest, f: (m
         let found: Option<Vec<EdgeScriptReleaseModel>> = page.items.clone()
         let listed: Vec<EdgeScriptReleaseModel> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -620,7 +620,7 @@ pub fn list_edge_scripts_pages(req: ListEdgeScriptsRequest, f: (move PaginationL
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -638,7 +638,7 @@ pub fn list_edge_scripts_items(req: ListEdgeScriptsRequest, f: (move EdgeScriptM
         let found: Option<Vec<EdgeScriptModel>> = page.items.clone()
         let listed: Vec<EdgeScriptModel> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

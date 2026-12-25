@@ -118,9 +118,11 @@ pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [],
-        message_at: ["/error/message", "/error/code", "/error_description", "/error"],
+        message_at: ["/error/message"],
         code_at: ["/error/code"],
         fails_when: .Not { at: "/error/code", ok: ["ok", ""] },
+        only_with: [("/error_description", "/error")],
+        words: .Listed { place: .Otherwise { last: ["/error_description", "/error"] }, between: "; ", lists: [distilled.Listed { at: "/error", name: "/code", bare_name: true, text: [], before: "TikTok API error: " }] },
     }
     match config.auth {
         .AccessToken(access_token) => { distilled.set_header(mut to, "authorization", "Bearer ${access_token.expose()}") }

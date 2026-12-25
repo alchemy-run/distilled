@@ -266,7 +266,7 @@ pub fn list_tunnel_certificates_pages(req: ListTunnelCertificatesRequest, f: (mo
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -284,7 +284,7 @@ pub fn list_tunnel_certificates_items(req: ListTunnelCertificatesRequest, f: (mo
         let found: Option<Vec<BetaTunnelCertificate>> = .Some(page.data.clone())
         let listed: Vec<BetaTunnelCertificate> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -339,7 +339,7 @@ pub fn list_tunnels_pages(req: ListTunnelsRequest, f: (move BetaListTunnelsRespo
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -357,7 +357,7 @@ pub fn list_tunnels_items(req: ListTunnelsRequest, f: (move BetaTunnel) -> () fa
         let found: Option<Vec<BetaTunnel>> = .Some(page.data.clone())
         let listed: Vec<BetaTunnel> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

@@ -151,7 +151,7 @@ pub fn get_api_v4_groups_id_dash_search_pages(req: GetApiV4GroupsIdDashSearchReq
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -169,7 +169,7 @@ pub fn get_api_v4_groups_id_dash_search_items(req: GetApiV4GroupsIdDashSearchReq
         let found: Option<Vec<GetApiV4GroupsIdDashSearchResponseBodyItem>> = .Some(page.clone())
         let listed: Vec<GetApiV4GroupsIdDashSearchResponseBodyItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -283,7 +283,7 @@ pub fn get_api_v4_projects_id_dash_search_pages(req: GetApiV4ProjectsIdDashSearc
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -301,7 +301,7 @@ pub fn get_api_v4_projects_id_dash_search_items(req: GetApiV4ProjectsIdDashSearc
         let found: Option<Vec<GetApiV4ProjectsIdDashSearchResponseBodyItem>> = .Some(page.clone())
         let listed: Vec<GetApiV4ProjectsIdDashSearchResponseBodyItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -458,7 +458,7 @@ pub fn get_search_pages(req: GetSearchRequest, f: (move Vec<GetSearchResponseBod
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -476,6 +476,6 @@ pub fn get_search_items(req: GetSearchRequest, f: (move GetSearchResponseBodyIte
         let found: Option<Vec<GetSearchResponseBodyItem>> = .Some(page.clone())
         let listed: Vec<GetSearchResponseBodyItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }

@@ -629,7 +629,7 @@ pub fn admin_list_all_allowed_domains_pages(req: AdminListAllAllowedDomainsReque
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -647,7 +647,7 @@ pub fn admin_list_all_allowed_domains_items(req: AdminListAllAllowedDomainsReque
         let found: Option<Vec<AdminDomainAllow>> = .Some(page.clone())
         let listed: Vec<AdminDomainAllow> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -701,7 +701,7 @@ pub fn admin_list_all_blocked_domains_pages(req: AdminListAllBlockedDomainsReque
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -719,7 +719,7 @@ pub fn admin_list_all_blocked_domains_items(req: AdminListAllBlockedDomainsReque
         let found: Option<Vec<AdminDomainBlock>> = .Some(page.clone())
         let listed: Vec<AdminDomainBlock> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -774,7 +774,7 @@ pub fn admin_list_all_blocked_email_domains_pages(req: AdminListAllBlockedEmailD
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -792,7 +792,7 @@ pub fn admin_list_all_blocked_email_domains_items(req: AdminListAllBlockedEmailD
         let found: Option<Vec<AdminEmailDomainBlock>> = .Some(page.clone())
         let listed: Vec<AdminEmailDomainBlock> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -846,7 +846,7 @@ pub fn admin_list_all_canonical_email_blocks_pages(req: AdminListAllCanonicalEma
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -864,7 +864,7 @@ pub fn admin_list_all_canonical_email_blocks_items(req: AdminListAllCanonicalEma
         let found: Option<Vec<AdminCanonicalEmailBlock>> = .Some(page.clone())
         let listed: Vec<AdminCanonicalEmailBlock> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -918,7 +918,7 @@ pub fn admin_list_all_ip_blocks_pages(req: AdminListAllIpBlocksRequest, f: (move
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -936,7 +936,7 @@ pub fn admin_list_all_ip_blocks_items(req: AdminListAllIpBlocksRequest, f: (move
         let found: Option<Vec<AdminIpBlock>> = .Some(page.clone())
         let listed: Vec<AdminIpBlock> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1316,7 +1316,7 @@ pub fn admin_view_accounts_v1_pages(req: AdminViewAccountsV1Request, f: (move Ve
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1334,7 +1334,7 @@ pub fn admin_view_accounts_v1_items(req: AdminViewAccountsV1Request, f: (move Ad
         let found: Option<Vec<AdminAccount>> = .Some(page.clone())
         let listed: Vec<AdminAccount> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1421,7 +1421,7 @@ pub fn admin_view_accounts_v2_pages(req: AdminViewAccountsV2Request, f: (move Ve
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1439,7 +1439,7 @@ pub fn admin_view_accounts_v2_items(req: AdminViewAccountsV2Request, f: (move Ad
         let found: Option<Vec<AdminAccount>> = .Some(page.clone())
         let listed: Vec<AdminAccount> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1505,7 +1505,7 @@ pub fn admin_view_all_reports_pages(req: AdminViewAllReportsRequest, f: (move Ve
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1523,7 +1523,7 @@ pub fn admin_view_all_reports_items(req: AdminViewAllReportsRequest, f: (move Ad
         let found: Option<Vec<AdminReport>> = .Some(page.clone())
         let listed: Vec<AdminReport> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2537,7 +2537,7 @@ pub fn get_account_followers_pages(req: GetAccountFollowersRequest, f: (move Vec
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2555,7 +2555,7 @@ pub fn get_account_followers_items(req: GetAccountFollowersRequest, f: (move Acc
         let found: Option<Vec<Account>> = .Some(page.clone())
         let listed: Vec<Account> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2612,7 +2612,7 @@ pub fn get_account_following_pages(req: GetAccountFollowingRequest, f: (move Vec
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2630,7 +2630,7 @@ pub fn get_account_following_items(req: GetAccountFollowingRequest, f: (move Acc
         let found: Option<Vec<Account>> = .Some(page.clone())
         let listed: Vec<Account> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2720,7 +2720,7 @@ pub fn get_account_statuses_pages(req: GetAccountStatusesRequest, f: (move Vec<S
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2738,7 +2738,7 @@ pub fn get_account_statuses_items(req: GetAccountStatusesRequest, f: (move Statu
         let found: Option<Vec<Status>> = .Some(page.clone())
         let listed: Vec<Status> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2918,7 +2918,7 @@ pub fn get_all_notification_requests_pages(req: GetAllNotificationRequestsReques
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2936,7 +2936,7 @@ pub fn get_all_notification_requests_items(req: GetAllNotificationRequestsReques
         let found: Option<Vec<NotificationRequest>> = .Some(page.clone())
         let listed: Vec<NotificationRequest> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3014,7 +3014,7 @@ pub fn get_all_notifications_pages(req: GetAllNotificationsRequest, f: (move Vec
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3032,7 +3032,7 @@ pub fn get_all_notifications_items(req: GetAllNotificationsRequest, f: (move Not
         let found: Option<Vec<Notification>> = .Some(page.clone())
         let listed: Vec<Notification> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3131,7 +3131,7 @@ pub fn get_domain_blocks_pages(req: GetDomainBlocksRequest, f: (move Vec<str>) -
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3149,7 +3149,7 @@ pub fn get_domain_blocks_items(req: GetDomainBlocksRequest, f: (move str) -> () 
         let found: Option<Vec<str>> = .Some(page.clone())
         let listed: Vec<str> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3202,7 +3202,7 @@ pub fn get_featured_accounts_pages(req: GetFeaturedAccountsRequest, f: (move Vec
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3220,7 +3220,7 @@ pub fn get_featured_accounts_items(req: GetFeaturedAccountsRequest, f: (move Acc
         let found: Option<Vec<Account>> = .Some(page.clone())
         let listed: Vec<Account> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4215,7 +4215,7 @@ pub fn see_quotes_of_status_pages(req: SeeQuotesOfStatusRequest, f: (move Vec<St
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4233,7 +4233,7 @@ pub fn see_quotes_of_status_items(req: SeeQuotesOfStatusRequest, f: (move Status
         let found: Option<Vec<Status>> = .Some(page.clone())
         let listed: Vec<Status> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4287,7 +4287,7 @@ pub fn see_who_boosted_status_pages(req: SeeWhoBoostedStatusRequest, f: (move Ve
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4305,7 +4305,7 @@ pub fn see_who_boosted_status_items(req: SeeWhoBoostedStatusRequest, f: (move Ac
         let found: Option<Vec<Account>> = .Some(page.clone())
         let listed: Vec<Account> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4359,7 +4359,7 @@ pub fn see_who_favourited_status_pages(req: SeeWhoFavouritedStatusRequest, f: (m
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4377,7 +4377,7 @@ pub fn see_who_favourited_status_items(req: SeeWhoFavouritedStatusRequest, f: (m
         let found: Option<Vec<Account>> = .Some(page.clone())
         let listed: Vec<Account> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5112,7 +5112,7 @@ pub fn view_accounts_in_list_pages(req: ViewAccountsInListRequest, f: (move Vec<
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5130,7 +5130,7 @@ pub fn view_accounts_in_list_items(req: ViewAccountsInListRequest, f: (move Acco
         let found: Option<Vec<Account>> = .Some(page.clone())
         let listed: Vec<Account> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5199,7 +5199,7 @@ pub fn view_all_conversations_pages(req: ViewAllConversationsRequest, f: (move V
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5217,7 +5217,7 @@ pub fn view_all_conversations_items(req: ViewAllConversationsRequest, f: (move C
         let found: Option<Vec<Conversation>> = .Some(page.clone())
         let listed: Vec<Conversation> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5301,7 +5301,7 @@ pub fn view_all_followed_tags_pages(req: ViewAllFollowedTagsRequest, f: (move Ve
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5319,7 +5319,7 @@ pub fn view_all_followed_tags_items(req: ViewAllFollowedTagsRequest, f: (move Ta
         let found: Option<Vec<Tag>> = .Some(page.clone())
         let listed: Vec<Tag> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5390,7 +5390,7 @@ pub fn view_blocked_users_pages(req: ViewBlockedUsersRequest, f: (move Vec<Accou
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5408,7 +5408,7 @@ pub fn view_blocked_users_items(req: ViewBlockedUsersRequest, f: (move Account) 
         let found: Option<Vec<Account>> = .Some(page.clone())
         let listed: Vec<Account> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5462,7 +5462,7 @@ pub fn view_bookmarked_statuses_pages(req: ViewBookmarkedStatusesRequest, f: (mo
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5480,7 +5480,7 @@ pub fn view_bookmarked_statuses_items(req: ViewBookmarkedStatusesRequest, f: (mo
         let found: Option<Vec<Status>> = .Some(page.clone())
         let listed: Vec<Status> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5532,7 +5532,7 @@ pub fn view_currently_featured_profiles_pages(req: ViewCurrentlyFeaturedProfiles
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5550,7 +5550,7 @@ pub fn view_currently_featured_profiles_items(req: ViewCurrentlyFeaturedProfiles
         let found: Option<Vec<Account>> = .Some(page.clone())
         let listed: Vec<Account> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5637,7 +5637,7 @@ pub fn view_favourited_statuses_pages(req: ViewFavouritedStatusesRequest, f: (mo
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5655,7 +5655,7 @@ pub fn view_favourited_statuses_items(req: ViewFavouritedStatusesRequest, f: (mo
         let found: Option<Vec<Status>> = .Some(page.clone())
         let listed: Vec<Status> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5763,7 +5763,7 @@ pub fn view_hashtag_timeline_pages(req: ViewHashtagTimelineRequest, f: (move Vec
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5781,7 +5781,7 @@ pub fn view_hashtag_timeline_items(req: ViewHashtagTimelineRequest, f: (move Sta
         let found: Option<Vec<Status>> = .Some(page.clone())
         let listed: Vec<Status> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5847,7 +5847,7 @@ pub fn view_home_timeline_pages(req: ViewHomeTimelineRequest, f: (move Vec<Statu
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5865,7 +5865,7 @@ pub fn view_home_timeline_items(req: ViewHomeTimelineRequest, f: (move Status) -
         let found: Option<Vec<Status>> = .Some(page.clone())
         let listed: Vec<Status> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5955,7 +5955,7 @@ pub fn view_link_timeline_pages(req: ViewLinkTimelineRequest, f: (move Vec<Statu
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5973,7 +5973,7 @@ pub fn view_link_timeline_items(req: ViewLinkTimelineRequest, f: (move Status) -
         let found: Option<Vec<Status>> = .Some(page.clone())
         let listed: Vec<Status> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -6043,7 +6043,7 @@ pub fn view_list_timeline_pages(req: ViewListTimelineRequest, f: (move Vec<Statu
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -6061,7 +6061,7 @@ pub fn view_list_timeline_items(req: ViewListTimelineRequest, f: (move Status) -
         let found: Option<Vec<Status>> = .Some(page.clone())
         let listed: Vec<Status> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -6146,7 +6146,7 @@ pub fn view_muted_accounts_pages(req: ViewMutedAccountsRequest, f: (move Vec<Mut
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -6164,7 +6164,7 @@ pub fn view_muted_accounts_items(req: ViewMutedAccountsRequest, f: (move MutedAc
         let found: Option<Vec<MutedAccount>> = .Some(page.clone())
         let listed: Vec<MutedAccount> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -6215,7 +6215,7 @@ pub fn view_pending_follow_requests_pages(req: ViewPendingFollowRequestsRequest,
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -6233,7 +6233,7 @@ pub fn view_pending_follow_requests_items(req: ViewPendingFollowRequestsRequest,
         let found: Option<Vec<Account>> = .Some(page.clone())
         let listed: Vec<Account> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -6356,7 +6356,7 @@ pub fn view_public_timeline_pages(req: ViewPublicTimelineRequest, f: (move Vec<S
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -6374,7 +6374,7 @@ pub fn view_public_timeline_items(req: ViewPublicTimelineRequest, f: (move Statu
         let found: Option<Vec<Status>> = .Some(page.clone())
         let listed: Vec<Status> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -6428,7 +6428,7 @@ pub fn view_scheduled_statuses_pages(req: ViewScheduledStatusesRequest, f: (move
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -6446,7 +6446,7 @@ pub fn view_scheduled_statuses_items(req: ViewScheduledStatusesRequest, f: (move
         let found: Option<Vec<ScheduledStatus>> = .Some(page.clone())
         let listed: Vec<ScheduledStatus> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.max_id = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

@@ -685,7 +685,7 @@ pub fn list_app_authorizations_pages(req: ListAppAuthorizationsRequest, f: (move
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -703,7 +703,7 @@ pub fn list_app_authorizations_items(req: ListAppAuthorizationsRequest, f: (move
         let found: Option<Vec<AppAuthorizationSummary>> = .Some(page.app_authorization_summary_list.clone())
         let listed: Vec<AppAuthorizationSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -758,7 +758,7 @@ pub fn list_app_bundles_pages(req: ListAppBundlesRequest, f: (move ListAppBundle
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -776,7 +776,7 @@ pub fn list_app_bundles_items(req: ListAppBundlesRequest, f: (move AppBundleSumm
         let found: Option<Vec<AppBundleSummary>> = .Some(page.app_bundle_summary_list.clone())
         let listed: Vec<AppBundleSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -838,7 +838,7 @@ pub fn list_ingestion_destinations_pages(req: ListIngestionDestinationsRequest, 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -856,7 +856,7 @@ pub fn list_ingestion_destinations_items(req: ListIngestionDestinationsRequest, 
         let found: Option<Vec<IngestionDestinationSummary>> = .Some(page.ingestion_destinations.clone())
         let listed: Vec<IngestionDestinationSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -916,7 +916,7 @@ pub fn list_ingestions_pages(req: ListIngestionsRequest, f: (move ListIngestions
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -934,7 +934,7 @@ pub fn list_ingestions_items(req: ListIngestionsRequest, f: (move IngestionSumma
         let found: Option<Vec<IngestionSummary>> = .Some(page.ingestions.clone())
         let listed: Vec<IngestionSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

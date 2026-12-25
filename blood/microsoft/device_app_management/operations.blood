@@ -64,7 +64,7 @@ pub fn as_android_lob_app_pages(req: AsAndroidLobAppRequest, f: (move AsAndroidL
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -82,7 +82,7 @@ pub fn as_android_lob_app_items(req: AsAndroidLobAppRequest, f: (move AndroidLob
         let found: Option<Vec<AndroidLobApp>> = page.value.clone()
         let listed: Vec<AndroidLobApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -144,7 +144,7 @@ pub fn as_android_store_app_pages(req: AsAndroidStoreAppRequest, f: (move AsAndr
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -162,7 +162,7 @@ pub fn as_android_store_app_items(req: AsAndroidStoreAppRequest, f: (move Androi
         let found: Option<Vec<AndroidStoreApp>> = page.value.clone()
         let listed: Vec<AndroidStoreApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -223,7 +223,7 @@ pub fn as_ios_lob_app_pages(req: AsIosLobAppRequest, f: (move AsIosLobAppRespons
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -241,7 +241,7 @@ pub fn as_ios_lob_app_items(req: AsIosLobAppRequest, f: (move IosLobApp) -> () f
         let found: Option<Vec<IosLobApp>> = page.value.clone()
         let listed: Vec<IosLobApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -302,7 +302,7 @@ pub fn as_ios_store_app_pages(req: AsIosStoreAppRequest, f: (move AsIosStoreAppR
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -320,7 +320,7 @@ pub fn as_ios_store_app_items(req: AsIosStoreAppRequest, f: (move IosStoreApp) -
         let found: Option<Vec<IosStoreApp>> = page.value.clone()
         let listed: Vec<IosStoreApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -381,7 +381,7 @@ pub fn as_ios_vpp_app_pages(req: AsIosVppAppRequest, f: (move AsIosVppAppRespons
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -399,7 +399,7 @@ pub fn as_ios_vpp_app_items(req: AsIosVppAppRequest, f: (move IosVppApp) -> () f
         let found: Option<Vec<IosVppApp>> = page.value.clone()
         let listed: Vec<IosVppApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -460,7 +460,7 @@ pub fn as_mac_os_dmg_app_pages(req: AsMacOSDmgAppRequest, f: (move AsMacOSDmgApp
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -478,7 +478,7 @@ pub fn as_mac_os_dmg_app_items(req: AsMacOSDmgAppRequest, f: (move MacOSDmgApp) 
         let found: Option<Vec<MacOSDmgApp>> = page.value.clone()
         let listed: Vec<MacOSDmgApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -539,7 +539,7 @@ pub fn as_mac_os_lob_app_pages(req: AsMacOSLobAppRequest, f: (move AsMacOSLobApp
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -557,7 +557,7 @@ pub fn as_mac_os_lob_app_items(req: AsMacOSLobAppRequest, f: (move MacOSLobApp) 
         let found: Option<Vec<MacOSLobApp>> = page.value.clone()
         let listed: Vec<MacOSLobApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -619,7 +619,7 @@ pub fn as_managed_android_lob_app_pages(req: AsManagedAndroidLobAppRequest, f: (
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -637,7 +637,7 @@ pub fn as_managed_android_lob_app_items(req: AsManagedAndroidLobAppRequest, f: (
         let found: Option<Vec<ManagedAndroidLobApp>> = page.value.clone()
         let listed: Vec<ManagedAndroidLobApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -699,7 +699,7 @@ pub fn as_managed_ios_lob_app_pages(req: AsManagedIOSLobAppRequest, f: (move AsM
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -717,7 +717,7 @@ pub fn as_managed_ios_lob_app_items(req: AsManagedIOSLobAppRequest, f: (move Man
         let found: Option<Vec<ManagedIOSLobApp>> = page.value.clone()
         let listed: Vec<ManagedIOSLobApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -779,7 +779,7 @@ pub fn as_managed_mobile_lob_app_pages(req: AsManagedMobileLobAppRequest, f: (mo
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -797,7 +797,7 @@ pub fn as_managed_mobile_lob_app_items(req: AsManagedMobileLobAppRequest, f: (mo
         let found: Option<Vec<ManagedMobileLobApp>> = page.value.clone()
         let listed: Vec<ManagedMobileLobApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -859,7 +859,7 @@ pub fn as_microsoft_store_for_business_app_pages(req: AsMicrosoftStoreForBusines
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -877,7 +877,7 @@ pub fn as_microsoft_store_for_business_app_items(req: AsMicrosoftStoreForBusines
         let found: Option<Vec<MicrosoftStoreForBusinessApp>> = page.value.clone()
         let listed: Vec<MicrosoftStoreForBusinessApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1026,7 +1026,7 @@ pub fn as_win32_lob_app_pages(req: AsWin32LobAppRequest, f: (move AsWin32LobAppR
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1044,7 +1044,7 @@ pub fn as_win32_lob_app_items(req: AsWin32LobAppRequest, f: (move Win32LobApp) -
         let found: Option<Vec<Win32LobApp>> = page.value.clone()
         let listed: Vec<Win32LobApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1105,7 +1105,7 @@ pub fn as_windows_app_x_pages(req: AsWindowsAppXRequest, f: (move AsWindowsAppXR
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1123,7 +1123,7 @@ pub fn as_windows_app_x_items(req: AsWindowsAppXRequest, f: (move WindowsAppX) -
         let found: Option<Vec<WindowsAppX>> = page.value.clone()
         let listed: Vec<WindowsAppX> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1185,7 +1185,7 @@ pub fn as_windows_mobile_msi_pages(req: AsWindowsMobileMSIRequest, f: (move AsWi
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1203,7 +1203,7 @@ pub fn as_windows_mobile_msi_items(req: AsWindowsMobileMSIRequest, f: (move Wind
         let found: Option<Vec<WindowsMobileMSI>> = page.value.clone()
         let listed: Vec<WindowsMobileMSI> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1265,7 +1265,7 @@ pub fn as_windows_universal_app_x_pages(req: AsWindowsUniversalAppXRequest, f: (
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1283,7 +1283,7 @@ pub fn as_windows_universal_app_x_items(req: AsWindowsUniversalAppXRequest, f: (
         let found: Option<Vec<WindowsUniversalAppX>> = page.value.clone()
         let listed: Vec<WindowsUniversalAppX> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1344,7 +1344,7 @@ pub fn as_windows_web_app_pages(req: AsWindowsWebAppRequest, f: (move AsWindowsW
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1362,7 +1362,7 @@ pub fn as_windows_web_app_items(req: AsWindowsWebAppRequest, f: (move WindowsWeb
         let found: Option<Vec<WindowsWebApp>> = page.value.clone()
         let listed: Vec<WindowsWebApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -13290,7 +13290,7 @@ pub fn get_user_ids_with_flagged_app_registration_pages(req: GetUserIdsWithFlagg
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -13308,7 +13308,7 @@ pub fn get_user_ids_with_flagged_app_registration_items(req: GetUserIdsWithFlagg
         let found: Option<Vec<Option<str>>> = page.value.clone()
         let listed: Vec<Option<str>> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -13691,7 +13691,7 @@ pub fn list_android_managed_app_protections_pages(req: ListAndroidManagedAppProt
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -13709,7 +13709,7 @@ pub fn list_android_managed_app_protections_items(req: ListAndroidManagedAppProt
         let found: Option<Vec<AndroidManagedAppProtection>> = page.value.clone()
         let listed: Vec<AndroidManagedAppProtection> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -13772,7 +13772,7 @@ pub fn list_android_managed_app_protections_apps_pages(req: ListAndroidManagedAp
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -13790,7 +13790,7 @@ pub fn list_android_managed_app_protections_apps_items(req: ListAndroidManagedAp
         let found: Option<Vec<ManagedMobileApp>> = page.value.clone()
         let listed: Vec<ManagedMobileApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -13854,7 +13854,7 @@ pub fn list_android_managed_app_protections_assignments_pages(req: ListAndroidMa
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -13872,7 +13872,7 @@ pub fn list_android_managed_app_protections_assignments_items(req: ListAndroidMa
         let found: Option<Vec<TargetedManagedAppPolicyAssignment>> = page.value.clone()
         let listed: Vec<TargetedManagedAppPolicyAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -13936,7 +13936,7 @@ pub fn list_applied_policies_pages(req: ListAppliedPoliciesRequest, f: (move Lis
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -13954,7 +13954,7 @@ pub fn list_applied_policies_items(req: ListAppliedPoliciesRequest, f: (move Man
         let found: Option<Vec<ManagedAppPolicy>> = page.value.clone()
         let listed: Vec<ManagedAppPolicy> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14017,7 +14017,7 @@ pub fn list_apps_pages(req: ListAppsRequest, f: (move ListAppsResponse) -> () fa
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14035,7 +14035,7 @@ pub fn list_apps_items(req: ListAppsRequest, f: (move ManagedMobileApp) -> () fa
         let found: Option<Vec<ManagedMobileApp>> = page.value.clone()
         let listed: Vec<ManagedMobileApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14098,7 +14098,7 @@ pub fn list_as_android_lob_app_assignments_pages(req: ListAsAndroidLobAppAssignm
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14116,7 +14116,7 @@ pub fn list_as_android_lob_app_assignments_items(req: ListAsAndroidLobAppAssignm
         let found: Option<Vec<MobileAppAssignment>> = page.value.clone()
         let listed: Vec<MobileAppAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14179,7 +14179,7 @@ pub fn list_as_android_lob_app_categories_pages(req: ListAsAndroidLobAppCategori
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14197,7 +14197,7 @@ pub fn list_as_android_lob_app_categories_items(req: ListAsAndroidLobAppCategori
         let found: Option<Vec<MobileAppCategory>> = page.value.clone()
         let listed: Vec<MobileAppCategory> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14261,7 +14261,7 @@ pub fn list_as_android_lob_app_content_versions_pages(req: ListAsAndroidLobAppCo
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14279,7 +14279,7 @@ pub fn list_as_android_lob_app_content_versions_items(req: ListAsAndroidLobAppCo
         let found: Option<Vec<MobileAppContent>> = page.value.clone()
         let listed: Vec<MobileAppContent> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14345,7 +14345,7 @@ pub fn list_as_android_lob_app_content_versions_contained_apps_pages(req: ListAs
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14363,7 +14363,7 @@ pub fn list_as_android_lob_app_content_versions_contained_apps_items(req: ListAs
         let found: Option<Vec<MobileContainedApp>> = page.value.clone()
         let listed: Vec<MobileContainedApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14428,7 +14428,7 @@ pub fn list_as_android_lob_app_content_versions_files_pages(req: ListAsAndroidLo
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14446,7 +14446,7 @@ pub fn list_as_android_lob_app_content_versions_files_items(req: ListAsAndroidLo
         let found: Option<Vec<MobileAppContentFile>> = page.value.clone()
         let listed: Vec<MobileAppContentFile> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14511,7 +14511,7 @@ pub fn list_as_android_lob_app_content_versions_scripts_pages(req: ListAsAndroid
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14529,7 +14529,7 @@ pub fn list_as_android_lob_app_content_versions_scripts_items(req: ListAsAndroid
         let found: Option<Vec<MobileAppContentScript>> = page.value.clone()
         let listed: Vec<MobileAppContentScript> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14592,7 +14592,7 @@ pub fn list_as_android_store_app_assignments_pages(req: ListAsAndroidStoreAppAss
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14610,7 +14610,7 @@ pub fn list_as_android_store_app_assignments_items(req: ListAsAndroidStoreAppAss
         let found: Option<Vec<MobileAppAssignment>> = page.value.clone()
         let listed: Vec<MobileAppAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14673,7 +14673,7 @@ pub fn list_as_android_store_app_categories_pages(req: ListAsAndroidStoreAppCate
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14691,7 +14691,7 @@ pub fn list_as_android_store_app_categories_items(req: ListAsAndroidStoreAppCate
         let found: Option<Vec<MobileAppCategory>> = page.value.clone()
         let listed: Vec<MobileAppCategory> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14754,7 +14754,7 @@ pub fn list_as_ios_lob_app_assignments_pages(req: ListAsIosLobAppAssignmentsRequ
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14772,7 +14772,7 @@ pub fn list_as_ios_lob_app_assignments_items(req: ListAsIosLobAppAssignmentsRequ
         let found: Option<Vec<MobileAppAssignment>> = page.value.clone()
         let listed: Vec<MobileAppAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14835,7 +14835,7 @@ pub fn list_as_ios_lob_app_categories_pages(req: ListAsIosLobAppCategoriesReques
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14853,7 +14853,7 @@ pub fn list_as_ios_lob_app_categories_items(req: ListAsIosLobAppCategoriesReques
         let found: Option<Vec<MobileAppCategory>> = page.value.clone()
         let listed: Vec<MobileAppCategory> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14916,7 +14916,7 @@ pub fn list_as_ios_store_app_assignments_pages(req: ListAsIosStoreAppAssignments
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14934,7 +14934,7 @@ pub fn list_as_ios_store_app_assignments_items(req: ListAsIosStoreAppAssignments
         let found: Option<Vec<MobileAppAssignment>> = page.value.clone()
         let listed: Vec<MobileAppAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -14997,7 +14997,7 @@ pub fn list_as_ios_store_app_categories_pages(req: ListAsIosStoreAppCategoriesRe
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15015,7 +15015,7 @@ pub fn list_as_ios_store_app_categories_items(req: ListAsIosStoreAppCategoriesRe
         let found: Option<Vec<MobileAppCategory>> = page.value.clone()
         let listed: Vec<MobileAppCategory> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15078,7 +15078,7 @@ pub fn list_as_ios_vpp_app_assignments_pages(req: ListAsIosVppAppAssignmentsRequ
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15096,7 +15096,7 @@ pub fn list_as_ios_vpp_app_assignments_items(req: ListAsIosVppAppAssignmentsRequ
         let found: Option<Vec<MobileAppAssignment>> = page.value.clone()
         let listed: Vec<MobileAppAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15159,7 +15159,7 @@ pub fn list_as_ios_vpp_app_categories_pages(req: ListAsIosVppAppCategoriesReques
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15177,7 +15177,7 @@ pub fn list_as_ios_vpp_app_categories_items(req: ListAsIosVppAppCategoriesReques
         let found: Option<Vec<MobileAppCategory>> = page.value.clone()
         let listed: Vec<MobileAppCategory> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15240,7 +15240,7 @@ pub fn list_as_mac_os_dmg_app_assignments_pages(req: ListAsMacOSDmgAppAssignment
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15258,7 +15258,7 @@ pub fn list_as_mac_os_dmg_app_assignments_items(req: ListAsMacOSDmgAppAssignment
         let found: Option<Vec<MobileAppAssignment>> = page.value.clone()
         let listed: Vec<MobileAppAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15321,7 +15321,7 @@ pub fn list_as_mac_os_dmg_app_categories_pages(req: ListAsMacOSDmgAppCategoriesR
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15339,7 +15339,7 @@ pub fn list_as_mac_os_dmg_app_categories_items(req: ListAsMacOSDmgAppCategoriesR
         let found: Option<Vec<MobileAppCategory>> = page.value.clone()
         let listed: Vec<MobileAppCategory> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15403,7 +15403,7 @@ pub fn list_as_mac_os_dmg_app_content_versions_pages(req: ListAsMacOSDmgAppConte
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15421,7 +15421,7 @@ pub fn list_as_mac_os_dmg_app_content_versions_items(req: ListAsMacOSDmgAppConte
         let found: Option<Vec<MobileAppContent>> = page.value.clone()
         let listed: Vec<MobileAppContent> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15487,7 +15487,7 @@ pub fn list_as_mac_os_dmg_app_content_versions_contained_apps_pages(req: ListAsM
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15505,7 +15505,7 @@ pub fn list_as_mac_os_dmg_app_content_versions_contained_apps_items(req: ListAsM
         let found: Option<Vec<MobileContainedApp>> = page.value.clone()
         let listed: Vec<MobileContainedApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15570,7 +15570,7 @@ pub fn list_as_mac_os_dmg_app_content_versions_files_pages(req: ListAsMacOSDmgAp
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15588,7 +15588,7 @@ pub fn list_as_mac_os_dmg_app_content_versions_files_items(req: ListAsMacOSDmgAp
         let found: Option<Vec<MobileAppContentFile>> = page.value.clone()
         let listed: Vec<MobileAppContentFile> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15653,7 +15653,7 @@ pub fn list_as_mac_os_dmg_app_content_versions_scripts_pages(req: ListAsMacOSDmg
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15671,7 +15671,7 @@ pub fn list_as_mac_os_dmg_app_content_versions_scripts_items(req: ListAsMacOSDmg
         let found: Option<Vec<MobileAppContentScript>> = page.value.clone()
         let listed: Vec<MobileAppContentScript> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15734,7 +15734,7 @@ pub fn list_as_mac_os_lob_app_assignments_pages(req: ListAsMacOSLobAppAssignment
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15752,7 +15752,7 @@ pub fn list_as_mac_os_lob_app_assignments_items(req: ListAsMacOSLobAppAssignment
         let found: Option<Vec<MobileAppAssignment>> = page.value.clone()
         let listed: Vec<MobileAppAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15815,7 +15815,7 @@ pub fn list_as_mac_os_lob_app_categories_pages(req: ListAsMacOSLobAppCategoriesR
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15833,7 +15833,7 @@ pub fn list_as_mac_os_lob_app_categories_items(req: ListAsMacOSLobAppCategoriesR
         let found: Option<Vec<MobileAppCategory>> = page.value.clone()
         let listed: Vec<MobileAppCategory> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15897,7 +15897,7 @@ pub fn list_as_mac_os_lob_app_content_versions_pages(req: ListAsMacOSLobAppConte
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15915,7 +15915,7 @@ pub fn list_as_mac_os_lob_app_content_versions_items(req: ListAsMacOSLobAppConte
         let found: Option<Vec<MobileAppContent>> = page.value.clone()
         let listed: Vec<MobileAppContent> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15981,7 +15981,7 @@ pub fn list_as_mac_os_lob_app_content_versions_contained_apps_pages(req: ListAsM
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -15999,7 +15999,7 @@ pub fn list_as_mac_os_lob_app_content_versions_contained_apps_items(req: ListAsM
         let found: Option<Vec<MobileContainedApp>> = page.value.clone()
         let listed: Vec<MobileContainedApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16064,7 +16064,7 @@ pub fn list_as_mac_os_lob_app_content_versions_files_pages(req: ListAsMacOSLobAp
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16082,7 +16082,7 @@ pub fn list_as_mac_os_lob_app_content_versions_files_items(req: ListAsMacOSLobAp
         let found: Option<Vec<MobileAppContentFile>> = page.value.clone()
         let listed: Vec<MobileAppContentFile> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16147,7 +16147,7 @@ pub fn list_as_mac_os_lob_app_content_versions_scripts_pages(req: ListAsMacOSLob
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16165,7 +16165,7 @@ pub fn list_as_mac_os_lob_app_content_versions_scripts_items(req: ListAsMacOSLob
         let found: Option<Vec<MobileAppContentScript>> = page.value.clone()
         let listed: Vec<MobileAppContentScript> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16228,7 +16228,7 @@ pub fn list_as_managed_android_lob_app_assignments_pages(req: ListAsManagedAndro
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16246,7 +16246,7 @@ pub fn list_as_managed_android_lob_app_assignments_items(req: ListAsManagedAndro
         let found: Option<Vec<MobileAppAssignment>> = page.value.clone()
         let listed: Vec<MobileAppAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16309,7 +16309,7 @@ pub fn list_as_managed_android_lob_app_categories_pages(req: ListAsManagedAndroi
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16327,7 +16327,7 @@ pub fn list_as_managed_android_lob_app_categories_items(req: ListAsManagedAndroi
         let found: Option<Vec<MobileAppCategory>> = page.value.clone()
         let listed: Vec<MobileAppCategory> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16391,7 +16391,7 @@ pub fn list_as_managed_android_lob_app_content_versions_pages(req: ListAsManaged
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16409,7 +16409,7 @@ pub fn list_as_managed_android_lob_app_content_versions_items(req: ListAsManaged
         let found: Option<Vec<MobileAppContent>> = page.value.clone()
         let listed: Vec<MobileAppContent> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16475,7 +16475,7 @@ pub fn list_as_managed_android_lob_app_content_versions_contained_apps_pages(req
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16493,7 +16493,7 @@ pub fn list_as_managed_android_lob_app_content_versions_contained_apps_items(req
         let found: Option<Vec<MobileContainedApp>> = page.value.clone()
         let listed: Vec<MobileContainedApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16558,7 +16558,7 @@ pub fn list_as_managed_android_lob_app_content_versions_files_pages(req: ListAsM
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16576,7 +16576,7 @@ pub fn list_as_managed_android_lob_app_content_versions_files_items(req: ListAsM
         let found: Option<Vec<MobileAppContentFile>> = page.value.clone()
         let listed: Vec<MobileAppContentFile> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16641,7 +16641,7 @@ pub fn list_as_managed_android_lob_app_content_versions_scripts_pages(req: ListA
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16659,7 +16659,7 @@ pub fn list_as_managed_android_lob_app_content_versions_scripts_items(req: ListA
         let found: Option<Vec<MobileAppContentScript>> = page.value.clone()
         let listed: Vec<MobileAppContentScript> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16722,7 +16722,7 @@ pub fn list_as_managed_ios_lob_app_assignments_pages(req: ListAsManagedIOSLobApp
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16740,7 +16740,7 @@ pub fn list_as_managed_ios_lob_app_assignments_items(req: ListAsManagedIOSLobApp
         let found: Option<Vec<MobileAppAssignment>> = page.value.clone()
         let listed: Vec<MobileAppAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16803,7 +16803,7 @@ pub fn list_as_managed_ios_lob_app_categories_pages(req: ListAsManagedIOSLobAppC
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16821,7 +16821,7 @@ pub fn list_as_managed_ios_lob_app_categories_items(req: ListAsManagedIOSLobAppC
         let found: Option<Vec<MobileAppCategory>> = page.value.clone()
         let listed: Vec<MobileAppCategory> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16885,7 +16885,7 @@ pub fn list_as_managed_ios_lob_app_content_versions_pages(req: ListAsManagedIOSL
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16903,7 +16903,7 @@ pub fn list_as_managed_ios_lob_app_content_versions_items(req: ListAsManagedIOSL
         let found: Option<Vec<MobileAppContent>> = page.value.clone()
         let listed: Vec<MobileAppContent> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16969,7 +16969,7 @@ pub fn list_as_managed_ios_lob_app_content_versions_contained_apps_pages(req: Li
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16987,7 +16987,7 @@ pub fn list_as_managed_ios_lob_app_content_versions_contained_apps_items(req: Li
         let found: Option<Vec<MobileContainedApp>> = page.value.clone()
         let listed: Vec<MobileContainedApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17052,7 +17052,7 @@ pub fn list_as_managed_ios_lob_app_content_versions_files_pages(req: ListAsManag
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17070,7 +17070,7 @@ pub fn list_as_managed_ios_lob_app_content_versions_files_items(req: ListAsManag
         let found: Option<Vec<MobileAppContentFile>> = page.value.clone()
         let listed: Vec<MobileAppContentFile> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17135,7 +17135,7 @@ pub fn list_as_managed_ios_lob_app_content_versions_scripts_pages(req: ListAsMan
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17153,7 +17153,7 @@ pub fn list_as_managed_ios_lob_app_content_versions_scripts_items(req: ListAsMan
         let found: Option<Vec<MobileAppContentScript>> = page.value.clone()
         let listed: Vec<MobileAppContentScript> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17216,7 +17216,7 @@ pub fn list_as_managed_mobile_lob_app_assignments_pages(req: ListAsManagedMobile
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17234,7 +17234,7 @@ pub fn list_as_managed_mobile_lob_app_assignments_items(req: ListAsManagedMobile
         let found: Option<Vec<MobileAppAssignment>> = page.value.clone()
         let listed: Vec<MobileAppAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17297,7 +17297,7 @@ pub fn list_as_managed_mobile_lob_app_categories_pages(req: ListAsManagedMobileL
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17315,7 +17315,7 @@ pub fn list_as_managed_mobile_lob_app_categories_items(req: ListAsManagedMobileL
         let found: Option<Vec<MobileAppCategory>> = page.value.clone()
         let listed: Vec<MobileAppCategory> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17379,7 +17379,7 @@ pub fn list_as_managed_mobile_lob_app_content_versions_pages(req: ListAsManagedM
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17397,7 +17397,7 @@ pub fn list_as_managed_mobile_lob_app_content_versions_items(req: ListAsManagedM
         let found: Option<Vec<MobileAppContent>> = page.value.clone()
         let listed: Vec<MobileAppContent> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17463,7 +17463,7 @@ pub fn list_as_managed_mobile_lob_app_content_versions_contained_apps_pages(req:
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17481,7 +17481,7 @@ pub fn list_as_managed_mobile_lob_app_content_versions_contained_apps_items(req:
         let found: Option<Vec<MobileContainedApp>> = page.value.clone()
         let listed: Vec<MobileContainedApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17546,7 +17546,7 @@ pub fn list_as_managed_mobile_lob_app_content_versions_files_pages(req: ListAsMa
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17564,7 +17564,7 @@ pub fn list_as_managed_mobile_lob_app_content_versions_files_items(req: ListAsMa
         let found: Option<Vec<MobileAppContentFile>> = page.value.clone()
         let listed: Vec<MobileAppContentFile> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17629,7 +17629,7 @@ pub fn list_as_managed_mobile_lob_app_content_versions_scripts_pages(req: ListAs
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17647,7 +17647,7 @@ pub fn list_as_managed_mobile_lob_app_content_versions_scripts_items(req: ListAs
         let found: Option<Vec<MobileAppContentScript>> = page.value.clone()
         let listed: Vec<MobileAppContentScript> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17710,7 +17710,7 @@ pub fn list_as_microsoft_store_for_business_app_assignments_pages(req: ListAsMic
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17728,7 +17728,7 @@ pub fn list_as_microsoft_store_for_business_app_assignments_items(req: ListAsMic
         let found: Option<Vec<MobileAppAssignment>> = page.value.clone()
         let listed: Vec<MobileAppAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17791,7 +17791,7 @@ pub fn list_as_microsoft_store_for_business_app_categories_pages(req: ListAsMicr
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17809,7 +17809,7 @@ pub fn list_as_microsoft_store_for_business_app_categories_items(req: ListAsMicr
         let found: Option<Vec<MobileAppCategory>> = page.value.clone()
         let listed: Vec<MobileAppCategory> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17872,7 +17872,7 @@ pub fn list_assignments_pages(req: ListAssignmentsRequest, f: (move ListAssignme
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17890,7 +17890,7 @@ pub fn list_assignments_items(req: ListAssignmentsRequest, f: (move MobileAppAss
         let found: Option<Vec<MobileAppAssignment>> = page.value.clone()
         let listed: Vec<MobileAppAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17953,7 +17953,7 @@ pub fn list_as_win32_lob_app_assignments_pages(req: ListAsWin32LobAppAssignments
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -17971,7 +17971,7 @@ pub fn list_as_win32_lob_app_assignments_items(req: ListAsWin32LobAppAssignments
         let found: Option<Vec<MobileAppAssignment>> = page.value.clone()
         let listed: Vec<MobileAppAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18034,7 +18034,7 @@ pub fn list_as_win32_lob_app_categories_pages(req: ListAsWin32LobAppCategoriesRe
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18052,7 +18052,7 @@ pub fn list_as_win32_lob_app_categories_items(req: ListAsWin32LobAppCategoriesRe
         let found: Option<Vec<MobileAppCategory>> = page.value.clone()
         let listed: Vec<MobileAppCategory> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18116,7 +18116,7 @@ pub fn list_as_win32_lob_app_content_versions_pages(req: ListAsWin32LobAppConten
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18134,7 +18134,7 @@ pub fn list_as_win32_lob_app_content_versions_items(req: ListAsWin32LobAppConten
         let found: Option<Vec<MobileAppContent>> = page.value.clone()
         let listed: Vec<MobileAppContent> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18200,7 +18200,7 @@ pub fn list_as_win32_lob_app_content_versions_contained_apps_pages(req: ListAsWi
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18218,7 +18218,7 @@ pub fn list_as_win32_lob_app_content_versions_contained_apps_items(req: ListAsWi
         let found: Option<Vec<MobileContainedApp>> = page.value.clone()
         let listed: Vec<MobileContainedApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18283,7 +18283,7 @@ pub fn list_as_win32_lob_app_content_versions_files_pages(req: ListAsWin32LobApp
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18301,7 +18301,7 @@ pub fn list_as_win32_lob_app_content_versions_files_items(req: ListAsWin32LobApp
         let found: Option<Vec<MobileAppContentFile>> = page.value.clone()
         let listed: Vec<MobileAppContentFile> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18366,7 +18366,7 @@ pub fn list_as_win32_lob_app_content_versions_scripts_pages(req: ListAsWin32LobA
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18384,7 +18384,7 @@ pub fn list_as_win32_lob_app_content_versions_scripts_items(req: ListAsWin32LobA
         let found: Option<Vec<MobileAppContentScript>> = page.value.clone()
         let listed: Vec<MobileAppContentScript> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18447,7 +18447,7 @@ pub fn list_as_windows_app_x_assignments_pages(req: ListAsWindowsAppXAssignments
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18465,7 +18465,7 @@ pub fn list_as_windows_app_x_assignments_items(req: ListAsWindowsAppXAssignments
         let found: Option<Vec<MobileAppAssignment>> = page.value.clone()
         let listed: Vec<MobileAppAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18528,7 +18528,7 @@ pub fn list_as_windows_app_x_categories_pages(req: ListAsWindowsAppXCategoriesRe
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18546,7 +18546,7 @@ pub fn list_as_windows_app_x_categories_items(req: ListAsWindowsAppXCategoriesRe
         let found: Option<Vec<MobileAppCategory>> = page.value.clone()
         let listed: Vec<MobileAppCategory> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18610,7 +18610,7 @@ pub fn list_as_windows_app_x_content_versions_pages(req: ListAsWindowsAppXConten
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18628,7 +18628,7 @@ pub fn list_as_windows_app_x_content_versions_items(req: ListAsWindowsAppXConten
         let found: Option<Vec<MobileAppContent>> = page.value.clone()
         let listed: Vec<MobileAppContent> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18694,7 +18694,7 @@ pub fn list_as_windows_app_x_content_versions_contained_apps_pages(req: ListAsWi
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18712,7 +18712,7 @@ pub fn list_as_windows_app_x_content_versions_contained_apps_items(req: ListAsWi
         let found: Option<Vec<MobileContainedApp>> = page.value.clone()
         let listed: Vec<MobileContainedApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18777,7 +18777,7 @@ pub fn list_as_windows_app_x_content_versions_files_pages(req: ListAsWindowsAppX
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18795,7 +18795,7 @@ pub fn list_as_windows_app_x_content_versions_files_items(req: ListAsWindowsAppX
         let found: Option<Vec<MobileAppContentFile>> = page.value.clone()
         let listed: Vec<MobileAppContentFile> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18860,7 +18860,7 @@ pub fn list_as_windows_app_x_content_versions_scripts_pages(req: ListAsWindowsAp
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18878,7 +18878,7 @@ pub fn list_as_windows_app_x_content_versions_scripts_items(req: ListAsWindowsAp
         let found: Option<Vec<MobileAppContentScript>> = page.value.clone()
         let listed: Vec<MobileAppContentScript> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18941,7 +18941,7 @@ pub fn list_as_windows_mobile_msi_assignments_pages(req: ListAsWindowsMobileMSIA
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -18959,7 +18959,7 @@ pub fn list_as_windows_mobile_msi_assignments_items(req: ListAsWindowsMobileMSIA
         let found: Option<Vec<MobileAppAssignment>> = page.value.clone()
         let listed: Vec<MobileAppAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19022,7 +19022,7 @@ pub fn list_as_windows_mobile_msi_categories_pages(req: ListAsWindowsMobileMSICa
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19040,7 +19040,7 @@ pub fn list_as_windows_mobile_msi_categories_items(req: ListAsWindowsMobileMSICa
         let found: Option<Vec<MobileAppCategory>> = page.value.clone()
         let listed: Vec<MobileAppCategory> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19104,7 +19104,7 @@ pub fn list_as_windows_mobile_msi_content_versions_pages(req: ListAsWindowsMobil
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19122,7 +19122,7 @@ pub fn list_as_windows_mobile_msi_content_versions_items(req: ListAsWindowsMobil
         let found: Option<Vec<MobileAppContent>> = page.value.clone()
         let listed: Vec<MobileAppContent> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19188,7 +19188,7 @@ pub fn list_as_windows_mobile_msi_content_versions_contained_apps_pages(req: Lis
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19206,7 +19206,7 @@ pub fn list_as_windows_mobile_msi_content_versions_contained_apps_items(req: Lis
         let found: Option<Vec<MobileContainedApp>> = page.value.clone()
         let listed: Vec<MobileContainedApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19271,7 +19271,7 @@ pub fn list_as_windows_mobile_msi_content_versions_files_pages(req: ListAsWindow
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19289,7 +19289,7 @@ pub fn list_as_windows_mobile_msi_content_versions_files_items(req: ListAsWindow
         let found: Option<Vec<MobileAppContentFile>> = page.value.clone()
         let listed: Vec<MobileAppContentFile> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19354,7 +19354,7 @@ pub fn list_as_windows_mobile_msi_content_versions_scripts_pages(req: ListAsWind
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19372,7 +19372,7 @@ pub fn list_as_windows_mobile_msi_content_versions_scripts_items(req: ListAsWind
         let found: Option<Vec<MobileAppContentScript>> = page.value.clone()
         let listed: Vec<MobileAppContentScript> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19435,7 +19435,7 @@ pub fn list_as_windows_universal_app_x_assignments_pages(req: ListAsWindowsUnive
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19453,7 +19453,7 @@ pub fn list_as_windows_universal_app_x_assignments_items(req: ListAsWindowsUnive
         let found: Option<Vec<MobileAppAssignment>> = page.value.clone()
         let listed: Vec<MobileAppAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19516,7 +19516,7 @@ pub fn list_as_windows_universal_app_x_categories_pages(req: ListAsWindowsUniver
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19534,7 +19534,7 @@ pub fn list_as_windows_universal_app_x_categories_items(req: ListAsWindowsUniver
         let found: Option<Vec<MobileAppCategory>> = page.value.clone()
         let listed: Vec<MobileAppCategory> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19598,7 +19598,7 @@ pub fn list_as_windows_universal_app_x_content_versions_pages(req: ListAsWindows
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19616,7 +19616,7 @@ pub fn list_as_windows_universal_app_x_content_versions_items(req: ListAsWindows
         let found: Option<Vec<MobileAppContent>> = page.value.clone()
         let listed: Vec<MobileAppContent> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19682,7 +19682,7 @@ pub fn list_as_windows_universal_app_x_content_versions_contained_apps_pages(req
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19700,7 +19700,7 @@ pub fn list_as_windows_universal_app_x_content_versions_contained_apps_items(req
         let found: Option<Vec<MobileContainedApp>> = page.value.clone()
         let listed: Vec<MobileContainedApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19765,7 +19765,7 @@ pub fn list_as_windows_universal_app_x_content_versions_files_pages(req: ListAsW
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19783,7 +19783,7 @@ pub fn list_as_windows_universal_app_x_content_versions_files_items(req: ListAsW
         let found: Option<Vec<MobileAppContentFile>> = page.value.clone()
         let listed: Vec<MobileAppContentFile> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19848,7 +19848,7 @@ pub fn list_as_windows_universal_app_x_content_versions_scripts_pages(req: ListA
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19866,7 +19866,7 @@ pub fn list_as_windows_universal_app_x_content_versions_scripts_items(req: ListA
         let found: Option<Vec<MobileAppContentScript>> = page.value.clone()
         let listed: Vec<MobileAppContentScript> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19929,7 +19929,7 @@ pub fn list_as_windows_web_app_assignments_pages(req: ListAsWindowsWebAppAssignm
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -19947,7 +19947,7 @@ pub fn list_as_windows_web_app_assignments_items(req: ListAsWindowsWebAppAssignm
         let found: Option<Vec<MobileAppAssignment>> = page.value.clone()
         let listed: Vec<MobileAppAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20010,7 +20010,7 @@ pub fn list_as_windows_web_app_categories_pages(req: ListAsWindowsWebAppCategori
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20028,7 +20028,7 @@ pub fn list_as_windows_web_app_categories_items(req: ListAsWindowsWebAppCategori
         let found: Option<Vec<MobileAppCategory>> = page.value.clone()
         let listed: Vec<MobileAppCategory> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20091,7 +20091,7 @@ pub fn list_categories_pages(req: ListCategoriesRequest, f: (move ListCategories
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20109,7 +20109,7 @@ pub fn list_categories_items(req: ListCategoriesRequest, f: (move MobileAppCateg
         let found: Option<Vec<MobileAppCategory>> = page.value.clone()
         let listed: Vec<MobileAppCategory> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20173,7 +20173,7 @@ pub fn list_committed_contained_apps_pages(req: ListCommittedContainedAppsReques
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20191,7 +20191,7 @@ pub fn list_committed_contained_apps_items(req: ListCommittedContainedAppsReques
         let found: Option<Vec<MobileContainedApp>> = page.value.clone()
         let listed: Vec<MobileContainedApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20257,7 +20257,7 @@ pub fn list_contained_apps_pages(req: ListContainedAppsRequest, f: (move ListCon
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20275,7 +20275,7 @@ pub fn list_contained_apps_items(req: ListContainedAppsRequest, f: (move MobileC
         let found: Option<Vec<MobileContainedApp>> = page.value.clone()
         let listed: Vec<MobileContainedApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20339,7 +20339,7 @@ pub fn list_content_versions_pages(req: ListContentVersionsRequest, f: (move Lis
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20357,7 +20357,7 @@ pub fn list_content_versions_items(req: ListContentVersionsRequest, f: (move Mob
         let found: Option<Vec<MobileAppContent>> = page.value.clone()
         let listed: Vec<MobileAppContent> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20418,7 +20418,7 @@ pub fn list_default_managed_app_protections_pages(req: ListDefaultManagedAppProt
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20436,7 +20436,7 @@ pub fn list_default_managed_app_protections_items(req: ListDefaultManagedAppProt
         let found: Option<Vec<DefaultManagedAppProtection>> = page.value.clone()
         let listed: Vec<DefaultManagedAppProtection> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20499,7 +20499,7 @@ pub fn list_default_managed_app_protections_apps_pages(req: ListDefaultManagedAp
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20517,7 +20517,7 @@ pub fn list_default_managed_app_protections_apps_items(req: ListDefaultManagedAp
         let found: Option<Vec<ManagedMobileApp>> = page.value.clone()
         let listed: Vec<ManagedMobileApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20580,7 +20580,7 @@ pub fn list_device_states_pages(req: ListDeviceStatesRequest, f: (move ListDevic
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20598,7 +20598,7 @@ pub fn list_device_states_items(req: ListDeviceStatesRequest, f: (move DeviceIns
         let found: Option<Vec<DeviceInstallState>> = page.value.clone()
         let listed: Vec<DeviceInstallState> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20662,7 +20662,7 @@ pub fn list_device_statuses_pages(req: ListDeviceStatusesRequest, f: (move ListD
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20680,7 +20680,7 @@ pub fn list_device_statuses_items(req: ListDeviceStatusesRequest, f: (move Manag
         let found: Option<Vec<ManagedDeviceMobileAppConfigurationDeviceStatus>> = page.value.clone()
         let listed: Vec<ManagedDeviceMobileAppConfigurationDeviceStatus> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20744,7 +20744,7 @@ pub fn list_exempt_app_locker_files_pages(req: ListExemptAppLockerFilesRequest, 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20762,7 +20762,7 @@ pub fn list_exempt_app_locker_files_items(req: ListExemptAppLockerFilesRequest, 
         let found: Option<Vec<WindowsInformationProtectionAppLockerFile>> = page.value.clone()
         let listed: Vec<WindowsInformationProtectionAppLockerFile> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20827,7 +20827,7 @@ pub fn list_files_pages(req: ListFilesRequest, f: (move ListFilesResponse) -> ()
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20845,7 +20845,7 @@ pub fn list_files_items(req: ListFilesRequest, f: (move MobileAppContentFile) ->
         let found: Option<Vec<MobileAppContentFile>> = page.value.clone()
         let listed: Vec<MobileAppContentFile> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20909,7 +20909,7 @@ pub fn list_intended_policies_pages(req: ListIntendedPoliciesRequest, f: (move L
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20927,7 +20927,7 @@ pub fn list_intended_policies_items(req: ListIntendedPoliciesRequest, f: (move M
         let found: Option<Vec<ManagedAppPolicy>> = page.value.clone()
         let listed: Vec<ManagedAppPolicy> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -20988,7 +20988,7 @@ pub fn list_ios_managed_app_protections_pages(req: ListIosManagedAppProtectionsR
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21006,7 +21006,7 @@ pub fn list_ios_managed_app_protections_items(req: ListIosManagedAppProtectionsR
         let found: Option<Vec<IosManagedAppProtection>> = page.value.clone()
         let listed: Vec<IosManagedAppProtection> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21070,7 +21070,7 @@ pub fn list_ios_managed_app_protections_assignments_pages(req: ListIosManagedApp
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21088,7 +21088,7 @@ pub fn list_ios_managed_app_protections_assignments_items(req: ListIosManagedApp
         let found: Option<Vec<TargetedManagedAppPolicyAssignment>> = page.value.clone()
         let listed: Vec<TargetedManagedAppPolicyAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21149,7 +21149,7 @@ pub fn list_managed_app_policies_pages(req: ListManagedAppPoliciesRequest, f: (m
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21167,7 +21167,7 @@ pub fn list_managed_app_policies_items(req: ListManagedAppPoliciesRequest, f: (m
         let found: Option<Vec<ManagedAppPolicy>> = page.value.clone()
         let listed: Vec<ManagedAppPolicy> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21228,7 +21228,7 @@ pub fn list_managed_app_registrations_pages(req: ListManagedAppRegistrationsRequ
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21246,7 +21246,7 @@ pub fn list_managed_app_registrations_items(req: ListManagedAppRegistrationsRequ
         let found: Option<Vec<ManagedAppRegistration>> = page.value.clone()
         let listed: Vec<ManagedAppRegistration> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21307,7 +21307,7 @@ pub fn list_managed_app_statuses_pages(req: ListManagedAppStatusesRequest, f: (m
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21325,7 +21325,7 @@ pub fn list_managed_app_statuses_items(req: ListManagedAppStatusesRequest, f: (m
         let found: Option<Vec<ManagedAppStatus>> = page.value.clone()
         let listed: Vec<ManagedAppStatus> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21386,7 +21386,7 @@ pub fn list_managed_e_books_pages(req: ListManagedEBooksRequest, f: (move ListMa
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21404,7 +21404,7 @@ pub fn list_managed_e_books_items(req: ListManagedEBooksRequest, f: (move Manage
         let found: Option<Vec<ManagedEBook>> = page.value.clone()
         let listed: Vec<ManagedEBook> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21467,7 +21467,7 @@ pub fn list_managed_e_books_assignments_pages(req: ListManagedEBooksAssignmentsR
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21485,7 +21485,7 @@ pub fn list_managed_e_books_assignments_items(req: ListManagedEBooksAssignmentsR
         let found: Option<Vec<ManagedEBookAssignment>> = page.value.clone()
         let listed: Vec<ManagedEBookAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21547,7 +21547,7 @@ pub fn list_mdm_windows_information_protection_policies_pages(req: ListMdmWindow
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21565,7 +21565,7 @@ pub fn list_mdm_windows_information_protection_policies_items(req: ListMdmWindow
         let found: Option<Vec<MdmWindowsInformationProtectionPolicy>> = page.value.clone()
         let listed: Vec<MdmWindowsInformationProtectionPolicy> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21629,7 +21629,7 @@ pub fn list_mdm_windows_information_protection_policies_assignments_pages(req: L
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21647,7 +21647,7 @@ pub fn list_mdm_windows_information_protection_policies_assignments_items(req: L
         let found: Option<Vec<TargetedManagedAppPolicyAssignment>> = page.value.clone()
         let listed: Vec<TargetedManagedAppPolicyAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21711,7 +21711,7 @@ pub fn list_mdm_windows_information_protection_policies_exempt_app_locker_files_
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21729,7 +21729,7 @@ pub fn list_mdm_windows_information_protection_policies_exempt_app_locker_files_
         let found: Option<Vec<WindowsInformationProtectionAppLockerFile>> = page.value.clone()
         let listed: Vec<WindowsInformationProtectionAppLockerFile> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21793,7 +21793,7 @@ pub fn list_mdm_windows_information_protection_policies_protected_app_locker_fil
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21811,7 +21811,7 @@ pub fn list_mdm_windows_information_protection_policies_protected_app_locker_fil
         let found: Option<Vec<WindowsInformationProtectionAppLockerFile>> = page.value.clone()
         let listed: Vec<WindowsInformationProtectionAppLockerFile> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21872,7 +21872,7 @@ pub fn list_mobile_app_categories_pages(req: ListMobileAppCategoriesRequest, f: 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21890,7 +21890,7 @@ pub fn list_mobile_app_categories_items(req: ListMobileAppCategoriesRequest, f: 
         let found: Option<Vec<MobileAppCategory>> = page.value.clone()
         let listed: Vec<MobileAppCategory> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21952,7 +21952,7 @@ pub fn list_mobile_app_configurations_pages(req: ListMobileAppConfigurationsRequ
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -21970,7 +21970,7 @@ pub fn list_mobile_app_configurations_items(req: ListMobileAppConfigurationsRequ
         let found: Option<Vec<ManagedDeviceMobileAppConfiguration>> = page.value.clone()
         let listed: Vec<ManagedDeviceMobileAppConfiguration> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22033,7 +22033,7 @@ pub fn list_mobile_app_configurations_assignments_pages(req: ListMobileAppConfig
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22051,7 +22051,7 @@ pub fn list_mobile_app_configurations_assignments_items(req: ListMobileAppConfig
         let found: Option<Vec<ManagedDeviceMobileAppConfigurationAssignment>> = page.value.clone()
         let listed: Vec<ManagedDeviceMobileAppConfigurationAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22113,7 +22113,7 @@ pub fn list_mobile_app_relationships_pages(req: ListMobileAppRelationshipsReques
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22131,7 +22131,7 @@ pub fn list_mobile_app_relationships_items(req: ListMobileAppRelationshipsReques
         let found: Option<Vec<MobileAppRelationship>> = page.value.clone()
         let listed: Vec<MobileAppRelationship> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22192,7 +22192,7 @@ pub fn list_mobile_apps_pages(req: ListMobileAppsRequest, f: (move ListMobileApp
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22210,7 +22210,7 @@ pub fn list_mobile_apps_items(req: ListMobileAppsRequest, f: (move MobileApp) ->
         let found: Option<Vec<MobileApp>> = page.value.clone()
         let listed: Vec<MobileApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22274,7 +22274,7 @@ pub fn list_operations_pages(req: ListOperationsRequest, f: (move ListOperations
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22292,7 +22292,7 @@ pub fn list_operations_items(req: ListOperationsRequest, f: (move ManagedAppOper
         let found: Option<Vec<ManagedAppOperation>> = page.value.clone()
         let listed: Vec<ManagedAppOperation> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22356,7 +22356,7 @@ pub fn list_protected_app_locker_files_pages(req: ListProtectedAppLockerFilesReq
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22374,7 +22374,7 @@ pub fn list_protected_app_locker_files_items(req: ListProtectedAppLockerFilesReq
         let found: Option<Vec<WindowsInformationProtectionAppLockerFile>> = page.value.clone()
         let listed: Vec<WindowsInformationProtectionAppLockerFile> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22439,7 +22439,7 @@ pub fn list_scripts_pages(req: ListScriptsRequest, f: (move ListScriptsResponse)
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22457,7 +22457,7 @@ pub fn list_scripts_items(req: ListScriptsRequest, f: (move MobileAppContentScri
         let found: Option<Vec<MobileAppContentScript>> = page.value.clone()
         let listed: Vec<MobileAppContentScript> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22519,7 +22519,7 @@ pub fn list_targeted_managed_app_configurations_pages(req: ListTargetedManagedAp
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22537,7 +22537,7 @@ pub fn list_targeted_managed_app_configurations_items(req: ListTargetedManagedAp
         let found: Option<Vec<TargetedManagedAppConfiguration>> = page.value.clone()
         let listed: Vec<TargetedManagedAppConfiguration> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22600,7 +22600,7 @@ pub fn list_targeted_managed_app_configurations_apps_pages(req: ListTargetedMana
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22618,7 +22618,7 @@ pub fn list_targeted_managed_app_configurations_apps_items(req: ListTargetedMana
         let found: Option<Vec<ManagedMobileApp>> = page.value.clone()
         let listed: Vec<ManagedMobileApp> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22682,7 +22682,7 @@ pub fn list_targeted_managed_app_configurations_assignments_pages(req: ListTarge
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22700,7 +22700,7 @@ pub fn list_targeted_managed_app_configurations_assignments_items(req: ListTarge
         let found: Option<Vec<TargetedManagedAppPolicyAssignment>> = page.value.clone()
         let listed: Vec<TargetedManagedAppPolicyAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22763,7 +22763,7 @@ pub fn list_user_state_summary_pages(req: ListUserStateSummaryRequest, f: (move 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22781,7 +22781,7 @@ pub fn list_user_state_summary_items(req: ListUserStateSummaryRequest, f: (move 
         let found: Option<Vec<UserInstallStateSummary>> = page.value.clone()
         let listed: Vec<UserInstallStateSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22846,7 +22846,7 @@ pub fn list_user_state_summary_device_states_pages(req: ListUserStateSummaryDevi
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22864,7 +22864,7 @@ pub fn list_user_state_summary_device_states_items(req: ListUserStateSummaryDevi
         let found: Option<Vec<DeviceInstallState>> = page.value.clone()
         let listed: Vec<DeviceInstallState> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22927,7 +22927,7 @@ pub fn list_user_statuses_pages(req: ListUserStatusesRequest, f: (move ListUserS
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -22945,7 +22945,7 @@ pub fn list_user_statuses_items(req: ListUserStatusesRequest, f: (move ManagedDe
         let found: Option<Vec<ManagedDeviceMobileAppConfigurationUserStatus>> = page.value.clone()
         let listed: Vec<ManagedDeviceMobileAppConfigurationUserStatus> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -23006,7 +23006,7 @@ pub fn list_vpp_tokens_pages(req: ListVppTokensRequest, f: (move ListVppTokensRe
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -23024,7 +23024,7 @@ pub fn list_vpp_tokens_items(req: ListVppTokensRequest, f: (move VppToken) -> ()
         let found: Option<Vec<VppToken>> = page.value.clone()
         let listed: Vec<VppToken> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -23086,7 +23086,7 @@ pub fn list_windows_information_protection_policies_pages(req: ListWindowsInform
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -23104,7 +23104,7 @@ pub fn list_windows_information_protection_policies_items(req: ListWindowsInform
         let found: Option<Vec<WindowsInformationProtectionPolicy>> = page.value.clone()
         let listed: Vec<WindowsInformationProtectionPolicy> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -23168,7 +23168,7 @@ pub fn list_windows_information_protection_policies_assignments_pages(req: ListW
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -23186,7 +23186,7 @@ pub fn list_windows_information_protection_policies_assignments_items(req: ListW
         let found: Option<Vec<TargetedManagedAppPolicyAssignment>> = page.value.clone()
         let listed: Vec<TargetedManagedAppPolicyAssignment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

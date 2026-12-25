@@ -52,7 +52,6 @@ pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
         headers: [("authorization", "Bearer ${config.api_token.expose()}")],
         message_at: ["/error", "/message"],
         code_at: ["/code"],
-        words: .Listed { place: .Otherwise, between: "; ", lists: [distilled.Listed { at: "/errors" }] },
     }
     distilled.add_headers(mut to, config.headers)
     to

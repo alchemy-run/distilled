@@ -123,7 +123,7 @@ pub fn list_geo_catalog_by_resource_group_pages(req: ListGeoCatalogByResourceGro
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -141,7 +141,7 @@ pub fn list_geo_catalog_by_resource_group_items(req: ListGeoCatalogByResourceGro
         let found: Option<Vec<GeoCatalog>> = .Some(page.value.clone())
         let listed: Vec<GeoCatalog> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -175,7 +175,7 @@ pub fn list_geo_catalog_by_subscription_pages(req: ListGeoCatalogBySubscriptionR
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -193,7 +193,7 @@ pub fn list_geo_catalog_by_subscription_items(req: ListGeoCatalogBySubscriptionR
         let found: Option<Vec<GeoCatalog>> = .Some(page.value.clone())
         let listed: Vec<GeoCatalog> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

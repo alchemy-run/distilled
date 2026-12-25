@@ -278,7 +278,7 @@ pub fn get_database_entries_pages(req: GetDatabaseEntriesRequest, f: (move Datab
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -296,7 +296,7 @@ pub fn get_database_entries_items(req: GetDatabaseEntriesRequest, f: (move Datab
         let found: Option<Vec<DatabaseEntry>> = .Some(page.results.clone())
         let listed: Vec<DatabaseEntry> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -384,7 +384,7 @@ pub fn get_database_fields_pages(req: GetDatabaseFieldsRequest, f: (move Databas
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -402,7 +402,7 @@ pub fn get_database_fields_items(req: GetDatabaseFieldsRequest, f: (move Databas
         let found: Option<Vec<DatabaseField>> = .Some(page.results.clone())
         let listed: Vec<DatabaseField> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -458,7 +458,7 @@ pub fn get_database_views_pages(req: GetDatabaseViewsRequest, f: (move DatabaseV
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -476,7 +476,7 @@ pub fn get_database_views_items(req: GetDatabaseViewsRequest, f: (move DatabaseV
         let found: Option<Vec<DatabaseView>> = .Some(page.results.clone())
         let listed: Vec<DatabaseView> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -558,7 +558,7 @@ pub fn get_data_policy_spaces_pages(req: GetDataPolicySpacesRequest, f: (move Ge
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -576,7 +576,7 @@ pub fn get_data_policy_spaces_items(req: GetDataPolicySpacesRequest, f: (move Da
         let found: Option<Vec<DataPolicySpace>> = page.results.clone()
         let listed: Vec<DataPolicySpace> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -622,7 +622,7 @@ pub fn get_forge_app_properties_pages(req: GetForgeAppPropertiesRequest, f: (mov
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -640,7 +640,7 @@ pub fn get_forge_app_properties_items(req: GetForgeAppPropertiesRequest, f: (mov
         let found: Option<Vec<GetForgeAppPropertiesResponseResultsItem>> = page.results.clone()
         let listed: Vec<GetForgeAppPropertiesResponseResultsItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -787,7 +787,7 @@ pub fn list_space_permission_combinations_pages(req: ListSpacePermissionCombinat
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -805,7 +805,7 @@ pub fn list_space_permission_combinations_items(req: ListSpacePermissionCombinat
         let found: Option<Vec<BulkTransitionCombinationEntry>> = .Some(page.results.clone())
         let listed: Vec<BulkTransitionCombinationEntry> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

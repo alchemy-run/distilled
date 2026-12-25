@@ -237,7 +237,7 @@ pub fn get_acl_pages(req: GetAclRequest, f: (move GetAclResponse) -> () fails E)
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -255,7 +255,7 @@ pub fn get_acl_items(req: GetAclRequest, f: (move Acl) -> () fails E)
         let found: Option<Vec<Acl>> = .Some(page.objects.clone())
         let listed: Vec<Acl> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

@@ -143,7 +143,7 @@ pub fn list_financing_applications_pages(req: ListFinancingApplicationsRequest, 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -161,7 +161,7 @@ pub fn list_financing_applications_items(req: ListFinancingApplicationsRequest, 
         let found: Option<Vec<FinancingApplication>> = .Some(page.data.clone())
         let listed: Vec<FinancingApplication> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

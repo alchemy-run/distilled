@@ -116,7 +116,7 @@ pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.
         headers: [],
         message_at: ["/message"],
         code_at: ["/code"],
-        words: .Listed { place: .Before, between: "; ", lists: [distilled.Listed { at: "/errorMessages" }, distilled.Listed { at: "/errors" }] },
+        words: .Listed { place: .Before, between: "; ", lists: [distilled.Listed { at: "/errorMessages" }, distilled.Listed { at: "/errors", entries: true }] },
     }
     match config.auth {
         .AccessToken(access_token) => { distilled.set_header(mut to, "authorization", "Bearer ${access_token.expose()}") }

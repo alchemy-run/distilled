@@ -451,7 +451,7 @@ pub fn list_alerts_for_org_pages(req: ListAlertsForOrgRequest, f: (move Vec<Orga
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -469,7 +469,7 @@ pub fn list_alerts_for_org_items(req: ListAlertsForOrgRequest, f: (move Organiza
         let found: Option<Vec<OrganizationSecretScanningAlert>> = .Some(page.clone())
         let listed: Vec<OrganizationSecretScanningAlert> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -579,7 +579,7 @@ pub fn list_alerts_for_repo_pages(req: ListAlertsForRepoRequest, f: (move Vec<Se
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -597,7 +597,7 @@ pub fn list_alerts_for_repo_items(req: ListAlertsForRepoRequest, f: (move Secret
         let found: Option<Vec<SecretScanningAlert>> = .Some(page.clone())
         let listed: Vec<SecretScanningAlert> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -657,7 +657,7 @@ pub fn list_locations_for_alert_pages(req: ListLocationsForAlertRequest, f: (mov
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -675,7 +675,7 @@ pub fn list_locations_for_alert_items(req: ListLocationsForAlertRequest, f: (mov
         let found: Option<Vec<SecretScanningLocation>> = .Some(page.clone())
         let listed: Vec<SecretScanningLocation> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

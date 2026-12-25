@@ -510,7 +510,7 @@ pub fn get_acl_rule_page_pages(req: GetAclRulePageRequest, f: (move IntegrationA
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -528,7 +528,7 @@ pub fn get_acl_rule_page_items(req: GetAclRulePageRequest, f: (move ACLRuleObjec
         let found: Option<Vec<ACLRuleObject>> = .Some(page.data.clone())
         let listed: Vec<ACLRuleObject> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -609,7 +609,7 @@ pub fn get_adopted_device_overview_page_pages(req: GetAdoptedDeviceOverviewPageR
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -627,7 +627,7 @@ pub fn get_adopted_device_overview_page_items(req: GetAdoptedDeviceOverviewPageR
         let found: Option<Vec<AdoptedDeviceOverview>> = .Some(page.data.clone())
         let listed: Vec<AdoptedDeviceOverview> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -688,7 +688,7 @@ pub fn get_connected_client_overview_page_pages(req: GetConnectedClientOverviewP
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -706,7 +706,7 @@ pub fn get_connected_client_overview_page_items(req: GetConnectedClientOverviewP
         let found: Option<Vec<ClientOverview>> = .Some(page.data.clone())
         let listed: Vec<ClientOverview> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -747,7 +747,7 @@ pub fn get_countries_pages(req: GetCountriesRequest, f: (move CountryDefinitionP
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -765,7 +765,7 @@ pub fn get_countries_items(req: GetCountriesRequest, f: (move CountryDefinition)
         let found: Option<Vec<CountryDefinition>> = .Some(page.data.clone())
         let listed: Vec<CountryDefinition> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -808,7 +808,7 @@ pub fn get_device_tag_page_pages(req: GetDeviceTagPageRequest, f: (move Integrat
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -826,7 +826,7 @@ pub fn get_device_tag_page_items(req: GetDeviceTagPageRequest, f: (move DeviceTa
         let found: Option<Vec<DeviceTag>> = .Some(page.data.clone())
         let listed: Vec<DeviceTag> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -885,7 +885,7 @@ pub fn get_dns_policy_page_pages(req: GetDnsPolicyPageRequest, f: (move Integrat
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -903,7 +903,7 @@ pub fn get_dns_policy_page_items(req: GetDnsPolicyPageRequest, f: (move DNSPolic
         let found: Option<Vec<DNSPolicy>> = .Some(page.data.clone())
         let listed: Vec<DNSPolicy> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -944,7 +944,7 @@ pub fn get_dpi_application_categories_pages(req: GetDpiApplicationCategoriesRequ
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -962,7 +962,7 @@ pub fn get_dpi_application_categories_items(req: GetDpiApplicationCategoriesRequ
         let found: Option<Vec<DPICategory>> = .Some(page.data.clone())
         let listed: Vec<DPICategory> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1003,7 +1003,7 @@ pub fn get_dpi_applications_pages(req: GetDpiApplicationsRequest, f: (move DPIAp
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1021,7 +1021,7 @@ pub fn get_dpi_applications_items(req: GetDpiApplicationsRequest, f: (move DPIAp
         let found: Option<Vec<DPIApplication>> = .Some(page.data.clone())
         let listed: Vec<DPIApplication> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1063,7 +1063,7 @@ pub fn get_firewall_policies_pages(req: GetFirewallPoliciesRequest, f: (move Fir
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1081,7 +1081,7 @@ pub fn get_firewall_policies_items(req: GetFirewallPoliciesRequest, f: (move Fir
         let found: Option<Vec<FirewallPolicy>> = .Some(page.data.clone())
         let listed: Vec<FirewallPolicy> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1176,7 +1176,7 @@ pub fn get_firewall_zones_pages(req: GetFirewallZonesRequest, f: (move FirewallZ
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1194,7 +1194,7 @@ pub fn get_firewall_zones_items(req: GetFirewallZonesRequest, f: (move FirewallZ
         let found: Option<Vec<FirewallZone>> = .Some(page.data.clone())
         let listed: Vec<FirewallZone> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1267,7 +1267,7 @@ pub fn get_lag_page_pages(req: GetLagPageRequest, f: (move IntegrationLagPageDto
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1285,7 +1285,7 @@ pub fn get_lag_page_items(req: GetLagPageRequest, f: (move LAGDetails) -> () fai
         let found: Option<Vec<LAGDetails>> = .Some(page.data.clone())
         let listed: Vec<LAGDetails> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1344,7 +1344,7 @@ pub fn get_mc_lag_domain_page_pages(req: GetMcLagDomainPageRequest, f: (move Int
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1362,7 +1362,7 @@ pub fn get_mc_lag_domain_page_items(req: GetMcLagDomainPageRequest, f: (move Int
         let found: Option<Vec<IntegrationMcLagDomainDto>> = .Some(page.data.clone())
         let listed: Vec<IntegrationMcLagDomainDto> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1439,7 +1439,7 @@ pub fn get_networks_overview_page_pages(req: GetNetworksOverviewPageRequest, f: 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1457,7 +1457,7 @@ pub fn get_networks_overview_page_items(req: GetNetworksOverviewPageRequest, f: 
         let found: Option<Vec<NetworkOverview>> = .Some(page.data.clone())
         let listed: Vec<NetworkOverview> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1498,7 +1498,7 @@ pub fn get_pending_device_page_pages(req: GetPendingDevicePageRequest, f: (move 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1516,7 +1516,7 @@ pub fn get_pending_device_page_items(req: GetPendingDevicePageRequest, f: (move 
         let found: Option<Vec<DevicePendingAdoption>> = .Some(page.data.clone())
         let listed: Vec<DevicePendingAdoption> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1558,7 +1558,7 @@ pub fn get_radius_profile_overview_page_pages(req: GetRadiusProfileOverviewPageR
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1576,7 +1576,7 @@ pub fn get_radius_profile_overview_page_items(req: GetRadiusProfileOverviewPageR
         let found: Option<Vec<RadiusProfileOverview>> = .Some(page.data.clone())
         let listed: Vec<RadiusProfileOverview> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1617,7 +1617,7 @@ pub fn get_site_overview_page_pages(req: GetSiteOverviewPageRequest, f: (move Si
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1635,7 +1635,7 @@ pub fn get_site_overview_page_items(req: GetSiteOverviewPageRequest, f: (move Si
         let found: Option<Vec<SiteOverview>> = .Some(page.data.clone())
         let listed: Vec<SiteOverview> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1677,7 +1677,7 @@ pub fn get_site_to_site_vpn_tunnel_page_pages(req: GetSiteToSiteVpnTunnelPageReq
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1695,7 +1695,7 @@ pub fn get_site_to_site_vpn_tunnel_page_items(req: GetSiteToSiteVpnTunnelPageReq
         let found: Option<Vec<SiteToSiteVPNTunnelOverview>> = .Some(page.data.clone())
         let listed: Vec<SiteToSiteVPNTunnelOverview> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1754,7 +1754,7 @@ pub fn get_switch_stack_page_pages(req: GetSwitchStackPageRequest, f: (move Inte
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1772,7 +1772,7 @@ pub fn get_switch_stack_page_items(req: GetSwitchStackPageRequest, f: (move Inte
         let found: Option<Vec<IntegrationSwitchStackDto>> = .Some(page.data.clone())
         let listed: Vec<IntegrationSwitchStackDto> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1831,7 +1831,7 @@ pub fn get_traffic_matching_lists_pages(req: GetTrafficMatchingListsRequest, f: 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1849,7 +1849,7 @@ pub fn get_traffic_matching_lists_items(req: GetTrafficMatchingListsRequest, f: 
         let found: Option<Vec<TrafficMatchingList>> = .Some(page.data.clone())
         let listed: Vec<TrafficMatchingList> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1908,7 +1908,7 @@ pub fn get_vouchers_pages(req: GetVouchersRequest, f: (move HotspotVoucherDetail
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1926,7 +1926,7 @@ pub fn get_vouchers_items(req: GetVouchersRequest, f: (move HotspotVoucherDetail
         let found: Option<Vec<HotspotVoucherDetails>> = .Some(page.data.clone())
         let listed: Vec<HotspotVoucherDetails> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1968,7 +1968,7 @@ pub fn get_vpn_server_page_pages(req: GetVpnServerPageRequest, f: (move Integrat
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1986,7 +1986,7 @@ pub fn get_vpn_server_page_items(req: GetVpnServerPageRequest, f: (move VPNServe
         let found: Option<Vec<VPNServerOverview>> = .Some(page.data.clone())
         let listed: Vec<VPNServerOverview> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2025,7 +2025,7 @@ pub fn get_wans_overview_page_pages(req: GetWansOverviewPageRequest, f: (move WA
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2043,7 +2043,7 @@ pub fn get_wans_overview_page_items(req: GetWansOverviewPageRequest, f: (move WA
         let found: Option<Vec<WANOverview>> = .Some(page.data.clone())
         let listed: Vec<WANOverview> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2102,7 +2102,7 @@ pub fn get_wifi_broadcast_page_pages(req: GetWifiBroadcastPageRequest, f: (move 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2120,7 +2120,7 @@ pub fn get_wifi_broadcast_page_items(req: GetWifiBroadcastPageRequest, f: (move 
         let found: Option<Vec<WifiBroadcastOverview>> = .Some(page.data.clone())
         let listed: Vec<WifiBroadcastOverview> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

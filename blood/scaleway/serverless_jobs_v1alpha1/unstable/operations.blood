@@ -235,7 +235,7 @@ pub fn list_job_definitions_pages(req: ListJobDefinitionsRequest, f: (move ListJ
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -253,7 +253,7 @@ pub fn list_job_definitions_items(req: ListJobDefinitionsRequest, f: (move JobDe
         let found: Option<Vec<JobDefinition>> = page.job_definitions.clone()
         let listed: Vec<JobDefinition> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -337,7 +337,7 @@ pub fn list_job_runs_pages(req: ListJobRunsRequest, f: (move ListJobRunsResponse
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -355,7 +355,7 @@ pub fn list_job_runs_items(req: ListJobRunsRequest, f: (move JobRun) -> () fails
         let found: Option<Vec<JobRun>> = page.job_runs.clone()
         let listed: Vec<JobRun> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

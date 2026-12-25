@@ -702,7 +702,7 @@ pub fn list_instances_pages(req: ListInstancesRequest, f: (move ListInstancesRes
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -720,7 +720,7 @@ pub fn list_instances_items(req: ListInstancesRequest, f: (move InstanceMetadata
         let found: Option<Vec<InstanceMetadata>> = page.instances.clone()
         let listed: Vec<InstanceMetadata> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

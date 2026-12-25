@@ -110,7 +110,7 @@ pub fn get_bookmarks_pages(req: GetBookmarksRequest, f: (move GetBookmarksRespon
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -128,6 +128,6 @@ pub fn get_bookmarks_items(req: GetBookmarksRequest, f: (move BookmarkView) -> (
         let found: Option<Vec<BookmarkView>> = .Some(page.bookmarks.clone())
         let listed: Vec<BookmarkView> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }

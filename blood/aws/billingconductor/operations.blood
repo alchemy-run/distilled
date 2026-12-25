@@ -747,7 +747,7 @@ pub fn get_billing_group_cost_report_pages(req: GetBillingGroupCostReportInput, 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -765,7 +765,7 @@ pub fn get_billing_group_cost_report_items(req: GetBillingGroupCostReportInput, 
         let found: Option<Vec<BillingGroupCostReportResultElement>> = page.billing_group_cost_report_results.clone()
         let listed: Vec<BillingGroupCostReportResultElement> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -870,7 +870,7 @@ pub fn list_account_associations_pages(req: ListAccountAssociationsInput, f: (mo
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -888,7 +888,7 @@ pub fn list_account_associations_items(req: ListAccountAssociationsInput, f: (mo
         let found: Option<Vec<AccountAssociationsListElement>> = page.linked_accounts.clone()
         let listed: Vec<AccountAssociationsListElement> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -951,7 +951,7 @@ pub fn list_billing_group_cost_reports_pages(req: ListBillingGroupCostReportsInp
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -969,7 +969,7 @@ pub fn list_billing_group_cost_reports_items(req: ListBillingGroupCostReportsInp
         let found: Option<Vec<BillingGroupCostReportElement>> = page.billing_group_cost_reports.clone()
         let listed: Vec<BillingGroupCostReportElement> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1031,7 +1031,7 @@ pub fn list_billing_groups_pages(req: ListBillingGroupsInput, f: (move ListBilli
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1049,7 +1049,7 @@ pub fn list_billing_groups_items(req: ListBillingGroupsInput, f: (move BillingGr
         let found: Option<Vec<BillingGroupListElement>> = page.billing_groups.clone()
         let listed: Vec<BillingGroupListElement> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1111,7 +1111,7 @@ pub fn list_custom_line_items_pages(req: ListCustomLineItemsInput, f: (move List
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1129,7 +1129,7 @@ pub fn list_custom_line_items_items(req: ListCustomLineItemsInput, f: (move Cust
         let found: Option<Vec<CustomLineItemListElement>> = page.custom_line_items.clone()
         let listed: Vec<CustomLineItemListElement> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1187,7 +1187,7 @@ pub fn list_custom_line_item_versions_pages(req: ListCustomLineItemVersionsInput
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1205,7 +1205,7 @@ pub fn list_custom_line_item_versions_items(req: ListCustomLineItemVersionsInput
         let found: Option<Vec<CustomLineItemVersionListElement>> = page.custom_line_item_versions.clone()
         let listed: Vec<CustomLineItemVersionListElement> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1264,7 +1264,7 @@ pub fn list_pricing_plans_pages(req: ListPricingPlansInput, f: (move ListPricing
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1282,7 +1282,7 @@ pub fn list_pricing_plans_items(req: ListPricingPlansInput, f: (move PricingPlan
         let found: Option<Vec<PricingPlanListElement>> = page.pricing_plans.clone()
         let listed: Vec<PricingPlanListElement> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1343,7 +1343,7 @@ pub fn list_pricing_plans_associated_with_pricing_rule_pages(req: ListPricingPla
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1361,7 +1361,7 @@ pub fn list_pricing_plans_associated_with_pricing_rule_items(req: ListPricingPla
         let found: Option<Vec<str>> = page.pricing_plan_arns.clone()
         let listed: Vec<str> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1420,7 +1420,7 @@ pub fn list_pricing_rules_pages(req: ListPricingRulesInput, f: (move ListPricing
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1438,7 +1438,7 @@ pub fn list_pricing_rules_items(req: ListPricingRulesInput, f: (move PricingRule
         let found: Option<Vec<PricingRuleListElement>> = page.pricing_rules.clone()
         let listed: Vec<PricingRuleListElement> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1499,7 +1499,7 @@ pub fn list_pricing_rules_associated_to_pricing_plan_pages(req: ListPricingRules
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1517,7 +1517,7 @@ pub fn list_pricing_rules_associated_to_pricing_plan_items(req: ListPricingRules
         let found: Option<Vec<str>> = page.pricing_rule_arns.clone()
         let listed: Vec<str> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1579,7 +1579,7 @@ pub fn list_resources_associated_to_custom_line_item_pages(req: ListResourcesAss
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1597,7 +1597,7 @@ pub fn list_resources_associated_to_custom_line_item_items(req: ListResourcesAss
         let found: Option<Vec<ListResourcesAssociatedToCustomLineItemResponseElement>> = page.associated_resources.clone()
         let listed: Vec<ListResourcesAssociatedToCustomLineItemResponseElement> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

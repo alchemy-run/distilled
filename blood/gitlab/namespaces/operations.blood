@@ -159,7 +159,7 @@ pub fn get_namespaces_pages(req: GetNamespacesRequest, f: (move Vec<APIEntitiesN
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -177,7 +177,7 @@ pub fn get_namespaces_items(req: GetNamespacesRequest, f: (move APIEntitiesNames
         let found: Option<Vec<APIEntitiesNamespace>> = .Some(page.clone())
         let listed: Vec<APIEntitiesNamespace> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -224,7 +224,7 @@ pub fn get_namespaces_storage_limit_exclusions_pages(req: GetNamespacesStorageLi
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -242,7 +242,7 @@ pub fn get_namespaces_storage_limit_exclusions_items(req: GetNamespacesStorageLi
         let found: Option<Vec<APIEntitiesNamespacesStorageLimitExclusion>> = .Some(page.clone())
         let listed: Vec<APIEntitiesNamespacesStorageLimitExclusion> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

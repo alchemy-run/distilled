@@ -126,7 +126,7 @@ pub fn get_eventsub_subscriptions_pages(req: GetEventsubSubscriptionsRequest, f:
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -144,6 +144,6 @@ pub fn get_eventsub_subscriptions_items(req: GetEventsubSubscriptionsRequest, f:
         let found: Option<Vec<GetEventsubSubscriptionsResponseDataItem>> = page.data.clone()
         let listed: Vec<GetEventsubSubscriptionsResponseDataItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }

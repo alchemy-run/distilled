@@ -244,7 +244,7 @@ pub fn list_artifacts_pages(req: ListArtifactsRequest, f: (move ListArtifactsRes
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -262,7 +262,7 @@ pub fn list_artifacts_items(req: ListArtifactsRequest, f: (move Artifact) -> () 
         let found: Option<Vec<Artifact>> = page.artifacts.clone()
         let listed: Vec<Artifact> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

@@ -56,7 +56,7 @@ pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
         message_at: ["/message"],
         code_at: ["/code"],
         result_at: "/data",
-        words: .Listed { place: .After { usual: "Parameter verification failed." }, between: "\n", lists: [distilled.Listed { at: "/errors", kept_as: .Names }] },
+        words: .Listed { place: .After { usual: "Parameter verification failed." }, between: "\n", lists: [distilled.Listed { at: "/errors", kept_as: .Names, entries: true }] },
     }
     distilled.add_headers(mut to, config.headers)
     to

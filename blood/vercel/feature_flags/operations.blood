@@ -660,7 +660,7 @@ pub fn list_flag_label_counts_pages(req: ListFlagLabelCountsRequest, f: (move Li
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -678,7 +678,7 @@ pub fn list_flag_label_counts_items(req: ListFlagLabelCountsRequest, f: (move Li
         let found: Option<Vec<ListFlagLabelCountsResponseDataItem>> = .Some(page.data.clone())
         let listed: Vec<ListFlagLabelCountsResponseDataItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -742,7 +742,7 @@ pub fn list_flag_labels_pages(req: ListFlagLabelsRequest, f: (move ListFlagLabel
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -760,7 +760,7 @@ pub fn list_flag_labels_items(req: ListFlagLabelsRequest, f: (move ListFlagLabel
         let found: Option<Vec<ListFlagLabelsResponseDataItem>> = .Some(page.data.clone())
         let listed: Vec<ListFlagLabelsResponseDataItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -831,7 +831,7 @@ pub fn list_flags_pages(req: ListFlagsRequest, f: (move ListFlagsResponse) -> ()
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -849,7 +849,7 @@ pub fn list_flags_items(req: ListFlagsRequest, f: (move Flag) -> () fails E)
         let found: Option<Vec<Flag>> = .Some(page.data.clone())
         let listed: Vec<Flag> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -964,7 +964,7 @@ pub fn list_flags_v2_pages(req: ListFlagsV2Request, f: (move ListFlagsV2Response
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -982,7 +982,7 @@ pub fn list_flags_v2_items(req: ListFlagsV2Request, f: (move ListFlagsV2Response
         let found: Option<Vec<ListFlagsV2ResponseDataItem>> = .Some(page.data.clone())
         let listed: Vec<ListFlagsV2ResponseDataItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1101,7 +1101,7 @@ pub fn list_team_flags_pages(req: ListTeamFlagsRequest, f: (move ListTeamFlagsRe
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1119,7 +1119,7 @@ pub fn list_team_flags_items(req: ListTeamFlagsRequest, f: (move Flag) -> () fai
         let found: Option<Vec<Flag>> = .Some(page.data.clone())
         let listed: Vec<Flag> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1231,7 +1231,7 @@ pub fn list_team_flags_v2_pages(req: ListTeamFlagsV2Request, f: (move ListTeamFl
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1249,7 +1249,7 @@ pub fn list_team_flags_v2_items(req: ListTeamFlagsV2Request, f: (move ListTeamFl
         let found: Option<Vec<ListTeamFlagsV2ResponseDataItem>> = .Some(page.data.clone())
         let listed: Vec<ListTeamFlagsV2ResponseDataItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

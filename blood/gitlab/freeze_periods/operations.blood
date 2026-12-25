@@ -119,7 +119,7 @@ pub fn get_project_freeze_periods_pages(req: GetProjectFreezePeriodsRequest, f: 
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -137,7 +137,7 @@ pub fn get_project_freeze_periods_items(req: GetProjectFreezePeriodsRequest, f: 
         let found: Option<Vec<APIEntitiesFreezePeriod>> = .Some(page.clone())
         let listed: Vec<APIEntitiesFreezePeriod> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

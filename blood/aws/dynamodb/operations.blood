@@ -1873,7 +1873,7 @@ pub fn list_bulk_operations_pages(req: ListBulkOperationsInput, f: (move ListBul
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1891,7 +1891,7 @@ pub fn list_bulk_operations_items(req: ListBulkOperationsInput, f: (move BulkOpe
         let found: Option<Vec<BulkOperationSummary>> = page.bulk_operations_summary_list.clone()
         let listed: Vec<BulkOperationSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1954,7 +1954,7 @@ pub fn list_contributor_insights_pages(req: ListContributorInsightsInput, f: (mo
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2010,7 +2010,7 @@ pub fn list_exports_pages(req: ListExportsInput, f: (move ListExportsOutput) -> 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2113,7 +2113,7 @@ pub fn list_imports_pages(req: ListImportsInput, f: (move ListImportsOutput) -> 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2172,7 +2172,7 @@ pub fn list_tables_pages(req: ListTablesInput, f: (move ListTablesOutput) -> () 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.exclusive_start_table_name = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.exclusive_start_table_name = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2190,7 +2190,7 @@ pub fn list_tables_items(req: ListTablesInput, f: (move str) -> () fails E)
         let found: Option<Vec<str>> = page.table_names.clone()
         let listed: Vec<str> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.exclusive_start_table_name = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.exclusive_start_table_name = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2527,7 +2527,7 @@ pub fn query_pages(req: QueryInput, f: (move QueryOutput) -> () fails E)
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<Map<str, AttributeValue>>(at) is .Some(c) { next.exclusive_start_key = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<Map<str, AttributeValue>>(at) is .Some(c) { next.exclusive_start_key = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2545,7 +2545,7 @@ pub fn query_items(req: QueryInput, f: (move Map<str, AttributeValue>) -> () fai
         let found: Option<Vec<Map<str, AttributeValue>>> = page.items.clone()
         let listed: Vec<Map<str, AttributeValue>> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<Map<str, AttributeValue>>(at) is .Some(c) { next.exclusive_start_key = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<Map<str, AttributeValue>>(at) is .Some(c) { next.exclusive_start_key = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2822,7 +2822,7 @@ pub fn scan_pages(req: ScanInput, f: (move ScanOutput) -> () fails E)
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<Map<str, AttributeValue>>(at) is .Some(c) { next.exclusive_start_key = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<Map<str, AttributeValue>>(at) is .Some(c) { next.exclusive_start_key = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2840,7 +2840,7 @@ pub fn scan_items(req: ScanInput, f: (move Map<str, AttributeValue>) -> () fails
         let found: Option<Vec<Map<str, AttributeValue>>> = page.items.clone()
         let listed: Vec<Map<str, AttributeValue>> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<Map<str, AttributeValue>>(at) is .Some(c) { next.exclusive_start_key = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<Map<str, AttributeValue>>(at) is .Some(c) { next.exclusive_start_key = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

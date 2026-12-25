@@ -646,7 +646,7 @@ pub fn list_route_cidr_pages(req: ListRouteCidrRequest, f: (move Option<Vec<Tunn
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -664,7 +664,7 @@ pub fn list_route_cidr_items(req: ListRouteCidrRequest, f: (move TunnelTeamnet) 
         let found: Option<Vec<TunnelTeamnet>> = page.clone()
         let listed: Vec<TunnelTeamnet> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -745,7 +745,7 @@ pub fn list_route_hostname_pages(req: ListRouteHostnameRequest, f: (move Option<
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -763,7 +763,7 @@ pub fn list_route_hostname_items(req: ListRouteHostnameRequest, f: (move Hostnam
         let found: Option<Vec<HostnameRoute>> = page.clone()
         let listed: Vec<HostnameRoute> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -839,7 +839,7 @@ pub fn list_subnets_pages(req: ListSubnetsRequest, f: (move Option<Vec<TunnelSub
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -857,7 +857,7 @@ pub fn list_subnets_items(req: ListSubnetsRequest, f: (move TunnelSubnet) -> () 
         let found: Option<Vec<TunnelSubnet>> = page.clone()
         let listed: Vec<TunnelSubnet> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

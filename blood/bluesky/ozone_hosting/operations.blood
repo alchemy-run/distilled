@@ -47,7 +47,7 @@ pub fn get_account_history_pages(req: GetAccountHistoryRequest, f: (move GetAcco
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -65,6 +65,6 @@ pub fn get_account_history_items(req: GetAccountHistoryRequest, f: (move GetAcco
         let found: Option<Vec<GetAccountHistoryEvent>> = .Some(page.events.clone())
         let listed: Vec<GetAccountHistoryEvent> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }

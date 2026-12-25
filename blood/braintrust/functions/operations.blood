@@ -184,7 +184,7 @@ pub fn get_function_pages(req: GetFunctionRequest, f: (move GetFunctionResponse)
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -202,7 +202,7 @@ pub fn get_function_items(req: GetFunctionRequest, f: (move Function) -> () fail
         let found: Option<Vec<Function>> = .Some(page.objects.clone())
         let listed: Vec<Function> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

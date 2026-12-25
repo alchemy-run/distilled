@@ -127,7 +127,7 @@ pub fn create_dataset_fetch_pages(req: CreateDatasetFetchRequest, f: (move Fetch
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Set(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Set(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -145,7 +145,7 @@ pub fn create_dataset_fetch_items(req: CreateDatasetFetchRequest, f: (move Datas
         let found: Option<Vec<DatasetEvent>> = .Some(page.events.clone())
         let listed: Vec<DatasetEvent> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Set(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Set(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -342,7 +342,7 @@ pub fn get_dataset_pages(req: GetDatasetRequest, f: (move GetDatasetResponse) ->
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -360,7 +360,7 @@ pub fn get_dataset_items(req: GetDatasetRequest, f: (move Dataset) -> () fails E
         let found: Option<Vec<Dataset>> = .Some(page.objects.clone())
         let listed: Vec<Dataset> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

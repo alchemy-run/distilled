@@ -289,7 +289,7 @@ pub fn get_group_board_lists_pages(req: GetGroupBoardListsRequest, f: (move Vec<
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -307,7 +307,7 @@ pub fn get_group_board_lists_items(req: GetGroupBoardListsRequest, f: (move APIE
         let found: Option<Vec<APIEntitiesList>> = .Some(page.clone())
         let listed: Vec<APIEntitiesList> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -356,7 +356,7 @@ pub fn get_group_boards_pages(req: GetGroupBoardsRequest, f: (move Vec<APIEntiti
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -374,7 +374,7 @@ pub fn get_group_boards_items(req: GetGroupBoardsRequest, f: (move APIEntitiesBo
         let found: Option<Vec<APIEntitiesBoard>> = .Some(page.clone())
         let listed: Vec<APIEntitiesBoard> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -469,7 +469,7 @@ pub fn get_project_board_lists_pages(req: GetProjectBoardListsRequest, f: (move 
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -487,7 +487,7 @@ pub fn get_project_board_lists_items(req: GetProjectBoardListsRequest, f: (move 
         let found: Option<Vec<APIEntitiesList>> = .Some(page.clone())
         let listed: Vec<APIEntitiesList> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -536,7 +536,7 @@ pub fn get_project_boards_pages(req: GetProjectBoardsRequest, f: (move Vec<APIEn
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -554,7 +554,7 @@ pub fn get_project_boards_items(req: GetProjectBoardsRequest, f: (move APIEntiti
         let found: Option<Vec<APIEntitiesBoard>> = .Some(page.clone())
         let listed: Vec<APIEntitiesBoard> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

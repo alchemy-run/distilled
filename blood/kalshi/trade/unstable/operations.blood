@@ -413,7 +413,7 @@ pub fn get_rfq_batches_pages(req: GetRFQBatchesRequest, f: (move GetRFQBatchesRe
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -431,7 +431,7 @@ pub fn get_rfq_batches_items(req: GetRFQBatchesRequest, f: (move RFQBatch) -> ()
         let found: Option<Vec<RFQBatch>> = .Some(page.rfq_batches.clone())
         let listed: Vec<RFQBatch> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

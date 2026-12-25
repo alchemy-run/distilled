@@ -498,7 +498,7 @@ pub fn list_namespace_repos_pages(req: ListNamespaceReposRequest, f: (move Optio
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -516,7 +516,7 @@ pub fn list_namespace_repos_items(req: ListNamespaceReposRequest, f: (move ListN
         let found: Option<Vec<ListNamespaceReposResponseResultItem>> = page.clone()
         let listed: Vec<ListNamespaceReposResponseResultItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -572,7 +572,7 @@ pub fn list_namespace_repo_tokens_pages(req: ListNamespaceRepoTokensRequest, f: 
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -590,7 +590,7 @@ pub fn list_namespace_repo_tokens_items(req: ListNamespaceRepoTokensRequest, f: 
         let found: Option<Vec<ListNamespaceRepoTokensResponseResultItem>> = page.clone()
         let listed: Vec<ListNamespaceRepoTokensResponseResultItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -679,7 +679,7 @@ pub fn list_namespaces_pages(req: ListNamespacesRequest, f: (move Option<Vec<Lis
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -697,7 +697,7 @@ pub fn list_namespaces_items(req: ListNamespacesRequest, f: (move ListNamespaces
         let found: Option<Vec<ListNamespacesResponseResultItem>> = page.clone()
         let listed: Vec<ListNamespacesResponseResultItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

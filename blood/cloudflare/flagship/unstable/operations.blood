@@ -389,7 +389,7 @@ pub fn list_app_flag_changelog_pages(req: ListAppFlagChangelogRequest, f: (move 
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -407,7 +407,7 @@ pub fn list_app_flag_changelog_items(req: ListAppFlagChangelogRequest, f: (move 
         let found: Option<Vec<ChangelogEntry>> = page.clone()
         let listed: Vec<ChangelogEntry> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -467,7 +467,7 @@ pub fn list_app_flags_pages(req: ListAppFlagsRequest, f: (move Option<Vec<Flagsh
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -485,7 +485,7 @@ pub fn list_app_flags_items(req: ListAppFlagsRequest, f: (move FlagshipFlag) -> 
         let found: Option<Vec<FlagshipFlag>> = page.clone()
         let listed: Vec<FlagshipFlag> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

@@ -562,7 +562,7 @@ pub fn get_group_billable_members_pages(req: GetGroupBillableMembersRequest, f: 
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -580,7 +580,7 @@ pub fn get_group_billable_members_items(req: GetGroupBillableMembersRequest, f: 
         let found: Option<Vec<APIEntitiesBillableMember>> = .Some(page.clone())
         let listed: Vec<APIEntitiesBillableMember> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -680,7 +680,7 @@ pub fn get_group_descendant_groups_pages(req: GetGroupDescendantGroupsRequest, f
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -698,7 +698,7 @@ pub fn get_group_descendant_groups_items(req: GetGroupDescendantGroupsRequest, f
         let found: Option<Vec<APIEntitiesGroup>> = .Some(page.clone())
         let listed: Vec<APIEntitiesGroup> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -774,7 +774,7 @@ pub fn get_group_groups_shared_pages(req: GetGroupGroupsSharedRequest, f: (move 
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -792,7 +792,7 @@ pub fn get_group_groups_shared_items(req: GetGroupGroupsSharedRequest, f: (move 
         let found: Option<Vec<APIEntitiesGroup>> = .Some(page.clone())
         let listed: Vec<APIEntitiesGroup> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -860,7 +860,7 @@ pub fn get_group_invited_groups_pages(req: GetGroupInvitedGroupsRequest, f: (mov
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -878,7 +878,7 @@ pub fn get_group_invited_groups_items(req: GetGroupInvitedGroupsRequest, f: (mov
         let found: Option<Vec<APIEntitiesGroup>> = .Some(page.clone())
         let listed: Vec<APIEntitiesGroup> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1063,7 +1063,7 @@ pub fn get_group_issues_pages(req: GetGroupIssuesRequest, f: (move Vec<APIEntiti
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1081,7 +1081,7 @@ pub fn get_group_issues_items(req: GetGroupIssuesRequest, f: (move APIEntitiesIs
         let found: Option<Vec<APIEntitiesIssue>> = .Some(page.clone())
         let listed: Vec<APIEntitiesIssue> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1339,7 +1339,7 @@ pub fn get_group_projects_pages(req: GetGroupProjectsRequest, f: (move Vec<APIEn
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1357,7 +1357,7 @@ pub fn get_group_projects_items(req: GetGroupProjectsRequest, f: (move APIEntiti
         let found: Option<Vec<APIEntitiesProject>> = .Some(page.clone())
         let listed: Vec<APIEntitiesProject> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1443,7 +1443,7 @@ pub fn get_group_projects_shared_pages(req: GetGroupProjectsSharedRequest, f: (m
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1461,7 +1461,7 @@ pub fn get_group_projects_shared_items(req: GetGroupProjectsSharedRequest, f: (m
         let found: Option<Vec<APIEntitiesProject>> = .Some(page.clone())
         let listed: Vec<APIEntitiesProject> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1529,7 +1529,7 @@ pub fn get_group_provisioned_users_pages(req: GetGroupProvisionedUsersRequest, f
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1547,7 +1547,7 @@ pub fn get_group_provisioned_users_items(req: GetGroupProvisionedUsersRequest, f
         let found: Option<Vec<APIEntitiesUserPublic>> = .Some(page.clone())
         let listed: Vec<APIEntitiesUserPublic> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1647,7 +1647,7 @@ pub fn get_groups_pages(req: GetGroupsRequest, f: (move Vec<APIEntitiesGroup>) -
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1665,7 +1665,7 @@ pub fn get_groups_items(req: GetGroupsRequest, f: (move APIEntitiesGroup) -> () 
         let found: Option<Vec<APIEntitiesGroup>> = .Some(page.clone())
         let listed: Vec<APIEntitiesGroup> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1734,7 +1734,7 @@ pub fn get_group_saml_users_pages(req: GetGroupSamlUsersRequest, f: (move Vec<AP
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1752,7 +1752,7 @@ pub fn get_group_saml_users_items(req: GetGroupSamlUsersRequest, f: (move APIEnt
         let found: Option<Vec<APIEntitiesUserPublic>> = .Some(page.clone())
         let listed: Vec<APIEntitiesUserPublic> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1851,7 +1851,7 @@ pub fn get_group_subgroups_pages(req: GetGroupSubgroupsRequest, f: (move Vec<API
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1869,7 +1869,7 @@ pub fn get_group_subgroups_items(req: GetGroupSubgroupsRequest, f: (move APIEnti
         let found: Option<Vec<APIEntitiesGroup>> = .Some(page.clone())
         let listed: Vec<APIEntitiesGroup> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1922,7 +1922,7 @@ pub fn get_group_transfer_locations_pages(req: GetGroupTransferLocationsRequest,
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1940,7 +1940,7 @@ pub fn get_group_transfer_locations_items(req: GetGroupTransferLocationsRequest,
         let found: Option<Vec<APIEntitiesGroup>> = .Some(page.clone())
         let listed: Vec<APIEntitiesGroup> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2041,7 +2041,7 @@ pub fn get_group_uploads_pages(req: GetGroupUploadsRequest, f: (move Vec<APIEnti
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2059,7 +2059,7 @@ pub fn get_group_uploads_items(req: GetGroupUploadsRequest, f: (move APIEntities
         let found: Option<Vec<APIEntitiesMarkdownUploadAdmin>> = .Some(page.clone())
         let listed: Vec<APIEntitiesMarkdownUploadAdmin> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

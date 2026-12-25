@@ -399,7 +399,7 @@ pub fn list_databases_v3_pages(req: ListDatabasesV3Request, f: (move ListDatabas
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = c.clone() } else { break } }, _ => break }
     }
 }
 
@@ -417,7 +417,7 @@ pub fn list_databases_v3_items(req: ListDatabasesV3Request, f: (move DatabaseV3)
         let found: Option<Vec<DatabaseV3>> = .Some(page.items.clone())
         let listed: Vec<DatabaseV3> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = c.clone() } else { break } }, _ => break }
     }
 }
 

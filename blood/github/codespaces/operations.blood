@@ -448,7 +448,7 @@ pub fn get_codespaces_for_user_in_org_pages(req: GetCodespacesForUserInOrgReques
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -466,7 +466,7 @@ pub fn get_codespaces_for_user_in_org_items(req: GetCodespacesForUserInOrgReques
         let found: Option<Vec<Codespace>> = .Some(page.codespaces.clone())
         let listed: Vec<Codespace> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -668,7 +668,7 @@ pub fn list_devcontainers_in_repository_for_authenticated_user_pages(req: ListDe
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -686,7 +686,7 @@ pub fn list_devcontainers_in_repository_for_authenticated_user_items(req: ListDe
         let found: Option<Vec<ListDevcontainersInRepositoryForAuthenticatedUserResponseDevcontainersItem>> = .Some(page.devcontainers.clone())
         let listed: Vec<ListDevcontainersInRepositoryForAuthenticatedUserResponseDevcontainersItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -737,7 +737,7 @@ pub fn list_for_authenticated_user_pages(req: ListForAuthenticatedUserRequest, f
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -755,7 +755,7 @@ pub fn list_for_authenticated_user_items(req: ListForAuthenticatedUserRequest, f
         let found: Option<Vec<Codespace>> = .Some(page.codespaces.clone())
         let listed: Vec<Codespace> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -806,7 +806,7 @@ pub fn list_in_organization_pages(req: ListInOrganizationRequest, f: (move ListI
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -824,7 +824,7 @@ pub fn list_in_organization_items(req: ListInOrganizationRequest, f: (move Codes
         let found: Option<Vec<Codespace>> = .Some(page.codespaces.clone())
         let listed: Vec<Codespace> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -877,7 +877,7 @@ pub fn list_in_repository_for_authenticated_user_pages(req: ListInRepositoryForA
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -895,7 +895,7 @@ pub fn list_in_repository_for_authenticated_user_items(req: ListInRepositoryForA
         let found: Option<Vec<Codespace>> = .Some(page.codespaces.clone())
         let listed: Vec<Codespace> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -946,7 +946,7 @@ pub fn list_org_secrets_pages(req: ListOrgSecretsRequest, f: (move ListOrgSecret
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -964,7 +964,7 @@ pub fn list_org_secrets_items(req: ListOrgSecretsRequest, f: (move CodespacesOrg
         let found: Option<Vec<CodespacesOrgSecret>> = .Some(page.secrets.clone())
         let listed: Vec<CodespacesOrgSecret> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1017,7 +1017,7 @@ pub fn list_repo_secrets_pages(req: ListRepoSecretsRequest, f: (move ListRepoSec
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1035,7 +1035,7 @@ pub fn list_repo_secrets_items(req: ListRepoSecretsRequest, f: (move RepoCodespa
         let found: Option<Vec<RepoCodespacesSecret>> = .Some(page.secrets.clone())
         let listed: Vec<RepoCodespacesSecret> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1104,7 +1104,7 @@ pub fn list_secrets_for_authenticated_user_pages(req: ListSecretsForAuthenticate
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1122,7 +1122,7 @@ pub fn list_secrets_for_authenticated_user_items(req: ListSecretsForAuthenticate
         let found: Option<Vec<CodespacesSecret>> = .Some(page.secrets.clone())
         let listed: Vec<CodespacesSecret> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1175,7 +1175,7 @@ pub fn list_selected_repos_for_org_secret_pages(req: ListSelectedReposForOrgSecr
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1193,7 +1193,7 @@ pub fn list_selected_repos_for_org_secret_items(req: ListSelectedReposForOrgSecr
         let found: Option<Vec<MinimalRepository>> = .Some(page.repositories.clone())
         let listed: Vec<MinimalRepository> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

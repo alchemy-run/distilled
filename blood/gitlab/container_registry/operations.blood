@@ -152,7 +152,7 @@ pub fn get_group_registry_repositories_pages(req: GetGroupRegistryRepositoriesRe
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -170,7 +170,7 @@ pub fn get_group_registry_repositories_items(req: GetGroupRegistryRepositoriesRe
         let found: Option<Vec<APIEntitiesContainerRegistryRepository>> = .Some(page.clone())
         let listed: Vec<APIEntitiesContainerRegistryRepository> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -226,7 +226,7 @@ pub fn get_project_registry_repositories_pages(req: GetProjectRegistryRepositori
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -244,7 +244,7 @@ pub fn get_project_registry_repositories_items(req: GetProjectRegistryRepositori
         let found: Option<Vec<APIEntitiesContainerRegistryRepository>> = .Some(page.clone())
         let listed: Vec<APIEntitiesContainerRegistryRepository> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -328,7 +328,7 @@ pub fn get_project_registry_repository_tags_pages(req: GetProjectRegistryReposit
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -346,7 +346,7 @@ pub fn get_project_registry_repository_tags_items(req: GetProjectRegistryReposit
         let found: Option<Vec<APIEntitiesContainerRegistryTag>> = .Some(page.clone())
         let listed: Vec<APIEntitiesContainerRegistryTag> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

@@ -14114,7 +14114,7 @@ pub struct ListJobStatusesRequest {
     /// `page[after]` - Cursor token to fetch records after this position - `page[before]` - Cursor
     /// token to fetch records before this position Example:
     /// `?page[size]=50&page[after]=eyJvIjoiaWQiLCJ2IjoiYVFFPSJ9`
-    pub page: Option<ListJobStatusesRequestPage> = .None
+    pub page: Option<ListJobStatusesRequestPageNumber> = .None
 }
 
 @derive(std.Json)
@@ -14128,6 +14128,12 @@ pub struct ListJobStatusesRequestPage {
     /// Number of records per page
     @std.Json(omit_empty: true)
     pub size: Option<i64> = .None
+}
+
+@derive(distilled.OneOf)
+pub enum ListJobStatusesRequestPageNumber {
+    Int(i64)
+    ListJobStatusesRequestPage(ListJobStatusesRequestPage)
 }
 
 @derive(std.Json)
@@ -14451,7 +14457,7 @@ pub struct ListOrganizationFieldsRequest {
     /// `page[after]` - Cursor token to fetch records after this position - `page[before]` - Cursor
     /// token to fetch records before this position Example:
     /// `?page[size]=50&page[after]=eyJvIjoiaWQiLCJ2IjoiYVFFPSJ9`
-    pub page: Option<ListOrganizationFieldsRequestPage> = .None
+    pub page: Option<ListOrganizationFieldsRequestPageNumber> = .None
     /// If true, resolves dynamic content placeholders.
     pub resolve_dc: Option<bool> = .None
 }
@@ -14467,6 +14473,12 @@ pub struct ListOrganizationFieldsRequestPage {
     /// Number of records per page
     @std.Json(omit_empty: true)
     pub size: Option<i64> = .None
+}
+
+@derive(distilled.OneOf)
+pub enum ListOrganizationFieldsRequestPageNumber {
+    Int(i64)
+    ListOrganizationFieldsRequestPage(ListOrganizationFieldsRequestPage)
 }
 
 pub struct ListOrganizationMembershipsByOrganizationRequest {
@@ -15865,7 +15877,7 @@ pub struct ListUserFieldsRequest {
     /// `page[after]` - Cursor token to fetch records after this position - `page[before]` - Cursor
     /// token to fetch records before this position Example:
     /// `?page[size]=50&page[after]=eyJvIjoiaWQiLCJ2IjoiYVFFPSJ9`
-    pub page: Option<ListUserFieldsRequestPage> = .None
+    pub page: Option<ListUserFieldsRequestPageNumber> = .None
     /// If true, resolves dynamic content placeholders.
     pub resolve_dc: Option<bool> = .None
     /// If true, each field in the response includes its `permissions` object, as returned by Show
@@ -15885,6 +15897,12 @@ pub struct ListUserFieldsRequestPage {
     /// Number of records per page
     @std.Json(omit_empty: true)
     pub size: Option<i64> = .None
+}
+
+@derive(distilled.OneOf)
+pub enum ListUserFieldsRequestPageNumber {
+    Int(i64)
+    ListUserFieldsRequestPage(ListUserFieldsRequestPage)
 }
 
 pub struct ListUserFollowedTicketsRequest {

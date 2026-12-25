@@ -310,7 +310,7 @@ pub fn get_trail_metrics_pages(req: GetTrailMetricsRequest, f: (move TrailMetric
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -328,7 +328,7 @@ pub fn get_trail_metrics_items(req: GetTrailMetricsRequest, f: (move TrailMetric
         let found: Option<Vec<TrailMetrics>> = .Some(page.trail_metrics.clone())
         let listed: Vec<TrailMetrics> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

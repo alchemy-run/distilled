@@ -1391,7 +1391,7 @@ pub fn list_audience_export_jobs_pages(req: ListAudienceExportJobsRequest, f: (m
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1409,7 +1409,7 @@ pub fn list_audience_export_jobs_items(req: ListAudienceExportJobsRequest, f: (m
         let found: Option<Vec<AudienceExportJobSummary>> = .Some(page.audience_export_jobs.clone())
         let listed: Vec<AudienceExportJobSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1467,7 +1467,7 @@ pub fn list_audience_generation_jobs_pages(req: ListAudienceGenerationJobsReques
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1485,7 +1485,7 @@ pub fn list_audience_generation_jobs_items(req: ListAudienceGenerationJobsReques
         let found: Option<Vec<AudienceGenerationJobSummary>> = .Some(page.audience_generation_jobs.clone())
         let listed: Vec<AudienceGenerationJobSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1537,7 +1537,7 @@ pub fn list_audience_models_pages(req: ListAudienceModelsRequest, f: (move ListA
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1555,7 +1555,7 @@ pub fn list_audience_models_items(req: ListAudienceModelsRequest, f: (move Audie
         let found: Option<Vec<AudienceModelSummary>> = .Some(page.audience_models.clone())
         let listed: Vec<AudienceModelSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1609,7 +1609,7 @@ pub fn list_collaboration_configured_model_algorithm_associations_pages(req: Lis
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1627,7 +1627,7 @@ pub fn list_collaboration_configured_model_algorithm_associations_items(req: Lis
         let found: Option<Vec<CollaborationConfiguredModelAlgorithmAssociationSummary>> = .Some(page.collaboration_configured_model_algorithm_associations.clone())
         let listed: Vec<CollaborationConfiguredModelAlgorithmAssociationSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1681,7 +1681,7 @@ pub fn list_collaboration_ml_input_channels_pages(req: ListCollaborationMLInputC
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1699,7 +1699,7 @@ pub fn list_collaboration_ml_input_channels_items(req: ListCollaborationMLInputC
         let found: Option<Vec<CollaborationMLInputChannelSummary>> = .Some(page.collaboration_ml_input_channels_list.clone())
         let listed: Vec<CollaborationMLInputChannelSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1758,7 +1758,7 @@ pub fn list_collaboration_trained_model_export_jobs_pages(req: ListCollaboration
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1776,7 +1776,7 @@ pub fn list_collaboration_trained_model_export_jobs_items(req: ListCollaboration
         let found: Option<Vec<CollaborationTrainedModelExportJobSummary>> = .Some(page.collaboration_trained_model_export_jobs.clone())
         let listed: Vec<CollaborationTrainedModelExportJobSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1836,7 +1836,7 @@ pub fn list_collaboration_trained_model_inference_jobs_pages(req: ListCollaborat
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1854,7 +1854,7 @@ pub fn list_collaboration_trained_model_inference_jobs_items(req: ListCollaborat
         let found: Option<Vec<CollaborationTrainedModelInferenceJobSummary>> = .Some(page.collaboration_trained_model_inference_jobs.clone())
         let listed: Vec<CollaborationTrainedModelInferenceJobSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1908,7 +1908,7 @@ pub fn list_collaboration_trained_models_pages(req: ListCollaborationTrainedMode
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1926,7 +1926,7 @@ pub fn list_collaboration_trained_models_items(req: ListCollaborationTrainedMode
         let found: Option<Vec<CollaborationTrainedModelSummary>> = .Some(page.collaboration_trained_models.clone())
         let listed: Vec<CollaborationTrainedModelSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1978,7 +1978,7 @@ pub fn list_configured_audience_models_pages(req: ListConfiguredAudienceModelsRe
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1996,7 +1996,7 @@ pub fn list_configured_audience_models_items(req: ListConfiguredAudienceModelsRe
         let found: Option<Vec<ConfiguredAudienceModelSummary>> = .Some(page.configured_audience_models.clone())
         let listed: Vec<ConfiguredAudienceModelSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2050,7 +2050,7 @@ pub fn list_configured_model_algorithm_associations_pages(req: ListConfiguredMod
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2068,7 +2068,7 @@ pub fn list_configured_model_algorithm_associations_items(req: ListConfiguredMod
         let found: Option<Vec<ConfiguredModelAlgorithmAssociationSummary>> = .Some(page.configured_model_algorithm_associations.clone())
         let listed: Vec<ConfiguredModelAlgorithmAssociationSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2120,7 +2120,7 @@ pub fn list_configured_model_algorithms_pages(req: ListConfiguredModelAlgorithms
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2138,7 +2138,7 @@ pub fn list_configured_model_algorithms_items(req: ListConfiguredModelAlgorithms
         let found: Option<Vec<ConfiguredModelAlgorithmSummary>> = .Some(page.configured_model_algorithms.clone())
         let listed: Vec<ConfiguredModelAlgorithmSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2192,7 +2192,7 @@ pub fn list_ml_input_channels_pages(req: ListMLInputChannelsRequest, f: (move Li
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2210,7 +2210,7 @@ pub fn list_ml_input_channels_items(req: ListMLInputChannelsRequest, f: (move ML
         let found: Option<Vec<MLInputChannelSummary>> = .Some(page.ml_input_channels_list.clone())
         let listed: Vec<MLInputChannelSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2301,7 +2301,7 @@ pub fn list_trained_model_inference_jobs_pages(req: ListTrainedModelInferenceJob
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2319,7 +2319,7 @@ pub fn list_trained_model_inference_jobs_items(req: ListTrainedModelInferenceJob
         let found: Option<Vec<TrainedModelInferenceJobSummary>> = .Some(page.trained_model_inference_jobs.clone())
         let listed: Vec<TrainedModelInferenceJobSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2373,7 +2373,7 @@ pub fn list_trained_models_pages(req: ListTrainedModelsRequest, f: (move ListTra
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2391,7 +2391,7 @@ pub fn list_trained_models_items(req: ListTrainedModelsRequest, f: (move Trained
         let found: Option<Vec<TrainedModelSummary>> = .Some(page.trained_models.clone())
         let listed: Vec<TrainedModelSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2456,7 +2456,7 @@ pub fn list_trained_model_versions_pages(req: ListTrainedModelVersionsRequest, f
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2474,7 +2474,7 @@ pub fn list_trained_model_versions_items(req: ListTrainedModelVersionsRequest, f
         let found: Option<Vec<TrainedModelSummary>> = .Some(page.trained_models.clone())
         let listed: Vec<TrainedModelSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2526,7 +2526,7 @@ pub fn list_training_datasets_pages(req: ListTrainingDatasetsRequest, f: (move L
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2544,7 +2544,7 @@ pub fn list_training_datasets_items(req: ListTrainingDatasetsRequest, f: (move T
         let found: Option<Vec<TrainingDatasetSummary>> = .Some(page.training_datasets.clone())
         let listed: Vec<TrainingDatasetSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

@@ -931,7 +931,7 @@ pub fn list_named_sandboxes_pages(req: ListNamedSandboxesRequest, f: (move ListN
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -949,7 +949,7 @@ pub fn list_named_sandboxes_items(req: ListNamedSandboxesRequest, f: (move Named
         let found: Option<Vec<NamedSandbox>> = .Some(page.sandboxes.clone())
         let listed: Vec<NamedSandbox> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

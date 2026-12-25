@@ -1462,7 +1462,7 @@ pub fn list_buckets_pages(req: ListBucketsRequest, f: (move ListBucketsResponse)
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1480,7 +1480,7 @@ pub fn list_buckets_items(req: ListBucketsRequest, f: (move R2Bucket) -> () fail
         let found: Option<Vec<R2Bucket>> = .Some(page.buckets.clone())
         let listed: Vec<R2Bucket> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1555,7 +1555,7 @@ pub fn list_objects_pages(req: ListObjectsRequest, f: (move Option<Vec<R2Object>
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1573,7 +1573,7 @@ pub fn list_objects_items(req: ListObjectsRequest, f: (move R2Object) -> () fail
         let found: Option<Vec<R2Object>> = page.clone()
         let listed: Vec<R2Object> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

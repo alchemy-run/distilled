@@ -981,7 +981,7 @@ pub fn list_android_instances_pages(req: ListAndroidInstancesRequest, f: (move V
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -999,7 +999,7 @@ pub fn list_android_instances_items(req: ListAndroidInstancesRequest, f: (move A
         let found: Option<Vec<AndroidInstance>> = .Some(page.clone())
         let listed: Vec<AndroidInstance> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1118,7 +1118,7 @@ pub fn list_gradle_instances_pages(req: ListGradleInstancesRequest, f: (move Vec
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1136,7 +1136,7 @@ pub fn list_gradle_instances_items(req: ListGradleInstancesRequest, f: (move Gra
         let found: Option<Vec<GradleInstance>> = .Some(page.clone())
         let listed: Vec<GradleInstance> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1187,7 +1187,7 @@ pub fn list_gradle_snapshots_pages(req: ListGradleSnapshotsRequest, f: (move Gra
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1205,7 +1205,7 @@ pub fn list_gradle_snapshots_items(req: ListGradleSnapshotsRequest, f: (move Gra
         let found: Option<Vec<GradleSnapshot>> = .Some(page.snapshots.clone())
         let listed: Vec<GradleSnapshot> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1260,7 +1260,7 @@ pub fn list_ios_instances_pages(req: ListIosInstancesRequest, f: (move Vec<IOSIn
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1278,7 +1278,7 @@ pub fn list_ios_instances_items(req: ListIosInstancesRequest, f: (move IOSInstan
         let found: Option<Vec<IOSInstance>> = .Some(page.clone())
         let listed: Vec<IOSInstance> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1348,7 +1348,7 @@ pub fn list_ios_snapshots_pages(req: ListIosSnapshotsRequest, f: (move BackendIO
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1366,7 +1366,7 @@ pub fn list_ios_snapshots_items(req: ListIosSnapshotsRequest, f: (move BackendIO
         let found: Option<Vec<BackendIOSSnapshot>> = .Some(page.snapshots.clone())
         let listed: Vec<BackendIOSSnapshot> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1418,7 +1418,7 @@ pub fn list_macos_instances_pages(req: ListMacosInstancesRequest, f: (move Vec<M
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1436,7 +1436,7 @@ pub fn list_macos_instances_items(req: ListMacosInstancesRequest, f: (move MacOS
         let found: Option<Vec<MacOSInstance>> = .Some(page.clone())
         let listed: Vec<MacOSInstance> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1575,7 +1575,7 @@ pub fn list_xcode_instances_pages(req: ListXcodeInstancesRequest, f: (move Vec<X
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1593,7 +1593,7 @@ pub fn list_xcode_instances_items(req: ListXcodeInstancesRequest, f: (move Xcode
         let found: Option<Vec<XcodeInstance>> = .Some(page.clone())
         let listed: Vec<XcodeInstance> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1645,7 +1645,7 @@ pub fn list_xcode_snapshots_pages(req: ListXcodeSnapshotsRequest, f: (move Backe
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1663,7 +1663,7 @@ pub fn list_xcode_snapshots_items(req: ListXcodeSnapshotsRequest, f: (move Backe
         let found: Option<Vec<BackendXcodeSnapshot>> = .Some(page.snapshots.clone())
         let listed: Vec<BackendXcodeSnapshot> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.offset = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

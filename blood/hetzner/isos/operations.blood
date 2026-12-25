@@ -68,7 +68,7 @@ pub fn list_isos_pages(req: ListIsosRequest, f: (move ListIsosResponse) -> () fa
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -86,6 +86,6 @@ pub fn list_isos_items(req: ListIsosRequest, f: (move ListIsosResponseIsosItem) 
         let found: Option<Vec<ListIsosResponseIsosItem>> = .Some(page.isos.clone())
         let listed: Vec<ListIsosResponseIsosItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }

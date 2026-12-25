@@ -382,7 +382,7 @@ pub fn list_invoices_pages(req: ListInvoicesRequest, f: (move ListInvoicesRespon
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -400,7 +400,7 @@ pub fn list_invoices_items(req: ListInvoicesRequest, f: (move Invoice) -> () fai
         let found: Option<Vec<Invoice>> = .Some(page.data.clone())
         let listed: Vec<Invoice> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -459,7 +459,7 @@ pub fn list_invoice_sends_pages(req: ListInvoiceSendsRequest, f: (move ListInvoi
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -477,7 +477,7 @@ pub fn list_invoice_sends_items(req: ListInvoiceSendsRequest, f: (move InvoiceSe
         let found: Option<Vec<InvoiceSend>> = .Some(page.data.clone())
         let listed: Vec<InvoiceSend> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

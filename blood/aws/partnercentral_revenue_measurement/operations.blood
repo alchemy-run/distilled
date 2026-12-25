@@ -430,7 +430,7 @@ pub fn list_marketplace_revenue_share_allocations_pages(req: ListMarketplaceReve
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -448,7 +448,7 @@ pub fn list_marketplace_revenue_share_allocations_items(req: ListMarketplaceReve
         let found: Option<Vec<MarketplaceRevenueShareAllocationSummary>> = .Some(page.marketplace_revenue_share_allocation_summaries.clone())
         let listed: Vec<MarketplaceRevenueShareAllocationSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -512,7 +512,7 @@ pub fn list_marketplace_revenue_shares_pages(req: ListMarketplaceRevenueSharesIn
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -530,7 +530,7 @@ pub fn list_marketplace_revenue_shares_items(req: ListMarketplaceRevenueSharesIn
         let found: Option<Vec<MarketplaceRevenueShareSummary>> = .Some(page.marketplace_revenue_share_summaries.clone())
         let listed: Vec<MarketplaceRevenueShareSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -600,7 +600,7 @@ pub fn list_revenue_attribution_allocations_pages(req: ListRevenueAttributionAll
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -618,7 +618,7 @@ pub fn list_revenue_attribution_allocations_items(req: ListRevenueAttributionAll
         let found: Option<Vec<RevenueAttributionAllocationSummary>> = .Some(page.revenue_attribution_allocation_summaries.clone())
         let listed: Vec<RevenueAttributionAllocationSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -681,7 +681,7 @@ pub fn list_revenue_attributions_pages(req: ListRevenueAttributionsInput, f: (mo
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -699,7 +699,7 @@ pub fn list_revenue_attributions_items(req: ListRevenueAttributionsInput, f: (mo
         let found: Option<Vec<AttributionSummary>> = page.revenue_attribution_summaries.clone()
         let listed: Vec<AttributionSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

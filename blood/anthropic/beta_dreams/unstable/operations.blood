@@ -203,7 +203,7 @@ pub fn list_dreams_pages(req: ListDreamsRequest, f: (move BetaListDreamsResponse
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -221,6 +221,6 @@ pub fn list_dreams_items(req: ListDreamsRequest, f: (move BetaDream) -> () fails
         let found: Option<Vec<BetaDream>> = .Some(page.data.clone())
         let listed: Vec<BetaDream> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }

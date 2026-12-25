@@ -292,7 +292,7 @@ pub fn list_revokable_tokens_pages(req: ListRevokableTokensRequest, f: (move Lis
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -310,7 +310,7 @@ pub fn list_revokable_tokens_items(req: ListRevokableTokensRequest, f: (move Rev
         let found: Option<Vec<RevokableToken>> = page.tokens.clone()
         let listed: Vec<RevokableToken> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

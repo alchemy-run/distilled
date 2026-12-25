@@ -107,7 +107,7 @@ pub fn get_compliance_summary_pages(req: GetComplianceSummaryInput, f: (move Get
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.pagination_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.pagination_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -125,7 +125,7 @@ pub fn get_compliance_summary_items(req: GetComplianceSummaryInput, f: (move Sum
         let found: Option<Vec<Summary>> = page.summary_list.clone()
         let listed: Vec<Summary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.pagination_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.pagination_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -202,7 +202,7 @@ pub fn get_resources_pages(req: GetResourcesInput, f: (move GetResourcesOutput) 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.pagination_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.pagination_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -220,7 +220,7 @@ pub fn get_resources_items(req: GetResourcesInput, f: (move ResourceTagMapping) 
         let found: Option<Vec<ResourceTagMapping>> = page.resource_tag_mapping_list.clone()
         let listed: Vec<ResourceTagMapping> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.pagination_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.pagination_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -279,7 +279,7 @@ pub fn get_tag_keys_pages(req: GetTagKeysInput, f: (move GetTagKeysOutput) -> ()
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.pagination_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.pagination_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -297,7 +297,7 @@ pub fn get_tag_keys_items(req: GetTagKeysInput, f: (move str) -> () fails E)
         let found: Option<Vec<str>> = page.tag_keys.clone()
         let listed: Vec<str> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.pagination_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.pagination_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -358,7 +358,7 @@ pub fn get_tag_values_pages(req: GetTagValuesInput, f: (move GetTagValuesOutput)
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.pagination_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.pagination_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -376,7 +376,7 @@ pub fn get_tag_values_items(req: GetTagValuesInput, f: (move str) -> () fails E)
         let found: Option<Vec<str>> = page.tag_values.clone()
         let listed: Vec<str> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.pagination_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.pagination_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -430,7 +430,7 @@ pub fn list_required_tags_pages(req: ListRequiredTagsInput, f: (move ListRequire
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -448,7 +448,7 @@ pub fn list_required_tags_items(req: ListRequiredTagsInput, f: (move RequiredTag
         let found: Option<Vec<RequiredTag>> = page.required_tags.clone()
         let listed: Vec<RequiredTag> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

@@ -312,7 +312,7 @@ pub fn list_memories_pages(req: ListMemoriesRequest, f: (move BetaManagedAgentsL
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -330,7 +330,7 @@ pub fn list_memories_items(req: ListMemoriesRequest, f: (move BetaManagedAgentsM
         let found: Option<Vec<BetaManagedAgentsMemoryListItem>> = page.data.clone()
         let listed: Vec<BetaManagedAgentsMemoryListItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -387,7 +387,7 @@ pub fn list_memory_stores_pages(req: ListMemoryStoresRequest, f: (move BetaManag
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -405,7 +405,7 @@ pub fn list_memory_stores_items(req: ListMemoryStoresRequest, f: (move BetaManag
         let found: Option<Vec<BetaManagedAgentsMemoryStore>> = page.data.clone()
         let listed: Vec<BetaManagedAgentsMemoryStore> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -479,7 +479,7 @@ pub fn list_memory_versions_pages(req: ListMemoryVersionsRequest, f: (move BetaM
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -497,7 +497,7 @@ pub fn list_memory_versions_items(req: ListMemoryVersionsRequest, f: (move BetaM
         let found: Option<Vec<BetaManagedAgentsMemoryVersion>> = page.data.clone()
         let listed: Vec<BetaManagedAgentsMemoryVersion> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

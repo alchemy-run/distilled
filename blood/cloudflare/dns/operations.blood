@@ -1345,7 +1345,7 @@ pub fn list_records_pages(req: ListRecordsRequest, f: (move Option<Vec<DnsRecord
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1363,7 +1363,7 @@ pub fn list_records_items(req: ListRecordsRequest, f: (move DnsRecordResponse) -
         let found: Option<Vec<DnsRecordResponse>> = page.clone()
         let listed: Vec<DnsRecordResponse> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1430,7 +1430,7 @@ pub fn list_views_pages(req: ListViewsRequest, f: (move Option<Vec<DnsViewRespon
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1448,7 +1448,7 @@ pub fn list_views_items(req: ListViewsRequest, f: (move DnsViewResponse) -> () f
         let found: Option<Vec<DnsViewResponse>> = page.clone()
         let listed: Vec<DnsViewResponse> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

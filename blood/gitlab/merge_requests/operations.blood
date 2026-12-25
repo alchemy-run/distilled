@@ -516,7 +516,7 @@ pub fn get_group_merge_requests_pages(req: GetGroupMergeRequestsRequest, f: (mov
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -534,7 +534,7 @@ pub fn get_group_merge_requests_items(req: GetGroupMergeRequestsRequest, f: (mov
         let found: Option<Vec<APIEntitiesMergeRequestBasic>> = .Some(page.clone())
         let listed: Vec<APIEntitiesMergeRequestBasic> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -731,7 +731,7 @@ pub fn get_merge_requests_pages(req: GetMergeRequestsRequest, f: (move Vec<APIEn
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -749,7 +749,7 @@ pub fn get_merge_requests_items(req: GetMergeRequestsRequest, f: (move APIEntiti
         let found: Option<Vec<APIEntitiesMergeRequestBasic>> = .Some(page.clone())
         let listed: Vec<APIEntitiesMergeRequestBasic> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -852,7 +852,7 @@ pub fn get_project_merge_request_blockees_pages(req: GetProjectMergeRequestBlock
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -870,7 +870,7 @@ pub fn get_project_merge_request_blockees_items(req: GetProjectMergeRequestBlock
         let found: Option<Vec<APIEntitiesMergeRequestDependency>> = .Some(page.clone())
         let listed: Vec<APIEntitiesMergeRequestDependency> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -926,7 +926,7 @@ pub fn get_project_merge_request_blocks_pages(req: GetProjectMergeRequestBlocksR
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -944,7 +944,7 @@ pub fn get_project_merge_request_blocks_items(req: GetProjectMergeRequestBlocksR
         let found: Option<Vec<APIEntitiesMergeRequestDependency>> = .Some(page.clone())
         let listed: Vec<APIEntitiesMergeRequestDependency> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -997,7 +997,7 @@ pub fn get_project_merge_request_closes_issues_pages(req: GetProjectMergeRequest
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1015,7 +1015,7 @@ pub fn get_project_merge_request_closes_issues_items(req: GetProjectMergeRequest
         let found: Option<Vec<GetProjectMergeRequestClosesIssuesResponseBodyItem>> = .Some(page.clone())
         let listed: Vec<GetProjectMergeRequestClosesIssuesResponseBodyItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1068,7 +1068,7 @@ pub fn get_project_merge_request_commits_pages(req: GetProjectMergeRequestCommit
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1086,7 +1086,7 @@ pub fn get_project_merge_request_commits_items(req: GetProjectMergeRequestCommit
         let found: Option<Vec<APIEntitiesCommit>> = .Some(page.clone())
         let listed: Vec<APIEntitiesCommit> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1168,7 +1168,7 @@ pub fn get_project_merge_request_diffs_pages(req: GetProjectMergeRequestDiffsReq
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1186,7 +1186,7 @@ pub fn get_project_merge_request_diffs_items(req: GetProjectMergeRequestDiffsReq
         let found: Option<Vec<APIEntitiesDiff>> = .Some(page.clone())
         let listed: Vec<APIEntitiesDiff> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1331,7 +1331,7 @@ pub fn get_project_merge_request_related_issues_pages(req: GetProjectMergeReques
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1349,7 +1349,7 @@ pub fn get_project_merge_request_related_issues_items(req: GetProjectMergeReques
         let found: Option<Vec<GetProjectMergeRequestRelatedIssuesResponseBodyItem>> = .Some(page.clone())
         let listed: Vec<GetProjectMergeRequestRelatedIssuesResponseBodyItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1568,7 +1568,7 @@ pub fn get_project_merge_requests_pages(req: GetProjectMergeRequestsRequest, f: 
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1586,7 +1586,7 @@ pub fn get_project_merge_requests_items(req: GetProjectMergeRequestsRequest, f: 
         let found: Option<Vec<APIEntitiesMergeRequestBasic>> = .Some(page.clone())
         let listed: Vec<APIEntitiesMergeRequestBasic> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1691,7 +1691,7 @@ pub fn get_project_merge_request_versions_pages(req: GetProjectMergeRequestVersi
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1709,7 +1709,7 @@ pub fn get_project_merge_request_versions_items(req: GetProjectMergeRequestVersi
         let found: Option<Vec<APIEntitiesMergeRequestDiff>> = .Some(page.clone())
         let listed: Vec<APIEntitiesMergeRequestDiff> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

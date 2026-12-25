@@ -1073,7 +1073,7 @@ pub fn list_pages(req: ListRequest, f: (move ListResponse) -> () fails E)
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1091,7 +1091,7 @@ pub fn list_items(req: ListRequest, f: (move DevBox) -> () fails E)
         let found: Option<Vec<DevBox>> = page.devboxes.clone()
         let listed: Vec<DevBox> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1148,7 +1148,7 @@ pub fn list_blueprints_pages(req: ListBlueprintsRequest, f: (move ListBlueprints
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1166,7 +1166,7 @@ pub fn list_blueprints_items(req: ListBlueprintsRequest, f: (move DevboxBlueprin
         let found: Option<Vec<DevboxBlueprint>> = page.blueprints.clone()
         let listed: Vec<DevboxBlueprint> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1256,7 +1256,7 @@ pub fn list_images_pages(req: ListImagesRequest, f: (move ListImagesResponse) ->
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagionation_cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagionation_cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1274,7 +1274,7 @@ pub fn list_images_items(req: ListImagesRequest, f: (move Image) -> () fails E)
         let found: Option<Vec<Image>> = page.image.clone()
         let listed: Vec<Image> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagionation_cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagionation_cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1406,7 +1406,7 @@ pub fn list_templates_pages(req: ListTemplatesRequest, f: (move ListTemplatesRes
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1424,7 +1424,7 @@ pub fn list_templates_items(req: ListTemplatesRequest, f: (move DevboxTemplate) 
         let found: Option<Vec<DevboxTemplate>> = page.templates.clone()
         let listed: Vec<DevboxTemplate> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<distilled.Blob>(at) is .Some(c) { next.pagination_cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

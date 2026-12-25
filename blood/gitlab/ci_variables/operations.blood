@@ -212,7 +212,7 @@ pub fn get_admin_ci_variables_pages(req: GetAdminCiVariablesRequest, f: (move Ve
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -230,7 +230,7 @@ pub fn get_admin_ci_variables_items(req: GetAdminCiVariablesRequest, f: (move AP
         let found: Option<Vec<APIEntitiesCiVariable>> = .Some(page.clone())
         let listed: Vec<APIEntitiesCiVariable> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -299,7 +299,7 @@ pub fn get_group_variables_pages(req: GetGroupVariablesRequest, f: (move Vec<API
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -317,7 +317,7 @@ pub fn get_group_variables_items(req: GetGroupVariablesRequest, f: (move APIEnti
         let found: Option<Vec<APIEntitiesCiVariable>> = .Some(page.clone())
         let listed: Vec<APIEntitiesCiVariable> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -391,7 +391,7 @@ pub fn get_project_variables_pages(req: GetProjectVariablesRequest, f: (move Vec
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -409,7 +409,7 @@ pub fn get_project_variables_items(req: GetProjectVariablesRequest, f: (move API
         let found: Option<Vec<APIEntitiesCiVariable>> = .Some(page.clone())
         let listed: Vec<APIEntitiesCiVariable> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

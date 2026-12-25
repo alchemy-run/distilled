@@ -75,7 +75,7 @@ pub fn get_group_iterations_pages(req: GetGroupIterationsRequest, f: (move Vec<A
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -93,7 +93,7 @@ pub fn get_group_iterations_items(req: GetGroupIterationsRequest, f: (move APIEn
         let found: Option<Vec<APIEntitiesIteration>> = .Some(page.clone())
         let listed: Vec<APIEntitiesIteration> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -165,7 +165,7 @@ pub fn get_project_iterations_pages(req: GetProjectIterationsRequest, f: (move V
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -183,6 +183,6 @@ pub fn get_project_iterations_items(req: GetProjectIterationsRequest, f: (move A
         let found: Option<Vec<APIEntitiesIteration>> = .Some(page.clone())
         let listed: Vec<APIEntitiesIteration> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }

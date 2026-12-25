@@ -457,7 +457,7 @@ pub fn groups_list_continue_pages(req: GroupsListContinueRequest, f: (move TeamA
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } else { break } }, _ => break }
     }
 }
 
@@ -475,7 +475,7 @@ pub fn groups_list_continue_items(req: GroupsListContinueRequest, f: (move TeamC
         let found: Option<Vec<TeamCommonGroupSummary>> = .Some(page.groups.clone())
         let listed: Vec<TeamCommonGroupSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } else { break } }, _ => break }
     }
 }
 
@@ -607,7 +607,7 @@ pub fn groups_members_list_continue_pages(req: GroupsMembersListContinueRequest,
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } else { break } }, _ => break }
     }
 }
 
@@ -625,7 +625,7 @@ pub fn groups_members_list_continue_items(req: GroupsMembersListContinueRequest,
         let found: Option<Vec<TeamApiv2GroupMemberInfo>> = .Some(page.members.clone())
         let listed: Vec<TeamApiv2GroupMemberInfo> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } else { break } }, _ => break }
     }
 }
 
@@ -915,7 +915,7 @@ pub fn legal_holds_list_held_revisions_continue_pages(req: LegalHoldsListHeldRev
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Set(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Set(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -933,7 +933,7 @@ pub fn legal_holds_list_held_revisions_continue_items(req: LegalHoldsListHeldRev
         let found: Option<Vec<TeamLegalHoldHeldRevisionMetadata>> = .Some(page.entries.clone())
         let listed: Vec<TeamLegalHoldHeldRevisionMetadata> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Set(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Set(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1661,7 +1661,7 @@ pub fn members_list_continue_pages(req: MembersListContinueRequest, f: (move Tea
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } else { break } }, _ => break }
     }
 }
 
@@ -1679,7 +1679,7 @@ pub fn members_list_continue_items(req: MembersListContinueRequest, f: (move Tea
         let found: Option<Vec<TeamTeamMemberInfo>> = .Some(page.members.clone())
         let listed: Vec<TeamTeamMemberInfo> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } else { break } }, _ => break }
     }
 }
 
@@ -1733,7 +1733,7 @@ pub fn members_list_continue_v2_pages(req: MembersListContinueV2Request, f: (mov
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } else { break } }, _ => break }
     }
 }
 
@@ -1751,7 +1751,7 @@ pub fn members_list_continue_v2_items(req: MembersListContinueV2Request, f: (mov
         let found: Option<Vec<TeamTeamMemberInfoV2>> = .Some(page.members.clone())
         let listed: Vec<TeamTeamMemberInfoV2> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } else { break } }, _ => break }
     }
 }
 
@@ -1987,7 +1987,7 @@ pub fn member_space_limits_excluded_users_list_continue_pages(req: MemberSpaceLi
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } else { break } }, _ => break }
     }
 }
 
@@ -2005,7 +2005,7 @@ pub fn member_space_limits_excluded_users_list_continue_items(req: MemberSpaceLi
         let found: Option<Vec<TeamMemberProfile>> = .Some(page.users.clone())
         let listed: Vec<TeamMemberProfile> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } else { break } }, _ => break }
     }
 }
 
@@ -2905,7 +2905,7 @@ pub fn namespaces_list_continue_pages(req: NamespacesListContinueRequest, f: (mo
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } else { break } }, _ => break }
     }
 }
 
@@ -2923,7 +2923,7 @@ pub fn namespaces_list_continue_items(req: NamespacesListContinueRequest, f: (mo
         let found: Option<Vec<TeamNamespacesApiv2NamespaceMetadata>> = .Some(page.namespaces.clone())
         let listed: Vec<TeamNamespacesApiv2NamespaceMetadata> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } else { break } }, _ => break }
     }
 }
 
@@ -3353,7 +3353,7 @@ pub fn team_folder_list_continue_pages(req: TeamFolderListContinueRequest, f: (m
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } else { break } }, _ => break }
     }
 }
 
@@ -3371,7 +3371,7 @@ pub fn team_folder_list_continue_items(req: TeamFolderListContinueRequest, f: (m
         let found: Option<Vec<TeamTeamFolderMetadata>> = .Some(page.team_folders.clone())
         let listed: Vec<TeamTeamFolderMetadata> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } else { break } }, _ => break }
     }
 }
 

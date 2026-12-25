@@ -204,7 +204,7 @@ pub fn list_audit_events_pages(req: ListAuditEventsRequest, f: (move ListAuditEv
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -222,7 +222,7 @@ pub fn list_audit_events_items(req: ListAuditEventsRequest, f: (move AuditEvent)
         let found: Option<Vec<AuditEvent>> = .Some(page.events.clone())
         let listed: Vec<AuditEvent> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -272,7 +272,7 @@ pub fn list_my_plugin_authorizations_pages(req: ListMyPluginAuthorizationsReques
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -290,7 +290,7 @@ pub fn list_my_plugin_authorizations_items(req: ListMyPluginAuthorizationsReques
         let found: Option<Vec<PluginAuthorization>> = .Some(page.authorizations.clone())
         let listed: Vec<PluginAuthorization> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -328,7 +328,7 @@ pub fn list_oidc_providers_pages(req: ListOIDCProvidersRequest, f: (move ListOID
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -346,7 +346,7 @@ pub fn list_oidc_providers_items(req: ListOIDCProvidersRequest, f: (move OIDCPro
         let found: Option<Vec<OIDCProvider>> = .Some(page.providers.clone())
         let listed: Vec<OIDCProvider> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

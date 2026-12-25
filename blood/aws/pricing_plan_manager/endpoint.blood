@@ -3,5 +3,5 @@ namespace aws.pricing_plan_manager
 
 /// Where the service is in the caller's region.
 pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } fails { distilled.CredentialsError } {
-    aws.endpoint_at("pricingplanmanager", "https://pricingplanmanager.us-east-1.api.aws", "us-east-1")?
+    aws.json(aws.endpoint_at("pricingplanmanager", "https://pricingplanmanager.us-east-1.api.aws", "us-east-1")?)
 }

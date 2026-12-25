@@ -402,7 +402,7 @@ pub fn list_keys_pages(req: ListKeysRequest, f: (move Option<Vec<WorkersKvKey>>)
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -420,7 +420,7 @@ pub fn list_keys_items(req: ListKeysRequest, f: (move WorkersKvKey) -> () fails 
         let found: Option<Vec<WorkersKvKey>> = page.clone()
         let listed: Vec<WorkersKvKey> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -476,7 +476,7 @@ pub fn list_namespaces_pages(req: ListNamespacesRequest, f: (move Option<Vec<Wor
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -494,7 +494,7 @@ pub fn list_namespaces_items(req: ListNamespacesRequest, f: (move WorkersKvNames
         let found: Option<Vec<WorkersKvNamespace>> = page.clone()
         let listed: Vec<WorkersKvNamespace> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

@@ -721,7 +721,7 @@ pub fn get_custom_waf_rules_pages(req: GetCustomWAFRulesRequest, f: (move GetCus
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -739,7 +739,7 @@ pub fn get_custom_waf_rules_items(req: GetCustomWAFRulesRequest, f: (move Custom
         let found: Option<Vec<CustomWafRule>> = page.data.clone()
         let listed: Vec<CustomWafRule> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -909,7 +909,7 @@ pub fn get_rate_limits_pages(req: GetRateLimitsRequest, f: (move GetRateLimitsRe
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -927,7 +927,7 @@ pub fn get_rate_limits_items(req: GetRateLimitsRequest, f: (move RateLimitRule) 
         let found: Option<Vec<RateLimitRule>> = page.data.clone()
         let listed: Vec<RateLimitRule> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1101,7 +1101,7 @@ pub fn get_shield_zone_configurations_pages(req: GetShieldZoneConfigurationsRequ
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1119,7 +1119,7 @@ pub fn get_shield_zone_configurations_items(req: GetShieldZoneConfigurationsRequ
         let found: Option<Vec<ShieldZoneResponse>> = page.data.clone()
         let listed: Vec<ShieldZoneResponse> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

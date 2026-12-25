@@ -246,7 +246,7 @@ pub fn get_group_packages_pages(req: GetGroupPackagesRequest, f: (move Vec<APIEn
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -264,7 +264,7 @@ pub fn get_group_packages_items(req: GetGroupPackagesRequest, f: (move APIEntiti
         let found: Option<Vec<APIEntitiesPackage>> = .Some(page.clone())
         let listed: Vec<APIEntitiesPackage> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -392,7 +392,7 @@ pub fn get_project_package_package_files_pages(req: GetProjectPackagePackageFile
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -410,7 +410,7 @@ pub fn get_project_package_package_files_items(req: GetProjectPackagePackageFile
         let found: Option<Vec<APIEntitiesPackageFile>> = .Some(page.clone())
         let listed: Vec<APIEntitiesPackageFile> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -468,7 +468,7 @@ pub fn get_project_package_pipelines_pages(req: GetProjectPackagePipelinesReques
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -486,7 +486,7 @@ pub fn get_project_package_pipelines_items(req: GetProjectPackagePipelinesReques
         let found: Option<Vec<APIEntitiesPackagePipeline>> = .Some(page.clone())
         let listed: Vec<APIEntitiesPackagePipeline> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -560,7 +560,7 @@ pub fn get_project_packages_pages(req: GetProjectPackagesRequest, f: (move Vec<A
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -578,7 +578,7 @@ pub fn get_project_packages_items(req: GetProjectPackagesRequest, f: (move APIEn
         let found: Option<Vec<APIEntitiesPackage>> = .Some(page.clone())
         let listed: Vec<APIEntitiesPackage> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

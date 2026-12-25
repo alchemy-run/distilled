@@ -52,7 +52,7 @@ pub fn get_git_meta_pages(req: GetGitMetaRequest, f: (move RepoMetaReadOutputBod
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -70,7 +70,7 @@ pub fn get_git_meta_items(req: GetGitMetaRequest, f: (move MetaItem) -> () fails
         let found: Option<Vec<MetaItem>> = page.items.clone()
         let listed: Vec<MetaItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -129,7 +129,7 @@ pub fn list_git_meta_targets_pages(req: ListGitMetaTargetsRequest, f: (move Repo
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -147,7 +147,7 @@ pub fn list_git_meta_targets_items(req: ListGitMetaTargetsRequest, f: (move Meta
         let found: Option<Vec<MetaTarget>> = page.items.clone()
         let listed: Vec<MetaTarget> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

@@ -252,7 +252,7 @@ pub fn list_click_pipes_pages(req: ListClickPipesRequest, f: (move ListClickPipe
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -270,7 +270,7 @@ pub fn list_click_pipes_items(req: ListClickPipesRequest, f: (move ClickPipe) ->
         let found: Option<Vec<ClickPipe>> = page.result.clone()
         let listed: Vec<ClickPipe> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

@@ -221,7 +221,7 @@ pub fn search_snapshots_pages(req: SearchSnapshotsRequest, f: (move SnapshotSear
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -239,6 +239,6 @@ pub fn search_snapshots_items(req: SearchSnapshotsRequest, f: (move SnapshotList
         let found: Option<Vec<SnapshotListItem>> = .Some(page.snapshots.clone())
         let listed: Vec<SnapshotListItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }

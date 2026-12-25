@@ -291,7 +291,7 @@ pub fn describe_objects_pages(req: DescribeObjectsInput, f: (move DescribeObject
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -309,7 +309,7 @@ pub fn describe_objects_items(req: DescribeObjectsInput, f: (move PipelineObject
         let found: Option<Vec<PipelineObject>> = .Some(page.pipeline_objects.clone())
         let listed: Vec<PipelineObject> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -523,7 +523,7 @@ pub fn list_pipelines_pages(req: ListPipelinesInput, f: (move ListPipelinesOutpu
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -541,7 +541,7 @@ pub fn list_pipelines_items(req: ListPipelinesInput, f: (move PipelineIdName) ->
         let found: Option<Vec<PipelineIdName>> = .Some(page.pipeline_id_list.clone())
         let listed: Vec<PipelineIdName> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -754,7 +754,7 @@ pub fn query_objects_pages(req: QueryObjectsInput, f: (move QueryObjectsOutput) 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -772,7 +772,7 @@ pub fn query_objects_items(req: QueryObjectsInput, f: (move str) -> () fails E)
         let found: Option<Vec<str>> = page.ids.clone()
         let listed: Vec<str> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

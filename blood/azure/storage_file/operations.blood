@@ -1327,7 +1327,7 @@ pub fn directory_list_files_and_directories_segment_pages(req: DirectoryListFile
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1345,7 +1345,7 @@ pub fn directory_list_files_and_directories_segment_items(req: DirectoryListFile
         let found: Option<Vec<DirectoryItem>> = .Some(page.segment.directory_items.clone())
         let listed: Vec<DirectoryItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1905,7 +1905,7 @@ pub fn file_get_range_list_pages(req: FileGetRangeListRequest, f: (move FileGetR
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1923,7 +1923,7 @@ pub fn file_get_range_list_items(req: FileGetRangeListRequest, f: (move FileRang
         let found: Option<Vec<FileRange>> = page.ranges.clone()
         let listed: Vec<FileRange> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3550,7 +3550,7 @@ pub fn list_service_shares_segment_pages(req: ListServiceSharesSegmentRequest, f
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3568,7 +3568,7 @@ pub fn list_service_shares_segment_items(req: ListServiceSharesSegmentRequest, f
         let found: Option<Vec<ShareItemInternal>> = page.share_items.clone()
         let listed: Vec<ShareItemInternal> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

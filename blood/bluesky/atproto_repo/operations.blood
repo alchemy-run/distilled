@@ -227,7 +227,7 @@ pub fn list_missing_blobs_pages(req: ListMissingBlobsRequest, f: (move ListMissi
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -245,7 +245,7 @@ pub fn list_missing_blobs_items(req: ListMissingBlobsRequest, f: (move ListMissi
         let found: Option<Vec<ListMissingBlobsRecordBlob>> = .Some(page.blobs.clone())
         let listed: Vec<ListMissingBlobsRecordBlob> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -290,7 +290,7 @@ pub fn list_records_pages(req: ListRecordsRequest, f: (move ListRecordsResponse)
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -308,7 +308,7 @@ pub fn list_records_items(req: ListRecordsRequest, f: (move ListRecordsRecord) -
         let found: Option<Vec<ListRecordsRecord>> = .Some(page.records.clone())
         let listed: Vec<ListRecordsRecord> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

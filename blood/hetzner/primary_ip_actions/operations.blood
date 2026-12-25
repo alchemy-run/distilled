@@ -148,7 +148,7 @@ pub fn list_primary_ip_actions_pages(req: ListPrimaryIpActionsRequest, f: (move 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -166,7 +166,7 @@ pub fn list_primary_ip_actions_items(req: ListPrimaryIpActionsRequest, f: (move 
         let found: Option<Vec<ListPrimaryIpActionsResponseActionsItem>> = .Some(page.actions.clone())
         let listed: Vec<ListPrimaryIpActionsResponseActionsItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -212,7 +212,7 @@ pub fn list_primary_ips_actions_pages(req: ListPrimaryIpsActionsRequest, f: (mov
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -230,7 +230,7 @@ pub fn list_primary_ips_actions_items(req: ListPrimaryIpsActionsRequest, f: (mov
         let found: Option<Vec<ListPrimaryIpsActionsResponseActionsItem>> = .Some(page.actions.clone())
         let listed: Vec<ListPrimaryIpsActionsResponseActionsItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

@@ -341,7 +341,7 @@ pub fn list_session_events_pages(req: ListSessionEventsRequest, f: (move BetaMan
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -359,7 +359,7 @@ pub fn list_session_events_items(req: ListSessionEventsRequest, f: (move BetaMan
         let found: Option<Vec<BetaManagedAgentsSessionEvent>> = page.data.clone()
         let listed: Vec<BetaManagedAgentsSessionEvent> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -409,7 +409,7 @@ pub fn list_session_resources_pages(req: ListSessionResourcesRequest, f: (move B
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -427,7 +427,7 @@ pub fn list_session_resources_items(req: ListSessionResourcesRequest, f: (move B
         let found: Option<Vec<BetaManagedAgentsSessionResource>> = .Some(page.data.clone())
         let listed: Vec<BetaManagedAgentsSessionResource> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -508,7 +508,7 @@ pub fn list_sessions_pages(req: ListSessionsRequest, f: (move BetaManagedAgentsL
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -526,7 +526,7 @@ pub fn list_sessions_items(req: ListSessionsRequest, f: (move BetaManagedAgentsS
         let found: Option<Vec<BetaManagedAgentsSession>> = page.data.clone()
         let listed: Vec<BetaManagedAgentsSession> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -578,7 +578,7 @@ pub fn list_session_thread_events_pages(req: ListSessionThreadEventsRequest, f: 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -596,7 +596,7 @@ pub fn list_session_thread_events_items(req: ListSessionThreadEventsRequest, f: 
         let found: Option<Vec<BetaManagedAgentsSessionEvent>> = page.data.clone()
         let listed: Vec<BetaManagedAgentsSessionEvent> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -649,7 +649,7 @@ pub fn list_session_threads_pages(req: ListSessionThreadsRequest, f: (move BetaM
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -667,7 +667,7 @@ pub fn list_session_threads_items(req: ListSessionThreadsRequest, f: (move BetaM
         let found: Option<Vec<BetaManagedAgentsSessionThread>> = page.data.clone()
         let listed: Vec<BetaManagedAgentsSessionThread> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

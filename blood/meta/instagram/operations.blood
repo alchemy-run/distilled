@@ -1520,7 +1520,7 @@ pub fn list_ig_comment_replies_pages(req: ListIGCommentRepliesRequest, f: (move 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1538,7 +1538,7 @@ pub fn list_ig_comment_replies_items(req: ListIGCommentRepliesRequest, f: (move 
         let found: Option<Vec<IGComment>> = page.data.clone()
         let listed: Vec<IGComment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1583,7 +1583,7 @@ pub fn list_ig_media_boost_ads_list_pages(req: ListIGMediaBoostAdsListRequest, f
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1601,7 +1601,7 @@ pub fn list_ig_media_boost_ads_list_items(req: ListIGMediaBoostAdsListRequest, f
         let found: Option<Vec<IGBoostMediaAd>> = page.data.clone()
         let listed: Vec<IGBoostMediaAd> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1646,7 +1646,7 @@ pub fn list_ig_media_branded_content_partner_promote_pages(req: ListIGMediaBrand
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1664,7 +1664,7 @@ pub fn list_ig_media_branded_content_partner_promote_items(req: ListIGMediaBrand
         let found: Option<Vec<BrandedContentShadowIGUserID>> = page.data.clone()
         let listed: Vec<BrandedContentShadowIGUserID> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1709,7 +1709,7 @@ pub fn list_ig_media_children_pages(req: ListIGMediaChildrenRequest, f: (move Li
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1727,7 +1727,7 @@ pub fn list_ig_media_children_items(req: ListIGMediaChildrenRequest, f: (move IG
         let found: Option<Vec<IGMedia>> = page.data.clone()
         let listed: Vec<IGMedia> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1772,7 +1772,7 @@ pub fn list_ig_media_collaborators_pages(req: ListIGMediaCollaboratorsRequest, f
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1790,7 +1790,7 @@ pub fn list_ig_media_collaborators_items(req: ListIGMediaCollaboratorsRequest, f
         let found: Option<Vec<ShadowIGMediaCollaborators>> = page.data.clone()
         let listed: Vec<ShadowIGMediaCollaborators> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1835,7 +1835,7 @@ pub fn list_ig_media_comments_pages(req: ListIGMediaCommentsRequest, f: (move Li
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1853,7 +1853,7 @@ pub fn list_ig_media_comments_items(req: ListIGMediaCommentsRequest, f: (move IG
         let found: Option<Vec<IGComment>> = page.data.clone()
         let listed: Vec<IGComment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1898,7 +1898,7 @@ pub fn list_ig_media_for_ig_only_api_children_pages(req: ListIGMediaForIGOnlyAPI
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1916,7 +1916,7 @@ pub fn list_ig_media_for_ig_only_api_children_items(req: ListIGMediaForIGOnlyAPI
         let found: Option<Vec<Map<str, std.json.Value>>> = page.data.clone()
         let listed: Vec<Map<str, std.json.Value>> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1961,7 +1961,7 @@ pub fn list_ig_media_for_ig_only_api_comments_pages(req: ListIGMediaForIGOnlyAPI
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1979,7 +1979,7 @@ pub fn list_ig_media_for_ig_only_api_comments_items(req: ListIGMediaForIGOnlyAPI
         let found: Option<Vec<Comment>> = page.data.clone()
         let listed: Vec<Comment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2031,7 +2031,7 @@ pub fn list_ig_media_for_ig_only_api_insights_pages(req: ListIGMediaForIGOnlyAPI
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2049,7 +2049,7 @@ pub fn list_ig_media_for_ig_only_api_insights_items(req: ListIGMediaForIGOnlyAPI
         let found: Option<Vec<InsightsResult>> = page.data.clone()
         let listed: Vec<InsightsResult> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2105,7 +2105,7 @@ pub fn list_ig_media_insights_pages(req: ListIGMediaInsightsRequest, f: (move Li
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2123,7 +2123,7 @@ pub fn list_ig_media_insights_items(req: ListIGMediaInsightsRequest, f: (move In
         let found: Option<Vec<InstagramInsightsResult>> = page.data.clone()
         let listed: Vec<InstagramInsightsResult> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2168,7 +2168,7 @@ pub fn list_ig_media_product_tags_pages(req: ListIGMediaProductTagsRequest, f: (
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2186,7 +2186,7 @@ pub fn list_ig_media_product_tags_items(req: ListIGMediaProductTagsRequest, f: (
         let found: Option<Vec<ShadowIGMediaProductTags>> = page.data.clone()
         let listed: Vec<ShadowIGMediaProductTags> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2231,7 +2231,7 @@ pub fn list_ig_user_agencies_pages(req: ListIGUserAgenciesRequest, f: (move List
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2249,7 +2249,7 @@ pub fn list_ig_user_agencies_items(req: ListIGUserAgenciesRequest, f: (move Busi
         let found: Option<Vec<Business>> = page.data.clone()
         let listed: Vec<Business> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2295,7 +2295,7 @@ pub fn list_ig_user_authorized_adaccounts_pages(req: ListIGUserAuthorizedAdaccou
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2313,7 +2313,7 @@ pub fn list_ig_user_authorized_adaccounts_items(req: ListIGUserAuthorizedAdaccou
         let found: Option<Vec<AdAccount>> = page.data.clone()
         let listed: Vec<AdAccount> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2358,7 +2358,7 @@ pub fn list_ig_user_available_catalogs_pages(req: ListIGUserAvailableCatalogsReq
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2376,7 +2376,7 @@ pub fn list_ig_user_available_catalogs_items(req: ListIGUserAvailableCatalogsReq
         let found: Option<Vec<UserAvailableCatalogs>> = page.data.clone()
         let listed: Vec<UserAvailableCatalogs> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2424,7 +2424,7 @@ pub fn list_ig_user_branded_content_ad_permissions_pages(req: ListIGUserBrandedC
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2442,7 +2442,7 @@ pub fn list_ig_user_branded_content_ad_permissions_items(req: ListIGUserBrandedC
         let found: Option<Vec<IGBCAdsPermission>> = page.data.clone()
         let listed: Vec<IGBCAdsPermission> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2505,7 +2505,7 @@ pub fn list_ig_user_branded_content_advertisable_medias_pages(req: ListIGUserBra
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2523,7 +2523,7 @@ pub fn list_ig_user_branded_content_advertisable_medias_items(req: ListIGUserBra
         let found: Option<Vec<BrandedContentShadowIGMediaID>> = page.data.clone()
         let listed: Vec<BrandedContentShadowIGMediaID> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2569,7 +2569,7 @@ pub fn list_ig_user_branded_content_tag_approval_pages(req: ListIGUserBrandedCon
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2587,7 +2587,7 @@ pub fn list_ig_user_branded_content_tag_approval_items(req: ListIGUserBrandedCon
         let found: Option<Vec<BrandedContentShadowIGUserID>> = page.data.clone()
         let listed: Vec<BrandedContentShadowIGUserID> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2636,7 +2636,7 @@ pub fn list_ig_user_catalog_product_search_pages(req: ListIGUserCatalogProductSe
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2654,7 +2654,7 @@ pub fn list_ig_user_catalog_product_search_items(req: ListIGUserCatalogProductSe
         let found: Option<Vec<ShadowIGUserCatalogProductSearch>> = page.data.clone()
         let listed: Vec<ShadowIGUserCatalogProductSearch> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2699,7 +2699,7 @@ pub fn list_ig_user_collaboration_invites_pages(req: ListIGUserCollaborationInvi
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2717,7 +2717,7 @@ pub fn list_ig_user_collaboration_invites_items(req: ListIGUserCollaborationInvi
         let found: Option<Vec<ShadowIGUserCollaborationInvites>> = page.data.clone()
         let listed: Vec<ShadowIGUserCollaborationInvites> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2762,7 +2762,7 @@ pub fn list_ig_user_collaborative_media_pages(req: ListIGUserCollaborativeMediaR
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2780,7 +2780,7 @@ pub fn list_ig_user_collaborative_media_items(req: ListIGUserCollaborativeMediaR
         let found: Option<Vec<ShadowIGUserCollaborativeMedia>> = page.data.clone()
         let listed: Vec<ShadowIGUserCollaborativeMedia> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2825,7 +2825,7 @@ pub fn list_ig_user_connected_threads_user_pages(req: ListIGUserConnectedThreads
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2843,7 +2843,7 @@ pub fn list_ig_user_connected_threads_user_items(req: ListIGUserConnectedThreads
         let found: Option<Vec<ThreadsUser>> = page.data.clone()
         let listed: Vec<ThreadsUser> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2891,7 +2891,7 @@ pub fn list_ig_user_content_publishing_limit_pages(req: ListIGUserContentPublish
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2909,7 +2909,7 @@ pub fn list_ig_user_content_publishing_limit_items(req: ListIGUserContentPublish
         let found: Option<Vec<ContentPublishingLimitResponse>> = page.data.clone()
         let listed: Vec<ContentPublishingLimitResponse> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2972,7 +2972,7 @@ pub fn list_ig_user_conversations_pages(req: ListIGUserConversationsRequest, f: 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2990,7 +2990,7 @@ pub fn list_ig_user_conversations_items(req: ListIGUserConversationsRequest, f: 
         let found: Option<Vec<Map<str, std.json.Value>>> = page.data.clone()
         let listed: Vec<Map<str, std.json.Value>> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3134,7 +3134,7 @@ pub fn list_ig_user_creator_marketplace_creators_pages(req: ListIGUserCreatorMar
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3152,7 +3152,7 @@ pub fn list_ig_user_creator_marketplace_creators_items(req: ListIGUserCreatorMar
         let found: Option<Vec<UserExportForCAM>> = page.data.clone()
         let listed: Vec<UserExportForCAM> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3197,7 +3197,7 @@ pub fn list_ig_user_dataset_pages(req: ListIGUserDatasetRequest, f: (move ListIG
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3215,7 +3215,7 @@ pub fn list_ig_user_dataset_items(req: ListIGUserDatasetRequest, f: (move Datase
         let found: Option<Vec<Dataset>> = page.data.clone()
         let listed: Vec<Dataset> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3261,7 +3261,7 @@ pub fn list_ig_user_for_ig_only_api_business_messaging_feature_status_pages(req:
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3279,7 +3279,7 @@ pub fn list_ig_user_for_ig_only_api_business_messaging_feature_status_items(req:
         let found: Option<Vec<Map<str, std.json.Value>>> = page.data.clone()
         let listed: Vec<Map<str, std.json.Value>> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3327,7 +3327,7 @@ pub fn list_ig_user_for_ig_only_api_content_publishing_limit_pages(req: ListIGUs
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3345,7 +3345,7 @@ pub fn list_ig_user_for_ig_only_api_content_publishing_limit_items(req: ListIGUs
         let found: Option<Vec<ContentPublishingLimitResponse>> = page.data.clone()
         let listed: Vec<ContentPublishingLimitResponse> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3408,7 +3408,7 @@ pub fn list_ig_user_for_ig_only_api_conversations_pages(req: ListIGUserForIGOnly
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3426,7 +3426,7 @@ pub fn list_ig_user_for_ig_only_api_conversations_items(req: ListIGUserForIGOnly
         let found: Option<Vec<UnifiedThread>> = page.data.clone()
         let listed: Vec<UnifiedThread> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3492,7 +3492,7 @@ pub fn list_ig_user_for_ig_only_api_insights_pages(req: ListIGUserForIGOnlyAPIIn
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3510,7 +3510,7 @@ pub fn list_ig_user_for_ig_only_api_insights_items(req: ListIGUserForIGOnlyAPIIn
         let found: Option<Vec<InstagramInsightsResult>> = page.data.clone()
         let listed: Vec<InstagramInsightsResult> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3555,7 +3555,7 @@ pub fn list_ig_user_for_ig_only_api_live_media_pages(req: ListIGUserForIGOnlyAPI
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3573,7 +3573,7 @@ pub fn list_ig_user_for_ig_only_api_live_media_items(req: ListIGUserForIGOnlyAPI
         let found: Option<Vec<Map<str, std.json.Value>>> = page.data.clone()
         let listed: Vec<Map<str, std.json.Value>> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3624,7 +3624,7 @@ pub fn list_ig_user_for_ig_only_api_media_pages(req: ListIGUserForIGOnlyAPIMedia
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3642,7 +3642,7 @@ pub fn list_ig_user_for_ig_only_api_media_items(req: ListIGUserForIGOnlyAPIMedia
         let found: Option<Vec<Map<str, std.json.Value>>> = page.data.clone()
         let listed: Vec<Map<str, std.json.Value>> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3687,7 +3687,7 @@ pub fn list_ig_user_for_ig_only_api_messenger_profile_pages(req: ListIGUserForIG
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3705,7 +3705,7 @@ pub fn list_ig_user_for_ig_only_api_messenger_profile_items(req: ListIGUserForIG
         let found: Option<Vec<Map<str, std.json.Value>>> = page.data.clone()
         let listed: Vec<Map<str, std.json.Value>> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3750,7 +3750,7 @@ pub fn list_ig_user_for_ig_only_api_stories_pages(req: ListIGUserForIGOnlyAPISto
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3768,7 +3768,7 @@ pub fn list_ig_user_for_ig_only_api_stories_items(req: ListIGUserForIGOnlyAPISto
         let found: Option<Vec<Map<str, std.json.Value>>> = page.data.clone()
         let listed: Vec<Map<str, std.json.Value>> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3813,7 +3813,7 @@ pub fn list_ig_user_for_ig_only_api_subscribed_apps_pages(req: ListIGUserForIGOn
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3831,7 +3831,7 @@ pub fn list_ig_user_for_ig_only_api_subscribed_apps_items(req: ListIGUserForIGOn
         let found: Option<Vec<Map<str, std.json.Value>>> = page.data.clone()
         let listed: Vec<Map<str, std.json.Value>> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3885,7 +3885,7 @@ pub fn list_ig_user_for_ig_only_api_tags_pages(req: ListIGUserForIGOnlyAPITagsRe
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3903,7 +3903,7 @@ pub fn list_ig_user_for_ig_only_api_tags_items(req: ListIGUserForIGOnlyAPITagsRe
         let found: Option<Vec<Map<str, std.json.Value>>> = page.data.clone()
         let listed: Vec<Map<str, std.json.Value>> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3954,7 +3954,7 @@ pub fn list_ig_user_for_ig_only_api_welcome_message_flows_pages(req: ListIGUserF
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3972,7 +3972,7 @@ pub fn list_ig_user_for_ig_only_api_welcome_message_flows_items(req: ListIGUserF
         let found: Option<Vec<CTXPartnerAppWelcomeMessageFlow>> = page.data.clone()
         let listed: Vec<CTXPartnerAppWelcomeMessageFlow> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4038,7 +4038,7 @@ pub fn list_ig_user_insights_pages(req: ListIGUserInsightsRequest, f: (move List
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4056,7 +4056,7 @@ pub fn list_ig_user_insights_items(req: ListIGUserInsightsRequest, f: (move Inst
         let found: Option<Vec<InstagramInsightsResult>> = page.data.clone()
         let listed: Vec<InstagramInsightsResult> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4101,7 +4101,7 @@ pub fn list_ig_user_instagram_backed_threads_user_pages(req: ListIGUserInstagram
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4119,7 +4119,7 @@ pub fn list_ig_user_instagram_backed_threads_user_items(req: ListIGUserInstagram
         let found: Option<Vec<ThreadsUser>> = page.data.clone()
         let listed: Vec<ThreadsUser> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4170,7 +4170,7 @@ pub fn list_ig_user_live_media_pages(req: ListIGUserLiveMediaRequest, f: (move L
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4188,7 +4188,7 @@ pub fn list_ig_user_live_media_items(req: ListIGUserLiveMediaRequest, f: (move I
         let found: Option<Vec<IGMedia>> = page.data.clone()
         let listed: Vec<IGMedia> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4239,7 +4239,7 @@ pub fn list_ig_user_media_pages(req: ListIGUserMediaRequest, f: (move ListIGUser
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4257,7 +4257,7 @@ pub fn list_ig_user_media_items(req: ListIGUserMediaRequest, f: (move IGMedia) -
         let found: Option<Vec<IGMedia>> = page.data.clone()
         let listed: Vec<IGMedia> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4302,7 +4302,7 @@ pub fn list_ig_user_messenger_profile_pages(req: ListIGUserMessengerProfileReque
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4320,7 +4320,7 @@ pub fn list_ig_user_messenger_profile_items(req: ListIGUserMessengerProfileReque
         let found: Option<Vec<IGUserMessengerProfile>> = page.data.clone()
         let listed: Vec<IGUserMessengerProfile> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4365,7 +4365,7 @@ pub fn list_ig_user_notification_message_tokens_pages(req: ListIGUserNotificatio
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4383,7 +4383,7 @@ pub fn list_ig_user_notification_message_tokens_items(req: ListIGUserNotificatio
         let found: Option<Vec<UserPageOneTimeOptInTokenSettings>> = page.data.clone()
         let listed: Vec<UserPageOneTimeOptInTokenSettings> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4429,7 +4429,7 @@ pub fn list_ig_user_product_appeal_pages(req: ListIGUserProductAppealRequest, f:
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4447,7 +4447,7 @@ pub fn list_ig_user_product_appeal_items(req: ListIGUserProductAppealRequest, f:
         let found: Option<Vec<IGShoppingProductAppeal>> = page.data.clone()
         let listed: Vec<IGShoppingProductAppeal> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4492,7 +4492,7 @@ pub fn list_ig_user_recently_searched_hashtags_pages(req: ListIGUserRecentlySear
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4510,7 +4510,7 @@ pub fn list_ig_user_recently_searched_hashtags_items(req: ListIGUserRecentlySear
         let found: Option<Vec<ShadowIGHashtag>> = page.data.clone()
         let listed: Vec<ShadowIGHashtag> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4555,7 +4555,7 @@ pub fn list_ig_user_scheduled_media_pages(req: ListIGUserScheduledMediaRequest, 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4573,7 +4573,7 @@ pub fn list_ig_user_scheduled_media_items(req: ListIGUserScheduledMediaRequest, 
         let found: Option<Vec<ShadowIGScheduledMedia>> = page.data.clone()
         let listed: Vec<ShadowIGScheduledMedia> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4618,7 +4618,7 @@ pub fn list_ig_user_stories_pages(req: ListIGUserStoriesRequest, f: (move ListIG
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4636,7 +4636,7 @@ pub fn list_ig_user_stories_items(req: ListIGUserStoriesRequest, f: (move IGMedi
         let found: Option<Vec<IGMedia>> = page.data.clone()
         let listed: Vec<IGMedia> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4681,7 +4681,7 @@ pub fn list_ig_user_subscribed_apps_pages(req: ListIGUserSubscribedAppsRequest, 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4699,7 +4699,7 @@ pub fn list_ig_user_subscribed_apps_items(req: ListIGUserSubscribedAppsRequest, 
         let found: Option<Vec<IGUserSubscribedAppsData>> = page.data.clone()
         let listed: Vec<IGUserSubscribedAppsData> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4753,7 +4753,7 @@ pub fn list_ig_user_tags_pages(req: ListIGUserTagsRequest, f: (move ListIGUserTa
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4771,7 +4771,7 @@ pub fn list_ig_user_tags_items(req: ListIGUserTagsRequest, f: (move IGMedia) -> 
         let found: Option<Vec<IGMedia>> = page.data.clone()
         let listed: Vec<IGMedia> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4817,7 +4817,7 @@ pub fn list_ig_user_thread_owner_pages(req: ListIGUserThreadOwnerRequest, f: (mo
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4835,7 +4835,7 @@ pub fn list_ig_user_thread_owner_items(req: ListIGUserThreadOwnerRequest, f: (mo
         let found: Option<Vec<ShadowIGUserThreadOwner>> = page.data.clone()
         let listed: Vec<ShadowIGUserThreadOwner> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4880,7 +4880,7 @@ pub fn list_ig_user_upcoming_events_pages(req: ListIGUserUpcomingEventsRequest, 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4898,7 +4898,7 @@ pub fn list_ig_user_upcoming_events_items(req: ListIGUserUpcomingEventsRequest, 
         let found: Option<Vec<IGUpcomingEvent>> = page.data.clone()
         let listed: Vec<IGUpcomingEvent> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4949,7 +4949,7 @@ pub fn list_ig_user_welcome_message_flows_pages(req: ListIGUserWelcomeMessageFlo
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4967,7 +4967,7 @@ pub fn list_ig_user_welcome_message_flows_items(req: ListIGUserWelcomeMessageFlo
         let found: Option<Vec<ShadowIGUserCTXPartnerAppWelcomeMessageFlow>> = page.data.clone()
         let listed: Vec<ShadowIGUserCTXPartnerAppWelcomeMessageFlow> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5012,7 +5012,7 @@ pub fn list_instagram_business_asset_agencies_pages(req: ListInstagramBusinessAs
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5030,7 +5030,7 @@ pub fn list_instagram_business_asset_agencies_items(req: ListInstagramBusinessAs
         let found: Option<Vec<Business>> = page.data.clone()
         let listed: Vec<Business> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5076,7 +5076,7 @@ pub fn list_instagram_business_asset_assigned_users_pages(req: ListInstagramBusi
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5094,7 +5094,7 @@ pub fn list_instagram_business_asset_assigned_users_items(req: ListInstagramBusi
         let found: Option<Vec<AssignedUser>> = page.data.clone()
         let listed: Vec<AssignedUser> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5139,7 +5139,7 @@ pub fn list_instagram_user_upcoming_events_pages(req: ListInstagramUserUpcomingE
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5157,7 +5157,7 @@ pub fn list_instagram_user_upcoming_events_items(req: ListInstagramUserUpcomingE
         let found: Option<Vec<IGUpcomingEvent>> = page.data.clone()
         let listed: Vec<IGUpcomingEvent> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5203,7 +5203,7 @@ pub fn list_shadow_ig_hashtag_recent_media_pages(req: ListShadowIGHashtagRecentM
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5221,7 +5221,7 @@ pub fn list_shadow_ig_hashtag_recent_media_items(req: ListShadowIGHashtagRecentM
         let found: Option<Vec<IGMedia>> = page.data.clone()
         let listed: Vec<IGMedia> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5267,7 +5267,7 @@ pub fn list_shadow_ig_hashtag_top_media_pages(req: ListShadowIGHashtagTopMediaRe
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5285,7 +5285,7 @@ pub fn list_shadow_ig_hashtag_top_media_items(req: ListShadowIGHashtagTopMediaRe
         let found: Option<Vec<IGMedia>> = page.data.clone()
         let listed: Vec<IGMedia> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

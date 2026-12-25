@@ -1562,7 +1562,7 @@ pub fn list_access_sources_pages(req: ListAccessSourcesInput, f: (move ListAcces
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1580,7 +1580,7 @@ pub fn list_access_sources_items(req: ListAccessSourcesInput, f: (move AccessSou
         let found: Option<Vec<AccessSourcesItem>> = .Some(page.access_sources.clone())
         let listed: Vec<AccessSourcesItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1648,7 +1648,7 @@ pub fn list_access_tokens_pages(req: ListAccessTokensInput, f: (move ListAccessT
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1666,7 +1666,7 @@ pub fn list_access_tokens_items(req: ListAccessTokensInput, f: (move AccessToken
         let found: Option<Vec<AccessTokenItem>> = page.access_tokens.clone()
         let listed: Vec<AccessTokenItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1730,7 +1730,7 @@ pub fn list_core_network_endpoints_pages(req: ListCoreNetworkEndpointsInput, f: 
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1748,7 +1748,7 @@ pub fn list_core_network_endpoints_items(req: ListCoreNetworkEndpointsInput, f: 
         let found: Option<Vec<CoreNetworkEndpointsItem>> = .Some(page.core_network_endpoints.clone())
         let listed: Vec<CoreNetworkEndpointsItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1811,7 +1811,7 @@ pub fn list_dns_views_pages(req: ListDNSViewsInput, f: (move ListDNSViewsOutput)
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1829,7 +1829,7 @@ pub fn list_dns_views_items(req: ListDNSViewsInput, f: (move DNSViewSummary) -> 
         let found: Option<Vec<DNSViewSummary>> = .Some(page.dns_views.clone())
         let listed: Vec<DNSViewSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1894,7 +1894,7 @@ pub fn list_firewall_domain_lists_pages(req: ListFirewallDomainListsInput, f: (m
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1912,7 +1912,7 @@ pub fn list_firewall_domain_lists_items(req: ListFirewallDomainListsInput, f: (m
         let found: Option<Vec<FirewallDomainListsItem>> = .Some(page.firewall_domain_lists.clone())
         let listed: Vec<FirewallDomainListsItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1976,7 +1976,7 @@ pub fn list_firewall_domains_pages(req: ListFirewallDomainsInput, f: (move ListF
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1994,7 +1994,7 @@ pub fn list_firewall_domains_items(req: ListFirewallDomainsInput, f: (move str) 
         let found: Option<Vec<str>> = .Some(page.domains.clone())
         let listed: Vec<str> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2062,7 +2062,7 @@ pub fn list_firewall_rules_pages(req: ListFirewallRulesInput, f: (move ListFirew
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2080,7 +2080,7 @@ pub fn list_firewall_rules_items(req: ListFirewallRulesInput, f: (move FirewallR
         let found: Option<Vec<FirewallRulesItem>> = .Some(page.firewall_rules.clone())
         let listed: Vec<FirewallRulesItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2139,7 +2139,7 @@ pub fn list_global_resolvers_pages(req: ListGlobalResolversInput, f: (move ListG
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2157,7 +2157,7 @@ pub fn list_global_resolvers_items(req: ListGlobalResolversInput, f: (move Globa
         let found: Option<Vec<GlobalResolversItem>> = .Some(page.global_resolvers.clone())
         let listed: Vec<GlobalResolversItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2224,7 +2224,7 @@ pub fn list_hosted_zone_associations_pages(req: ListHostedZoneAssociationsInput,
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2242,7 +2242,7 @@ pub fn list_hosted_zone_associations_items(req: ListHostedZoneAssociationsInput,
         let found: Option<Vec<HostedZoneAssociationSummary>> = .Some(page.hosted_zone_associations.clone())
         let listed: Vec<HostedZoneAssociationSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2303,7 +2303,7 @@ pub fn list_managed_firewall_domain_lists_pages(req: ListManagedFirewallDomainLi
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2321,7 +2321,7 @@ pub fn list_managed_firewall_domain_lists_items(req: ListManagedFirewallDomainLi
         let found: Option<Vec<ManagedFirewallDomainListsItem>> = .Some(page.managed_firewall_domain_lists.clone())
         let listed: Vec<ManagedFirewallDomainListsItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2381,7 +2381,7 @@ pub fn list_shared_dns_views_pages(req: ListSharedDNSViewsInput, f: (move ListSh
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2399,7 +2399,7 @@ pub fn list_shared_dns_views_items(req: ListSharedDNSViewsInput, f: (move Shared
         let found: Option<Vec<SharedDNSViewSummary>> = .Some(page.dns_views.clone())
         let listed: Vec<SharedDNSViewSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

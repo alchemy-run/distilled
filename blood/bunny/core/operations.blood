@@ -2736,7 +2736,7 @@ pub fn list_all_pull_zone_tags_pages(req: ListAllPullZoneTagsRequest, f: (move P
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2754,7 +2754,7 @@ pub fn list_all_pull_zone_tags_items(req: ListAllPullZoneTagsRequest, f: (move P
         let found: Option<Vec<PullZoneTagsModel>> = page.items.clone()
         let listed: Vec<PullZoneTagsModel> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2790,7 +2790,7 @@ pub fn list_api_keys_pages(req: ListApiKeysRequest, f: (move PaginationListModel
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2808,7 +2808,7 @@ pub fn list_api_keys_items(req: ListApiKeysRequest, f: (move ApiKeyModel) -> () 
         let found: Option<Vec<ApiKeyModel>> = page.items.clone()
         let listed: Vec<ApiKeyModel> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2881,7 +2881,7 @@ pub fn list_dns_records_pages(req: ListDnsRecordsRequest, f: (move PaginationLis
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2899,7 +2899,7 @@ pub fn list_dns_records_items(req: ListDnsRecordsRequest, f: (move DnsRecordMode
         let found: Option<Vec<DnsRecordModel>> = page.items.clone()
         let listed: Vec<DnsRecordModel> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2941,7 +2941,7 @@ pub fn list_dns_zones_pages(req: ListDnsZonesRequest, f: (move PaginationListMod
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2959,7 +2959,7 @@ pub fn list_dns_zones_items(req: ListDnsZonesRequest, f: (move DnsZoneModel) -> 
         let found: Option<Vec<DnsZoneModel>> = page.items.clone()
         let listed: Vec<DnsZoneModel> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3071,7 +3071,7 @@ pub fn list_pull_zones_pages(req: ListPullZonesRequest, f: (move PaginationListM
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = c.clone() } else { break } }, _ => break }
     }
 }
 
@@ -3089,7 +3089,7 @@ pub fn list_pull_zones_items(req: ListPullZonesRequest, f: (move PullZoneModel) 
         let found: Option<Vec<PullZoneModel>> = page.items.clone()
         let listed: Vec<PullZoneModel> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = c.clone() } else { break } }, _ => break }
     }
 }
 
@@ -3152,7 +3152,7 @@ pub fn list_scoped_api_keys_pages(req: ListScopedApiKeysRequest, f: (move Pagina
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3170,7 +3170,7 @@ pub fn list_scoped_api_keys_items(req: ListScopedApiKeysRequest, f: (move GetSco
         let found: Option<Vec<GetScopedApiKeyResponse>> = page.items.clone()
         let listed: Vec<GetScopedApiKeyResponse> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3225,7 +3225,7 @@ pub fn list_storage_zones_pages(req: ListStorageZonesRequest, f: (move Paginatio
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = c.clone() } else { break } }, _ => break }
     }
 }
 
@@ -3243,7 +3243,7 @@ pub fn list_storage_zones_items(req: ListStorageZonesRequest, f: (move StorageZo
         let found: Option<Vec<StorageZoneModel>> = page.items.clone()
         let listed: Vec<StorageZoneModel> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = c.clone() } else { break } }, _ => break }
     }
 }
 
@@ -3281,7 +3281,7 @@ pub fn list_video_libraries_pages(req: ListVideoLibrariesRequest, f: (move Pagin
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = c.clone() } else { break } }, _ => break }
     }
 }
 
@@ -3299,7 +3299,7 @@ pub fn list_video_libraries_items(req: ListVideoLibrariesRequest, f: (move Video
         let found: Option<Vec<VideoLibraryModel>> = page.items.clone()
         let listed: Vec<VideoLibraryModel> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = c.clone() } else { break } }, _ => break }
     }
 }
 

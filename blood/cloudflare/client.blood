@@ -65,12 +65,13 @@ pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.
         base_url: config.base(),
         headers: [],
         no_accept: true,
-        message_at: ["/errors/0/message", "/message", "/error/message", "/error", ""],
+        message_at: ["/errors/0/message", "/error/message", "/message"],
         public_headers: ["authorization"],
         code_at: ["/errors/0/code", "/error/code"],
         result_at: "/result",
         fails_when: .Is { at: "/success", is: "false" },
         transient_when: "(?i)authentication error|unable to authenticate request|^internal error",
+        whole_message: true, errors_at: "/errors", error_at: "/error",
     }
     match config.auth {
         .ApiToken(api_token) => { distilled.set_header(mut to, "authorization", "Bearer ${api_token.expose()}") }

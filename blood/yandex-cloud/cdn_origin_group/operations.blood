@@ -102,7 +102,7 @@ pub fn list_origin_groups_pages(req: ListOriginGroupsRequest, f: (move ListOrigi
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -120,7 +120,7 @@ pub fn list_origin_groups_items(req: ListOriginGroupsRequest, f: (move OriginGro
         let found: Option<Vec<OriginGroup>> = page.origin_groups.clone()
         let listed: Vec<OriginGroup> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

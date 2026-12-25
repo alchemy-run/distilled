@@ -136,7 +136,7 @@ pub fn conversation_authoring_list_assigned_resource_deployments_pages(req: Conv
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -154,7 +154,7 @@ pub fn conversation_authoring_list_assigned_resource_deployments_items(req: Conv
         let found: Option<Vec<AnalyzeConversationAuthoringAssignedProjectDeploymentsMetadata>> = .Some(page.value.clone())
         let listed: Vec<AnalyzeConversationAuthoringAssignedProjectDeploymentsMetadata> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -200,7 +200,7 @@ pub fn conversation_authoring_list_deployments_pages(req: ConversationAuthoringL
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -218,7 +218,7 @@ pub fn conversation_authoring_list_deployments_items(req: ConversationAuthoringL
         let found: Option<Vec<AnalyzeConversationAuthoringProjectDeployment>> = .Some(page.value.clone())
         let listed: Vec<AnalyzeConversationAuthoringProjectDeployment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -264,7 +264,7 @@ pub fn conversation_authoring_list_project_resources_pages(req: ConversationAuth
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -282,7 +282,7 @@ pub fn conversation_authoring_list_project_resources_items(req: ConversationAuth
         let found: Option<Vec<AnalyzeConversationAuthoringProjectResourceInfo>> = .Some(page.value.clone())
         let listed: Vec<AnalyzeConversationAuthoringProjectResourceInfo> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -326,7 +326,7 @@ pub fn conversation_authoring_list_projects_pages(req: ConversationAuthoringList
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -344,7 +344,7 @@ pub fn conversation_authoring_list_projects_items(req: ConversationAuthoringList
         let found: Option<Vec<AnalyzeConversationAuthoringProjectMetadata>> = .Some(page.value.clone())
         let listed: Vec<AnalyzeConversationAuthoringProjectMetadata> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -389,7 +389,7 @@ pub fn conversation_authoring_list_supported_languages_pages(req: ConversationAu
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -407,7 +407,7 @@ pub fn conversation_authoring_list_supported_languages_items(req: ConversationAu
         let found: Option<Vec<AnalyzeConversationAuthoringSupportedLanguage>> = .Some(page.value.clone())
         let listed: Vec<AnalyzeConversationAuthoringSupportedLanguage> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -457,7 +457,7 @@ pub fn conversation_authoring_list_supported_prebuilt_entities_pages(req: Conver
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -475,7 +475,7 @@ pub fn conversation_authoring_list_supported_prebuilt_entities_items(req: Conver
         let found: Option<Vec<AnalyzeConversationAuthoringPrebuiltEntity>> = .Some(page.value.clone())
         let listed: Vec<AnalyzeConversationAuthoringPrebuiltEntity> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -521,7 +521,7 @@ pub fn conversation_authoring_list_trained_models_pages(req: ConversationAuthori
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -539,7 +539,7 @@ pub fn conversation_authoring_list_trained_models_items(req: ConversationAuthori
         let found: Option<Vec<AnalyzeConversationAuthoringProjectTrainedModel>> = .Some(page.value.clone())
         let listed: Vec<AnalyzeConversationAuthoringProjectTrainedModel> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -584,7 +584,7 @@ pub fn conversation_authoring_list_training_config_versions_pages(req: Conversat
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -602,7 +602,7 @@ pub fn conversation_authoring_list_training_config_versions_items(req: Conversat
         let found: Option<Vec<AnalyzeConversationAuthoringTrainingConfigVersion>> = .Some(page.value.clone())
         let listed: Vec<AnalyzeConversationAuthoringTrainingConfigVersion> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -648,7 +648,7 @@ pub fn conversation_authoring_list_training_jobs_pages(req: ConversationAuthorin
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -666,7 +666,7 @@ pub fn conversation_authoring_list_training_jobs_items(req: ConversationAuthorin
         let found: Option<Vec<AnalyzeConversationAuthoringTrainingJobState>> = .Some(page.value.clone())
         let listed: Vec<AnalyzeConversationAuthoringTrainingJobState> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1218,7 +1218,7 @@ pub fn get_conversation_authoring_trained_model_model_evaluation_results_pages(r
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1236,7 +1236,7 @@ pub fn get_conversation_authoring_trained_model_model_evaluation_results_items(r
         let found: Option<Vec<AnalyzeConversationAuthoringUtteranceEvaluationResult>> = .Some(page.value.clone())
         let listed: Vec<AnalyzeConversationAuthoringUtteranceEvaluationResult> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

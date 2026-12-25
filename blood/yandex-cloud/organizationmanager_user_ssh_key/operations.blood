@@ -95,7 +95,7 @@ pub fn list_user_ssh_keys_pages(req: ListUserSshKeysRequest, f: (move ListUserSs
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -113,7 +113,7 @@ pub fn list_user_ssh_keys_items(req: ListUserSshKeysRequest, f: (move UserSshKey
         let found: Option<Vec<UserSshKey>> = page.ssh_keys.clone()
         let listed: Vec<UserSshKey> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

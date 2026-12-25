@@ -1086,7 +1086,7 @@ pub fn list_library_items_pages(req: ListLibraryItemsInput, f: (move ListLibrary
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1104,7 +1104,7 @@ pub fn list_library_items_items(req: ListLibraryItemsInput, f: (move LibraryItem
         let found: Option<Vec<LibraryItemMember>> = page.library_items.clone()
         let listed: Vec<LibraryItemMember> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1166,7 +1166,7 @@ pub fn list_q_apps_pages(req: ListQAppsInput, f: (move ListQAppsOutput) -> () fa
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1184,7 +1184,7 @@ pub fn list_q_apps_items(req: ListQAppsInput, f: (move UserAppItem) -> () fails 
         let found: Option<Vec<UserAppItem>> = .Some(page.apps.clone())
         let listed: Vec<UserAppItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

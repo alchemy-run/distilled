@@ -346,7 +346,7 @@ pub fn get_issues_pages(req: GetIssuesRequest, f: (move Vec<APIEntitiesIssue>) -
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -364,7 +364,7 @@ pub fn get_issues_items(req: GetIssuesRequest, f: (move APIEntitiesIssue) -> () 
         let found: Option<Vec<APIEntitiesIssue>> = .Some(page.clone())
         let listed: Vec<APIEntitiesIssue> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

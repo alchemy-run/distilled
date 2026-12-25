@@ -3886,7 +3886,7 @@ pub fn list_credential_monitor_domains_pages(req: ListCredentialMonitorDomainsRe
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3904,7 +3904,7 @@ pub fn list_credential_monitor_domains_items(req: ListCredentialMonitorDomainsRe
         let found: Option<Vec<ListCredentialMonitorDomainsResponseResultItem>> = page.clone()
         let listed: Vec<ListCredentialMonitorDomainsResponseResultItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3959,7 +3959,7 @@ pub fn list_credential_monitor_matches_pages(req: ListCredentialMonitorMatchesRe
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -3977,7 +3977,7 @@ pub fn list_credential_monitor_matches_items(req: ListCredentialMonitorMatchesRe
         let found: Option<Vec<ListCredentialMonitorMatchesResponseResultItem>> = page.clone()
         let listed: Vec<ListCredentialMonitorMatchesResponseResultItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5415,7 +5415,7 @@ pub fn list_threat_signal_indicators_pages(req: ListThreatSignalIndicatorsReques
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5433,7 +5433,7 @@ pub fn list_threat_signal_indicators_items(req: ListThreatSignalIndicatorsReques
         let found: Option<Vec<ListThreatSignalIndicatorsResponseIndicator>> = .Some(page.indicators.clone())
         let listed: Vec<ListThreatSignalIndicatorsResponseIndicator> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

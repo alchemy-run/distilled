@@ -763,7 +763,7 @@ pub fn list_beacons_pages(req: ListBeaconsRequest, f: (move ListBeaconsResponse)
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.created_before = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.created_before = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -781,7 +781,7 @@ pub fn list_beacons_items(req: ListBeaconsRequest, f: (move Beacon) -> () fails 
         let found: Option<Vec<Beacon>> = page.beacons.clone()
         let listed: Vec<Beacon> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.created_before = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.created_before = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -836,7 +836,7 @@ pub fn list_geofences_pages(req: ListGeofencesRequest, f: (move ListGeofencesRes
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.updated_before = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.updated_before = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -854,7 +854,7 @@ pub fn list_geofences_items(req: ListGeofencesRequest, f: (move Geofence) -> () 
         let found: Option<Vec<Geofence>> = page.geofences.clone()
         let listed: Vec<Geofence> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.updated_before = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.updated_before = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -953,7 +953,7 @@ pub fn list_users_pages(req: ListUsersRequest, f: (move ListUsersResponse) -> ()
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.updated_before = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.updated_before = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -971,7 +971,7 @@ pub fn list_users_items(req: ListUsersRequest, f: (move User) -> () fails E)
         let found: Option<Vec<User>> = page.users.clone()
         let listed: Vec<User> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.updated_before = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.updated_before = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

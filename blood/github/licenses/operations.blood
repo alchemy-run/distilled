@@ -72,7 +72,7 @@ pub fn get_all_commonly_used_pages(req: GetAllCommonlyUsedRequest, f: (move Vec<
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -90,7 +90,7 @@ pub fn get_all_commonly_used_items(req: GetAllCommonlyUsedRequest, f: (move Lice
         let found: Option<Vec<LicenseSimple>> = .Some(page.clone())
         let listed: Vec<LicenseSimple> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

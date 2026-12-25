@@ -996,7 +996,7 @@ pub fn list_linked_whats_app_business_accounts_pages(req: ListLinkedWhatsAppBusi
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1014,7 +1014,7 @@ pub fn list_linked_whats_app_business_accounts_items(req: ListLinkedWhatsAppBusi
         let found: Option<Vec<LinkedWhatsAppBusinessAccountSummary>> = page.linked_accounts.clone()
         let listed: Vec<LinkedWhatsAppBusinessAccountSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1115,7 +1115,7 @@ pub fn list_whats_app_flow_assets_pages(req: ListWhatsAppFlowAssetsInput, f: (mo
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1133,7 +1133,7 @@ pub fn list_whats_app_flow_assets_items(req: ListWhatsAppFlowAssetsInput, f: (mo
         let found: Option<Vec<MetaFlowAsset>> = .Some(page.flow_assets.clone())
         let listed: Vec<MetaFlowAsset> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1198,7 +1198,7 @@ pub fn list_whats_app_flows_pages(req: ListWhatsAppFlowsInput, f: (move ListWhat
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1216,7 +1216,7 @@ pub fn list_whats_app_flows_items(req: ListWhatsAppFlowsInput, f: (move MetaFlow
         let found: Option<Vec<MetaFlowSummary>> = .Some(page.flows.clone())
         let listed: Vec<MetaFlowSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1280,7 +1280,7 @@ pub fn list_whats_app_message_templates_pages(req: ListWhatsAppMessageTemplatesI
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1298,7 +1298,7 @@ pub fn list_whats_app_message_templates_items(req: ListWhatsAppMessageTemplatesI
         let found: Option<Vec<TemplateSummary>> = page.templates.clone()
         let listed: Vec<TemplateSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1364,7 +1364,7 @@ pub fn list_whats_app_template_library_pages(req: ListWhatsAppTemplateLibraryInp
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1382,7 +1382,7 @@ pub fn list_whats_app_template_library_items(req: ListWhatsAppTemplateLibraryInp
         let found: Option<Vec<MetaLibraryTemplateDefinition>> = page.meta_library_templates.clone()
         let listed: Vec<MetaLibraryTemplateDefinition> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

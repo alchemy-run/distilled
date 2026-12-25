@@ -156,7 +156,7 @@ pub fn list_mirrors_pages(req: ListMirrorsRequest, f: (move ListMirrorsOutputBod
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -174,7 +174,7 @@ pub fn list_mirrors_items(req: ListMirrorsRequest, f: (move Mirror) -> () fails 
         let found: Option<Vec<Mirror>> = .Some(page.mirrors.clone())
         let listed: Vec<Mirror> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

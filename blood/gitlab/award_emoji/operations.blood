@@ -475,7 +475,7 @@ pub fn get_group_epic_award_emoji_pages(req: GetGroupEpicAwardEmojiRequest, f: (
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -493,7 +493,7 @@ pub fn get_group_epic_award_emoji_items(req: GetGroupEpicAwardEmojiRequest, f: (
         let found: Option<Vec<APIEntitiesAwardEmoji>> = .Some(page.clone())
         let listed: Vec<APIEntitiesAwardEmoji> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -574,7 +574,7 @@ pub fn get_group_epic_note_award_emoji_pages(req: GetGroupEpicNoteAwardEmojiRequ
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -592,7 +592,7 @@ pub fn get_group_epic_note_award_emoji_items(req: GetGroupEpicNoteAwardEmojiRequ
         let found: Option<Vec<APIEntitiesAwardEmoji>> = .Some(page.clone())
         let listed: Vec<APIEntitiesAwardEmoji> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -673,7 +673,7 @@ pub fn get_project_issue_award_emoji_pages(req: GetProjectIssueAwardEmojiRequest
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -691,7 +691,7 @@ pub fn get_project_issue_award_emoji_items(req: GetProjectIssueAwardEmojiRequest
         let found: Option<Vec<APIEntitiesAwardEmoji>> = .Some(page.clone())
         let listed: Vec<APIEntitiesAwardEmoji> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -772,7 +772,7 @@ pub fn get_project_issue_note_award_emoji_pages(req: GetProjectIssueNoteAwardEmo
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -790,7 +790,7 @@ pub fn get_project_issue_note_award_emoji_items(req: GetProjectIssueNoteAwardEmo
         let found: Option<Vec<APIEntitiesAwardEmoji>> = .Some(page.clone())
         let listed: Vec<APIEntitiesAwardEmoji> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -872,7 +872,7 @@ pub fn get_project_merge_request_award_emoji_pages(req: GetProjectMergeRequestAw
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -890,7 +890,7 @@ pub fn get_project_merge_request_award_emoji_items(req: GetProjectMergeRequestAw
         let found: Option<Vec<APIEntitiesAwardEmoji>> = .Some(page.clone())
         let listed: Vec<APIEntitiesAwardEmoji> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -972,7 +972,7 @@ pub fn get_project_merge_request_note_award_emoji_pages(req: GetProjectMergeRequ
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -990,7 +990,7 @@ pub fn get_project_merge_request_note_award_emoji_items(req: GetProjectMergeRequ
         let found: Option<Vec<APIEntitiesAwardEmoji>> = .Some(page.clone())
         let listed: Vec<APIEntitiesAwardEmoji> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1071,7 +1071,7 @@ pub fn get_project_snippet_award_emoji_pages(req: GetProjectSnippetAwardEmojiReq
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1089,7 +1089,7 @@ pub fn get_project_snippet_award_emoji_items(req: GetProjectSnippetAwardEmojiReq
         let found: Option<Vec<APIEntitiesAwardEmoji>> = .Some(page.clone())
         let listed: Vec<APIEntitiesAwardEmoji> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1170,7 +1170,7 @@ pub fn get_project_snippet_note_award_emoji_pages(req: GetProjectSnippetNoteAwar
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1188,7 +1188,7 @@ pub fn get_project_snippet_note_award_emoji_items(req: GetProjectSnippetNoteAwar
         let found: Option<Vec<APIEntitiesAwardEmoji>> = .Some(page.clone())
         let listed: Vec<APIEntitiesAwardEmoji> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

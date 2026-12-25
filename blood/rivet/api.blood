@@ -125,7 +125,7 @@ pub fn api_error(id: u64, f: distilled.Failure) -> ApiError {
         10 => .BadGateway { message, code, response }
         11 => .ServiceUnavailable { message, code, response }
         12 => .GatewayTimeout { message, code, response }
-        13 => .EngineNotReady { message, code, response }
+        13 => .EngineNotReady { message: "The Rivet engine did not answer: its endpoint returned a 404 without x-rivet-ray-id (${message})", code, response }
         _ => .Unknown { message, code, response }
     }
 }

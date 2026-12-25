@@ -161,7 +161,7 @@ pub fn get_group_badges_pages(req: GetGroupBadgesRequest, f: (move Vec<APIEntiti
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -179,7 +179,7 @@ pub fn get_group_badges_items(req: GetGroupBadgesRequest, f: (move APIEntitiesBa
         let found: Option<Vec<APIEntitiesBadge>> = .Some(page.clone())
         let listed: Vec<APIEntitiesBadge> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -269,7 +269,7 @@ pub fn get_project_badges_pages(req: GetProjectBadgesRequest, f: (move Vec<APIEn
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -287,7 +287,7 @@ pub fn get_project_badges_items(req: GetProjectBadgesRequest, f: (move APIEntiti
         let found: Option<Vec<APIEntitiesBadge>> = .Some(page.clone())
         let listed: Vec<APIEntitiesBadge> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

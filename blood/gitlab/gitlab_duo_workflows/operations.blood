@@ -615,7 +615,7 @@ pub fn get_ai_duo_workflows_workflow_capsules_pages(req: GetAiDuoWorkflowsWorkfl
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -633,7 +633,7 @@ pub fn get_ai_duo_workflows_workflow_capsules_items(req: GetAiDuoWorkflowsWorkfl
         let found: Option<Vec<APIEntitiesAiDuoWorkflowsSessionCapsule>> = .Some(page.clone())
         let listed: Vec<APIEntitiesAiDuoWorkflowsSessionCapsule> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

@@ -99,7 +99,7 @@ pub fn list_deployment_runs_pages(req: ListDeploymentRunsRequest, f: (move BetaM
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -117,6 +117,6 @@ pub fn list_deployment_runs_items(req: ListDeploymentRunsRequest, f: (move BetaM
         let found: Option<Vec<BetaManagedAgentsDeploymentRun>> = .Some(page.data.clone())
         let listed: Vec<BetaManagedAgentsDeploymentRun> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }

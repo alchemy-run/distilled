@@ -4165,7 +4165,7 @@ pub fn get_page_blob_page_ranges_pages(req: GetPageBlobPageRangesRequest, f: (mo
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4183,7 +4183,7 @@ pub fn get_page_blob_page_ranges_items(req: GetPageBlobPageRangesRequest, f: (mo
         let found: Option<Vec<PageRange>> = page.page_range.clone()
         let listed: Vec<PageRange> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4319,7 +4319,7 @@ pub fn get_page_blob_page_ranges_diff_pages(req: GetPageBlobPageRangesDiffReques
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4337,7 +4337,7 @@ pub fn get_page_blob_page_ranges_diff_items(req: GetPageBlobPageRangesDiffReques
         let found: Option<Vec<PageRange>> = page.page_range.clone()
         let listed: Vec<PageRange> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4947,7 +4947,7 @@ pub fn list_container_blob_flat_segment_pages(req: ListContainerBlobFlatSegmentR
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -4965,7 +4965,7 @@ pub fn list_container_blob_flat_segment_items(req: ListContainerBlobFlatSegmentR
         let found: Option<Vec<BlobItemInternal>> = .Some(page.segment.blob_items.clone())
         let listed: Vec<BlobItemInternal> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5170,7 +5170,7 @@ pub fn list_container_blob_hierarchy_segment_pages(req: ListContainerBlobHierarc
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5188,7 +5188,7 @@ pub fn list_container_blob_hierarchy_segment_items(req: ListContainerBlobHierarc
         let found: Option<Vec<BlobItemInternal>> = .Some(page.segment.blob_items.clone())
         let listed: Vec<BlobItemInternal> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5388,7 +5388,7 @@ pub fn list_service_containers_segment_pages(req: ListServiceContainersSegmentRe
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -5406,7 +5406,7 @@ pub fn list_service_containers_segment_items(req: ListServiceContainersSegmentRe
         let found: Option<Vec<ContainerItem>> = .Some(page.container_items.clone())
         let listed: Vec<ContainerItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.marker = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

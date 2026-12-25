@@ -2918,7 +2918,7 @@ pub fn list_routing_rules_pages(req: ListRoutingRulesRequest, f: (move ListRouti
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -2936,7 +2936,7 @@ pub fn list_routing_rules_items(req: ListRoutingRulesRequest, f: (move RoutingRu
         let found: Option<Vec<RoutingRule>> = page.routing_rules.clone()
         let listed: Vec<RoutingRule> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

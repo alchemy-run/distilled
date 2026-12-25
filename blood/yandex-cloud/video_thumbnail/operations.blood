@@ -145,7 +145,7 @@ pub fn list_thumbnail_pages(req: ListThumbnailRequest, f: (move ListThumbnailRes
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -163,6 +163,6 @@ pub fn list_thumbnail_items(req: ListThumbnailRequest, f: (move Thumbnail) -> ()
         let found: Option<Vec<Thumbnail>> = page.thumbnails.clone()
         let listed: Vec<Thumbnail> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.page_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }

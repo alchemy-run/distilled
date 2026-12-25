@@ -265,7 +265,7 @@ pub fn list_configuration_managers_pages(req: ListConfigurationManagersInput, f:
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -283,7 +283,7 @@ pub fn list_configuration_managers_items(req: ListConfigurationManagersInput, f:
         let found: Option<Vec<ConfigurationManagerSummary>> = page.configuration_managers_list.clone()
         let listed: Vec<ConfigurationManagerSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -346,7 +346,7 @@ pub fn list_configurations_pages(req: ListConfigurationsInput, f: (move ListConf
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -364,7 +364,7 @@ pub fn list_configurations_items(req: ListConfigurationsInput, f: (move Configur
         let found: Option<Vec<ConfigurationSummary>> = page.configurations_list.clone()
         let listed: Vec<ConfigurationSummary> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

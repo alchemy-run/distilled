@@ -598,7 +598,7 @@ pub fn list_alert_rules_pages(req: ListAlertRulesRequest, f: (move AlertRuleList
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -616,7 +616,7 @@ pub fn list_alert_rules_items(req: ListAlertRulesRequest, f: (move AlertRule) ->
         let found: Option<Vec<AlertRule>> = .Some(page.items.clone())
         let listed: Vec<AlertRule> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -672,7 +672,7 @@ pub fn list_recording_rules_pages(req: ListRecordingRulesRequest, f: (move Recor
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -690,7 +690,7 @@ pub fn list_recording_rules_items(req: ListRecordingRulesRequest, f: (move Recor
         let found: Option<Vec<RecordingRule>> = .Some(page.items.clone())
         let listed: Vec<RecordingRule> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -746,7 +746,7 @@ pub fn list_rule_sequences_pages(req: ListRuleSequencesRequest, f: (move RuleSeq
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -764,7 +764,7 @@ pub fn list_rule_sequences_items(req: ListRuleSequencesRequest, f: (move RuleSeq
         let found: Option<Vec<RuleSequence>> = .Some(page.items.clone())
         let listed: Vec<RuleSequence> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1110,7 +1110,7 @@ pub fn search_rule_sequences_pages(req: SearchRuleSequencesRequest, f: (move Sea
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -1128,7 +1128,7 @@ pub fn search_rule_sequences_items(req: SearchRuleSequencesRequest, f: (move Res
         let found: Option<Vec<ResultItem>> = .Some(page.items.clone())
         let listed: Vec<ResultItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

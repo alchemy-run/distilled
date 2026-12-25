@@ -79,7 +79,7 @@ pub fn list_dashboard_trash_pages(req: ListDashboardTrashRequest, f: (move Trash
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -97,7 +97,7 @@ pub fn list_dashboard_trash_items(req: ListDashboardTrashRequest, f: (move Resul
         let found: Option<Vec<ResultItem>> = .Some(page.items.clone())
         let listed: Vec<ResultItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -144,7 +144,7 @@ pub fn search_dashboards_pages(req: SearchDashboardsRequest, f: (move SearchResu
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -162,7 +162,7 @@ pub fn search_dashboards_items(req: SearchDashboardsRequest, f: (move ResultItem
         let found: Option<Vec<ResultItem>> = .Some(page.items.clone())
         let listed: Vec<ResultItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -209,7 +209,7 @@ pub fn search_variables_pages(req: SearchVariablesRequest, f: (move SearchResult
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -227,6 +227,6 @@ pub fn search_variables_items(req: SearchVariablesRequest, f: (move ResultItem) 
         let found: Option<Vec<ResultItem>> = .Some(page.items.clone())
         let listed: Vec<ResultItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.r#continue = .Some(c.clone()) } else { break } }, _ => break }
     }
 }

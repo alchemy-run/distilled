@@ -137,7 +137,7 @@ pub fn create_experiment_fetch_pages(req: CreateExperimentFetchRequest, f: (move
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Set(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Set(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -155,7 +155,7 @@ pub fn create_experiment_fetch_items(req: CreateExperimentFetchRequest, f: (move
         let found: Option<Vec<ExperimentEvent>> = .Some(page.events.clone())
         let listed: Vec<ExperimentEvent> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Set(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Set(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -283,7 +283,7 @@ pub fn get_experiment_pages(req: GetExperimentRequest, f: (move GetExperimentRes
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -301,7 +301,7 @@ pub fn get_experiment_items(req: GetExperimentRequest, f: (move Experiment) -> (
         let found: Option<Vec<Experiment>> = .Some(page.objects.clone())
         let listed: Vec<Experiment> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.starting_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

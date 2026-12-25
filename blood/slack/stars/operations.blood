@@ -83,7 +83,7 @@ pub fn list_stars_pages(req: ListStarsRequest, f: (move ListStarsResponse) -> ()
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -101,7 +101,7 @@ pub fn list_stars_items(req: ListStarsRequest, f: (move ListStarsResponseItemsIt
         let found: Option<Vec<ListStarsResponseItemsItem>> = .Some(page.items.clone())
         let listed: Vec<ListStarsResponseItemsItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

@@ -91,7 +91,7 @@ pub fn create_project_log_fetch_pages(req: CreateProjectLogFetchRequest, f: (mov
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Set(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Set(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -109,7 +109,7 @@ pub fn create_project_log_fetch_items(req: CreateProjectLogFetchRequest, f: (mov
         let found: Option<Vec<ProjectLogsEvent>> = .Some(page.events.clone())
         let listed: Vec<ProjectLogsEvent> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Set(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Set(c.clone()) } else { break } }, _ => break }
     }
 }
 

@@ -4,11 +4,11 @@ namespace aws.swf
 /// Where the service is in the caller's region.
 pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } fails { distilled.CredentialsError } {
     let at = aws.current_region()?
-    if at.starts_with("cn-") || at == "aws-cn-global" { return aws.endpoint_at("swf", "https://swf.{region}.amazonaws.com.cn", "{region}")? }
-    if at.starts_with("us-iso-") || at == "aws-iso-global" { return aws.endpoint_at("swf", "https://swf.{region}.c2s.ic.gov", "{region}")? }
-    if at.starts_with("us-isob-") || at == "aws-iso-b-global" { return aws.endpoint_at("swf", "https://swf.{region}.sc2s.sgov.gov", "{region}")? }
-    if at.starts_with("us-isof-") || at == "aws-iso-f-global" { return aws.endpoint_at("swf", "https://swf.{region}.csp.hci.ic.gov", "{region}")? }
-    if at.starts_with("eu-isoe-") || at == "aws-iso-e-global" { return aws.endpoint_at("swf", "https://swf.{region}.cloud.adc-e.uk", "{region}")? }
-    if at.starts_with("eusc-") || at == "aws-eusc-global" { return aws.endpoint_at("swf", "https://swf.{region}.amazonaws.eu", "{region}")? }
-    aws.endpoint_at("swf", "https://swf.{region}.amazonaws.com", "{region}")?
+    if at.starts_with("cn-") || at == "aws-cn-global" { return aws.json(aws.endpoint_at("swf", "https://swf.{region}.amazonaws.com.cn", "{region}")?) }
+    if at.starts_with("us-iso-") || at == "aws-iso-global" { return aws.json(aws.endpoint_at("swf", "https://swf.{region}.c2s.ic.gov", "{region}")?) }
+    if at.starts_with("us-isob-") || at == "aws-iso-b-global" { return aws.json(aws.endpoint_at("swf", "https://swf.{region}.sc2s.sgov.gov", "{region}")?) }
+    if at.starts_with("us-isof-") || at == "aws-iso-f-global" { return aws.json(aws.endpoint_at("swf", "https://swf.{region}.csp.hci.ic.gov", "{region}")?) }
+    if at.starts_with("eu-isoe-") || at == "aws-iso-e-global" { return aws.json(aws.endpoint_at("swf", "https://swf.{region}.cloud.adc-e.uk", "{region}")?) }
+    if at.starts_with("eusc-") || at == "aws-eusc-global" { return aws.json(aws.endpoint_at("swf", "https://swf.{region}.amazonaws.eu", "{region}")?) }
+    aws.json(aws.endpoint_at("swf", "https://swf.{region}.amazonaws.com", "{region}")?)
 }

@@ -1220,7 +1220,7 @@ pub fn list_folder_continue_pages(req: ListFolderContinueRequest, f: (move Files
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } else { break } }, _ => break }
     }
 }
 
@@ -1238,7 +1238,7 @@ pub fn list_folder_continue_items(req: ListFolderContinueRequest, f: (move Files
         let found: Option<Vec<FilesMetadata>> = .Some(page.entries.clone())
         let listed: Vec<FilesMetadata> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } else { break } }, _ => break }
     }
 }
 
@@ -1944,7 +1944,7 @@ pub fn search_continue_v2_pages(req: SearchContinueV2Request, f: (move FilesSear
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } else { break } }, _ => break }
     }
 }
 
@@ -1962,7 +1962,7 @@ pub fn search_continue_v2_items(req: SearchContinueV2Request, f: (move FilesSear
         let found: Option<Vec<FilesSearchMatchV2>> = .Some(page.matches.clone())
         let listed: Vec<FilesSearchMatchV2> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = c.clone() } else { break } }, _ => break }
     }
 }
 

@@ -192,7 +192,7 @@ pub fn list_custom_csrs_for_account_pages(req: ListCustomCsrsForAccountRequest, 
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -210,7 +210,7 @@ pub fn list_custom_csrs_for_account_items(req: ListCustomCsrsForAccountRequest, 
         let found: Option<Vec<CustomCsr>> = page.clone()
         let listed: Vec<CustomCsr> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -259,7 +259,7 @@ pub fn list_custom_csrs_for_zone_pages(req: ListCustomCsrsForZoneRequest, f: (mo
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -277,6 +277,6 @@ pub fn list_custom_csrs_for_zone_items(req: ListCustomCsrsForZoneRequest, f: (mo
         let found: Option<Vec<TlsCertificatesAndHostnamesCustomCsr>> = page.clone()
         let listed: Vec<TlsCertificatesAndHostnamesCustomCsr> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<f64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }

@@ -137,7 +137,7 @@ pub fn list_subscribed_sku_pages(req: ListSubscribedSkuRequest, f: (move ListSub
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -155,7 +155,7 @@ pub fn list_subscribed_sku_items(req: ListSubscribedSkuRequest, f: (move Subscri
         let found: Option<Vec<SubscribedSku>> = page.value.clone()
         let listed: Vec<SubscribedSku> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

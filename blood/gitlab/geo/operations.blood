@@ -274,7 +274,7 @@ pub fn get_geo_nodes_pages(req: GetGeoNodesRequest, f: (move Vec<APIEntitiesGeoN
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -292,7 +292,7 @@ pub fn get_geo_nodes_items(req: GetGeoNodesRequest, f: (move APIEntitiesGeoNode)
         let found: Option<Vec<APIEntitiesGeoNode>> = .Some(page.clone())
         let listed: Vec<APIEntitiesGeoNode> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -339,7 +339,7 @@ pub fn get_geo_nodes_status_pages(req: GetGeoNodesStatusRequest, f: (move Vec<AP
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -357,7 +357,7 @@ pub fn get_geo_nodes_status_items(req: GetGeoNodesStatusRequest, f: (move APIEnt
         let found: Option<Vec<APIEntitiesGeoNodeStatus>> = .Some(page.clone())
         let listed: Vec<APIEntitiesGeoNodeStatus> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -493,7 +493,7 @@ pub fn get_geo_sites_pages(req: GetGeoSitesRequest, f: (move Vec<APIEntitiesGeoS
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -511,7 +511,7 @@ pub fn get_geo_sites_items(req: GetGeoSitesRequest, f: (move APIEntitiesGeoSite)
         let found: Option<Vec<APIEntitiesGeoSite>> = .Some(page.clone())
         let listed: Vec<APIEntitiesGeoSite> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -560,7 +560,7 @@ pub fn get_geo_sites_status_pages(req: GetGeoSitesStatusRequest, f: (move Vec<AP
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -578,7 +578,7 @@ pub fn get_geo_sites_status_items(req: GetGeoSitesStatusRequest, f: (move APIEnt
         let found: Option<Vec<APIEntitiesGeoSiteStatus>> = .Some(page.clone())
         let listed: Vec<APIEntitiesGeoSiteStatus> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

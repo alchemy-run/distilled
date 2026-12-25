@@ -12674,7 +12674,7 @@ pub fn list_indices_pages(req: ListIndicesRequest, f: (move ListIndicesResponse)
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -12692,7 +12692,7 @@ pub fn list_indices_items(req: ListIndicesRequest, f: (move CatIndicesIndicesRec
         let found: Option<Vec<CatIndicesIndicesRecord>> = page.indices.clone()
         let listed: Vec<CatIndicesIndicesRecord> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -12790,7 +12790,7 @@ pub fn list_indices_by_index_pages(req: ListIndicesByIndexRequest, f: (move List
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -12808,7 +12808,7 @@ pub fn list_indices_by_index_items(req: ListIndicesByIndexRequest, f: (move CatI
         let found: Option<Vec<CatIndicesIndicesRecord>> = page.indices.clone()
         let listed: Vec<CatIndicesIndicesRecord> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -12892,7 +12892,7 @@ pub fn list_shards_pages(req: ListShardsRequest, f: (move ListShardsResponse) ->
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -12910,7 +12910,7 @@ pub fn list_shards_items(req: ListShardsRequest, f: (move CatShardsShardsRecord)
         let found: Option<Vec<CatShardsShardsRecord>> = page.shards.clone()
         let listed: Vec<CatShardsShardsRecord> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -12995,7 +12995,7 @@ pub fn list_shards_by_index_pages(req: ListShardsByIndexRequest, f: (move ListSh
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -13013,7 +13013,7 @@ pub fn list_shards_by_index_items(req: ListShardsByIndexRequest, f: (move CatSha
         let found: Option<Vec<CatShardsShardsRecord>> = page.shards.clone()
         let listed: Vec<CatShardsShardsRecord> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16113,7 +16113,7 @@ pub fn ml_get_all_memories_pages(req: MlGetAllMemoriesRequest, f: (move MlGetAll
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16131,7 +16131,7 @@ pub fn ml_get_all_memories_items(req: MlGetAllMemoriesRequest, f: (move MlCommon
         let found: Option<Vec<MlCommonMemory>> = .Some(page.memories.clone())
         let listed: Vec<MlCommonMemory> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16184,7 +16184,7 @@ pub fn ml_get_all_messages_pages(req: MlGetAllMessagesRequest, f: (move MlGetAll
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16202,7 +16202,7 @@ pub fn ml_get_all_messages_items(req: MlGetAllMessagesRequest, f: (move MlCommon
         let found: Option<Vec<MlCommonMessage>> = .Some(page.messages.clone())
         let listed: Vec<MlCommonMessage> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16434,7 +16434,7 @@ pub fn ml_get_message_traces_pages(req: MlGetMessageTracesRequest, f: (move MlGe
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -16452,7 +16452,7 @@ pub fn ml_get_message_traces_items(req: MlGetMessageTracesRequest, f: (move MlCo
         let found: Option<Vec<MlCommonMessage>> = .Some(page.traces.clone())
         let listed: Vec<MlCommonMessage> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.next_token = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.next_token = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

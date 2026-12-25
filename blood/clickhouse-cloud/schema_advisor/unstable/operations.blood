@@ -208,7 +208,7 @@ pub fn schema_advisor_list_benchmarks_pages(req: SchemaAdvisorListBenchmarksRequ
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -226,7 +226,7 @@ pub fn schema_advisor_list_benchmarks_items(req: SchemaAdvisorListBenchmarksRequ
         let found: Option<Vec<SchemaAdvisorBenchmarkListItem>> = .Some(page.result.clone())
         let listed: Vec<SchemaAdvisorBenchmarkListItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -268,7 +268,7 @@ pub fn schema_advisor_list_plans_pages(req: SchemaAdvisorListPlansRequest, f: (m
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -286,7 +286,7 @@ pub fn schema_advisor_list_plans_items(req: SchemaAdvisorListPlansRequest, f: (m
         let found: Option<Vec<SchemaAdvisorPlanListItem>> = .Some(page.result.clone())
         let listed: Vec<SchemaAdvisorPlanListItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -332,7 +332,7 @@ pub fn schema_advisor_list_table_recommendations_pages(req: SchemaAdvisorListTab
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -350,7 +350,7 @@ pub fn schema_advisor_list_table_recommendations_items(req: SchemaAdvisorListTab
         let found: Option<Vec<SchemaAdvisorTableRecommendationResponse>> = .Some(page.result.clone())
         let listed: Vec<SchemaAdvisorTableRecommendationResponse> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.cursor = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

@@ -117,7 +117,7 @@ pub fn list_streams_pages(req: ListStreamsRequest, f: (move ListStreamsResponse)
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.start_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.start_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -135,7 +135,7 @@ pub fn list_streams_items(req: ListStreamsRequest, f: (move StreamInfo) -> () fa
         let found: Option<Vec<StreamInfo>> = .Some(page.streams.clone())
         let listed: Vec<StreamInfo> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.start_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.start_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

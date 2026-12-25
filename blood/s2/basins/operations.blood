@@ -118,7 +118,7 @@ pub fn list_basins_pages(req: ListBasinsRequest, f: (move ListBasinsResponse) ->
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.start_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.start_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -136,7 +136,7 @@ pub fn list_basins_items(req: ListBasinsRequest, f: (move BasinInfo) -> () fails
         let found: Option<Vec<BasinInfo>> = .Some(page.basins.clone())
         let listed: Vec<BasinInfo> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.start_after = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.start_after = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 

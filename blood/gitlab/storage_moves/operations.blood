@@ -227,7 +227,7 @@ pub fn get_group_repository_storage_moves_pages(req: GetGroupRepositoryStorageMo
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -245,7 +245,7 @@ pub fn get_group_repository_storage_moves_items(req: GetGroupRepositoryStorageMo
         let found: Option<Vec<APIEntitiesGroupsRepositoryStorageMove>> = .Some(page.clone())
         let listed: Vec<APIEntitiesGroupsRepositoryStorageMove> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -295,7 +295,7 @@ pub fn get_group_repository_storage_moves2_pages(req: GetGroupRepositoryStorageM
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -313,7 +313,7 @@ pub fn get_group_repository_storage_moves2_items(req: GetGroupRepositoryStorageM
         let found: Option<Vec<APIEntitiesGroupsRepositoryStorageMove>> = .Some(page.clone())
         let listed: Vec<APIEntitiesGroupsRepositoryStorageMove> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -398,7 +398,7 @@ pub fn get_project_repository_storage_moves_pages(req: GetProjectRepositoryStora
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -416,7 +416,7 @@ pub fn get_project_repository_storage_moves_items(req: GetProjectRepositoryStora
         let found: Option<Vec<APIEntitiesProjectsRepositoryStorageMove>> = .Some(page.clone())
         let listed: Vec<APIEntitiesProjectsRepositoryStorageMove> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -466,7 +466,7 @@ pub fn get_project_repository_storage_moves2_pages(req: GetProjectRepositoryStor
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -484,7 +484,7 @@ pub fn get_project_repository_storage_moves2_items(req: GetProjectRepositoryStor
         let found: Option<Vec<APIEntitiesProjectsRepositoryStorageMove>> = .Some(page.clone())
         let listed: Vec<APIEntitiesProjectsRepositoryStorageMove> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -570,7 +570,7 @@ pub fn get_snippet_repository_storage_moves_pages(req: GetSnippetRepositoryStora
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -588,7 +588,7 @@ pub fn get_snippet_repository_storage_moves_items(req: GetSnippetRepositoryStora
         let found: Option<Vec<APIEntitiesSnippetsRepositoryStorageMove>> = .Some(page.clone())
         let listed: Vec<APIEntitiesSnippetsRepositoryStorageMove> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -639,7 +639,7 @@ pub fn get_snippet_repository_storage_moves2_pages(req: GetSnippetRepositoryStor
         let step = pager.step(distilled.to_value(page), about)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -657,6 +657,6 @@ pub fn get_snippet_repository_storage_moves2_items(req: GetSnippetRepositoryStor
         let found: Option<Vec<APIEntitiesSnippetsRepositoryStorageMove>> = .Some(page.clone())
         let listed: Vec<APIEntitiesSnippetsRepositoryStorageMove> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<i64>(at) is .Some(c) { next.page = .Some(c.clone()) } else { break } }, _ => break }
     }
 }

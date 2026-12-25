@@ -85,7 +85,7 @@ pub fn list_template_operation_templates_pages(req: ListTemplateOperationTemplat
         let step = pager.step(distilled.to_value(page), .None)
         if step is .Drop { break }
         f(move page)?
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
@@ -103,7 +103,7 @@ pub fn list_template_operation_templates_items(req: ListTemplateOperationTemplat
         let found: Option<Vec<WhatsAppMessageTemplateItem>> = .Some(page.value.clone())
         let listed: Vec<WhatsAppMessageTemplateItem> = found ?? []
         for item in move listed { f(move item)? }
-        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } }, _ => break }
+        match step { .Next(at) => { if distilled.cursor_as<str>(at) is .Some(c) { next.next_link = .Some(c.clone()) } else { break } }, _ => break }
     }
 }
 
