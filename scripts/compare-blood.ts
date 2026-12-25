@@ -1042,7 +1042,11 @@ const runTests = (
   testFile: (grpc: boolean, client: string) => string,
 ): string => {
   // The services called, and not the hundreds of others some SDKs have.
-  const called = new Set(samples.map((s) => segment(path.basename(s.module, ".ts"))));
+  const called = new Set([
+    ...samples.map((s) => segment(path.basename(s.module, ".ts"))),
+    // The services the credential chain calls.
+    ...(pkg === "aws" ? ["sts", "sso", "sso_oidc", "signin", "cognito_identity"] : []),
+  ]);
   const dir = mkdtempSync(path.join(tmpdir(), "compare-blood-"));
   try {
     const grpc = readFileSync(path.join(repo, "blood", pkg, "package.blood"), "utf8").includes(
@@ -1058,7 +1062,7 @@ const runTests = (
           return (
             d !== pkg ||
             !top ||
-            top.endsWith(".blood") ||
+            (top.endsWith(".blood") && !top.endsWith("_tests.blood")) ||
             top === "unstable" ||
             called.has(top) ||
             rest.length > 0

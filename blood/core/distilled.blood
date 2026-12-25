@@ -336,7 +336,7 @@ priv fn first_at(v: std.json.Value, pointers: Vec<str>) -> Option<str> {
 }
 
 /// The string at a JSON pointer.
-priv fn text_at(v: std.json.Value, pointer: str) -> Option<str> {
+pub fn text_at(v: std.json.Value, pointer: str) -> Option<str> {
     if value_at(v, pointer) is .Some(found) { found.as_str() } else { .None }
 }
 

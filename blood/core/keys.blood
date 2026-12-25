@@ -222,6 +222,27 @@ pub fn PrivateKey.sign(k: PrivateKey, alg: Alg, message: [u8], salt: [u8]) -> Ve
     }
 }
 
+/// The public half as a JSON Web Key, with its members in RFC 7638's order.
+pub fn PrivateKey.public_jwk(k: PrivateKey) -> std.json.Value fails { BadKey } {
+    let out = std.json.object()
+    match k.kind {
+        .Rsa => { out.push("e", .Str { value: base64url(k.parts[1]) }); out.push("kty", .Str { value: "RSA" }); out.push("n", .Str { value: base64url(k.parts[0]) }) }
+        .P256 => {
+            let d: [u8; 32] = [0; 32]
+            for i in 0..32 { d[i] = k.parts[0][i] }
+            if !tls.p256_scalar_valid(d) { fail bad_key("it is not a P-256 key") }
+            let point: [u8; 65] = [0; 65]
+            tls.p256_public_into(d, mut point[..])
+            out.push("crv", .Str { value: "P-256" })
+            out.push("kty", .Str { value: "EC" })
+            out.push("x", .Str { value: base64url(point[1..33]) })
+            out.push("y", .Str { value: base64url(point[33..65]) })
+        }
+        .Ed25519 => fail bad_key("the public half of an Ed25519 key is not kept")
+    }
+    out.finish()
+}
+
 pub fn base64url(bytes: [u8]) -> str { std.enc.base64_str(bytes, .UrlNoPad) }
 
 /// A signed JWT with `claims`. `header` is what its header has besides `alg`: a `typ` among it takes the usual one's place.

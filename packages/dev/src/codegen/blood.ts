@@ -611,6 +611,16 @@ export const generateApiErrors = (
     ),
     "}",
     "",
+    "/// What the server said, or the status it answered with.",
+    "pub fn ApiError.message(e: ApiError) -> str { match e {",
+    ...names.map((name) => `    .${name} { message, .. } => message.clone()`),
+    "} }",
+    "",
+    "/// The answer as it came.",
+    "pub fn ApiError.response(e: ApiError) -> distilled.Response { match e {",
+    ...names.map((name) => `    .${name} { response, .. } => response.clone()`),
+    "} }",
+    "",
     "impl distilled.Categorized for ApiError {",
     "    fn has(x: Self, category: distilled.Category) -> bool { match x {",
     ...arms,
@@ -781,7 +791,7 @@ const jsonValue = (v: unknown): string =>
 
 /** An endpoint as the service signs and encodes. */
 const wrapped = (aws: AwsService, at: string): string => {
-  if (aws.auth !== "sigv4") return `aws.${aws.auth}(${at})`;
+  if (aws.auth !== "sigv4") return `aws.${aws.auth}(${at})${aws.auth === "bearer" ? "?" : ""}`;
   // These two check the signature by a hash they are sent.
   if (aws.sdkId === "Glacier") return `aws.glacier(${at}, ${str(aws.version)})`;
   if (aws.sdkId === "S3 Control") return `aws.hashed(${at})`;
@@ -852,7 +862,7 @@ const awsEndpoint = (
   };
   const call = (key: string): string => {
     const [url, signing, name] = JSON.parse(key) as [string, string, string];
-    return wrapped(aws, `aws.endpoint_at(${str(name)}, ${str(url)}, ${str(signing)})`);
+    return wrapped(aws, `aws.endpoint_at(${str(name)}, ${str(url)}, ${str(signing)})?`);
   };
   const partitionOf = (region: string): string =>
     PARTITIONS.slice(1).find((p) => region.startsWith(p.start) || region === p.global)?.start ?? "";
@@ -895,15 +905,15 @@ const awsEndpoint = (
   );
   return file(namespace, [
     "/// Where the service is in the caller's region.",
-    "pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } {",
-    ...(text.length > 1 ? ["    let at = aws.current_region()"] : []),
+    "pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } fails { distilled.CredentialsError } {",
+    ...(text.length > 1 ? ["    let at = aws.current_region()?"] : []),
     ...text,
     "}",
     ...(rules
       ? [
           "",
           "/// Where a call goes, by what it names: the service's own rules.",
-          "pub fn endpoint_for(params: Vec<(str, std.json.Value)>) -> distilled.Endpoint needs { aws.Credentials } fails { distilled.InvalidInput } {",
+          "pub fn endpoint_for(params: Vec<(str, std.json.Value)>) -> distilled.Endpoint needs { aws.Credentials } fails { distilled.InvalidInput, distilled.CredentialsError } {",
           `    ${wrapped(aws, `aws.endpoint_by(${str(aws.signing)}, RULES, params)?`)}`,
           "}",
           "",
@@ -3101,7 +3111,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
               )
               .join(", ")})${special.fails.length ? "?" : ""}`
           : aws
-            ? `${target.namespace}.endpoint()`
+            ? `${target.namespace}.endpoint()?`
             : http.server !== undefined
               ? `${to("endpoint_at")}(${str(http.server)})${target.endpointFails?.length ? "?" : ""}`
               : action

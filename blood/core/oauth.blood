@@ -112,7 +112,8 @@ pub fn send_token_request(req: http.ClientRequest, retry: TokenRetry = TokenRetr
     }
 }
 
-priv fn why_unsent(e: http.ClientError) -> str {
+/// Why no answer came, without the request's URL or body.
+pub fn why_unsent(e: http.ClientError) -> str {
     match e {
         .Request { kind: .Timeout { .. }, .. } => "timed out"
         .Request { .. } => "could not be reached"

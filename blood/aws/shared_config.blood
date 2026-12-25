@@ -1,0 +1,151 @@
+/// The files the AWS CLI and SDKs share, `~/.aws/config` and `~/.aws/credentials`, and what the
+/// environment says of them.
+namespace aws
+
+/// The variables of the environment that credentials are found with. A layer that lasts reads
+/// them once, when it is made.
+pub struct Shell { priv vars: Map<str, str> }
+
+pub fn Shell.from_env() -> Shell needs { std.sys.Env } {
+    let vars: Map<str, str> = Map.new()
+    for name in [
+        "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN", "AWS_CREDENTIAL_EXPIRATION", "AWS_ACCOUNT_ID",
+        "AWS_REGION", "AWS_DEFAULT_REGION", "AWS_PROFILE", "AWS_DEFAULT_PROFILE", "AWS_CONFIG_FILE", "AWS_SHARED_CREDENTIALS_FILE",
+        "AWS_ENDPOINT_URL", "AWS_BEARER_TOKEN", "AWS_ROLE_ARN", "AWS_ROLE_SESSION_NAME", "AWS_WEB_IDENTITY_TOKEN_FILE",
+        "AWS_CONTAINER_CREDENTIALS_RELATIVE_URI", "AWS_CONTAINER_CREDENTIALS_FULL_URI", "AWS_CONTAINER_AUTHORIZATION_TOKEN",
+        "AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE", "AWS_EC2_METADATA_DISABLED", "AWS_EC2_METADATA_V1_DISABLED",
+        "AWS_EC2_METADATA_SERVICE_ENDPOINT", "AWS_EC2_METADATA_SERVICE_ENDPOINT_MODE", "AWS_LOGIN_CACHE_DIRECTORY",
+        "HOME", "USERPROFILE", "HOMEDRIVE", "HOMEPATH",
+    ] { if distilled.env(name) is .Some(value) { vars.insert(name.clone(), value.clone()) } }
+    Shell { vars }
+}
+
+/// An environment of these variables alone.
+pub fn Shell.of(given: Vec<(str, str)>) -> Shell {
+    let vars: Map<str, str> = Map.new()
+    for v in given { vars.insert(v.0.clone(), v.1.clone()) }
+    Shell { vars }
+}
+
+/// A variable that is set, and not to nothing.
+pub fn Shell.get(s: Shell, name: str) -> Option<str> {
+    if s.vars.get_cloned(name) is .Some(v) && v != "" { .Some(v.clone()) } else { .None }
+}
+
+pub fn Shell.region(s: Shell) -> Option<str> { if s.get("AWS_REGION") is .Some(r) { .Some(r.clone()) } else { s.get("AWS_DEFAULT_REGION") } }
+
+pub fn Shell.home(s: Shell) -> Option<str> {
+    if s.get("HOME") is .Some(at) { return .Some(at.clone()) }
+    if s.get("USERPROFILE") is .Some(at) { return .Some(at.clone()) }
+    if s.get("HOMEPATH") is .Some(at) { return .Some("${s.get("HOMEDRIVE") ?? "C:"}$at") }
+    .None
+}
+
+/// `path` in the home directory's `.aws`.
+pub fn Shell.aws_file(s: Shell, path: str) -> Option<str> { if s.home() is .Some(home) { .Some("$home/.aws/$path") } else { .None } }
+
+/// `profile`, else the one `AWS_PROFILE` names, else `default`.
+pub fn Shell.profile(s: Shell, profile: Option<str>) -> str {
+    if profile is .Some(name) && name != "" { return name.clone() }
+    s.get("AWS_PROFILE") ?? "default"
+}
+
+/// The sections of a file, each the text of its keys.
+pub struct Ini { priv by: Map<str, Map<str, str>> = Map.new() }
+
+pub fn Ini.section(i: Ini, name: str) -> Option<Map<str, str>> { i.by.get_cloned(name) }
+
+priv fn is_word(c: u8) -> bool { (c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_' || c == '-' }
+
+/// `[profile dev]` as `profile.dev`. A section of another kind has no name.
+priv fn section_name(text: str) -> Option<str> {
+    let space = text.len()
+    for i in 0..text.len() { if text.byte(i) == ' ' || text.byte(i) == '\t' { space = i; break } }
+    if space == text.len() || space == 0 { return .Some(text.clone()) }
+    for i in 0..space { if !is_word(text.byte(i)) { return .Some(text.clone()) } }
+    let kind = "${text[..space]}"
+    let name = "${text[space + 1..]}"
+    for quote in ["\"", "'"] {
+        if name.len() > 2 && name.starts_with(quote) && name.ends_with(quote) { name = "${name[1..name.len() - 1]}" }
+    }
+    if name == "" { return .Some(text.clone()) }
+    for i in 0..name.len() {
+        let c = name.byte(i)
+        if !is_word(c) && c != '@' && c != '+' && c != '.' && c != '%' && c != ':' && c != '/' { return .Some(text.clone()) }
+    }
+    if kind == "profile" || kind == "sso-session" || kind == "services" { .Some("$kind.$name") } else { .None }
+}
+
+/// A line without its comment and the space around it.
+priv fn without_comment(line: str) -> str {
+    for i in 0..line.len() {
+        if line.byte(i) != ';' && line.byte(i) != '#' { continue }
+        if i == 0 || line.byte(i - 1) == ' ' || line.byte(i - 1) == '\t' { return "${line[..i].trim()}" }
+    }
+    "${line.trim()}"
+}
+
+pub fn Ini.parse(text: str) -> Ini {
+    let out = Ini {}
+    let at: Option<str> = .None
+    let under: Option<str> = .None
+    for raw in text.split("\n") {
+        let line = without_comment(raw)
+        if line.starts_with("[") && line.ends_with("]") {
+            under = .None
+            at = section_name("${line[1..line.len() - 1]}")
+            continue
+        }
+        let .Some(section) = at else { continue }
+        let cut = line.find("=") ?? 0
+        if cut == 0 { continue }
+        let name = "${line[..cut].trim()}"
+        let value = "${line[cut + 1..].trim()}"
+        if value == "" { under = .Some(name); continue }
+        if raw.len() > 0 && raw.byte(0) != ' ' && raw.byte(0) != '\t' { under = .None }
+        let own = out.by.get_cloned(section) ?? Map.new()
+        own.insert(if under is .Some(outer) { "$outer.$name" } else { name }, value)
+        out.by.insert(section.clone(), own)
+    }
+    out
+}
+
+/// What the two files say.
+pub struct SharedFiles {
+    /// `~/.aws/config`: its profiles by their names, and `sso-session.` before a session's.
+    pub config: Ini
+    /// The profiles of both. The credentials file's word is the last.
+    pub profiles: Ini
+}
+
+priv fn read_ini(path: Option<str>, shell: Shell) -> Ini needs { std.sys.Fs } fails { distilled.CredentialsError } {
+    let .Some(given) = path else { return Ini {} }
+    let at: str = if given.starts_with("~/") && shell.home() is .Some(home) { "$home/${given[2..]}" } else { given.clone() }
+    if !(std.sys.Fs.exists(at) ?? false) { return Ini {} }
+    Ini.parse(try { std.sys.Fs.read_text(at)? } catch { _ => fail distilled.CredentialsError { message: "Could not read $at" } })
+}
+
+/// Reads both files. One that is not there is empty.
+pub fn SharedFiles.read(shell: Shell) -> SharedFiles needs { std.sys.Fs } fails { distilled.CredentialsError } {
+    let config_at = shell.get("AWS_CONFIG_FILE")
+    if config_at is .None { config_at = shell.aws_file("config") }
+    let keys_at = shell.get("AWS_SHARED_CREDENTIALS_FILE")
+    if keys_at is .None { keys_at = shell.aws_file("credentials") }
+    let raw = read_ini(config_at, shell)?
+    let keys = read_ini(keys_at, shell)?
+    let config = Ini {}
+    for name in raw.by.keys_view() {
+        let .Some(own) = raw.by.get_cloned(name) else { continue }
+        if name == "default" { if config.by.get_cloned("default") is .None { config.by.insert("default", own) } }
+        else if name.starts_with("profile.") { config.by.insert("${name[8..]}", own) }
+        else if name.starts_with("sso-session.") || name.starts_with("services.") { config.by.insert("$name", own) }
+    }
+    let profiles = config.clone()
+    for name in keys.by.keys_view() {
+        let .Some(own) = keys.by.get_cloned(name) else { continue }
+        let both = profiles.by.get_cloned(name) ?? Map.new()
+        for key in own.keys_view() { if own.get_cloned(key) is .Some(v) { both.insert("$key", v) } }
+        profiles.by.insert("$name", both)
+    }
+    SharedFiles { config, profiles }
+}

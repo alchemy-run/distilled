@@ -1,0 +1,215 @@
+/// Keys of the sign-ins the AWS CLI keeps: `aws sso login` in `~/.aws/sso/cache`, and `aws login`
+/// in `~/.aws/login/cache`. A session about to end is renewed, and written back for the CLI.
+namespace aws
+
+priv const SOON_MS: i64 = 300_000
+
+/// Writes a file only its owner can read, over one that is there.
+priv fn write_private(path: str, text: str) needs { std.sys.Fs, std.sys.Random } fails { std.sys.IoError } {
+    let end: u64 = 0
+    for i in 0..path.len() { if path.byte(i) == '/' { end = i } }
+    let folder = "${path[..end]}"
+    std.sys.Fs.make_dir_all(folder)?
+    let some = std.sys.Random.bytes(6) ?? []
+    let beside = "$path.${std.enc.hex_str(some)}.tmp"
+    let fd = std.sys.Fs.open_mode_os(std.path.OsPath.from_str(beside), .CreateNew, 0o600)?
+    let wrote = try std.sys.Fs.write_all(fd, std.bytes.of_str(text))
+    std.sys.Fs.close(move fd)?
+    match wrote {
+        .Ok(_) => std.sys.Fs.rename(beside, path)?
+        .Err(e) => { std.sys.Fs.remove(beside) ?? (); fail e }
+    }
+}
+
+priv fn cached(path: str) -> Option<std.json.Value> needs { std.sys.Fs } {
+    let text = (try std.sys.Fs.read_text(path)).ok() ?? return .None
+    let said = (try std.json.Value.parse(text)).ok() ?? return .None
+    if said.is_object() { .Some(said) } else { .None }
+}
+
+/// `file` with these members in place of its own.
+priv fn with_members(file: std.json.Value, fresh: Vec<(str, std.json.Value)>) -> str {
+    let out = std.json.object()
+    if file is .Object { keys, values } {
+        for i in 0..keys.len() {
+            let own = true
+            for f in fresh { if f.0 == keys[i] { own = false } }
+            if own { out.push(keys[i], values[i].clone()) }
+        }
+    }
+    for f in fresh { out.push(f.0, f.1.clone()) }
+    std.json.Value.encode(out.finish())
+}
+
+priv fn text(value: str) -> std.json.Value { .Str { value: value.clone() } }
+
+priv fn until(at_ms: i64) -> str { std.time.format_rfc3339(std.time.Timestamp { ns: at_ms * 1_000_000 }) }
+
+// ---- aws sso login ----
+
+priv struct SsoProfile { key: str, start_url: str, account: str, role: str, at: str }
+
+priv fn sso_profile(shell: Shell, name: str) -> SsoProfile needs { std.sys.Fs } fails { Miss } {
+    let files = try { SharedFiles.read(shell)? } catch { distilled.CredentialsError { message, .. } => fail Miss { message, last: true } }
+    let .Some(p) = files.profiles.section(name) else { fail Miss { message: "Profile $name not found", last: true } }
+    let session = p.get_cloned("sso_session")
+    let (start, at) = (p.get_cloned("sso_start_url"), p.get_cloned("sso_region"))
+    if session is .Some(s) {
+        let .Some(own) = files.config.section("sso-session.$s") else {
+            fail Miss { message: "Profile $name sets sso_session = $s, but ~/.aws/config has no [sso-session $s] section.\nReference: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html", last: true }
+        }
+        if start is .Some(mine) && own.get_cloned("sso_start_url") != .Some(mine.clone()) { fail Miss { message: "Conflicting SSO start url", last: true } }
+        start = own.get_cloned("sso_start_url")
+        at = own.get_cloned("sso_region")
+    }
+    let (.Some(url), .Some(place), .Some(account), .Some(role)) = (start, at, p.get_cloned("sso_account_id"), p.get_cloned("sso_role_name")) else {
+        fail Miss { message: "Profile is configured with invalid SSO credentials. Required parameters \"sso_account_id\", \"sso_region\", \"sso_role_name\", \"sso_start_url\".\nReference: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html", last: true }
+    }
+    if !distilled.is_host_label(place) { fail Miss { message: "Profile $name sets sso_region = ${std.json.encode(place)}, which is not a region: it must be one DNS label, such as \"us-east-1\".", last: true } }
+    SsoProfile { key: session ?? url, start_url: url.clone(), account: account.clone(), role: role.clone(), at: place.clone() }
+}
+
+priv fn sha1_name(text: str) -> str { std.enc.hex_str(std.crypto.sha1(std.bytes.of_str(text))) }
+
+priv const SIGN_IN_AGAIN: str = "To refresh this SSO session run 'aws sso login' with the corresponding profile."
+
+pub fn of_sso(shell: Shell, name: str) -> Keys needs { http.Client, std.sys.Clock, std.sys.Random, std.sys.Fs } fails { Miss } {
+    let p = sso_profile(shell, name)?
+    let .Some(folder) = shell.aws_file("sso/cache") else { fail Miss { message: "The home directory is not known: set HOME", last: true } }
+    // Several profiles share a session, so a role's key is kept by its account and name too.
+    let keys_file = "$folder/${sha1_name("${p.key}\n${p.account}\n${p.role}")}.credentials.json"
+    let now = distilled.now_ms()
+    if cached(keys_file) is .Some(c) {
+        let same = distilled.text_at(c, "/sso_account_id") == .Some(p.account.clone()) && distilled.text_at(c, "/sso_role_name") == .Some(p.role.clone())
+        let ends: i64 = if c.get_view("expiry") is .Some(at) && (try std.num.parse_f64(std.json.Value.encode(at))).ok() is .Some(n) { n.to_i64() } else { 0 }
+        if same && ends - now > SOON_MS && distilled.text_at(c, "/accessKeyId") is .Some(id) && distilled.text_at(c, "/secretAccessKey") is .Some(secret) {
+            return keys_of(id, secret, distilled.text_at(c, "/sessionToken"), .Some(ends))
+        }
+    }
+    let token = sso_token(name, p, "$folder/${sha1_name(p.key)}.json")?
+    let answer = provide { distilled.Defaults, Credentials.Of(at_region(.None, p.at)) } {
+        try { aws.sso.get_role_credentials(aws.sso.GetRoleCredentialsRequest { role_name: p.role.clone(), account_id: p.account.clone(), access_token: token })? } catch {
+            aws.sso.InvalidRequestException { message, .. } => fail Miss { message: "AWS SSO portal did not return roleCredentials for profile=$name (account=${p.account} role=${p.role}, $message). $SIGN_IN_AGAIN", last: true }
+            aws.sso.ResourceNotFoundException { message, .. } => fail Miss { message: "AWS SSO portal did not return roleCredentials for profile=$name (account=${p.account} role=${p.role}, $message). $SIGN_IN_AGAIN", last: true }
+            aws.sso.TooManyRequestsException { message, .. } => fail Miss { message: "AWS SSO portal did not return roleCredentials for profile=$name (account=${p.account} role=${p.role}, $message). $SIGN_IN_AGAIN", last: true }
+            aws.sso.UnauthorizedException { message, .. } => fail Miss { message: "AWS SSO portal did not return roleCredentials for profile=$name (account=${p.account} role=${p.role}, $message). $SIGN_IN_AGAIN", last: true }
+            http.ClientError.Request { method, url, kind } => fail Miss { message: "AWS SSO portal did not return roleCredentials for profile=$name (account=${p.account} role=${p.role}, ${distilled.why_unsent(http.ClientError.Request { method, url, kind })}). $SIGN_IN_AGAIN", last: true }
+            http.ClientError.Response { .. } => fail Miss { message: "AWS SSO portal did not return roleCredentials for profile=$name (account=${p.account} role=${p.role}, the answer could not be read). $SIGN_IN_AGAIN", last: true }
+            distilled.CredentialsError { message, .. } => fail Miss { message: "AWS SSO portal did not return roleCredentials for profile=$name (account=${p.account} role=${p.role}, $message). $SIGN_IN_AGAIN", last: true }
+            e => fail Miss { message: "AWS SSO portal did not return roleCredentials for profile=$name (account=${p.account} role=${p.role}, ${e.message()}). $SIGN_IN_AGAIN", last: true }
+        }
+    }
+    let none = "AWS SSO portal did not return roleCredentials for profile=$name (account=${p.account} role=${p.role}). $SIGN_IN_AGAIN"
+    let .Some(k) = answer.role_credentials else { fail Miss { message: none, last: true } }
+    let (.Some(id), .Some(secret), .Some(session), .Some(ends)) = (k.access_key_id, k.secret_access_key, k.session_token, k.expiration) else { fail Miss { message: none, last: true } }
+    let kept = with_members(.Null, [
+        ("accessKeyId", text(id)), ("secretAccessKey", text("${secret.expose()}")), ("sessionToken", text("${session.expose()}")), ("expiry", distilled.to_value(ends)),
+        ("sso_account_id", text(p.account)), ("sso_role_name", text(p.role)),
+    ])
+    write_private(keys_file, kept) ?? ()
+    Keys { access_key_id: distilled.Secret.new(id.clone()), secret_access_key: secret.clone(), session_token: .Some(session.clone()), expires_at_ms: .Some(ends) }
+}
+
+/// The session's access token, renewed when it is about to end.
+priv fn sso_token(name: str, p: SsoProfile, file: str) -> distilled.Secret needs { http.Client, std.sys.Clock, std.sys.Random, std.sys.Fs } fails { Miss } {
+    let gone = "The SSO session token associated with profile=$name was not found or is invalid. $SIGN_IN_AGAIN"
+    let .Some(c) = cached(file) else { fail Miss { message: gone, last: true } }
+    let now = distilled.now_ms()
+    let ends: i64 = if distilled.text_at(c, "/expiresAt") is .Some(at) { time_ms(at) ?? 0 } else { 0 }
+    let current: Option<distilled.Secret> = if distilled.text_at(c, "/accessToken") is .Some(t) { .Some(distilled.Secret.new(t.clone())) } else { .None }
+    if ends - now > SOON_MS && current is .Some(t) { return t.clone() }
+    // A session that has not ended yet outlives a failed renewal.
+    let still: Option<distilled.Secret> = if ends > now { current } else { .None }
+    let (id, secret, refresh) = (distilled.text_at(c, "/clientId"), distilled.text_at(c, "/clientSecret"), distilled.text_at(c, "/refreshToken"))
+    let registered = if distilled.text_at(c, "/registrationExpiresAt") is .Some(at) { (time_ms(at) ?? 0) > now } else { true }
+    let (.Some(client), .Some(key), .Some(with)) = (id, secret, refresh) else { return still ?? fail Miss { message: gone, last: true } }
+    if !registered { return still ?? fail Miss { message: gone, last: true } }
+    let req = aws.sso_oidc.CreateTokenRequest { client_id: client.clone(), client_secret: distilled.Secret.new(key.clone()), grant_type: "refresh_token", refresh_token: .Some(distilled.Secret.new(with.clone())) }
+    let answer = provide { distilled.Defaults, Credentials.Of(at_region(.None, p.at)) } {
+        try { aws.sso_oidc.create_token(req)? } catch { _ => return still ?? fail Miss { message: gone, last: true } }
+    }
+    let .Some(fresh) = answer.access_token else { return still ?? fail Miss { message: gone, last: true } }
+    let next: str = if answer.refresh_token is .Some(r) { "${r.expose()}" } else { with.clone() }
+    write_private(file, with_members(c, [
+        ("accessToken", text("${fresh.expose()}")), ("expiresAt", text(until(now + (answer.expires_in ?? 3_600) * 1_000))), ("refreshToken", text(next)),
+    ])) ?? ()
+    fresh.clone()
+}
+
+// ---- aws login ----
+
+pub fn of_login(shell: Shell, name: str) -> Keys needs { http.Client, std.sys.Clock, std.sys.Random, std.sys.Fs } fails { Miss } {
+    let files = try { SharedFiles.read(shell)? } catch { distilled.CredentialsError { message, .. } => fail Miss { message, last: true } }
+    let p = files.profiles.section(name) ?? Map.new()
+    let .Some(session) = p.get_cloned("login_session") else { fail Miss { message: "Profile $name does not contain login_session." } }
+    let folder = shell.get("AWS_LOGIN_CACHE_DIRECTORY") ?? shell.aws_file("login/cache") ?? fail Miss { message: "The home directory is not known: set HOME", last: true }
+    let file = "$folder/${std.enc.hex_str(std.crypto.sha256(std.bytes.of_str(session)))}.json"
+    let again = "Please re-authenticate using `aws login`."
+    let .Some(c) = cached(file) else { fail Miss { message: "Failed to load the login token at $file. $again", last: true } }
+    let (.Some(id), .Some(secret), .Some(token), .Some(ends_at)) = (distilled.text_at(c, "/accessToken/accessKeyId"), distilled.text_at(c, "/accessToken/secretAccessKey"), distilled.text_at(c, "/accessToken/sessionToken"), distilled.text_at(c, "/accessToken/expiresAt")) else {
+        fail Miss { message: "The login token at $file is missing fields. $again", last: true }
+    }
+    let (.Some(client), .Some(refresh), .Some(dpop)) = (distilled.text_at(c, "/clientId"), distilled.text_at(c, "/refreshToken"), distilled.text_at(c, "/dpopKey")) else {
+        fail Miss { message: "The login token at $file is missing fields. $again", last: true }
+    }
+    let ends = time_ms(ends_at) ?? 0
+    let now = distilled.now_ms()
+    let current = keys_of(id, secret, .Some(token), .Some(ends))
+    if ends - now > SOON_MS { return current }
+    let at = p.get_cloned("region") ?? shell.region() ?? "us-east-1"
+    let key = try { distilled.PrivateKey.from_pem(dpop)? } catch { distilled.BadKey { .. } => fail Miss { message: "Failed to generate a DPoP proof from the login token. $again", last: true } }
+    let answer = try { renew(key, client, refresh, at)? } catch {
+        Miss { message, last } => {
+            if last { fail Miss { message, last } }
+            if ends > now { return current }
+            fail Miss { message: "Failed to refresh the login token: $message. $again", last: true }
+        }
+    }
+    let fresh_ends = now + (if answer.expires_in > 0 { answer.expires_in } else { 900 }) * 1_000
+    let access = with_members(.Null, [
+        ("accessKeyId", text(answer.access_token.access_key_id)), ("secretAccessKey", text("${answer.access_token.secret_access_key.expose()}")),
+        ("sessionToken", text("${answer.access_token.session_token.expose()}")), ("accountId", text(distilled.text_at(c, "/accessToken/accountId") ?? "")), ("expiresAt", text(until(fresh_ends))),
+    ])
+    write_private(file, with_members(c, [("accessToken", std.json.Value.parse(access) ?? .Null), ("refreshToken", text("${answer.refresh_token.expose()}"))])) ?? ()
+    Keys {
+        access_key_id: distilled.Secret.new(answer.access_token.access_key_id.clone()), secret_access_key: answer.access_token.secret_access_key.clone(),
+        session_token: .Some(answer.access_token.session_token.clone()), expires_at_ms: .Some(fresh_ends),
+    }
+}
+
+/// A proof that the caller holds the key the login was made with (RFC 9449).
+priv fn dpop_proof(key: distilled.PrivateKey, url: str) -> str needs { std.sys.Clock, std.sys.Random } fails { distilled.BadKey, std.os.Errno } {
+    let head = "{\"alg\":\"ES256\",\"typ\":\"dpop+jwt\",\"jwk\":${std.json.Value.encode(key.public_jwk()?)}}"
+    let claims = "{\"jti\":${std.json.encode(distilled.idempotency_key(.None)?)},\"htm\":\"POST\",\"htu\":${std.json.encode(url)},\"iat\":${distilled.now_ms() / 1_000}}"
+    let signed = "${distilled.base64url(std.bytes.of_str(head))}.${distilled.base64url(std.bytes.of_str(claims))}"
+    "$signed.${distilled.base64url(key.sign(.Es256, std.bytes.of_str(signed), [])?)}"
+}
+
+priv fn renew(key: distilled.PrivateKey, client: str, refresh: str, at: str) -> aws.signin.CreateOAuth2TokenResponseBody
+    needs { http.Client, std.sys.Clock, std.sys.Random } fails { Miss } {
+    let config = at_region(.None, at)
+    let base: str = provide { Credentials.Of(config.clone()) } {
+        try { aws.signin.endpoint_for([("IsControlPlane", .Bool { value: false })])?.base_url.clone() } catch { _ => fail Miss { message: "the region $at has no sign-in endpoint" } }
+    }
+    let proof = try { dpop_proof(key, "$base/v1/token")? } catch { _ => fail Miss { message: "Failed to generate a DPoP proof from the login token. Please re-authenticate using `aws login`.", last: true } }
+    config.headers = [("dpop", proof)]
+    let req = aws.signin.CreateOAuth2TokenRequest { token_input: aws.signin.CreateOAuth2TokenRequestBody { client_id: client.clone(), grant_type: "refresh_token", refresh_token: .Some(distilled.Secret.new(refresh.clone())) } }
+    provide { distilled.Defaults, Credentials.Of(config) } {
+        try { aws.signin.create_o_auth2_token(req)? } catch {
+            aws.signin.AccessDeniedException { message, error, .. } => fail Miss { last: true, message: match if error is .Some(why) { why.to_str() } else { "" } {
+                "TOKEN_EXPIRED" => "Your session has expired. Please reauthenticate."
+                "USER_CREDENTIALS_CHANGED" => "Unable to refresh credentials because of a change in your password. Please reauthenticate with your new password."
+                "INSUFFICIENT_PERMISSIONS" => "Unable to refresh credentials due to insufficient permissions. You may be missing permission for the 'CreateOAuth2Token' action."
+                _ => "Failed to refresh the login token: $message. Please re-authenticate using `aws login`."
+            } }
+            aws.signin.InternalServerException { message, .. } => fail Miss { message: "$message" }
+            aws.signin.TooManyRequestsError { message, .. } => fail Miss { message: "$message" }
+            aws.signin.ValidationException { message, .. } => fail Miss { message: "$message" }
+            http.ClientError.Request { method, url, kind } => fail Miss { message: "${distilled.why_unsent(http.ClientError.Request { method, url, kind })}" }
+            http.ClientError.Response { .. } => fail Miss { message: "the answer could not be read" }
+            distilled.CredentialsError { message, .. } => fail Miss { message: "$message" }
+            distilled.InvalidInput { message, .. } => fail Miss { message: "$message" }
+            e => fail Miss { message: "${e.message()}" }
+        }
+    }
+}

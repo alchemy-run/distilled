@@ -20,11 +20,13 @@ pub struct Config {
     pub bearer_token: Option<distilled.Secret> = .None
     /// Sends every request here instead, such as to an emulator.
     pub endpoint_url: Option<str> = .None
+    /// Sent with every request.
+    pub headers: Vec<(str, str)> = []
 }
 
 /// Reads `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` (or `AWS_DEFAULT_REGION`),
-/// and the optional `AWS_SESSION_TOKEN` and `AWS_ENDPOINT_URL`. Profiles, SSO and instance roles
-/// are not read: resolve them first, and build a `Config`.
+/// and the optional `AWS_SESSION_TOKEN` and `AWS_ENDPOINT_URL`. [[Login.from_env]] also finds
+/// profiles, SSO and the roles of machines.
 pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
     let place = distilled.env("AWS_REGION") ?? distilled.require_env("AWS_DEFAULT_REGION")?
     if !distilled.is_host_label(place) { fail distilled.ConfigError { message: "AWS_REGION is not a region name", key: .Some("AWS_REGION") } }
@@ -40,7 +42,7 @@ pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.Confi
 
 /// Where every call reads its credentials and region.
 pub shareable service Credentials {
-    fn resolve() -> Config
+    fn resolve() -> Config fails { distilled.CredentialsError }
 }
 
 /// Credentials from a `Config`, read once when the layer is provided.
@@ -49,9 +51,10 @@ pub layer Credentials.Of(move config: Config): Credentials {
 }
 
 /// A service's endpoint. `url` and `signing` hold `{region}` where the region goes.
-pub fn endpoint_at(signing_name: str, url: str, signing: str) -> distilled.Endpoint needs { Credentials } {
-    let config = Credentials.resolve()
+pub fn endpoint_at(signing_name: str, url: str, signing: str) -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
+    let config = Credentials.resolve()?
     distilled.Endpoint {
+        headers: config.headers.clone(), public_headers: names_of(config.headers),
         own_host: config.endpoint_url is .Some(_),
         base_url: config.endpoint_url ?? url.replace("{region}", config.aws_region),
         message_at: ["/message", "/Message", "/errorMessage", "/Error/Message", "/Errors/Error/Message"],
@@ -65,9 +68,9 @@ pub fn endpoint_at(signing_name: str, url: str, signing: str) -> distilled.Endpo
 }
 
 /// The endpoint a service's own rules give for a call.
-pub fn endpoint_by(signing_name: str, rules: str, params: Vec<(str, std.json.Value)>) -> distilled.Endpoint needs { Credentials } fails { distilled.InvalidInput } {
-    let config = Credentials.resolve()
-    let to = endpoint_at(signing_name, "https://unused.invalid", "{region}")
+pub fn endpoint_by(signing_name: str, rules: str, params: Vec<(str, std.json.Value)>) -> distilled.Endpoint needs { Credentials } fails { distilled.InvalidInput, distilled.CredentialsError } {
+    let config = Credentials.resolve()?
+    let to = endpoint_at(signing_name, "https://unused.invalid", "{region}")?
     if config.endpoint_url is .Some(_) { return to }
     let all: Vec<(str, std.json.Value)> = [("Region", .Str { value: config.aws_region.clone() })]
     for p in params { all.push(p.clone()) }
@@ -83,8 +86,8 @@ pub fn endpoint_by(signing_name: str, rules: str, params: Vec<(str, std.json.Val
 }
 
 /// `to` for a service that takes a bearer token: signed, when the caller has none.
-pub fn bearer(move to: distilled.Endpoint) -> distilled.Endpoint needs { Credentials } {
-    if Credentials.resolve().bearer_token is .Some(token) { to.sign = .None; distilled.set_header(mut to, "authorization", "Bearer ${token.expose()}") }
+pub fn bearer(move to: distilled.Endpoint) -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
+    if Credentials.resolve()?.bearer_token is .Some(token) { to.sign = .None; distilled.set_header(mut to, "authorization", "Bearer ${token.expose()}") }
     to
 }
 
@@ -119,4 +122,32 @@ pub fn cbor(move to: distilled.Endpoint) -> distilled.Endpoint {
 }
 
 /// The region calls go to.
-pub fn current_region() -> str needs { Credentials } { Credentials.resolve().aws_region.clone() }
+pub fn current_region() -> str needs { Credentials } fails { distilled.CredentialsError } { Credentials.resolve()?.aws_region.clone() }
+
+priv fn names_of(headers: Vec<(str, str)>) -> Vec<str> {
+    let out: Vec<str> = []
+    for h in headers { out.push(h.0.clone()) }
+    out
+}
+
+/// The credentials around it, for calls in another region.
+///
+/// ```blood
+/// provide { aws.Credentials.In("us-west-2") } { aws.s3.list_buckets(aws.s3.ListBucketsRequest {})? }
+/// ```
+pub layer Credentials.In(aws_region: str): Credentials needs { Credentials } {
+    fn resolve() -> Config fails { distilled.CredentialsError } {
+        let config = Credentials.resolve()?
+        config.aws_region = aws_region.clone()
+        config
+    }
+}
+
+/// The credentials around it, for calls to one endpoint, such as an emulator's.
+pub layer Credentials.Endpoint(url: str): Credentials needs { Credentials } {
+    fn resolve() -> Config fails { distilled.CredentialsError } {
+        let config = Credentials.resolve()?
+        config.endpoint_url = .Some(url.clone())
+        config
+    }
+}

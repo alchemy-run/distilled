@@ -994,7 +994,7 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
               s.under.some((u) => uri === u || uri.startsWith(`${u}/`) || uri.startsWith(`${u}?`))),
         );
       },
-      endpointFails: ownFails
+      endpointFails: (pkg === "aws" ? "distilled.CredentialsError" : ownFails)
         .split(",")
         .map((f) => f.trim())
         .filter(Boolean)
