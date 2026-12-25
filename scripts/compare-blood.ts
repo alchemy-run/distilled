@@ -35,6 +35,7 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";
+import { layerOf } from "../packages/dev/src/codegen/blood-client.ts";
 import { type BloodSdk, bloodSdks } from "../packages/dev/src/codegen/blood-sdks.ts";
 import { segment, str } from "../packages/dev/src/codegen/blood.ts";
 
@@ -185,6 +186,7 @@ interface Sample {
   readonly call: string;
   readonly input: unknown;
   readonly signature: string;
+  readonly fails: boolean;
   readonly output?: unknown;
   readonly errors: readonly string[];
   readonly streams: boolean;
@@ -361,7 +363,9 @@ const effectSends = async (
   const CredentialsFromEnv =
     sdk.name === "convex" && /deployment|functions/.test(sample.module)
       ? layers.fromDeployment({ url: "https://otter.convex.cloud", token: Redacted.make("dep") })
-      : (layers.CredentialsFromEnv ?? layers.fromEnv());
+      : (layerOf(sdk.name, layers, (name) => env[name]) ??
+        layers.CredentialsFromEnv ??
+        layers.fromEnv());
   // The one SDK whose region is a layer of its own.
   const region: Layer.Layer<any, any, any> =
     sdk.name === "aws"
@@ -689,7 +693,9 @@ const replyTestsOf = (
       ),
       `                    http.ClientError.Request { kind, .. } => say(${i}, n, "Unsent", "\${kind}")`,
       `                    http.ClientError.Response { .. } => say(${i}, n, "ParseError", "")`,
-      `                    _ => say(${i}, n, "other", "")`,
+      ...(s.fails || s.call.includes("std.json.decode")
+        ? [`                    _ => say(${i}, n, "other", "")`]
+        : []),
       "                }",
       "            }",
       "        }",
@@ -720,7 +726,14 @@ const runTests = (
         recursive: true,
         filter: (at) => {
           const [top, ...rest] = path.relative(from, at).split(path.sep);
-          return d !== pkg || !top || top.endsWith(".blood") || called.has(top) || rest.length > 0;
+          return (
+            d !== pkg ||
+            !top ||
+            top.endsWith(".blood") ||
+            top === "unstable" ||
+            called.has(top) ||
+            rest.length > 0
+          );
         },
       });
     }
@@ -1050,7 +1063,7 @@ for (const arg of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
     bad++;
     console.log(`${arg}: could not compare: ${e instanceof Error ? e.message : String(e)}`);
   } finally {
-    rmSync(dir, { recursive: true, force: true });
+    if (!process.env.KEEP) rmSync(dir, { recursive: true, force: true });
   }
 }
 process.exit(bad ? 1 : 0);

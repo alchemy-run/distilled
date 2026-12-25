@@ -1,0 +1,10 @@
+/// Dropbox's OAuth token endpoint, which reads the app's credentials from the body.
+namespace dropbox
+
+/// Serves `DropboxPublicProtocol`.
+pub fn public_endpoint(place: str) -> distilled.Endpoint {
+    distilled.Endpoint {
+        base_url: if place == "notify" { "https://notify.dropboxapi.com" } else { "https://api.dropboxapi.com" },
+        message_at: ["/error_summary", "/error_description"], code_at: ["/error/.tag", "/error/reason/.tag", "/error"],
+    }
+}

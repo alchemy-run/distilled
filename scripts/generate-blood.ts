@@ -583,7 +583,6 @@ const OWN_HTTP = new Set([
   "boxd",
   "hashnode",
   "linear",
-  "microsoft",
   "modal",
   "railway",
   "tencentcloud",

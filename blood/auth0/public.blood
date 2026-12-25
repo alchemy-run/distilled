@@ -1,0 +1,8 @@
+/// The tenant's own OAuth endpoints, outside the Management API.
+namespace auth0
+
+/// Serves `Auth0PublicProtocol`.
+pub fn public_endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
+    let config = Credentials.resolve()?
+    distilled.Endpoint { base_url: "https://${config.domain}", message_at: ["/message", "/error_description", "/error"] }
+}

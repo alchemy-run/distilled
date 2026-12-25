@@ -168,6 +168,18 @@ const TOKEN_LAYERS: Record<
   },
 };
 
+/** The layer that takes a token itself, for the SDKs of {@link TOKEN_LAYERS} and an `env` that has one. */
+export const layerOf = (
+  sdk: string,
+  credentials: Record<string, any>,
+  env: (name: string) => string | undefined,
+): unknown => {
+  const token = TOKEN_LAYERS[sdk];
+  return token && Object.keys(token.env).every((name) => env(name) !== undefined)
+    ? token.layer(credentials, (name) => env(name)!)
+    : undefined;
+};
+
 /** Where core keeps an operation's config, and Cloudflare an operation's own host. */
 const OPERATION = Symbol.for("@distilled.cloud/core/api/OperationState");
 const CLOUDFLARE_HOST = Symbol.for("@distilled.cloud/cloudflare/host");
@@ -350,11 +362,10 @@ export const probeClient = async (
 ): Promise<BloodClient> => {
   const credentials: Record<string, any> = await import(path.join(sdk.src, "credentials.ts"));
   const token = TOKEN_LAYERS[sdk.name];
-  const fromEnv = token
-    ? token.layer(credentials, (name) =>
-        token.env[name].replace("$", mark(Object.keys(token.env).indexOf(name))),
-      )
-    : credentials.CredentialsFromEnv;
+  const fromEnv =
+    layerOf(sdk.name, credentials, (name) =>
+      token?.env[name].replace("$", mark(Object.keys(token.env).indexOf(name))),
+    ) ?? credentials.CredentialsFromEnv;
   if (fromEnv === undefined) throw new Error("no CredentialsFromEnv layer");
 
   // ---- An operation to call: one with as little in its path as can be ----
@@ -853,7 +864,10 @@ const probeWith = async (
     // Operations of another protocol can go to another host, with other credentials.
     const counts = new Map<unknown, number>();
     for (const p of probes) counts.set(p.protocol, (counts.get(p.protocol) ?? 0) + 1);
-    const usual = [...counts].reduce((a, b) => (b[1] > a[1] ? b : a))[0];
+    // The package's own protocol is the usual one wherever it is used.
+    const usual = counts.has(main.protocol)
+      ? main.protocol
+      : [...counts].reduce((a, b) => (b[1] > a[1] ? b : a))[0];
     const [probe, ...more] = probes.filter((p) => p.protocol === usual);
     const usually = operationSent((await call(env, new Set(), 200, {}, probe)).sent, probe.uri);
     for (const protocol of counts.keys()) {

@@ -226,6 +226,8 @@ export interface BloodSample {
   readonly output?: unknown;
   /** The operation's own typed errors, by their full names. */
   readonly errors: readonly string[];
+  /** Whether it can fail with more than its errors, the API's and the client's. */
+  readonly fails: boolean;
   /** Whether what arrives goes to a function: a stream, or a download. */
   readonly streams: boolean;
   /** What the call exercises: operations that share it are encoded alike. */
@@ -2106,6 +2108,8 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
   };
 
   const functions = new Names();
+  /** Operations that can fail for reasons of their own, before they are sent. */
+  const unsure = new Set<string>();
   /** Operations that hand what arrives to a function. */
   const callbacks = new Set<string>();
   /** Those whose callback takes bytes, which are borrowed. */
@@ -3050,6 +3054,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         (f) => f !== "distilled.InvalidInput" || !(labelled || nextLink || says.length),
       ),
     ];
+    if (fails.length > errorIds.length + 2) unsure.add(op.id);
     const credentials = special ? special.needs.join(", ") : q("Credentials");
     const effects = (extra: string[] = []): string[] => [
       `    needs { distilled.Runtime${credentials && `, ${credentials}`} }`,
@@ -3793,6 +3798,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       errors: ((op.def.errors ?? []) as Array<{ target: string }>)
         .filter(({ target: id }) => opError(id) !== undefined)
         .map(({ target: id }) => `${target.namespace}.${typeName(id)}`),
+      fails: unsure.has(op.id),
       streams: callbacks.has(op.id),
       signature: [http?.method, http?.contentType, http?.server, ...[...kinds].sort()].join(" "),
     };
