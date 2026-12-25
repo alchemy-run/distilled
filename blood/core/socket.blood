@@ -74,7 +74,7 @@ pub fn Socket.open(url: str, options: SocketOptions) -> Socket from {} needs { S
     let request = opening(client.tx_view(), options.protocols)?
     let sent = client.tx_view().len()
     client.consume_tx(sent)
-    let wire = dial(to, until)?
+    let wire = dial(to, to.host, until)?
     let s = Socket { wire, client, timeout_ms: options.timeout_ms, ahead: [], broken: .None, closed: .None, protocol: .None }
     let why: Option<SocketError> = try { s.shake(request.view_of(), options.protocols, until)?; .None } catch { e => .Some(e) }
     if why is .Some(e) {
@@ -112,8 +112,16 @@ priv fn random_bytes(n: u64) -> Vec<u8> needs { std.sys.Random } fails { SocketE
     bytes
 }
 
+/// A TCP connection to `host`, or a TLS one when `server_name` says whose certificate to expect:
+/// for a tunnel, whose bytes are someone else's.
+pub fn connect_tcp(host: str, port: u16, server_name: Option<str>, timeout_ms: u64 = 10_000) -> http.Socket from {} needs { Sockets } fails { SocketError } {
+    let until = http.read_deadline(std.sys.Clock.now(), timeout_ms)
+    let to = http.Url { scheme: if server_name is .Some(_) { http.Scheme.Https } else { http.Scheme.Http }, host: host.clone(), port, target: "/" }
+    dial(to, server_name ?? host.clone(), until)?
+}
+
 /// Connects to the first address of the host that answers.
-priv fn dial(to: http.Url, until: u64) -> http.Socket from {} needs { Sockets } fails { SocketError } {
+priv fn dial(to: http.Url, name: str, until: u64) -> http.Socket from {} needs { Sockets } fails { SocketError } {
     let hosts = try { http.HostLookup.resolve(to.host)? } catch { _ => fail SocketError { message: "no address was found for ${to.host}" } }
     let why: str = "no address was found for ${to.host}"
     for host in hosts {
@@ -124,17 +132,17 @@ priv fn dial(to: http.Url, until: u64) -> http.Socket from {} needs { Sockets } 
         let address = try { std.sys.SocketAddr.parse_ip(host, to.port)? } catch { _ => continue }
         let connected = try std.sys.Net.connect(address, wait)
         match move connected {
-            .Ok(fd) => return secured(move fd, to, until)?
+            .Ok(fd) => return secured(move fd, to, name, until)?
             .Err(e) => { why = "$e" }
         }
     }
     fail SocketError { message: why }
 }
 
-priv fn secured(move fd: std.os.Fd, to: http.Url, until: u64) -> http.Socket from {} needs { Sockets } fails { SocketError } {
+priv fn secured(move fd: std.os.Fd, to: http.Url, name: str, until: u64) -> http.Socket from {} needs { Sockets } fails { SocketError } {
     if to.scheme is .Http { return try { http.Socket.from_fd(move fd)? } catch { e => fail io_error(e) } }
     let config = try {
-        tls.ClientConfig { server_name: tls.ServerName.parse(to.host)?, roots: tls.TrustStore.system()?, alpn: ["http/1.1"] }
+        tls.ClientConfig { server_name: tls.ServerName.parse(name)?, roots: tls.TrustStore.system()?, alpn: ["http/1.1"] }
     } catch { _ => { std.sys.Net.close_quiet(move fd); fail SocketError { message: "the host has no name a certificate could prove, or the system no roots to prove it with" } } }
     let random = try { random_bytes(32)? } catch { e => { std.sys.Net.close_quiet(move fd); fail e } }
     let seed: [u8; 32] = [0u8; 32]

@@ -1,0 +1,263 @@
+/// Connections out of a macOS instance, made by this program: the instance's traffic to chosen
+/// hosts leaves from here.
+namespace limrun
+
+/// The instance ended the tunnel.
+pub struct DestinationTunnelRefused { pub message: str, pub code: str }
+/// A destination could not be reached. `reason` is told to the instance, such as
+/// `connection_refused`.
+pub struct DestinationDialFailed { pub message: str, pub reason: str, pub os_code: Option<str> = .None }
+
+impl distilled.Categorized for DestinationTunnelRefused { fn has(x: Self, category: distilled.Category) -> bool { category is .BadRequest } }
+impl distilled.Categorized for DestinationDialFailed { fn has(x: Self, category: distilled.Category) -> bool { category is .Network } }
+
+/// What the instance connects to.
+pub struct DialTarget {
+    pub connection_id: u64
+    pub selector_id: str
+    pub host: str
+    pub port: u16
+    /// The name to expect in the certificate, when the connection is to be a TLS one.
+    pub server_name: Option<str>
+}
+
+pub struct TunnelOptions {
+    /// How many bytes may be on their way to this program for one connection.
+    pub window: i64 = 1_048_576
+    pub name: Option<str> = .None
+    /// Whether traffic puts off the instance's shutdown for want of activity.
+    pub resets_inactivity_timeout: bool = true
+}
+
+@derive(std.Json)
+pub struct SelectorReport { pub id: str, pub kind: str, pub value: str }
+
+pub struct TunnelReady {
+    pub tunnel_id: str
+    pub selectors: Vec<SelectorReport>
+    pub config_hash: str
+}
+
+@derive(std.Json)
+priv struct TunnelMessage {
+    @std.Json(rename: "type")
+    kind: str
+    version: Option<i64> = .None
+    @std.Json(rename: "tunnelId")
+    tunnel_id: Option<str> = .None
+    selectors: Option<Vec<SelectorReport>> = .None
+    @std.Json(rename: "configHash")
+    config_hash: Option<str> = .None
+    @std.Json(rename: "connId")
+    conn_id: Option<u64> = .None
+    @std.Json(rename: "selectorId")
+    selector_id: Option<str> = .None
+    host: Option<str> = .None
+    port: Option<i64> = .None
+    transport: Option<TunnelTransport> = .None
+    window: Option<i64> = .None
+    increment: Option<i64> = .None
+    code: Option<str> = .None
+}
+
+@derive(std.Json)
+priv struct TunnelTransport {
+    @std.Json(rename: "type")
+    kind: str
+    @std.Json(rename: "serverName")
+    server_name: Option<str> = .None
+}
+
+/// One connection. Its two directions end apart: `sent_all` is the destination's, `got_all` the
+/// instance's.
+priv linear struct TunnelFlow {
+    id: u64
+    wire: http.Socket
+    credit: i64
+    /// Taken in by the destination, and not yet told to the instance.
+    delivered: i64
+    /// Read from the destination, and waiting for credit.
+    waiting: Vec<u8>
+    sent_all: bool
+    got_all: bool
+}
+
+/// Whether a selector the instance acknowledged allows this connection. DNS is never tunnelled.
+priv fn allowed(selectors: Vec<SelectorReport>, open: TunnelMessage) -> bool {
+    let host = open.host ?? ""
+    let port = open.port ?? 0
+    if port == 53 { return false }
+    for s in selectors {
+        if s.id != (open.selector_id ?? "") { continue }
+        if s.kind == "domain" {
+            let candidate = std.text.lower(host)
+            if !s.value.starts_with("*.") { return candidate == s.value }
+            let ending = "${s.value[1..s.value.len()]}"
+            return candidate.len() > ending.len() && candidate.ends_with(ending)
+        }
+        if s.kind == "route" { return s.value == "$host:$port" || s.value == "[$host]:$port" }
+        return false
+    }
+    false
+}
+
+/// Serves the instance's connections to `selectors`, such as `*.internal.example.com` or
+/// `10.0.0.5:5432`, for as long as the tunnel lasts. `ready` is called once it is open; `dial`
+/// makes each connection, and [[dial_direct]] is the plain way to. It ends only by failing: the
+/// session with the instance does, or `ready` or `dial` with the caller's own `E`.
+pub fn serve_destination_tunnel(selectors: Vec<str>, options: TunnelOptions, ready: (TunnelReady) -> () fails E, dial: (DialTarget) -> Result<http.Socket, DestinationDialFailed>)
+    needs { GuestSockets }
+    fails { DestinationTunnelRefused, GuestSocketError, GuestProtocolError, macos.InstanceNotRunning, macos.InstanceTokenRejected, ApiError, E } {
+    let none: Vec<(str, str)> = []
+    let socket = open_guest("/tunnel", none)?
+    defer socket.close()
+    let inspection = "{\"enabled\":false,\"captureBodies\":false,\"maxBodyBytes\":10485760,\"persist\":false,\"ttlSeconds\":259200}"
+    write_text(mut socket, "/tunnel", "{${object_of([
+        ("type", "\"start\""), ("version", "1"), ("selectors", std.json.encode(selectors)), ("inspection", inspection), ("window", "${options.window}"),
+        ("name", text(options.name)), ("resetsInactivityTimeout", if options.resets_inactivity_timeout { "" } else { "false" }),
+    ])}}")?
+    let flows = Vec.new_linear<TunnelFlow>()
+    defer drop_flows(move flows)
+    let known: Vec<SelectorReport> = []
+    let open = false
+    let until = http.read_deadline(std.sys.Clock.now(), 15_000)
+    while true {
+        if !open && std.sys.Clock.now() >= until { fail GuestSocketError { path: "/tunnel", message: "the destination tunnel was not ready within 15 seconds" } }
+        // With nothing to carry there is only the instance to wait for.
+        let next = frame(mut socket, "/tunnel", .Some(if flows.len() == 0 { 1_000 } else { 2 }))?
+        match next {
+            .Some(.Text(body)) => {
+                let m = std.json.decode<TunnelMessage>(body) ?? fail GuestProtocolError { message: "/tunnel sent a message that can't be read" }
+                let id = m.conn_id ?? 0
+                match m.kind {
+                    "error" => {
+                        let code = "${m.code ?? ""}"
+                        fail DestinationTunnelRefused { message: "the instance ended the destination tunnel: $code", code }
+                    }
+                    "ready" => {
+                        if open || m.version != .Some(1) { fail GuestProtocolError { message: "unexpected ready message" } }
+                        open = true
+                        known = match m.selectors { .Some(all) => all.clone(), .None => [] }
+                        ready(TunnelReady { tunnel_id: "${m.tunnel_id ?? ""}", selectors: known.clone(), config_hash: "${m.config_hash ?? ""}" })?
+                    }
+                    "open" => {
+                        if flow_at(flows, id) is .Some(_) { reset(mut socket, id, "protocol_error", .None)?; continue }
+                        if !allowed(known, m) { open_failed(mut socket, id, "selector_not_allowed", .None)?; continue }
+                        let kind: str = match m.transport { .Some(t) => t.kind.clone(), .None => "tcp" }
+                        let name: Option<str> = match m.transport { .Some(t) => if t.kind == "tls" { t.server_name.clone() } else { .None }, .None => .None }
+                        let dialed = dial(DialTarget { connection_id: id, selector_id: "${m.selector_id ?? ""}", host: "${m.host ?? ""}", port: (m.port ?? 0).to_u16(), server_name: name })
+                        match move dialed {
+                            .Ok(wire) => {
+                                flows.push(TunnelFlow { id, wire, credit: m.window ?? 0, delivered: 0, waiting: [], sent_all: false, got_all: false })
+                                write_text(mut socket, "/tunnel", "{\"type\":\"openOk\",\"connId\":$id,\"transport\":{\"type\":${std.json.encode(kind)}},\"window\":${options.window}}")?
+                            }
+                            .Err(why) => open_failed(mut socket, id, why.reason, why.os_code)?
+                        }
+                    }
+                    "fin" => match flow_at(flows, id) {
+                        .Some(i) if !flows[i].got_all => { flows[i].got_all = true }
+                        _ => reset(mut socket, id, "protocol_error", .None)?
+                    }
+                    "windowUpdate" => { if flow_at(flows, id) is .Some(i) { flows[i].credit += m.increment ?? 0 } }
+                    "reset" => { if flow_at(flows, id) is .Some(i) { drop_at(mut flows, i) } }
+                    _ => {}
+                }
+            }
+            .Some(.Binary(data)) => {
+                if !open || data.len() <= 4 { fail GuestProtocolError { message: "unexpected tunnel data frame" } }
+                let id = id_of(data.view_of())
+                match flow_at(flows, id) {
+                    .Some(i) if !flows[i].got_all => {
+                        if !deliver(mut flows[i], data[4..data.len()]) {
+                            reset(mut socket, id, "connection_error", .None)?
+                            drop_at(mut flows, i)
+                            continue
+                        }
+                        if flows[i].delivered * 2 >= options.window {
+                            let n = flows[i].delivered
+                            flows[i].delivered = 0
+                            write_text(mut socket, "/tunnel", "{\"type\":\"windowUpdate\",\"connId\":$id,\"increment\":$n}")?
+                        }
+                    }
+                    _ => reset(mut socket, id, "protocol_error", .None)?
+                }
+            }
+            _ => {}
+        }
+        let i = 0u64
+        while i < flows.len() {
+            if !pump(mut socket, mut flows[i])? {
+                reset(mut socket, flows[i].id, "connection_error", .None)?
+                drop_at(mut flows, i)
+            } else if flows[i].sent_all && flows[i].got_all { drop_at(mut flows, i) } else { i += 1 }
+        }
+    }
+}
+
+/// The connection a tunnel makes when nothing else is asked of it.
+pub fn dial_direct(to: DialTarget, timeout_ms: u64 = 10_000) -> Result<http.Socket, DestinationDialFailed> needs { distilled.Sockets } { try direct(to, timeout_ms) }
+
+priv fn direct(to: DialTarget, timeout_ms: u64) -> http.Socket from {} needs { distilled.Sockets } fails { DestinationDialFailed } {
+    try { distilled.connect_tcp(to.host, to.port, to.server_name, timeout_ms)? } catch {
+        e => fail DestinationDialFailed { message: "dialing ${to.host}:${to.port}: ${e.message}", reason: if e.timed_out { "connection_timed_out" } else { "connection_error" } }
+    }
+}
+
+priv fn flow_at(flows: Vec<TunnelFlow>, id: u64) -> Option<u64> {
+    for i in 0u64..flows.len() { if flows[i].id == id { return .Some(i) } }
+    .None
+}
+
+priv fn drop_flow(move f: TunnelFlow) needs { distilled.Sockets } {
+    let TunnelFlow { wire, .. } = move f
+    wire.close_before(0)
+}
+
+priv fn drop_at(mut flows: Vec<TunnelFlow>, i: u64) needs { distilled.Sockets } {
+    if move (try flows.swap_remove(i)) is .Ok(f) { drop_flow(move f) }
+}
+
+priv fn drop_flows(move flows: Vec<TunnelFlow>) needs { distilled.Sockets } {
+    flows.drain_with({ move f => drop_flow(move f) })
+}
+
+priv fn reset(mut socket: distilled.Socket, id: u64, reason: str, os_code: Option<str>) needs { distilled.Sockets } fails { GuestSocketError } {
+    write_text(mut socket, "/tunnel", "{${object_of([("type", "\"reset\""), ("connId", "$id"), ("reason", std.json.encode(reason)), ("osCode", text(os_code))])}}")?
+}
+
+priv fn open_failed(mut socket: distilled.Socket, id: u64, reason: str, os_code: Option<str>) needs { distilled.Sockets } fails { GuestSocketError } {
+    write_text(mut socket, "/tunnel", "{${object_of([("type", "\"openFail\""), ("connId", "$id"), ("reason", std.json.encode(reason)), ("osCode", text(os_code))])}}")?
+}
+
+/// Writes to the destination, and says whether it could.
+priv fn deliver(mut f: TunnelFlow, data: [u8]) -> bool needs { distilled.Sockets } {
+    let until = http.read_deadline(std.sys.Clock.now(), 10_000)
+    let sent: Option<()> = try f.wire.write_all(data, until)
+    f.delivered += data.len().to_i64()
+    sent is .Some(_)
+}
+
+/// Carries what the destination has said to the instance, as far as its credit goes. False when
+/// the connection broke.
+priv fn pump(mut socket: distilled.Socket, mut f: TunnelFlow) -> bool needs { distilled.Sockets } fails { GuestSocketError } {
+    if f.waiting.len() == 0 && !f.sent_all {
+        let into = std.bytes.Bytes.new()
+        let got: i64 = try { f.wire.read(mut into, 65_536, http.read_deadline(std.sys.Clock.now(), 1))?.to_i64() } catch {
+            std.sys.IoError { kind, .. } => if kind is .TimedOut { -1 } else { -2 }
+            _ => -2
+        }
+        if got == -2 { return false }
+        if got == 0 {
+            f.sent_all = true
+            write_text(mut socket, "/tunnel", "{\"type\":\"fin\",\"connId\":${f.id}}")?
+        }
+        if got > 0 { f.waiting.push_bytes(into.view_of()) }
+    }
+    if f.waiting.len() > 0 && f.credit > 0 {
+        let n = if f.waiting.len().to_i64() > f.credit { f.credit.to_u64() } else { f.waiting.len() }
+        write_data(mut socket, "/tunnel", f.id, f.waiting[0..n])?
+        f.credit -= n.to_i64()
+        f.waiting = f.waiting[n..f.waiting.len()].to_vec()
+    }
+    true
+}

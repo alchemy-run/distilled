@@ -18,8 +18,28 @@ priv fn against(what: str, answers: Vec<Vec<distilled.SocketMessage>>) -> Vec<st
     }
 }
 
+/// A TCP server that answers one connection with what it is sent, in capitals, and hangs up.
+priv fn shout(listener: std.os.Fd) needs { std.sys.Net, std.sys.Poll, std.sys.Clock } {
+    let _: Option<()> = try {
+        let sock = http.Socket.from_fd(std.sys.Net.accept(listener)?)?
+        let until = http.read_deadline(std.sys.Clock.now(), 5_000)
+        let got = std.bytes.Bytes.new()
+        let n = sock.read(mut got, 100, until) ?? 0
+        if n > 0 { let _: Option<()> = try sock.write_all(std.text.upper(std.text.from_utf8_lossy(got.view_of())), until) }
+        sock.close_before(until)
+        .Some(())
+    } catch { _ => .None }
+}
+
 priv fn result_of(what: str) -> str needs { GuestSockets } {
     try {
+        if what.starts_with("tunnel ") {
+            let to = std.num.parse_u64(what[7..what.len()]) ?? 0
+            serve_destination_tunnel(["*.lan"], TunnelOptions {}, { told => assert told.tunnel_id == "t1" }, { target =>
+                assert target.host == "db.lan"
+                dial_direct(DialTarget { host: "127.0.0.1", port: to.to_u16(), ..target.clone() })
+            })?
+        }
         if what == "signaling" {
             let s = open_signaling()?
             defer s.close()
@@ -36,6 +56,7 @@ priv fn result_of(what: str) -> str needs { GuestSockets } {
         let more = p.read(b)? ?? []
         "${std.text.from_utf8_lossy(got.view_of())} ${std.text.from_utf8_lossy(more.view_of())}"
     } catch {
+        DestinationTunnelRefused { code, .. } => "ended: $code"
         GuestPortRefused { message, .. } => "refused: $message"
         SignalingRequestFailed { message, kind } => "$kind failed: $message"
         GuestSocketError { message, .. } => "socket: $message"
@@ -66,6 +87,31 @@ test "connections share a socket and keep their own bytes" {
         assert seen == ["GET /port-forward?port=22&mode=multiplexed&token=t HTTP/1.1", "0x00000002746f2062", "0x00000001746f2061", "aa b"]
         let refused = against("port", [[], [], [.Binary([0, 0, 0, 1])]])?
         assert refused[3].starts_with("refused: guest port 22 closed connection 1")
+    }
+}
+
+test "the instance's connections are made from here" {
+    provide { std.sys.Net.Live, std.sys.Poll.Live, std.sys.Clock.Live, std.sys.Random.Live, std.sys.TlsRoots.Empty, http.LiteralLookup, std.tasks.Tasks = std.tasks.PoolTasks, http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, InstanceConnection.Of(InstanceConfig { api_url: "https://guest.test", token: distilled.Secret.new("t") }) } {
+        let listener = std.sys.Net.listen(std.sys.SocketAddr.localhost(0), std.sys.ListenOptions {})?
+        defer std.sys.Net.close_quiet(move listener)
+        let port = std.sys.Net.local_port(listener)?
+        let open = "{\"type\":\"open\",\"connId\":1,\"selectorId\":\"s\",\"host\":\"db.lan\",\"port\":80,\"transport\":{\"type\":\"tcp\"},\"window\":3}"
+        let denied = "{\"type\":\"open\",\"connId\":2,\"selectorId\":\"s\",\"host\":\"else.where\",\"port\":80,\"transport\":{\"type\":\"tcp\"},\"window\":3}"
+        let seen = scope {
+            let server: std.tasks.Task<(), std.tasks.NoError> = fork { shout(listener) }
+            let seen = against("tunnel $port", [
+                [], [.Text("{\"type\":\"ready\",\"version\":1,\"tunnelId\":\"t1\",\"selectors\":[{\"id\":\"s\",\"kind\":\"domain\",\"value\":\"*.lan\"}],\"configHash\":\"h\"}"), .Text(denied)],
+                [.Text(open)], [.Binary([0, 0, 0, 1, 104, 101, 108, 108, 111])],
+                [.Text("{\"type\":\"windowUpdate\",\"connId\":1,\"increment\":10}")], [], [.Text("{\"type\":\"error\",\"code\":\"INSTANCE_STOPPED\"}")],
+            ]) ?? []
+            let _ = std.tasks.Task.join<(), std.tasks.NoError>(move server)
+            seen
+        }
+        assert seen[2] == "{\"type\":\"openFail\",\"connId\":2,\"reason\":\"selector_not_allowed\"}"
+        assert seen[3] == "{\"type\":\"openOk\",\"connId\":1,\"transport\":{\"type\":\"tcp\"},\"window\":1048576}"
+        // Three bytes of credit, and the rest once there is more.
+        assert seen[4] == "0x0000000148454c" && seen[5] == "0x000000014c4f"
+        assert seen[6] == "{\"type\":\"fin\",\"connId\":1}" && seen[7] == "ended: INSTANCE_STOPPED"
     }
 }
 
