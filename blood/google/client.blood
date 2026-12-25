@@ -81,7 +81,7 @@ pub layer Credentials.Federated(move source: Federation, move settings: Settings
     let cache: std.sync.Shared<std.sync.Mutex<distilled.TokenState>> = distilled.token_cache()
     fn resolve() -> Config fails { distilled.CredentialsError } {
         let t = match distilled.refreshing<distilled.CredentialsError>(cache, { => try { source.exchange(distilled.IdentityToken.token()?)? } }) { .Ok(t) => t, .Err(e) => fail e }
-        configured(t, .Metadata { account: "default", scopes: [] }, settings)
+        configured(t, .Metadata { account: "default", scopes: [], host: "metadata.google.internal" }, settings)
     }
 }
 

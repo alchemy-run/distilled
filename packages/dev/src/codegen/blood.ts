@@ -451,6 +451,24 @@ const doc = (text: string | undefined, indent = ""): string[] => {
   return out.map((l) => `${indent}/// ${l}`);
 };
 
+/** The cases of a name the JSON derive can write for every member of a type. */
+const CASES = ["camelCase", "PascalCase", "kebab-case"] as const;
+const inCase = (form: string, name: string): string => {
+  const words = name.split("_").filter(Boolean);
+  if (form === "kebab-case") return words.join("-");
+  return words.map((w, i) => (i === 0 && form === "camelCase" ? w : upperFirst(w))).join("");
+};
+/** The case that spells the most of a type's names, when stating it is shorter than each name. */
+const sharedCase = (fields: ReadonlyArray<{ name: string; wire: string }>): string | undefined => {
+  const cost = (form?: string): number =>
+    fields.reduce(
+      (n, f) => n + ((form ? inCase(form, f.name) : f.name) === f.wire ? 0 : 30 + f.wire.length),
+      form ? 40 : 0,
+    );
+  const best = CASES.map((form) => ({ form, cost: cost(form) })).sort((a, b) => a.cost - b.cost)[0];
+  return best.cost < cost() ? best.form : undefined;
+};
+
 const jsonImpl = (name: string, to: string[], from: string[]): string[] => [
   `impl std.Json for ${name} {`,
   "    fn to_json(x: Self, mut out: [u8], mut at: u64) {",
@@ -1593,22 +1611,33 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         fields.length > 40 ||
         fields.some((f) => f.kind === "patch" || f.wire === "" || has(f.traits, "family")));
     const lines = [...doc(def.traits?.["smithy.api#documentation"])];
-    const derive = !plainInput && !manual && !xml;
-    if (derive) lines.push("@derive(std.Json)");
+    const derive = plainInput || xml ? undefined : manual ? "distilled.Object" : "std.Json";
+    // A header is not in the body, but the JSON names of a type must differ.
+    const keys = fields.map((f) =>
+      derive === "std.Json" &&
+      f.binding !== "body" &&
+      fields.some((x) => x !== f && x.binding === "body" && x.wire === f.wire)
+        ? `header:${f.wire}`
+        : f.wire,
+    );
+    const all =
+      derive === "std.Json"
+        ? sharedCase(fields.map((f, i) => ({ name: f.name.replace(/^r#/, ""), wire: keys[i] })))
+        : undefined;
+    if (derive) lines.push(`@derive(${derive})`);
+    if (all) lines.push(`@std.Json(rename_all: ${str(all)})`);
     lines.push(`pub struct ${name} {`);
-    for (const f of fields) {
+    fields.forEach((f, i) => {
       lines.push(...doc(f.doc, "    "));
       const attrs: string[] = [];
-      // A header is not in the body, but the JSON names of a type must differ.
-      const key =
-        f.binding !== "body" &&
-        fields.some((x) => x !== f && x.binding === "body" && x.wire === f.wire)
-          ? `header:${f.wire}`
-          : f.wire;
-      if (f.name !== key) attrs.push(`rename: ${str(key)}`);
-      if (f.kind !== "plain" && !(f.required && f.binding === "body"))
+      const numbered = has(f.traits, "family");
+      const key = numbered ? keys[i].replace("[n]", "") : keys[i];
+      const plain = f.name.replace(/^r#/, "");
+      if ((all ? inCase(all, plain) : plain) !== key) attrs.push(`rename: ${str(key)}`);
+      if (derive === "std.Json" && f.kind !== "plain" && !(f.required && f.binding === "body"))
         attrs.push("omit_empty: true");
-      if (derive && attrs.length) lines.push(`    @std.Json(${attrs.join(", ")})`);
+      if (derive === "distilled.Object" && numbered) attrs.push("numbered: true");
+      if (derive && attrs.length) lines.push(`    @${derive}(${attrs.join(", ")})`);
       const initial =
         proto3 && f.kind === "plain"
           ? zeroOf(f)
@@ -1618,72 +1647,16 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
               ? " = .None"
               : "";
       lines.push(`    pub ${f.name}: ${typeOf(f)}${initial}`);
-    }
+    });
     if (open) {
       lines.push(
         "    /// The keys the API sends that this type does not declare.",
+        ...(derive ? ["    @distilled.Object(rest: true)"] : []),
         `    pub ${extraName}: Map<str, std.json.Value> = Map.new()`,
       );
     }
     lines.push("}", "");
-    if (xml) return [...lines, ...xmlImpls(id, fields)];
-    if (!manual) return lines;
-    const known = fields.map((f) => str(f.wire)).join(" | ");
-    return [
-      ...lines,
-      ...jsonImpl(
-        name,
-        [
-          "let w = std.json.Writer.new()",
-          "w.object { w =>",
-          ...fields.map((f) =>
-            has(f.traits, "family")
-              ? `    ${given(f, "x", (v) => `for key in ${v}.keys_view() { if ${v}.get_view(key) is .Some(one) { w.field(key, one) } }`)}`
-              : `    ${writeField(f, `x.${f.name}`)}`,
-          ),
-          ...(open
-            ? [
-                `    for key in x.${extraName}.keys_view() {`,
-                `        if x.${extraName}.get_view(key) is .Some(v) { w.field(key, v) }`,
-                "    }",
-              ]
-            : []),
-          "}",
-          "std.json.put_raw_or_null(mut out, mut at, std.json.Writer.finish(move w))",
-        ],
-        [
-          "let raw = std.json.raw_value_at(bytes, mut at, depth)?",
-          "let c = std.json.Cursor.new(raw)",
-          ...(open
-            ? [
-                "let extra: Map<str, std.json.Value> = Map.new()",
-                "let rest = std.json.Cursor.new(raw)",
-                "while rest.next_field()? is .Some(f) {",
-                "    let key = f.key_str()?",
-                "    match key {",
-                ...(known ? [`        ${known} => {}`] : []),
-                "        _ => { extra.insert(key.clone(), f.value.decode<std.json.Value>()?) }",
-                "    }",
-                "}",
-              ]
-            : []),
-          `${name} {`,
-          ...fields.map((f) => {
-            const wire = str(f.wire);
-            const read = has(f.traits, "family")
-              ? `distilled.numbered<${f.inner.slice(9, -1)}>(raw, ${str(f.wire.replace("[n]", ""))})?`
-              : f.kind === "patch"
-                ? `c.patch_field<${f.inner}>(${wire})?`
-                : f.required
-                  ? `c.field(${wire})?.decode<${typeOf(f)}>()?`
-                  : `if c.opt_field(${wire})? is .Some(v) { .Some(v.decode<${f.inner}>()?) } else { .None }`;
-            return `    ${f.name}: ${read},`;
-          }),
-          ...(open ? [`    ${extraName}: extra,`] : []),
-          "}",
-        ],
-      ),
-    ];
+    return xml ? [...lines, ...xmlImpls(id, fields)] : lines;
   };
 
   const enumValues = (id: string): string[] => [
@@ -1703,9 +1676,11 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     const other = names.take(variants.includes("Other") ? "Unlisted" : "Other");
     return [
       ...doc(shapes[id].traits?.["smithy.api#documentation"]),
-      ...(values.length > DERIVE_LIMIT ? [] : ["@derive(std.Eq)"]),
+      `@derive(${values.length > DERIVE_LIMIT ? "" : "std.Eq, "}distilled.Open)`,
       `pub enum ${name} {`,
-      ...variants.map((v) => `    ${v}`),
+      ...variants.map((v, i) =>
+        v === values[i] ? `    ${v}` : `    @distilled.Open(is: ${str(values[i])}) ${v}`,
+      ),
       "    /// A value this SDK does not know.",
       `    ${other}(str)`,
       "}",
@@ -1718,20 +1693,6 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
             "",
           ]
         : []),
-      `pub fn ${name}.to_str(x: ${name}) -> str {`,
-      "    match x {",
-      ...values.map((v, i) => `        .${variants[i]} => ${str(v)}`),
-      `        .${other}(v) => v.clone()`,
-      "    }",
-      "}",
-      "",
-      `pub fn ${name}.from_str(value: str) -> ${name} {`,
-      "    match value {",
-      ...values.map((v, i) => `        ${str(v)} => .${variants[i]}`),
-      `        _ => .${other}(value.clone())`,
-      "    }",
-      "}",
-      "",
       ...(xml
         ? xmlText(
             name,
@@ -1739,11 +1700,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
             `${name}.from_str(aws.FromXml.read<str>(v)?)`,
             id,
           )
-        : jsonImpl(
-            name,
-            ["std.Json.to_json<str>(x.to_str(), mut out, mut at)"],
-            [`${name}.from_str(std.Json.from_json_at<str>(bytes, mut at, depth)?)`],
-          )),
+        : []),
     ];
   };
 
@@ -1764,7 +1721,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     const cases = Object.entries<any>(shapes[id].members ?? {}).map(([member, m]) => {
       const base = typeRef(m.target);
       return {
-        wire: str(traitOf(m.traits, "jsonName") ?? member),
+        wire: String(traitOf(m.traits, "jsonName") ?? member),
         variant: names.take(pascal(member)),
         type: holding(id, m.target, base),
       };
@@ -1772,35 +1729,16 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     const other = names.take(cases.some((c) => c.variant === "Other") ? "Unlisted" : "Other");
     return [
       ...doc(shapes[id].traits?.["smithy.api#documentation"]),
+      "@derive(distilled.Keyed)",
       `pub enum ${name} {`,
-      ...cases.map((c) => `    ${c.variant}(${c.type})`),
+      ...cases.map(
+        (c) =>
+          `    ${c.wire === c.variant ? "" : `@distilled.Keyed(is: ${str(c.wire)}) `}${c.variant}(${c.type})`,
+      ),
       "    /// A case this SDK does not know.",
       `    ${other}(std.json.Value)`,
       "}",
       "",
-      ...jsonImpl(
-        name,
-        [
-          `if x is .${other}(v) { std.Json.to_json<std.json.Value>(v, mut out, mut at); return }`,
-          "let w = std.json.Writer.new()",
-          "w.object { w =>",
-          "    match x {",
-          ...cases.map((c) => `        .${c.variant}(v) => w.field(${c.wire}, v)`),
-          `        .${other}(_) => {}`,
-          "    }",
-          "}",
-          "std.json.put_raw_or_null(mut out, mut at, std.json.Writer.finish(move w))",
-        ],
-        [
-          "let raw = std.json.raw_value_at(bytes, mut at, depth)?",
-          "let c = std.json.Cursor.new(raw)",
-          ...cases.map(
-            (c) =>
-              `if c.opt_field(${c.wire})? is .Some(v) { return .${c.variant}(v.decode<${c.type}>()?) }`,
-          ),
-          `.${other}(c.decode<std.json.Value>()?)`,
-        ],
-      ),
     ];
   };
 
@@ -1982,7 +1920,12 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       return [
         {
           type: holding(id, m.target, base),
-          variant: names.take(variant),
+          // The union's own name says nothing in its cases.
+          variant: names.take(
+            /^[A-Z]/.test(variant.slice(name.length)) && variant.startsWith(name)
+              ? variant.slice(name.length)
+              : variant,
+          ),
           rank,
           tags,
           // An enum takes any string: only its own values count here.
@@ -1993,6 +1936,26 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     if (cases.length === 0) refuse(`the union ${local(id)} has no cases`);
     const ordered = [...cases].sort((a, b) => a.rank - b.rank);
     const lastText = ordered.filter((c) => c.values || c.type === "str").at(-1);
+    const derived =
+      ordered.length <= READ_LIMIT &&
+      ordered.every((c) => c.tags.every(([k, v]) => !/[=&]/.test(k) && !v.includes("&")));
+    if (derived)
+      return [
+        ...doc(shapes[id].traits?.["smithy.api#documentation"]),
+        "@derive(distilled.OneOf)",
+        `pub enum ${name} {`,
+        ...ordered.map((c) => {
+          const told = [
+            ...(c.tags.length
+              ? [`has: ${str(c.tags.map(([k, v]) => `${k}=${v}`).join("&"))}`]
+              : []),
+            ...(c.values && c !== lastText ? ["known: true"] : []),
+          ];
+          return `    ${told.length ? `@distilled.OneOf(${told.join(", ")}) ` : ""}${c.variant}(${c.type})`;
+        }),
+        "}",
+        "",
+      ];
     const reads = (some: typeof ordered, found: (value: string) => string): string[] =>
       some.flatMap((c) => {
         const read = `try { return ${found(`.${c.variant}(std.Json.from_json_at<${c.type}>(bytes, mut at, depth)?)`)} } catch { std.json.Bad { .. } => { at = start } }`;
@@ -3708,7 +3671,10 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           ? `    call = distilled.open_session_call(mut to, call, media_target, ${str(String(http.media.root))}, file)`
           : l,
       );
-      if (file.kind !== "plain") (opens.splice(from + 1, 1), opens.splice(from - 1, 1));
+      if (file.kind !== "plain") {
+        opens.splice(from + 1, 1);
+        opens.splice(from - 1, 1);
+      }
       const settle = (done: string): string[] => [
         `        .Done(value) => ${done}`,
         ...raise,

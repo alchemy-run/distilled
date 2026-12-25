@@ -1,0 +1,96 @@
+namespace distilled
+
+@derive(std.Eq, distilled.Open)
+pub enum Kind {
+    @distilled.Open(is: "machine-identity") MachineIdentity
+    @distilled.Open(is: "user") User
+    /// A value this SDK does not know.
+    Other(str)
+}
+
+@derive(std.Json)
+pub struct A { pub kind: str, pub id: i64 }
+@derive(std.Json)
+pub struct B { pub kind: str, pub name: Option<str> = .None }
+
+@derive(distilled.OneOf)
+pub enum Item {
+    @distilled.OneOf(known: true) Kind(Kind)
+    Str(str)
+    List(Vec<i64>)
+    @distilled.OneOf(has: "kind=a&id=x") Never(A)
+    @distilled.OneOf(has: "kind=a") A(A)
+    @distilled.OneOf(has: "kind=b") B(B)
+}
+
+test "an open enum" {
+    assert Kind.from_str("user") == .User
+    assert Kind.from_str("nope") == .Other("nope")
+    assert Kind.MachineIdentity.to_str() == "machine-identity"
+    assert encode(Kind.MachineIdentity) == "\"machine-identity\""
+    assert std.json.decode<Kind>("\"user\"")? == .User
+}
+
+test "a union" {
+    for t in ["\"user\"", "\"zzz\"", "[1,2]", "{\"kind\":\"a\",\"id\":3}"] {
+        assert encode(std.json.decode<Item>(t)?) == t
+    }
+    assert std.json.decode<Item>("\"user\"")? is .Kind(.User)
+    assert std.json.decode<Item>("\"zzz\"")? is .Str(_)
+    assert std.json.decode<Item>("{\"kind\":\"b\"}")? is .B(_)
+    assert (try std.json.decode<Item>("{\"kind\":\"c\"}")) is .Err(_)
+}
+
+@derive(Keyed)
+pub enum Choice {
+    @Keyed(is: "s3") S3(A)
+    Count(i64)
+    /// A case this SDK does not know.
+    Other(std.json.Value)
+}
+
+test "a union keyed by its case" {
+    for t in ["{\"s3\":{\"kind\":\"a\",\"id\":3}}", "{\"Count\":4}", "{\"new\":[1,2]}"] {
+        assert encode(std.json.decode<Choice>(t)?) == t
+    }
+    assert std.json.decode<Choice>("{\"new\":1}")? is .Other(_)
+    assert std.json.decode<Vec<Choice>>("[{\"Count\":4},{\"Count\":5}]")?.len() == 2
+}
+
+@derive(Object)
+pub struct Change {
+    pub id: str
+    @Object(rename: "displayName") pub display_name: std.FieldPatch<str> = .Unchanged
+    pub size: std.FieldPatch<i64> = .Unchanged
+    pub note: Option<str> = .None
+    /// Always sent, and can be null.
+    pub parent: Option<str>
+    @Object(rename: "net", numbered: true) pub net: Option<Map<str, str>> = .None
+    @Object(rest: true) pub extra: Map<str, std.json.Value> = Map.new()
+}
+
+test "an object with patches, numbered members and others" {
+    assert encode(Change { id: "a", parent: .None }) == "{\"id\":\"a\",\"parent\":null}"
+    let t = "{\"id\":\"a\",\"displayName\":null,\"size\":3,\"note\":\"n\",\"parent\":\"p\"}"
+    let v = std.json.decode<Change>(t)?
+    assert v.display_name is .Clear
+    assert v.size == .Set(3)
+    assert encode(v) == t
+    let more = std.json.decode<Change>("{\"id\":\"a\",\"parent\":null,\"net0\":\"x\",\"net1\":\"y\",\"z\":[1]}")?
+    assert more.display_name is .Unchanged
+    assert more.net is .Some(n) && n.len() == 2
+    assert more.extra.get_view("z") is .Some(_)
+    assert (try std.json.decode<Change>("{\"parent\":null}")) is .Err(_)
+}
+
+@derive(std.Json)
+@std.Json(rename_all: "PascalCase")
+pub struct Raw { pub r#type: str, pub r#move_to: Option<i64> }
+
+@derive(Object)
+pub struct RawObject { pub r#type: str }
+
+test "a keyword's own name is its key" {
+    assert encode(Raw { r#type: "a", r#move_to: .Some(1) }) == "{\"Type\":\"a\",\"MoveTo\":1}"
+    assert encode(RawObject { r#type: "a" }) == "{\"type\":\"a\"}"
+}

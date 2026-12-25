@@ -1,0 +1,483 @@
+namespace distilled
+
+/// `@distilled.Open(is: "in-progress")` on a variant: the text it stands for, when that is not
+/// its own name.
+pub struct OpenAttrs { pub is: str = "" }
+
+/// An enum of texts that a provider may add to: a text no variant stands for is the last
+/// variant, which holds it. `@derive(distilled.Open)` writes `T.to_str`, `T.from_str` and the
+/// type's JSON.
+@deriver(
+    distilled.derive_open,
+    attrs: distilled.OpenAttrs,
+    outputs: ["default", "fn {T}.to_str", "fn {T}.from_str", "impl std.Json for {T}"],
+    uses: [std.Json, distilled.missing],
+)
+pub trait Open {
+    /// Whether a variant stands for this text.
+    fn knows(text: str) -> bool
+}
+
+/// `@distilled.OneOf(..)` on a variant of a union: what tells its value from the other cases'.
+pub struct OneOfAttrs {
+    /// Members with one value, `kind=user&version=2`.
+    pub has: str = ""
+    /// The case is an enum, and only the texts it knows are its.
+    pub known: bool = false
+}
+
+/// A union without a tag. Its value is the first case, in the order they are declared, that
+/// reads. `@derive(distilled.OneOf)` writes its JSON.
+@deriver(
+    distilled.derive_one_of,
+    attrs: distilled.OneOfAttrs,
+    outputs: ["default", "impl std.Json for {T}"],
+    uses: [std.Json, std.json.Bad, std.json.Kind, distilled.Open, distilled.missing, distilled.no_case, distilled.field_is, distilled.text_in],
+)
+pub trait OneOf {
+    fn cases() -> u64
+}
+
+/// The text at `at`, when it is one an enum knows.
+pub fn text_in<T: Open>(bytes: [u8], at: u64) -> bool {
+    (try std.json.Cursor.new(bytes[at..]).as_str()).ok() is .Some(v) && Open.knows<T>(v)
+}
+
+pub fn no_case(at: u64, expected: str) -> std.json.Bad {
+    std.json.Bad { at, field: .None, expected: expected.clone(), found: .Other }
+}
+
+priv fn param_of(name: str, ty: std.meta.Ty) -> std.meta.ParamSig {
+    std.meta.ParamSig { name: name.clone(), ty, convention: .Read, attrs: [], refined: .None }
+}
+
+priv fn op(name: str, body: std.meta.Expr) -> std.meta.ImplFn {
+    std.meta.ImplFn { name: name.clone(), overflow: .Default, body }
+}
+
+/// The JSON impl's functions that every type writes alike: `from_json` and `absent`.
+priv fn alike(mut b: std.meta.Builder, s: std.meta.Schema, ty: std.meta.Ty) -> Vec<std.meta.ImplFn> fails { std.meta.Refused } {
+    let json = std.meta.declared_use(s, "std.Json")?
+    let missing = std.meta.declared_use(s, "distilled.missing")?
+    let name = std.meta.def_info(s, s.target).name
+    let bytes = std.meta.param(mut b, 0)
+    let at = std.meta.param(mut b, 1)
+    let whole = quote { $json.from_json_at::<$ty>($bytes, mut $at, 0u64)? }
+    let absent = quote { fail $missing($name) }
+    [op("from_json", whole), op("absent", absent)]
+}
+
+@budget(max_steps: 5000000)
+pub fn derive_open(s: std.meta.Schema) -> std.meta.DerivePlan {
+    try { open_plan(s)? } catch { std.meta.Refused { field, reason } => std.meta.DerivePlan.Refuse { field, reason } }
+}
+
+priv fn open_plan(s: std.meta.Schema) -> std.meta.DerivePlan fails { std.meta.Refused } {
+    let info = std.meta.def_info(s, s.target)
+    let std.meta.DefShape.Enum { variants, .. } = info.shape else {
+        fail std.meta.Refused { field: "", reason: "only an enum derives distilled.Open" }
+    }
+    let json = std.meta.declared_use(s, "std.Json")?
+    let b = std.meta.builder(s)
+    let target = s.target
+    let ty = std.meta.push_ty(mut b, std.meta.TyNode.Named { def: target, args: [] })
+    let text_ty = std.meta.push_ty(mut b, std.meta.TyNode.Str)
+    let to: Vec<std.meta.MatchArm> = []
+    let from: Vec<std.meta.MatchArm> = []
+    let knows: Vec<std.meta.MatchArm> = []
+    let value = std.meta.param(mut b, 0)
+    let last = variants.len() - 1
+    for i in 0..variants.len() {
+        let v = variants[i].clone()
+        let name = v.name.clone()
+        if i == last {
+            let held = std.meta.local(mut b, "v")
+            let pat = std.meta.bind_pat(mut b, "v")
+            let fields: Vec<std.meta.PatField> = [std.meta.PatField { name: v.fields[0].name.clone(), pat }]
+            let holds = std.meta.push_pat(mut b, .Variant { ty: target, variant: name.clone(), fields })
+            to.push(std.meta.arm(mut b, holds, quote { $held.clone() }))
+            let other = std.meta.wild_pat(mut b)
+            from.push(std.meta.arm(mut b, other, quote { $target.$name($value.clone()) }))
+            let none = std.meta.wild_pat(mut b)
+            knows.push(std.meta.arm(mut b, none, quote { false }))
+            continue
+        }
+        let text = std.meta.attr_str(v.attrs, "is", v.name)?
+        let is = std.meta.push_pat(mut b, .Variant { ty: target, variant: name.clone(), fields: [] })
+        let lit = std.meta.str_lit(mut b, text)
+        to.push(std.meta.arm(mut b, is, lit))
+        let one = std.meta.str_pat(mut b, text)
+        from.push(std.meta.arm(mut b, one, quote { $target.$name {} }))
+        let two = std.meta.str_pat(mut b, text)
+        knows.push(std.meta.arm(mut b, two, quote { true }))
+    }
+    let to_str = quote { match $value { ..$to } }
+    let from_str = quote { match $value { ..$from } }
+    let known = quote { match $value { ..$knows } }
+    let to_str_fn = std.meta.emitted_def(0)
+    let from_str_fn = std.meta.emitted_def(1)
+    let bytes = std.meta.param(mut b, 0)
+    let at = std.meta.param(mut b, 1)
+    let out = std.meta.param(mut b, 1)
+    let end = std.meta.param(mut b, 2)
+    let depth = std.meta.param(mut b, 2)
+    let write = quote { $json.to_json::<$text_ty>($to_str_fn($value), mut $out, mut $end) }
+    let read = quote { $from_str_fn($json.from_json_at::<$text_ty>($bytes, mut $at, $depth)?) }
+    let fns = alike(mut b, s, ty)?
+    fns.push(op("to_json", write))
+    fns.push(op("from_json_at", read))
+    std.meta.items(b, [
+        std.meta.Item.Fn { name: "${info.name}.to_str", params: [param_of("x", ty)], return_type: text_ty, needs: [], overflow: .Default, body: to_str }
+        std.meta.Item.Fn { name: "${info.name}.from_str", params: [param_of("value", text_ty)], return_type: ty, needs: [], overflow: .Default, body: from_str }
+        std.meta.Item.Impl { trait_def: s.trait_def, self_type: ty, fns: [op("knows", known)] }
+        std.meta.Item.Impl { trait_def: json, self_type: ty, fns }
+    ])
+}
+
+@budget(max_steps: 5000000)
+pub fn derive_one_of(s: std.meta.Schema) -> std.meta.DerivePlan {
+    try { one_of_plan(s)? } catch { std.meta.Refused { field, reason } => std.meta.DerivePlan.Refuse { field, reason } }
+}
+
+priv fn one_of_plan(s: std.meta.Schema) -> std.meta.DerivePlan fails { std.meta.Refused } {
+    let info = std.meta.def_info(s, s.target)
+    let std.meta.DefShape.Enum { variants, .. } = info.shape else {
+        fail std.meta.Refused { field: "", reason: "only an enum derives distilled.OneOf" }
+    }
+    let json = std.meta.declared_use(s, "std.Json")?
+    let open = std.meta.declared_use(s, "distilled.Open")?
+    let bad = std.meta.declared_use(s, "std.json.Bad")?
+    let text_in = std.meta.declared_use(s, "distilled.text_in")?
+    let field_is = std.meta.declared_use(s, "distilled.field_is")?
+    let no_case = std.meta.declared_use(s, "distilled.no_case")?
+    let b = std.meta.builder(s)
+    let target = s.target
+    let ty = std.meta.push_ty(mut b, std.meta.TyNode.Named { def: target, args: [] })
+    let x = std.meta.param(mut b, 0)
+    let out = std.meta.param(mut b, 1)
+    let end = std.meta.param(mut b, 2)
+    let bytes = std.meta.param(mut b, 0)
+    let at = std.meta.param(mut b, 1)
+    let depth = std.meta.param(mut b, 2)
+    let start = std.meta.local(mut b, "start")
+    let writes: Vec<std.meta.MatchArm> = []
+    let reads: Vec<std.meta.Expr> = []
+    for v in variants {
+        if v.fields.len() != 1 { fail std.meta.Refused { field: v.name.clone(), reason: "a case holds one value" } }
+        let name = v.name.clone()
+        let held_ty = v.fields[0].ty
+        let held = std.meta.local(mut b, "v")
+        let pat = std.meta.bind_pat(mut b, "v")
+        let holds = std.meta.push_pat(mut b, .Variant { ty: target, variant: name.clone(), fields: [std.meta.PatField { name: v.fields[0].name.clone(), pat }] })
+        writes.push(std.meta.arm(mut b, holds, quote { $json.to_json::<$held_ty>($held, mut $out, mut $end) }))
+        let read = quote {
+            try { return $target.$name($json.from_json_at::<$held_ty>($bytes, mut $at, $depth)?) } catch { $bad { .. } => { $at = $start } }
+        }
+        let has = std.meta.attr_str(v.attrs, "has", "")?
+        if has != "" {
+            for pair in has.split("&") {
+                let cut = pair.find("=") ?? 0
+                let key = pair[..cut].clone()
+                let want = pair[cut + 1..].clone()
+                read = quote { if $field_is($bytes, $start, $key, $want) { $read } else { () } }
+            }
+        }
+        if std.meta.attr_bool(v.attrs, "known")? {
+            read = quote { if $text_in::<$held_ty>($bytes, $start) { $read } else { () } }
+        }
+        reads.push(read)
+    }
+    let write = quote { match $x { ..$writes } }
+    let name = info.name.clone()
+    let none = quote { fail $no_case($start, $name) }
+    let u64_ty = std.meta.u64_ty(mut b)
+    let steps = std.meta.block_tail(mut b, reads, none)
+    let read = std.meta.let_expr(mut b, "start", u64_ty, quote { $at }, steps)
+    let fns = alike(mut b, s, ty)?
+    fns.push(op("to_json", write))
+    fns.push(op("from_json_at", read))
+    let count = quote { $(variants.len()) }
+    std.meta.items(b, [
+        std.meta.Item.Impl { trait_def: s.trait_def, self_type: ty, fns: [op("cases", count)] }
+        std.meta.Item.Impl { trait_def: json, self_type: ty, fns }
+    ])
+}
+
+/// `@distilled.Keyed(is: "s3")` on a variant: the key its value is under, when that is not the
+/// variant's own name.
+pub struct KeyedAttrs { pub is: str = "" }
+
+/// A union as an object with one key, which names the case. The last variant holds an object
+/// whose key no other has. `@derive(distilled.Keyed)` writes its JSON.
+@deriver(
+    distilled.derive_keyed,
+    attrs: distilled.KeyedAttrs,
+    outputs: ["default", "impl std.Json for {T}"],
+    uses: [std.Json, distilled.missing, distilled.put_case, distilled.case_of, distilled.any_case, distilled.skip_value],
+)
+pub trait Keyed {
+    fn cases() -> u64
+}
+
+/// `@distilled.Object(..)` on a member of an object.
+pub struct ObjectAttrs {
+    /// Its key, when that is not the field's name.
+    pub rename: str = ""
+    /// It holds every member the type does not declare.
+    pub rest: bool = false
+    /// It holds the members named as it is and then numbered: `net0`, `net1`.
+    pub numbered: bool = false
+}
+
+/// An object that `@derive(std.Json)` can't write: one with `FieldPatch` members, with members
+/// it does not declare, or with more members than that derive takes. An `Option` with a default
+/// is left out when it is `.None`.
+@deriver(
+    distilled.derive_object,
+    attrs: distilled.ObjectAttrs,
+    outputs: ["default", "impl std.Json for {T}"],
+    uses: [
+        std.Json, std.json.put, std.json.raw_value_at, distilled.missing, distilled.numbered,
+        distilled.put_member, distilled.put_optional, distilled.put_patch, distilled.put_members, distilled.put_numbered,
+        distilled.member, distilled.optional, distilled.patched, distilled.rest_of,
+    ],
+)
+pub trait Object {
+    fn members() -> u64
+}
+
+/// `{"key": value}`.
+pub fn put_case<T: std.Json>(value: T, key: str, mut out: [u8], mut at: u64) {
+    let first = true
+    std.json.put(mut out, mut at, "{")
+    put_member<T>(key, value, mut first, mut out, mut at)
+    std.json.put(mut out, mut at, "}")
+}
+
+/// The value under `key` in the object that starts at `at`, if it has one.
+pub fn case_of<T: std.Json>(bytes: [u8], at: u64, key: str) -> Option<T> fails { std.json.Bad } {
+    if std.json.Cursor.new(bytes[at..]).opt_field(key)? is .Some(v) { .Some(v.decode<T>()?) } else { .None }
+}
+
+/// The value at `at`, whatever it is.
+pub fn any_case(bytes: [u8], at: u64) -> std.json.Value fails { std.json.Bad } {
+    std.json.Cursor.new(bytes[at..]).decode<std.json.Value>()?
+}
+
+/// Moves `at` past the value there.
+pub fn skip_value(bytes: [u8], mut at: u64, depth: u64) fails { std.json.Bad } {
+    let _ = std.json.raw_value_at(bytes, mut at, depth)?
+}
+
+pub fn put_member<T: std.Json>(key: str, value: T, mut first: bool, mut out: [u8], mut at: u64) {
+    if first { first = false } else { std.json.put(mut out, mut at, ",") }
+    std.Json.to_json<str>(key, mut out, mut at)
+    std.json.put(mut out, mut at, ":")
+    std.Json.to_json<T>(value, mut out, mut at)
+}
+
+pub fn put_optional<T: std.Json>(key: str, value: Option<T>, mut first: bool, mut out: [u8], mut at: u64) {
+    if value is .Some(v) { put_member<T>(key, v, mut first, mut out, mut at) }
+}
+
+pub fn put_patch<T: std.Json>(key: str, value: std.FieldPatch<T>, mut first: bool, mut out: [u8], mut at: u64) {
+    match value {
+        .Unchanged => {}
+        .Clear => put_member<std.json.Value>(key, .Null, mut first, mut out, mut at)
+        .Set(v) => put_member<T>(key, v, mut first, mut out, mut at)
+    }
+}
+
+/// Each entry as a member.
+pub fn put_members<T: std.Json>(values: Map<str, T>, mut first: bool, mut out: [u8], mut at: u64) {
+    for key in values.keys_view() { if values.get_view(key) is .Some(v) { put_member<T>(key, v, mut first, mut out, mut at) } }
+}
+
+pub fn put_numbered<T: std.Json>(values: Option<Map<str, T>>, mut first: bool, mut out: [u8], mut at: u64) {
+    if values is .Some(v) { put_members<T>(v, mut first, mut out, mut at) }
+}
+
+pub fn member<T: std.Json>(raw: [u8], key: str) -> T fails { std.json.Bad } {
+    std.json.Cursor.new(raw).field(key)?.decode<T>()?
+}
+
+pub fn optional<T: std.Json>(raw: [u8], key: str) -> Option<T> fails { std.json.Bad } {
+    if std.json.Cursor.new(raw).opt_field(key)? is .Some(v) { .Some(v.decode<T>()?) } else { .None }
+}
+
+pub fn patched<T: std.Json>(raw: [u8], key: str) -> std.FieldPatch<T> fails { std.json.Bad } {
+    std.json.Cursor.new(raw).patch_field<T>(key)?
+}
+
+/// The members of an object that are not among `known`.
+pub fn rest_of(raw: [u8], known: Vec<str>) -> Map<str, std.json.Value> fails { std.json.Bad } {
+    let out: Map<str, std.json.Value> = Map.new()
+    let c = std.json.Cursor.new(raw)
+    while c.next_field()? is .Some(f) {
+        let key = f.key_str()?
+        if !known.contains(key) { out.insert(key.clone(), f.value.decode<std.json.Value>()?) }
+    }
+    out
+}
+
+@budget(max_steps: 5000000)
+pub fn derive_keyed(s: std.meta.Schema) -> std.meta.DerivePlan {
+    try { keyed_plan(s)? } catch { std.meta.Refused { field, reason } => std.meta.DerivePlan.Refuse { field, reason } }
+}
+
+priv fn keyed_plan(s: std.meta.Schema) -> std.meta.DerivePlan fails { std.meta.Refused } {
+    let info = std.meta.def_info(s, s.target)
+    let std.meta.DefShape.Enum { variants, .. } = info.shape else {
+        fail std.meta.Refused { field: "", reason: "only an enum derives distilled.Keyed" }
+    }
+    let json = std.meta.declared_use(s, "std.Json")?
+    let put_case = std.meta.declared_use(s, "distilled.put_case")?
+    let case_of = std.meta.declared_use(s, "distilled.case_of")?
+    let whole = std.meta.declared_use(s, "distilled.any_case")?
+    let skip = std.meta.declared_use(s, "distilled.skip_value")?
+    let b = std.meta.builder(s)
+    let target = s.target
+    let ty = std.meta.push_ty(mut b, std.meta.TyNode.Named { def: target, args: [] })
+    let x = std.meta.param(mut b, 0)
+    let out = std.meta.param(mut b, 1)
+    let end = std.meta.param(mut b, 2)
+    let bytes = std.meta.param(mut b, 0)
+    let at = std.meta.param(mut b, 1)
+    let depth = std.meta.param(mut b, 2)
+    let start = std.meta.local(mut b, "start")
+    let writes: Vec<std.meta.MatchArm> = []
+    let reads: Vec<std.meta.Expr> = []
+    let any = std.meta.unit(mut b)
+    let last = variants.len() - 1
+    for i in 0..variants.len() {
+        let v = variants[i].clone()
+        if v.fields.len() != 1 { fail std.meta.Refused { field: v.name.clone(), reason: "a case holds one value" } }
+        let name = v.name.clone()
+        let held_ty = v.fields[0].ty
+        let held = std.meta.local(mut b, "v")
+        let pat = std.meta.bind_pat(mut b, "v")
+        let fields: Vec<std.meta.PatField> = [std.meta.PatField { name: v.fields[0].name.clone(), pat }]
+        let holds = std.meta.push_pat(mut b, .Variant { ty: target, variant: name.clone(), fields })
+        if i == last {
+            writes.push(std.meta.arm(mut b, holds, quote { $json.to_json::<$held_ty>($held, mut $out, mut $end) }))
+            any = quote { $target.$name($whole($bytes, $start)?) }
+            continue
+        }
+        let key = std.meta.attr_str(v.attrs, "is", v.name)?
+        writes.push(std.meta.arm(mut b, holds, quote { $put_case::<$held_ty>($held, $key, mut $out, mut $end) }))
+        reads.push(quote { match $case_of::<$held_ty>($bytes, $start, $key)? { std.Option.Some { value: found } => { return $target.$name(found) }, std.Option.None => () } })
+    }
+    let write = quote { match $x { ..$writes } }
+    let u64_ty = std.meta.u64_ty(mut b)
+    let steps: Vec<std.meta.Expr> = [quote { $skip($bytes, mut $at, $depth)? }]
+    steps.append_move(move reads)
+    let read = std.meta.let_expr(mut b, "start", u64_ty, quote { $at }, std.meta.block_tail(mut b, steps, any))
+    let fns = alike(mut b, s, ty)?
+    fns.push(op("to_json", write))
+    fns.push(op("from_json_at", read))
+    let count = quote { $(variants.len()) }
+    std.meta.items(b, [
+        std.meta.Item.Impl { trait_def: s.trait_def, self_type: ty, fns: [op("cases", count)] }
+        std.meta.Item.Impl { trait_def: json, self_type: ty, fns }
+    ])
+}
+
+/// The path of a member's type without its arguments, and its argument if it has one.
+priv fn shape_of(s: std.meta.Schema, ty: std.meta.Ty) -> (str, Option<std.meta.Ty>) {
+    if ty.id >= s.types.len() { return ("", .None) }
+    match s.types[ty.id] {
+        std.meta.TyNode.Named { def, args } => {
+            let info = std.meta.def_info(s, def)
+            let path = if info.generic_path != "" { info.generic_path.clone() } else { info.path.clone() }
+            if args.len() > 0 { return (path, .Some(args[args.len() - 1])) }
+            if info.type_args.len() > 0 { return (path, .Some(info.type_args[info.type_args.len() - 1])) }
+            (path, .None)
+        }
+        _ => ("", .None)
+    }
+}
+
+@budget(max_steps: 20000000)
+pub fn derive_object(s: std.meta.Schema) -> std.meta.DerivePlan {
+    try { object_plan(s)? } catch { std.meta.Refused { field, reason } => std.meta.DerivePlan.Refuse { field, reason } }
+}
+
+priv fn object_plan(s: std.meta.Schema) -> std.meta.DerivePlan fails { std.meta.Refused } {
+    let info = std.meta.def_info(s, s.target)
+    let std.meta.DefShape.Struct { fields, .. } = info.shape else {
+        fail std.meta.Refused { field: "", reason: "only a struct derives distilled.Object" }
+    }
+    let json = std.meta.declared_use(s, "std.Json")?
+    let put = std.meta.declared_use(s, "std.json.put")?
+    let raw_value_at = std.meta.declared_use(s, "std.json.raw_value_at")?
+    let numbered = std.meta.declared_use(s, "distilled.numbered")?
+    let put_member = std.meta.declared_use(s, "distilled.put_member")?
+    let put_optional = std.meta.declared_use(s, "distilled.put_optional")?
+    let put_patch = std.meta.declared_use(s, "distilled.put_patch")?
+    let put_members = std.meta.declared_use(s, "distilled.put_members")?
+    let put_numbered = std.meta.declared_use(s, "distilled.put_numbered")?
+    let member = std.meta.declared_use(s, "distilled.member")?
+    let optional = std.meta.declared_use(s, "distilled.optional")?
+    let patched = std.meta.declared_use(s, "distilled.patched")?
+    let rest_of = std.meta.declared_use(s, "distilled.rest_of")?
+    let b = std.meta.builder(s)
+    let ty = std.meta.push_ty(mut b, std.meta.TyNode.Named { def: s.target, args: [] })
+    let text_ty = std.meta.push_ty(mut b, std.meta.TyNode.Str)
+    let x = std.meta.param(mut b, 0)
+    let out = std.meta.param(mut b, 1)
+    let end = std.meta.param(mut b, 2)
+    let bytes = std.meta.param(mut b, 0)
+    let at = std.meta.param(mut b, 1)
+    let depth = std.meta.param(mut b, 2)
+    let first = std.meta.local(mut b, "first")
+    let raw = std.meta.local(mut b, "raw")
+    let writes: Vec<std.meta.Expr> = [quote { $put(mut $out, mut $end, "{") }]
+    let inits: Vec<std.meta.FieldInit> = []
+    let known: Vec<str> = []
+    for f in fields {
+        if !std.meta.attr_bool(f.attrs, "rest")? { known.push(std.meta.attr_str(f.attrs, "rename", f.name)?) }
+    }
+    for f in fields {
+        let key = std.meta.attr_str(f.attrs, "rename", f.name)?
+        let whole = f.ty
+        let (path, arg) = shape_of(s, f.ty)
+        let inner = arg ?? f.ty
+        let value = quote { $x.$(f.name) }
+        let read = std.meta.unit(mut b)
+        if std.meta.attr_bool(f.attrs, "rest")? {
+            writes.push(quote { $put_members::<$inner>($value, mut $first, mut $out, mut $end) })
+            let names: Vec<std.meta.Expr> = []
+            for k in known { names.push(std.meta.str_lit(mut b, k)) }
+            read = quote { $rest_of($raw, [..$names])? }
+        } else if std.meta.attr_bool(f.attrs, "numbered")? {
+            let (_, one) = shape_of(s, inner)
+            let held = one ?? inner
+            writes.push(quote { $put_numbered::<$held>($value, mut $first, mut $out, mut $end) })
+            read = quote { $numbered::<$held>($raw, $key)? }
+        } else if path == "std.FieldPatch" {
+            writes.push(quote { $put_patch::<$inner>($key, $value, mut $first, mut $out, mut $end) })
+            read = quote { $patched::<$inner>($raw, $key)? }
+        } else if path == "std.Option" && !(f.default is .Required) {
+            writes.push(quote { $put_optional::<$inner>($key, $value, mut $first, mut $out, mut $end) })
+            read = quote { $optional::<$inner>($raw, $key)? }
+        } else {
+            writes.push(quote { $put_member::<$whole>($key, $value, mut $first, mut $out, mut $end) })
+            read = quote { $member::<$whole>($raw, $key)? }
+        }
+        inits.push(std.meta.FieldInit { name: f.name.clone(), value: read })
+    }
+    let bool_ty = std.meta.push_ty(mut b, std.meta.TyNode.Bool)
+    let close = quote { $put(mut $out, mut $end, "}") }
+    let body = std.meta.block_tail(mut b, writes, close)
+    let write = std.meta.let_expr(mut b, "first", bool_ty, quote { true }, body)
+    let made = std.meta.quote_record(mut b, s.target, inits)
+    let read = std.meta.let_expr(mut b, "raw", text_ty, quote { $raw_value_at($bytes, mut $at, $depth)? }, made)
+    let fns = alike(mut b, s, ty)?
+    fns.push(op("to_json", write))
+    fns.push(op("from_json_at", read))
+    let count = quote { $(fields.len()) }
+    std.meta.items(b, [
+        std.meta.Item.Impl { trait_def: s.trait_def, self_type: ty, fns: [op("members", count)] }
+        std.meta.Item.Impl { trait_def: json, self_type: ty, fns }
+    ])
+}
