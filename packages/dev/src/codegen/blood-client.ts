@@ -25,6 +25,7 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
+import * as Redacted from "effect/Redacted";
 import type { BloodSdk } from "./blood-sdks.ts";
 import { ident, str, type BloodEndpoint, type BloodServiceError } from "./blood.ts";
 import { oneLine } from "./naming.ts";
@@ -71,6 +72,60 @@ export interface BloodClient {
   readonly foreignOperations: ReadonlyMap<string, string>;
   /** Service modules whose operations are sent without credentials. */
   readonly anonymous: ReadonlySet<string>;
+  /** The other ways to sign in, each with the variables it needs. */
+  readonly ways: readonly Way[];
+  /** The sign-ins that first ask for a token. */
+  readonly login?: Login | undefined;
+}
+
+/** One way to sign in: what it needs, and what is sent for it. */
+interface Way {
+  readonly env: ReadonlyMap<string, string>;
+  readonly required: readonly string[];
+  readonly seen: Seen;
+}
+
+/**
+ * How a provider trades one credential for the token its calls carry. In every
+ * text `{VAR}` stands for a variable's value, `{base}` for the API's base URL,
+ * `{subject}` for the identity token of another platform, and `{refresh}` for
+ * the refresh token the last answer gave, or the configured one.
+ */
+export interface Grant {
+  /** The variant of `Auth`: `ClientCredentials`. */
+  readonly name: string;
+  readonly doc: string;
+  /** Its variables. One that ends in `?` can be left out, and so is a field that names it. */
+  readonly vars: readonly string[];
+  readonly step: string;
+  readonly url: string;
+  readonly form?: Readonly<Record<string, string>>;
+  readonly json?: Readonly<Record<string, string>>;
+  /** Blood source of the whole request, for one that is signed. */
+  readonly request?: string;
+  /** Blood source of the token itself, for one no server is asked for. */
+  readonly mint?: string;
+  readonly headers?: Readonly<Record<string, string>>;
+  /** Where the answer has the token, `/access_token` by default. */
+  readonly tokenAt?: string;
+  /** How long before it expires a token is replaced. */
+  readonly earlyMs?: number;
+  /** How long a token lasts when its answer does not say. */
+  readonly lifetimeMs?: number;
+  /** Whether the refresh token changes with each use. */
+  readonly rotates?: boolean;
+  /** Other members of the answer that the configuration takes, by variable. */
+  readonly also?: Readonly<Record<string, string>>;
+  /** The domain a URL among them must be on. */
+  readonly alsoOn?: string;
+}
+
+export interface Login {
+  /** The variable the token is sent as. */
+  readonly token: string;
+  readonly grants: readonly Grant[];
+  /** A required variable made of another: `[from, template]`. */
+  readonly derive?: Readonly<Record<string, readonly [string, string]>>;
 }
 
 /**
@@ -85,6 +140,32 @@ const HINTS: Record<string, Record<string, string>> = {
   questrade: { QUESTRADE_ACCESS_TOKEN: "$", QUESTRADE_API_SERVER: "https://$.example.com" },
   telegram: { TELEGRAM_BOT_TOKEN: "123456789:AAH$abcdefghijklmnopqrstuvwxyz" },
   wechat: { WECHAT_ACCESS_TOKEN: "$" },
+};
+
+/**
+ * SDKs whose environment holds no token to send, only what one is traded for.
+ * The layer that takes a token is called in place of `CredentialsFromEnv`.
+ */
+const TOKEN_LAYERS: Record<
+  string,
+  {
+    readonly env: Record<string, string>;
+    readonly layer: (credentials: Record<string, any>, env: (name: string) => string) => unknown;
+  }
+> = {
+  "mongodb-atlas": {
+    env: { MONGODB_ATLAS_ACCESS_TOKEN: "$" },
+    layer: (c, env) =>
+      c.fromAccessToken({ accessToken: Redacted.make(env("MONGODB_ATLAS_ACCESS_TOKEN")) }),
+  },
+  "starburst-galaxy": {
+    env: { STARBURST_GALAXY_DOMAIN: "$.example.com", STARBURST_GALAXY_ACCESS_TOKEN: "$" },
+    layer: (c, env) =>
+      c.fromAccessToken({
+        domain: env("STARBURST_GALAXY_DOMAIN"),
+        accessToken: Redacted.make(env("STARBURST_GALAXY_ACCESS_TOKEN")),
+      }),
+  },
 };
 
 /** Where core keeps an operation's config, and Cloudflare an operation's own host. */
@@ -268,7 +349,12 @@ export const probeClient = async (
   apart: boolean,
 ): Promise<BloodClient> => {
   const credentials: Record<string, any> = await import(path.join(sdk.src, "credentials.ts"));
-  const fromEnv = credentials.CredentialsFromEnv;
+  const token = TOKEN_LAYERS[sdk.name];
+  const fromEnv = token
+    ? token.layer(credentials, (name) =>
+        token.env[name].replace("$", mark(Object.keys(token.env).indexOf(name))),
+      )
+    : credentials.CredentialsFromEnv;
   if (fromEnv === undefined) throw new Error("no CredentialsFromEnv layer");
 
   // ---- An operation to call: one with as little in its path as can be ----
@@ -345,6 +431,7 @@ export const probeClient = async (
   // The plainest operation can belong to a client of its own (Fly's Sprites), or be public.
   let open: BloodClient | undefined;
   let best: BloodClient | undefined;
+  let foundWith: Probe | undefined;
   let failures = 0;
   let good = 0;
   for (const main of candidates) {
@@ -372,16 +459,39 @@ export const probeClient = async (
       );
       if ([...names].some(isSecret) && client.required.every((name) => names.has(name))) {
         // The client most services share. The others are described by how they differ.
-        if (best === undefined || client.apart.size < best.apart.size) best = client;
-        if (best.apart.size * 2 <= byModule.size || ++good >= 8) return best;
+        if (best === undefined || client.apart.size < best.apart.size) {
+          best = client;
+          foundWith = main;
+        }
+        if (best.apart.size * 2 <= byModule.size || ++good >= 8) break;
       } else open ??= client;
     } catch (e) {
       if (failures++ === 0) failure = e;
       else if (failures > 24) break;
     }
   }
-  if (best ?? open) return (best ?? open)!;
-  throw failure;
+  const found = best ?? open;
+  if (found === undefined) throw failure;
+  // The other ways in: what the SDK asks for once the ones known are not to be had.
+  const ways: Way[] = [];
+  const banned = new Set(found.required.filter(isSecret));
+  const main = found === best ? foundWith : undefined;
+  for (let i = 0; main && !token && i < 3; i++) {
+    try {
+      const way = await wayWith(sdk.name, fromEnv, main, new Map(found.env), banned);
+      const secrets = way.required.filter((name) => isSecret(name) && !banned.has(name));
+      if (secrets.length === 0) break;
+      for (const name of secrets) banned.add(name);
+      const shape = (w: Way): string =>
+        JSON.stringify([[...w.seen.headers], [...w.seen.query]]).replace(/\{"env":"[^"]*"\}/g, "#");
+      // A variable's older name is no other way.
+      if ([found, ...ways].some((w) => shape(w) === shape(way))) continue;
+      ways.push(way);
+    } catch {
+      break;
+    }
+  }
+  return { ...found, ways };
 };
 
 interface Probe {
@@ -396,12 +506,29 @@ interface Probe {
   readonly hosted: boolean;
 }
 
+/** Another way to sign in, without the variables in `banned`. */
+const wayWith = async (
+  name: string,
+  fromEnv: unknown,
+  main: Probe,
+  known: ReadonlyMap<string, string>,
+  banned: ReadonlySet<string>,
+): Promise<Way> => {
+  const { env, required, seen } = await probeWith(name, fromEnv, main, new Map(), new Map(), {
+    known: new Map([...known].filter(([k]) => !banned.has(k))),
+    banned,
+  });
+  return { env, required, seen };
+};
+
 const probeWith = async (
   name: string,
   fromEnv: unknown,
   main: Probe,
   byServer: ReadonlyMap<string, Probe>,
   byModule: ReadonlyMap<string, readonly Probe[]>,
+  /** Only to see what is sent with other credentials than those. */
+  other?: { readonly known: ReadonlyMap<string, string>; readonly banned: ReadonlySet<string> },
 ): Promise<BloodClient> => {
   const { uri } = main;
 
@@ -470,7 +597,12 @@ const probeWith = async (
   };
   const operationSent = (sent: readonly Sent[], at = uri): Sent | undefined =>
     sent.findLast((s) => decodeURI(s.url.split("?")[0]).endsWith(at));
-  const hints = Object.entries(HINTS[name] ?? {});
+  const hints = Object.entries(other ? {} : (TOKEN_LAYERS[name]?.env ?? HINTS[name] ?? {}));
+  for (const [name, value] of other?.known ?? []) {
+    index.set(name, index.size);
+    tries.set(name, 99);
+    env.set(name, value);
+  }
   for (const [name, value] of hints) {
     index.set(name, index.size);
     tries.set(name, 99);
@@ -488,10 +620,11 @@ const probeWith = async (
     const named = [first.error?.key, ...words].filter((w): w is string => typeof w === "string");
     // An error that names no variable: the next one the credentials looked for.
     const unset = [...asked].filter(
-      (a) => /^[A-Z][A-Z0-9_]*$/.test(a) && !env.has(a) && !IGNORED.test(a),
+      (a) =>
+        /^[A-Z][A-Z0-9_]*$/.test(a) && !env.has(a) && !IGNORED.test(a) && !other?.banned.has(a),
     );
     const next =
-      named.find((w) => !env.has(w) && asked.has(w)) ??
+      named.find((w) => !env.has(w) && asked.has(w) && !other?.banned.has(w)) ??
       unset[0] ??
       named.find((w) => env.has(w)) ??
       [...env.keys()].at(-1);
@@ -585,6 +718,23 @@ const probeWith = async (
   if (JSON.stringify([...seenOf(again, env).headers]) !== JSON.stringify([...seen.headers])) {
     throw new Error("requests are signed");
   }
+
+  const nothing = {
+    publicHeaders: [],
+    foreignOperations: new Map(),
+    unread: [],
+    apart: new Map(),
+    foreign: new Map(),
+    anonymous: new Set<string>(),
+    optional: [],
+    messageAt: [],
+    codeAt: [],
+    resultAt: "",
+    failsWhen: undefined,
+    servers: new Map(),
+    ways: [],
+  };
+  if (other) return { ...nothing, env, required, seen };
 
   // ---- What an optional variable changes ----
   const optional: Array<{ env: string; seen: Seen }> = [];
@@ -804,6 +954,7 @@ const probeWith = async (
     resultAt,
     failsWhen,
     servers: others,
+    ways: [],
   };
 };
 
@@ -827,7 +978,7 @@ const fieldNames = (names: readonly string[], pkg: string): Map<string, string> 
 };
 
 const isSecret = (env: string): boolean =>
-  /KEY|TOKEN|SECRET|PASS|AUTH|CREDENTIAL|COOKIE|DSN/.test(env);
+  /KEY|TOKEN|SECRET|PASS|AUTH(?!0)|CREDENTIAL|COOKIE|DSN/.test(env) && !/^AUTH0_DOMAIN$/.test(env);
 
 /** A template as a Blood string, its variables read from `config`. */
 const exprOf = (names: ReadonlyMap<string, string>, t: Template, optional?: string): string => {
@@ -848,8 +999,19 @@ const exprOf = (names: ReadonlyMap<string, string>, t: Template, optional?: stri
   return `"${inner(t)}"`;
 };
 
+/** The variables of every sign-in, and of what else the client reads. */
 const namesOf = (client: BloodClient, pkg: string): Map<string, string> =>
-  fieldNames([...client.required, ...client.optional.map((o) => o.env)], pkg);
+  fieldNames(
+    [
+      ...new Set([
+        ...client.required,
+        ...client.optional.map((o) => o.env),
+        ...client.ways.flatMap((w) => w.required),
+        ...(client.login?.grants ?? []).flatMap((g) => g.vars.map((v) => v.replace(/\?$/, ""))),
+      ]),
+    ],
+    pkg,
+  );
 
 /** The endpoint of a service with a host or headers of its own. */
 export const emitServiceEndpoint = (
@@ -878,9 +1040,10 @@ export const emitServiceEndpoint = (
     headers.push(`    to.query = [${pairs.join(", ")}]`);
   }
   if (own.messageAt) headers.push(`    to.message_at = [${own.messageAt.map(str).join(", ")}]`);
+  const [q, fails] = client.login ? ["?", " fails { distilled.CredentialsError }"] : ["", ""];
   const body = (from: string, lines: readonly string[]): string[] => [
     ...(lines.some((l) => l.includes("${config."))
-      ? [`    let config = ${root}.Credentials.resolve()`]
+      ? [`    let config = ${root}.Credentials.resolve()${q}`]
       : []),
     `    let to = ${from}`,
     ...lines,
@@ -891,25 +1054,82 @@ export const emitServiceEndpoint = (
 namespace ${namespace}
 
 /// Where this service's requests go: it has a host or headers of its own.
-pub fn endpoint() -> distilled.Endpoint needs { ${root}.Credentials } {
-${body(`${root}.endpoint()`, [...base, ...headers]).join("\n")}
+pub fn endpoint() -> distilled.Endpoint needs { ${root}.Credentials }${fails} {
+${body(`${root}.endpoint()${q}`, [...base, ...headers]).join("\n")}
 
 /// [[endpoint]], for operations served from \`place\`.
-pub fn endpoint_at(place: str) -> distilled.Endpoint needs { ${root}.Credentials } {
-${body(`${root}.endpoint_at(place)`, headers).join("\n")}
+pub fn endpoint_at(place: str) -> distilled.Endpoint needs { ${root}.Credentials }${fails} {
+${body(`${root}.endpoint_at(place)${q}`, headers).join("\n")}
 `;
 };
 
+/** A variant of `Auth`: what one way to sign in needs. */
+interface Variant {
+  readonly name: string;
+  readonly doc: string;
+  readonly vars: ReadonlyArray<{ readonly env: string; readonly optional: boolean }>;
+  readonly seen?: Seen;
+  readonly grant?: Grant;
+}
+
+const pascalOf = (name: string): string =>
+  name
+    .replace(/^r#/, "")
+    .split("_")
+    .map((w) => w.slice(0, 1).toUpperCase() + w.slice(1))
+    .join("");
+
 export const emitClient = (pkg: string, namespace: string, client: BloodClient): string => {
   const names = namesOf(client, pkg);
-  const fields = client.required.map(
-    (e) => `    /// \`${e}\`\n    pub ${names.get(e)}: ${isSecret(e) ? "distilled.Secret" : "str"}`,
-  );
+  const { login } = client;
+  const several = client.ways.length > 0 || login !== undefined;
+  const all = [{ required: client.required, seen: client.seen }, ...client.ways];
+  const inAll = (env: string): boolean => all.every((w) => w.required.includes(env));
+  /** What every sign-in needs, such as the API's address. */
+  const shared = several
+    ? client.required.filter((e) => (client.ways.length ? inAll(e) : e !== login?.token))
+    : client.required;
+  const listed = (envs: readonly string[]): string => envs.map((e) => `\`${e}\``).join(" and ");
+  const variants: Variant[] = several
+    ? [
+        ...all.map((w): Variant => {
+          const own = w.required.filter((e) => !shared.includes(e));
+          const told = own.filter(isSecret).at(-1) ?? own.at(-1)!;
+          return {
+            name: pascalOf(names.get(told)!),
+            doc: listed(own),
+            vars: own.map((env) => ({ env, optional: false })),
+            seen: w.seen,
+          };
+        }),
+        ...(login?.grants ?? []).map((g): Variant => {
+          const vars = g.vars.map((v) => ({
+            env: v.replace(/\?$/, ""),
+            optional: v.endsWith("?"),
+          }));
+          const needed = vars.filter((v) => !v.optional).map((v) => v.env);
+          return { name: g.name, doc: `${g.doc} ${listed(needed)}`, vars, grant: g };
+        }),
+      ]
+    : [];
+  const typeOf = (env: string): string => (isSecret(env) ? "distilled.Secret" : "str");
+  const plain = (env: string): string => names.get(env)!;
+  /** A template read where the variables of `own` are bound by a match. */
+  const exprIn = (t: Template, own: ReadonlySet<string>): string => {
+    const bound = new Map([...names].map(([e, n]) => [e, own.has(e) ? `\u0000${n}` : n]));
+    return exprOf(bound, t).replaceAll("config.\u0000", "");
+  };
+  const pattern = (v: Variant): string =>
+    v.vars.length === 1 && !v.vars[0].optional
+      ? `.${v.name}(${plain(v.vars[0].env)})`
+      : v.vars.length === 0
+        ? `.${v.name}`
+        : `.${v.name} { ${v.vars.map((x) => plain(x.env)).join(", ")} }`;
+
   const expr = (t: Template, optional?: string): string => exprOf(names, t, optional);
+  const bases = client.optional.filter(({ seen }) => !equal(seen.base, client.seen.base));
   const optionals = client.optional.flatMap(({ env, seen }) => {
     const lines: string[] = [];
-    if (!equal(seen.base, client.seen.base))
-      lines.push(`        to.base_url = ${expr(seen.base, env)}`);
     for (const [name, t] of seen.headers) {
       if (!equal(t, client.seen.headers.get(name)))
         lines.push(`        distilled.set_header(mut to, ${str(name)}, ${expr(t, env)})`);
@@ -921,49 +1141,138 @@ export const emitClient = (pkg: string, namespace: string, client: BloodClient):
     return lines.length ? [`    if config.${names.get(env)} is .Some(v) {`, ...lines, "    }"] : [];
   });
   const list = (pointers: readonly string[]): string => `[${pointers.map(str).join(", ")}]`;
-  const headers = [...client.seen.headers].map(([name, t]) => `(${str(name)}, ${expr(t)})`);
-  const read = (e: string, required: boolean): string =>
-    isSecret(e)
+  // The headers of every sign-in are the endpoint's, and those of one are set for it.
+  const own = (t: Template | undefined): boolean =>
+    t?.some((p) =>
+      typeof p === "string"
+        ? false
+        : "env" in p
+          ? !shared.includes(p.env) && !client.optional.some((o) => o.env === p.env)
+          : own(p.base64),
+    ) ?? false;
+  const common = [...client.seen.headers].filter(
+    ([name, t]) => !several || (!own(t) && all.every((w) => equal(w.seen.headers.get(name), t))),
+  );
+  const headers = common.map(([name, t]) => `(${str(name)}, ${expr(t)})`);
+  const arms = variants.map((v) => {
+    const mine = new Set(v.vars.map((x) => x.env));
+    const lines = [...(v.seen?.headers ?? [])]
+      .filter(([name]) => !common.some(([c]) => c === name))
+      .map(([name, t]) => `distilled.set_header(mut to, ${str(name)}, ${exprIn(t, mine)})`);
+    if (v.seen?.query.size)
+      lines.push(
+        `to.query = [${[...v.seen.query].map(([name, t]) => `(${str(name)}, distilled.Secret.new(${exprIn(t, mine)}))`).join(", ")}]`,
+      );
+    return v.seen
+      ? `        ${pattern(v)} => { ${lines.join("; ")} }`
+      : `        .${v.name}${v.vars.length ? " { .. }" : ""} => {}`;
+  });
+  const read = (e: string, required: boolean): string => {
+    const made = login?.derive?.[e];
+    if (required && login?.grants.some((g) => g.also?.[e])) return `distilled.env(${str(e)}) ?? ""`;
+    if (required && made)
+      return `distilled.env(${str(e)}) ?? ${str(made[1]).replace(`{${made[0]}}`, `\${distilled.require_env(${str(made[0])})?}`)}`;
+    return isSecret(e)
       ? required
         ? `distilled.require_secret(${str(e)})?`
         : `distilled.secret_env(${str(e)})`
       : required
         ? `distilled.require_env(${str(e)})?`
         : `distilled.env(${str(e)})`;
-  const all = [
-    ...client.required.map((e) => [e, true] as const),
+  };
+  const envs = [
+    ...shared.map((e) => [e, true] as const),
     ...client.optional.map((o) => [o.env, false] as const),
   ];
+  const fields = [
+    ...(several ? ["    pub auth: Auth"] : []),
+    ...shared.map((e) => `    /// \`${e}\`\n    pub ${names.get(e)}: ${typeOf(e)}`),
+    ...client.optional.map(
+      (o) => `    /// \`${o.env}\`\n    pub ${names.get(o.env)}: Option<${typeOf(o.env)}> = .None`,
+    ),
+  ];
+  const fallible = client.required.length > 0;
+  const lookup = (env: string): string =>
+    `distilled.${isSecret(env) ? "secret_env" : "env"}(${str(env)})`;
+  const signIns = variants
+    .map((v) => v.vars.filter((x) => !x.optional).map((x) => x.env))
+    .filter((e) => e.length)
+    .map((e) => e.join(" and "));
+  const authSource = several
+    ? `
+/// The ways to sign in.
+pub enum Auth {
+${variants
+  .map(
+    (v) =>
+      `    /// ${v.doc}\n    ${
+        v.vars.length === 1 && !v.vars[0].optional
+          ? `${v.name}(${typeOf(v.vars[0].env)})`
+          : v.vars.length === 0
+            ? v.name
+            : `${v.name} { ${v.vars.map((x) => `${plain(x.env)}: ${x.optional ? `Option<${typeOf(x.env)}>` : typeOf(x.env)}`).join(", ")} }`
+      }`,
+  )
+  .join("\n")}
+}
+
+/// The first sign-in the environment has everything for.
+pub fn Auth.from_env() -> Auth needs { std.sys.Env } fails { distilled.ConfigError } {
+${variants
+  .filter((v) => v.vars.some((x) => !x.optional))
+  .map((v) => {
+    const needed = v.vars.filter((x) => !x.optional);
+    const given = v.vars.map(
+      (x) => `${plain(x.env)}: ${x.optional ? lookup(x.env) : `${plain(x.env)}.clone()`}`,
+    );
+    return `    if ${needed.map((x) => `${lookup(x.env)} is .Some(${plain(x.env)})`).join(" && ")} { return .${v.name}${v.vars.length === 1 ? `(${plain(v.vars[0].env)}.clone())` : ` { ${given.join(", ")} }`} }`;
+  })
+  .join("\n")}
+    fail distilled.ConfigError { message: ${str(`${signIns.join(", or ")} is required`)}, key: .Some(${str(variants[0].vars[0].env)}) }
+}
+`
+    : "";
+  const fails = login ? " fails { distilled.CredentialsError }" : "";
+  const q = login ? "?" : "";
+  const layers = login
+    ? emitLogin(namespace, client, variants, names)
+    : `/// Credentials from a \`Config\`, read once when the layer is provided.
+pub layer Credentials.Of(move config: Config): Credentials {
+    fn resolve() -> Config { config.clone() }
+}`;
   return `// AUTO-GENERATED by pnpm generate:blood. Do not edit.
 namespace ${namespace}
 
 /// What calls are made with. \`Config.from_env\` reads it from the environment.
 pub struct Config {
-${[...fields, ...client.optional.map((o) => `    /// \`${o.env}\`\n    pub ${names.get(o.env)}: Option<${isSecret(o.env) ? "distilled.Secret" : "str"}> = .None`)].join("\n")}
+${fields.join("\n")}
 }
 
-pub fn Config.from_env() -> Config${all.length ? " needs { std.sys.Env }" : ""}${client.required.length ? " fails { distilled.ConfigError }" : ""} {
+pub fn Config.from_env() -> Config${envs.length || several ? " needs { std.sys.Env }" : ""}${fallible ? " fails { distilled.ConfigError }" : ""} {
     Config {
-${all.map(([e, required]) => `        ${names.get(e)}: ${read(e, required)},`).join("\n")}
+${[...(several ? ["        auth: Auth.from_env()?,"] : []), ...envs.map(([e, required]) => `        ${names.get(e)}: ${read(e, required)},`)].join("\n")}
     }
 }
-
+${authSource}
 /// Where every call reads its credentials and endpoint.
 pub shareable service Credentials {
-    fn resolve() -> Config
+    fn resolve() -> Config${fails}
 }
 
-/// Credentials from a \`Config\`, read once when the layer is provided.
-pub layer Credentials.Of(move config: Config): Credentials {
-    fn resolve() -> Config { config.clone() }
+${layers}
+
+/// The API's base URL, for \`config\`.
+pub fn Config.base(config: Config) -> str {
+${bases.map(({ env, seen }) => `    if config.${names.get(env)} is .Some(v) { return ${expr(seen.base, env)} }`).join("\n")}
+    ${expr(client.seen.base)}
 }
 
 /// Where requests go, and how the API words a failure.
-pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
-    let ${client.required.length || optionals.length ? "config" : "_"} = Credentials.resolve()
+pub fn endpoint() -> distilled.Endpoint needs { Credentials }${fails} {
+    let config = Credentials.resolve()${q}
     let to = distilled.Endpoint {
-        base_url: ${expr(client.seen.base)},
-        headers: [${headers.join(", ")}],${client.seen.query.size ? `\n        query: [${[...client.seen.query].map(([name, t]) => `(${str(name)}, distilled.Secret.new(${expr(t)}))`).join(", ")}],` : ""}
+        base_url: config.base(),
+        headers: [${headers.join(", ")}],${client.seen.query.size && !several ? `\n        query: [${[...client.seen.query].map(([name, t]) => `(${str(name)}, distilled.Secret.new(${expr(t)}))`).join(", ")}],` : ""}
         ${client.seen.bare ? "no_accept: true,\n        " : ""}message_at: ${list(client.messageAt.length ? client.messageAt : ["/message"])},
         ${
           client.publicHeaders.length
@@ -972,17 +1281,185 @@ pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
             : ""
         }code_at: ${list(client.codeAt.length ? client.codeAt : ["/code"])},${client.resultAt ? `\n        result_at: ${str(client.resultAt)},` : ""}${client.failsWhen ? `\n        fails_when: ${client.failsWhen},` : ""}${client.more ? `\n        ${client.more},` : ""}
     }
-${[...optionals, "    to"].join("\n")}
+${[...(several ? ["    match config.auth {", ...arms, "    }"] : []), ...optionals, "    to"].join("\n")}
 }
 
 /// [[endpoint]], for operations served from \`place\`: a host the API names, or a base URL.
-pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials } {
-${[...client.servers.values()].some((t) => t.some((p) => typeof p !== "string")) ? "    let config = Credentials.resolve()\n" : ""}    let to = endpoint()
+pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials }${fails} {
+${[...client.servers.values()].some((t) => t.some((p) => typeof p !== "string")) ? `    let config = Credentials.resolve()${q}\n` : ""}    let to = endpoint()${q}
 ${[...client.servers].map(([name, t]) => `    if place == ${str(name)} { to.base_url = ${expr(t)} }`).join("\n")}
     if place.starts_with("https://")${client.seen.base.every((p) => typeof p === "string") ? ` && place != ${exprOf(names, client.seen.base)}` : ""} { to.base_url = place.clone() }
     to
 }
 `;
+};
+
+/** The layers of a provider that trades a credential for a token, and the trade. */
+const emitLogin = (
+  _namespace: string,
+  client: BloodClient,
+  variants: readonly Variant[],
+  names: ReadonlyMap<string, string>,
+): string => {
+  const { token, grants } = client.login!;
+  const uses = (g: Grant, name: string): boolean => JSON.stringify(g).includes(`{${name}}`);
+  const rotates = grants.some((g) => g.rotates);
+  const federated = grants.some((g) => uses(g, "subject"));
+  const sent = variants.find((v) => v.seen && v.vars.some((x) => x.env === token));
+  if (!sent) throw new Error(`Error: no sign-in sends ${token}`);
+  const also = [...new Set(grants.flatMap((g) => Object.keys(g.also ?? {})))];
+  /** A text with its variables, as a Blood string. */
+  const fill = (text: string, own: ReadonlySet<string>): string =>
+    `"${text
+      .split(/(\{[^}]+\})/)
+      .map((part) => {
+        const name = /^\{([^}]+)\}$/.exec(part)?.[1];
+        if (name === undefined) return str(part).slice(1, -1);
+        if (name === "base") return "${config.base()}";
+        if (name === "subject" || name === "refresh") return `\${${name}.expose()}`;
+        const basic = /^basic:(\w+):(\w+)$/.exec(name);
+        const value = (env: string): string => {
+          const at = `${own.has(env) ? "" : "config."}${names.get(env)}`;
+          return isSecret(env) ? `${at}.expose()` : at;
+        };
+        return basic
+          ? `\${distilled.basic_auth("\${${value(basic[1])}}", "\${${value(basic[2])}}")}`
+          : `\${${value(name)}}`;
+      })
+      .join("")}"`;
+  const mints = variants.flatMap((v) => {
+    const g = v.grant;
+    if (!g) return [];
+    const own = new Set(v.vars.map((x) => x.env));
+    const optional = new Set(v.vars.filter((x) => x.optional).map((x) => x.env));
+    const entries = Object.entries(g.form ?? g.json ?? {});
+    const given = (value: string): string | undefined =>
+      [...optional].find((env) => value === `{${env}}`);
+    const pairs = entries
+      .filter(([, value]) => given(value) === undefined)
+      .map(([k, value]) => `(${str(k)}, ${fill(value, own)})`);
+    const extra = entries.flatMap(([k, value]) => {
+      const env = given(value);
+      return env
+        ? [
+            `            if ${names.get(env)} is .Some(v) { fields.push((${str(k)}, "\${${isSecret(env) ? "v.expose()" : "v"}}")) }`,
+          ]
+        : [];
+    });
+    const headers = Object.entries(g.headers ?? {}).map(
+      ([k, value]) => `(${str(k)}, ${fill(value, own)})`,
+    );
+    const request =
+      g.request ??
+      (g.form
+        ? `distilled.form_request(${fill(g.url, own)}, fields, [${headers.join(", ")}])`
+        : `distilled.json_request(${fill(g.url, own)}, distilled.json_fields(fields), [${headers.join(", ")}])`);
+    const how = [
+      ...(g.tokenAt ? [`token_at: ${str(g.tokenAt)}`] : []),
+      ...(g.earlyMs ? [`early_ms: ${g.earlyMs}`] : []),
+      ...(g.lifetimeMs ? [`lifetime_ms: ${g.lifetimeMs}`] : []),
+      ...(g.alsoOn ? [`also_on: ${str(g.alsoOn)}`] : []),
+      ...(g.also
+        ? [
+            `also: [${Object.entries(g.also)
+              .map(([env, at]) => `(${str(env)}, ${str(at)})`)
+              .join(", ")}]`,
+          ]
+        : []),
+    ];
+    const refreshVar = v.vars.find((x) => /REFRESH_TOKEN$/.test(x.env));
+    return [
+      `        .${v.name}${
+        v.vars.length === 1 && !v.vars[0].optional
+          ? `(${names.get(v.vars[0].env)})`
+          : ` { ${v.vars.map((x) => names.get(x.env)).join(", ")} }`
+      } => {`,
+      ...(uses(g, "refresh")
+        ? [`            let refresh = last ?? ${names.get(refreshVar!.env)}.clone()`]
+        : []),
+      ...(uses(g, "subject")
+        ? [
+            '            let .Some(subject) = subject else { fail distilled.CredentialsError { message: "this sign-in needs the layer Credentials.Federated" } }',
+          ]
+        : []),
+      ...(g.request || g.mint
+        ? []
+        : [`            let fields: Vec<(str, str)> = [${pairs.join(", ")}]`]),
+      ...extra,
+      ...(g.mint
+        ? [`            ${g.mint}`, "        }"]
+        : [
+            `            distilled.trade(${str(g.step)}, ${request}, distilled.Trade { ${how.join(", ")} })?`,
+            "        }",
+          ]),
+    ];
+  });
+  const traded = variants
+    .filter((v) => v.grant)
+    .map((v) => `.${v.name}${v.vars.length === 1 && !v.vars[0].optional ? "(_)" : " { .. }"}`);
+  const resolver = (last: string, subject: string, save: string): string =>
+    `    fn resolve() -> Config fails { distilled.CredentialsError } {
+        if !config.auth.is_traded() { return config.clone() }
+        let t = match distilled.refreshing<distilled.CredentialsError>(cache, { => try {
+            let t = mint(config, ${last}, ${subject})?${save}
+            t
+        } }) { .Ok(t) => t, .Err(e) => fail e }
+        config.with_token(t)
+    }`;
+  const cache =
+    "    let cache: std.sync.Shared<std.sync.Mutex<distilled.TokenState>> = distilled.token_cache()";
+  const sentVars = sent.vars.length === 1 ? `(t.secret.clone())` : undefined;
+  if (!sentVars) throw new Error(`Error: ${token} is not all its sign-in sends`);
+  return `/// Credentials from a \`Config\`. A sign-in that trades for a token does so when a call first needs
+/// one, and again before it expires; calls that need it at once share the request.
+pub layer Credentials.Of(move config: Config): Credentials needs { http.Client, std.sys.Clock } {
+${cache}
+${resolver(rotates ? "distilled.last_refresh(cache)" : ".None", ".None", "")}
+}
+${
+  rotates
+    ? `
+/// [[Credentials.Of]], for a refresh token that changes with each use: the newest is kept in
+/// \`distilled.RefreshTokens\`, so that a restart goes on from it.
+pub layer Credentials.Stored(move config: Config): Credentials needs { distilled.RefreshTokens, http.Client, std.sys.Clock } {
+${cache}
+${resolver(
+  "distilled.RefreshTokens.load()?",
+  ".None",
+  '\n            if t.fields.get_cloned("refresh_token") is .Some(next) { distilled.RefreshTokens.save(next)? }',
+)}
+}
+`
+    : ""
+}${
+    federated
+      ? `
+/// [[Credentials.Of]], for a workload that signs in with its own platform's identity token.
+pub layer Credentials.Federated(move config: Config): Credentials needs { distilled.IdentityToken, http.Client, std.sys.Clock } {
+${cache}
+${resolver(".None", ".Some(distilled.IdentityToken.token()?)", "")}
+}
+`
+      : ""
+  }
+priv fn Auth.is_traded(a: Auth) -> bool { a is ${traded.join(" | ")} }
+
+/// \`c\` signed in with a token.
+priv fn Config.with_token(c: Config, t: distilled.Token) -> Config {
+    let out = c.clone()
+    out.auth = .${sent.name}${sentVars}
+${also.map((env) => `    if t.fields.get_cloned(${str(env)}) is .Some(v) { out.${names.get(env)} = ${isSecret(env) ? "v" : '"${v.expose()}"'} }`).join("\n")}
+    out
+}
+
+/// Trades the configured credential for a token. \`last\` is the refresh token of the last answer.
+priv fn mint(config: Config, last: Option<distilled.Secret>, subject: Option<distilled.Secret>) -> distilled.Token
+    needs { http.Client, std.sys.Clock } fails { distilled.CredentialsError } {
+    match config.auth {
+${mints.join("\n")}
+        _ => fail distilled.CredentialsError { message: "this sign-in trades for no token" }
+    }
+}`;
 };
 
 /**

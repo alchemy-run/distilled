@@ -1,0 +1,9 @@
+/// Signing in with a user's email address and password.
+namespace verified
+
+priv fn login_request(config: Config, email: str, password: distilled.Secret) -> http.ClientRequest {
+    let base = distilled.trim_slashes(config.base_url ?? "https://app.verified.eu/api")
+    let req = distilled.get_request("$base/auth", [("authorization", distilled.basic_auth(email, "${password.expose()}"))])
+    req.method = http.Method.Post
+    req
+}

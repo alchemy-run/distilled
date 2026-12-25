@@ -26,7 +26,8 @@ pub enum Identity {
     AppService { endpoint: str, header: distilled.Secret, client_id: Option<str> }
     /// The managed identity of a VM or an AKS node, from the instance metadata service.
     Instance { client_id: Option<str> }
-    /// An application that trusts another platform's identity tokens, which `Assertion` gives.
+    /// An application that trusts another platform's identity tokens, which
+    /// `distilled.IdentityToken` gives.
     Federated { tenant_id: str, client_id: str }
 }
 
@@ -155,14 +156,8 @@ pub layer Credentials.Of(move config: Config): Credentials needs { http.Client, 
     }
 }
 
-/// Identity tokens of another platform, for `Identity.Federated`: a Google ID token, a GitHub
-/// Actions token. It is asked for each token request, so it can answer with a new one.
-pub shareable service Assertion {
-    fn token() -> distilled.Secret fails { CredentialsError }
-}
-
 /// [[Credentials.Of]], for a `Config` whose identity is `Federated`.
-pub layer Credentials.Federated(move config: Config): Credentials needs { Assertion, http.Client, std.sys.Clock, std.sys.Fs } {
+pub layer Credentials.Federated(move config: Config): Credentials needs { distilled.IdentityToken, http.Client, std.sys.Clock, std.sys.Fs } {
     let cache: std.sync.Shared<std.sync.Mutex<distilled.TokenState>> = distilled.token_cache()
     fn resolve() -> Config { config.clone() }
     fn token(scope_name: str) -> distilled.Secret fails { CredentialsError } { federated_token(config, cache, scope_name)? }
@@ -184,11 +179,17 @@ priv fn cached_token(config: Config, cache: std.sync.Shared<std.sync.Mutex<disti
 }
 
 priv fn federated_token(config: Config, cache: std.sync.Shared<std.sync.Mutex<distilled.TokenState>>, scope_name: str) -> distilled.Secret
-    needs { Assertion, http.Client, std.sys.Clock, std.sys.Fs } fails { CredentialsError } {
+    needs { distilled.IdentityToken, http.Client, std.sys.Clock, std.sys.Fs } fails { CredentialsError } {
     let .Federated { tenant_id, client_id } = config.identity else { return cached_token(config, cache, scope_name)? }
-    match distilled.refreshing<CredentialsError>(cache, { => try assert_identity(config, tenant_id, client_id, Assertion.token()?, scope_name) }, scope_name) {
+    match distilled.refreshing<CredentialsError>(cache, { => try assert_identity(config, tenant_id, client_id, own_identity()?, scope_name) }, scope_name) {
         .Ok(t) => t.secret.clone()
         .Err(e) => fail e
+    }
+}
+
+priv fn own_identity() -> distilled.Secret needs { distilled.IdentityToken } fails { CredentialsError } {
+    try { distilled.IdentityToken.token()? } catch {
+        distilled.CredentialsError { message, code, status } => fail CredentialsError.TokenRequestFailed { message: "Cannot get the client assertion: $message", code, status }
     }
 }
 

@@ -17,6 +17,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import * as path from "node:path";
 import {
   type BloodClient,
+  type Login,
   describeErrors,
   emitClient,
   emitOpenClient,
@@ -201,6 +202,35 @@ const EXTRA_MATCHERS: Record<string, Record<string, BloodMatcher[]>> = {
  * Facts of a client that differ by operation in the Effect SDK, or that only
  * the right answer shows, so one probe can't tell them.
  */
+/** A refresh token of an Atlassian app, whose calls go through the gateway. */
+function atlassian(prefix: string): Login {
+  return {
+    token: `${prefix}_ACCESS_TOKEN`,
+    derive: {
+      [`${prefix}_BASE_URL`]: [
+        `${prefix}_CLOUD_ID`,
+        `https://api.atlassian.com/ex/${prefix.toLowerCase()}/{${prefix}_CLOUD_ID}`,
+      ],
+    },
+    grants: [
+      {
+        name: "RefreshToken",
+        doc: "An OAuth 2.0 app's refresh token, which changes with each use.",
+        vars: [`${prefix}_CLIENT_ID`, `${prefix}_CLIENT_SECRET`, `${prefix}_REFRESH_TOKEN`],
+        step: "The Atlassian refresh token exchange",
+        url: "https://auth.atlassian.com/oauth/token",
+        rotates: true,
+        json: {
+          grant_type: "refresh_token",
+          client_id: `{${prefix}_CLIENT_ID}`,
+          client_secret: `{${prefix}_CLIENT_SECRET}`,
+          refresh_token: "{refresh}",
+        },
+      },
+    ],
+  };
+}
+
 const CLIENT_FACTS: Record<string, Partial<BloodClient>> = {
   // Every Cloudflare v4 response wraps its result.
   cloudflare: {
@@ -241,6 +271,309 @@ const CLIENT_FACTS: Record<string, Partial<BloodClient>> = {
     messageAt: ["/error/info", "/error/type"],
     more: "hide_text: true",
     failsWhen: '.Any([.Is { at: "/success", is: "false" }, .Is { at: "/success", is: "0" }])',
+  },
+};
+
+/** The SDKs that trade a credential for the token they send. */
+const LOGINS: Record<string, Login> = {
+  anthropic: {
+    token: "ANTHROPIC_AUTH_TOKEN",
+    grants: [
+      {
+        name: "Federated",
+        doc: "A workload's identity token, which a federation rule trusts.",
+        vars: [
+          "ANTHROPIC_FEDERATION_RULE_ID",
+          "ANTHROPIC_ORGANIZATION_ID",
+          "ANTHROPIC_SERVICE_ACCOUNT_ID?",
+          "ANTHROPIC_WORKSPACE_ID?",
+        ],
+        step: "The Anthropic federation token exchange",
+        url: "{base}/v1/oauth/token",
+        headers: {
+          "anthropic-beta": "oauth-2025-04-20,oidc-federation-2026-04-01",
+          "anthropic-version": "2023-06-01",
+        },
+        json: {
+          grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+          assertion: "{subject}",
+          federation_rule_id: "{ANTHROPIC_FEDERATION_RULE_ID}",
+          organization_id: "{ANTHROPIC_ORGANIZATION_ID}",
+          service_account_id: "{ANTHROPIC_SERVICE_ACCOUNT_ID}",
+          workspace_id: "{ANTHROPIC_WORKSPACE_ID}",
+        },
+      },
+    ],
+  },
+  auth0: {
+    token: "AUTH0_MANAGEMENT_TOKEN",
+    grants: [
+      {
+        name: "ClientCredentials",
+        doc: "A machine-to-machine application.",
+        vars: ["AUTH0_CLIENT_ID", "AUTH0_CLIENT_SECRET", "AUTH0_AUDIENCE?"],
+        step: "The Auth0 client-credentials exchange",
+        url: "https://{AUTH0_DOMAIN}/oauth/token",
+        form: {
+          grant_type: "client_credentials",
+          client_id: "{AUTH0_CLIENT_ID}",
+          client_secret: "{AUTH0_CLIENT_SECRET}",
+          audience: "https://{AUTH0_DOMAIN}/api/v2/",
+        },
+      },
+    ],
+  },
+  confluence: atlassian("CONFLUENCE"),
+  jira: atlassian("JIRA"),
+  dropbox: {
+    token: "DROPBOX_ACCESS_TOKEN",
+    grants: [
+      {
+        name: "RefreshToken",
+        doc: "An app's refresh token.",
+        vars: ["DROPBOX_APP_KEY", "DROPBOX_REFRESH_TOKEN", "DROPBOX_APP_SECRET?"],
+        step: "The Dropbox access token request",
+        url: "{base}/oauth2/token",
+        earlyMs: 300_000,
+        form: {
+          grant_type: "refresh_token",
+          refresh_token: "{DROPBOX_REFRESH_TOKEN}",
+          client_id: "{DROPBOX_APP_KEY}",
+          client_secret: "{DROPBOX_APP_SECRET}",
+        },
+      },
+    ],
+  },
+  github: {
+    token: "GITHUB_TOKEN",
+    grants: [
+      {
+        name: "AppInstallation",
+        doc: "An installation of a GitHub App, by the App's private key.",
+        vars: ["GITHUB_APP_ID", "GITHUB_APP_PRIVATE_KEY", "GITHUB_APP_INSTALLATION_ID"],
+        step: "Asking for the App's installation token",
+        url: "",
+        request:
+          "installation_request(config.base(), app_id, app_private_key, app_installation_id)?",
+        tokenAt: "/token",
+      },
+      {
+        name: "App",
+        doc: "A GitHub App itself, for the endpoints about Apps.",
+        vars: ["GITHUB_APP_ID", "GITHUB_APP_PRIVATE_KEY"],
+        step: "",
+        url: "",
+        mint: "app_token(app_id, app_private_key)?",
+      },
+    ],
+  },
+  limrun: {
+    token: "LIM_API_KEY",
+    grants: [
+      {
+        name: "Workload",
+        doc: "A workload's identity token, by the binding that trusts it.",
+        vars: ["LIMRUN_BINDING_ID"],
+        step: "The Limrun token exchange",
+        url: "https://sts.limrun.com/v1/access_tokens",
+        form: {
+          grant_type: "urn:ietf:params:oauth:grant-type:token-exchange",
+          subject_token_type: "urn:ietf:params:oauth:token-type:jwt",
+          subject_token: "{subject}",
+          audience: "{LIMRUN_BINDING_ID}",
+        },
+      },
+    ],
+  },
+  microsoft: {
+    token: "MICROSOFT_GRAPH_BEARER_TOKEN",
+    grants: [
+      {
+        name: "ClientSecret",
+        doc: "An application's client secret.",
+        vars: ["AZURE_TENANT_ID", "AZURE_CLIENT_ID", "AZURE_CLIENT_SECRET"],
+        step: "The Microsoft Entra ID token request",
+        url: "https://login.microsoftonline.com/{AZURE_TENANT_ID}/oauth2/v2.0/token",
+        earlyMs: 300_000,
+        form: {
+          grant_type: "client_credentials",
+          client_id: "{AZURE_CLIENT_ID}",
+          client_secret: "{AZURE_CLIENT_SECRET}",
+          scope: "https://graph.microsoft.com/.default",
+        },
+      },
+    ],
+  },
+  "mongodb-atlas": {
+    token: "MONGODB_ATLAS_ACCESS_TOKEN",
+    grants: [
+      {
+        name: "ServiceAccount",
+        doc: "A service account.",
+        vars: ["MONGODB_ATLAS_CLIENT_ID", "MONGODB_ATLAS_CLIENT_SECRET"],
+        step: "The MongoDB Atlas token exchange",
+        url: "{base}/api/oauth/token",
+        headers: { authorization: "{basic:MONGODB_ATLAS_CLIENT_ID:MONGODB_ATLAS_CLIENT_SECRET}" },
+        form: { grant_type: "client_credentials" },
+      },
+    ],
+  },
+  questrade: {
+    token: "QUESTRADE_ACCESS_TOKEN",
+    grants: [
+      {
+        name: "RefreshToken",
+        doc: "A refresh token, each of which works once.",
+        vars: ["QUESTRADE_REFRESH_TOKEN"],
+        step: "The Questrade refresh token redemption",
+        url: "https://login.questrade.com/oauth2/token",
+        form: { grant_type: "refresh_token", refresh_token: "{refresh}" },
+        rotates: true,
+        lifetimeMs: 1_800_000,
+        also: { QUESTRADE_API_SERVER: "/api_server" },
+        alsoOn: "questrade.com",
+      },
+    ],
+  },
+  "starburst-galaxy": {
+    token: "STARBURST_GALAXY_ACCESS_TOKEN",
+    grants: [
+      {
+        name: "ClientCredentials",
+        doc: "A client ID and its secret.",
+        vars: ["STARBURST_GALAXY_CLIENT_ID", "STARBURST_GALAXY_CLIENT_SECRET"],
+        step: "The Starburst Galaxy token request",
+        url: "{base}/oauth/v2/token",
+        headers: {
+          authorization: "{basic:STARBURST_GALAXY_CLIENT_ID:STARBURST_GALAXY_CLIENT_SECRET}",
+        },
+        form: { grant_type: "client_credentials" },
+      },
+    ],
+  },
+  tailscale: {
+    token: "TAILSCALE_API_KEY",
+    grants: [
+      {
+        name: "OauthClient",
+        doc: "An OAuth client.",
+        vars: [
+          "TAILSCALE_OAUTH_CLIENT_ID",
+          "TAILSCALE_OAUTH_CLIENT_SECRET",
+          "TAILSCALE_OAUTH_SCOPE?",
+          "TAILSCALE_TAILNET?",
+        ],
+        step: "The Tailscale OAuth token exchange",
+        url: "{base}/oauth/token",
+        form: {
+          grant_type: "client_credentials",
+          client_id: "{TAILSCALE_OAUTH_CLIENT_ID}",
+          client_secret: "{TAILSCALE_OAUTH_CLIENT_SECRET}",
+          scope: "{TAILSCALE_OAUTH_SCOPE}",
+          tailnet: "{TAILSCALE_TAILNET}",
+        },
+      },
+      {
+        name: "Workload",
+        doc: "A workload's identity token, by the OAuth client that trusts it.",
+        vars: ["TAILSCALE_WORKLOAD_CLIENT_ID"],
+        step: "The Tailscale workload identity token exchange",
+        url: "{base}/oauth/token-exchange",
+        form: { client_id: "{TAILSCALE_WORKLOAD_CLIENT_ID}", jwt: "{subject}" },
+      },
+    ],
+  },
+  tiktok: {
+    token: "TIKTOK_ACCESS_TOKEN",
+    grants: [
+      {
+        name: "RefreshToken",
+        doc: "A user's refresh token.",
+        vars: ["TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN"],
+        step: "The TikTok OAuth token request",
+        url: "{base}/v2/oauth/token/",
+        earlyMs: 300_000,
+        rotates: true,
+        form: {
+          client_key: "{TIKTOK_CLIENT_KEY}",
+          client_secret: "{TIKTOK_CLIENT_SECRET}",
+          grant_type: "refresh_token",
+          refresh_token: "{refresh}",
+        },
+      },
+      {
+        name: "ClientCredentials",
+        doc: "The app itself.",
+        vars: ["TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET"],
+        step: "The TikTok OAuth token request",
+        url: "{base}/v2/oauth/token/",
+        earlyMs: 300_000,
+        form: {
+          client_key: "{TIKTOK_CLIENT_KEY}",
+          client_secret: "{TIKTOK_CLIENT_SECRET}",
+          grant_type: "client_credentials",
+        },
+      },
+    ],
+  },
+  verified: {
+    token: "VERIFIED_TOKEN",
+    grants: [
+      {
+        name: "Password",
+        doc: "A user's email address and password.",
+        vars: ["VERIFIED_EMAIL", "VERIFIED_PASSWORD"],
+        step: "The Verified login",
+        url: "",
+        request: "login_request(config, email, password)",
+        tokenAt: "/token",
+        lifetimeMs: 604_800_000,
+        earlyMs: 86_400_000,
+      },
+    ],
+  },
+  wechat: {
+    token: "WECHAT_ACCESS_TOKEN",
+    grants: [
+      {
+        name: "AppSecret",
+        doc: "An official account's AppID and AppSecret.",
+        vars: ["WECHAT_APP_ID", "WECHAT_APP_SECRET"],
+        step: "The WeChat access token request",
+        url: "{base}/cgi-bin/stable_token",
+        earlyMs: 300_000,
+        json: {
+          grant_type: "client_credential",
+          appid: "{WECHAT_APP_ID}",
+          secret: "{WECHAT_APP_SECRET}",
+        },
+      },
+    ],
+  },
+  "yandex-cloud": {
+    token: "YC_IAM_TOKEN",
+    grants: [
+      {
+        name: "OauthToken",
+        doc: "A Yandex account's OAuth token.",
+        vars: ["YC_OAUTH_TOKEN"],
+        step: "The Yandex Cloud IAM token exchange",
+        url: "https://iam.api.cloud.yandex.net/iam/v1/tokens",
+        json: { yandexPassportOauthToken: "{YC_OAUTH_TOKEN}" },
+        tokenAt: "/iamToken",
+        earlyMs: 300_000,
+      },
+      {
+        name: "ServiceAccountKey",
+        doc: "A service account's authorized key, the JSON file as it is.",
+        vars: ["YC_SERVICE_ACCOUNT_KEY"],
+        step: "The Yandex Cloud IAM token exchange",
+        url: "",
+        request: "key_request(service_account_key)?",
+        tokenAt: "/iamToken",
+        earlyMs: 300_000,
+      },
+    ],
   },
 };
 
@@ -476,7 +809,11 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
           if (typeof server === "string") servers.add(server);
         }
       }
-      client = { ...(await probeClient(sdk, servers, !own)), ...CLIENT_FACTS[pkg] };
+      client = {
+        ...(await probeClient(sdk, servers, !own)),
+        ...CLIENT_FACTS[pkg],
+        login: LOGINS[pkg],
+      };
       ({ foreign, anonymous } = client);
       env = Object.fromEntries(client.env);
       write("client.blood", emitClient(pkg, name, client));
@@ -647,7 +984,7 @@ ${
   if (SAMPLES) {
     writeFileSync(
       path.join(SAMPLES, `${pkg}.json`),
-      JSON.stringify({ name, env, samples }, (_, v) =>
+      JSON.stringify({ name, env, ways: signIns(client), samples }, (_, v) =>
         v instanceof SampleSecret ? { $secret: v.value } : v,
       ),
     );
@@ -673,6 +1010,34 @@ ${
       ...(unread.length ? { unread } : {}),
     }),
   );
+};
+
+/** Made-up environments for a client's other sign-ins, for `scripts/compare-blood.ts`. */
+const signIns = (client: BloodClient | undefined): Record<string, string>[] => {
+  if (!client) return [];
+  const rest = Object.fromEntries(
+    [...client.env].filter(([k]) => !client.login || k !== client.login.token),
+  );
+  return [
+    ...client.ways.map((w) => Object.fromEntries(w.env)),
+    ...(client.login?.grants ?? []).flatMap((g) => {
+      const needed = g.vars.filter((v) => !v.endsWith("?"));
+      if (/\{subject\}|_app|app_|key_request/.test(JSON.stringify(g))) return [];
+      const derived = Object.fromEntries(
+        Object.values(client.login?.derive ?? {}).map(([from]) => [from, "abc-123"]),
+      );
+      const kept = Object.entries(rest).filter(
+        ([k]) => !(k in (client.login?.derive ?? {})) && !(k in (g.also ?? {})),
+      );
+      return [
+        {
+          ...Object.fromEntries(kept),
+          ...derived,
+          ...Object.fromEntries(needed.map((v) => [v, v.toLowerCase().replaceAll("_", "-")])),
+        },
+      ];
+    }),
+  ];
 };
 
 const args = process.argv.slice(2);

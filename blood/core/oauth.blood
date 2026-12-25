@@ -158,3 +158,117 @@ pub fn ask(step: str, req: http.ClientRequest, retry: TokenRetry = TokenRetry {}
     }
     reply
 }
+
+/// How the answer to a token request is read.
+pub struct Trade {
+    pub token_at: str = "/access_token"
+    /// How long before it expires a token is replaced.
+    pub early_ms: i64 = 60_000
+    /// How long a token lasts when the answer does not say.
+    pub lifetime_ms: i64 = 3_600_000
+    /// More of the answer to keep: a name, and its JSON pointer.
+    pub also: Vec<(str, str)> = []
+    /// The domain that a URL among them must be on, over HTTPS: the token is sent there.
+    pub also_on: str = ""
+}
+
+/// Trades one credential for a token. The token keeps the answer's `refresh_token`, and the
+/// members `how` names.
+pub fn trade(step: str, req: http.ClientRequest, how: Trade) -> Token needs { http.Client, std.sys.Clock } fails { CredentialsError } {
+    let issued = now_ms()
+    let reply = ask(step, req)?
+    let .Some(secret) = reply.text(how.token_at) else { fail CredentialsError { message: "$step failed: the answer has no token", status: .Some(reply.status) } }
+    let said = value_at(reply.body, "/expires_in") is .Some(_) || value_at(reply.body, "/expires_at") is .Some(_) || value_at(reply.body, "/expiresAt") is .Some(_)
+    let until = if said { reply.expires_ms(issued) } else if jwt_expiry(secret) is .Some(at) { at } else { issued + how.lifetime_ms }
+    // A token that lasts less than the margin is still used, for half its life at least.
+    let refresh_at = std.num.max(until - how.early_ms, issued + std.num.max((until - issued) / 2, 0))
+    let t = Token { secret: Secret.new(secret.clone()), refresh_at_ms: refresh_at }
+    if reply.text("/refresh_token") is .Some(next) { t.fields.insert("refresh_token", Secret.new(next.clone())) }
+    for a in how.also {
+        let .Some(v) = reply.text(a.1) else { continue }
+        if how.also_on != "" {
+            let host = try { let u = http.parse_url(v)?; if u.scheme is .Https && !v.contains("@") { std.text.lower(u.host) } else { "" } } catch { http.BadUrl { .. } => "" }
+            if host != how.also_on && !host.ends_with(".${how.also_on}") { fail CredentialsError { message: "$step failed: the answer names a server that is not on ${how.also_on}", status: .Some(reply.status) } }
+        }
+        t.fields.insert(a.0.clone(), Secret.new(if how.also_on == "" { v.clone() } else { trim_slashes(v) }))
+    }
+    t
+}
+
+/// The `exp` of a JWT, in epoch milliseconds.
+pub fn jwt_expiry(token: str) -> Option<i64> {
+    let .Some(claims) = jwt_claims(token) else { return .None }
+    let .Some(exp) = value_at(claims, "/exp") else { return .None }
+    if (try std.num.parse_f64(std.json.Value.encode(exp))).ok() is .Some(s) { .Some(s.to_i64() * 1_000) } else { .None }
+}
+
+/// A flat JSON object of strings.
+pub fn json_fields(fields: Vec<(str, str)>) -> str {
+    let out: str = "{"
+    for f in fields {
+        if out.len() > 1 { out.push(",") }
+        out.push("${std.json.encode(f.0)}:${std.json.encode(f.1)}")
+    }
+    out.push("}")
+    out
+}
+
+/// The refresh token a layer was last given, for a provider that changes it with each use.
+pub fn last_refresh(cache: std.sync.Shared<std.sync.Mutex<TokenState>>) -> Option<Secret> {
+    std.sync.Shared.with_mutex(cache, { mut s =>
+        if s.by.get_view("") is .Some(slot) && slot.token is .Some(t) { t.fields.get_cloned("refresh_token") } else { .None }
+    })
+}
+
+/// Where a program keeps a refresh token that changes with each use. Without one, a restart
+/// begins again from the configured token, which the provider has retired by then.
+pub shareable service RefreshTokens {
+    /// The newest token, or none before the first is saved.
+    fn load() -> Option<Secret> fails { CredentialsError }
+    fn save(token: Secret) fails { CredentialsError }
+}
+
+/// Keeps the token in a file that only its owner should be able to read.
+pub layer RefreshTokens.File(path: str): RefreshTokens needs { std.sys.Fs } {
+    fn load() -> Option<Secret> fails { CredentialsError } {
+        if !(std.sys.Fs.exists(path) ?? false) { return .None }
+        let text = try { std.sys.Fs.read_text(path)? } catch { _ => fail CredentialsError { message: "cannot read the refresh token in $path" } }
+        if text.trim() == "" { .None } else { .Some(Secret.new(text.trim())) }
+    }
+    fn save(token: Secret) fails { CredentialsError } {
+        try { std.sys.Fs.write(path, std.bytes.of_str("${token.expose()}"))? } catch { _ => fail CredentialsError { message: "cannot write the refresh token to $path" } }
+    }
+}
+
+/// An identity token that this workload's own platform signs. It is asked for each exchange, so
+/// it can answer with a new one.
+pub shareable service IdentityToken {
+    fn token() -> Secret fails { CredentialsError }
+}
+
+/// One token, already in hand.
+pub layer IdentityToken.Of(move token: Secret): IdentityToken { fn token() -> Secret { token.clone() } }
+
+/// A token in a file, which its platform replaces: a Kubernetes projected token.
+pub layer IdentityToken.File(path: str): IdentityToken needs { std.sys.Fs } {
+    fn token() -> Secret fails { CredentialsError } {
+        let text = try { std.sys.Fs.read_text(path)? } catch { _ => fail CredentialsError { message: "cannot read the identity token in $path" } }
+        Secret.new(text.trim())
+    }
+}
+
+/// Where a GitHub Actions job with `id-token: write` asks for its identity token.
+pub struct GitHubJob { pub url: str, pub key: Secret }
+
+pub fn GitHubJob.from_env() -> GitHubJob needs { std.sys.Env } fails { ConfigError } {
+    GitHubJob { url: require_env("ACTIONS_ID_TOKEN_REQUEST_URL")?, key: require_secret("ACTIONS_ID_TOKEN_REQUEST_TOKEN")? }
+}
+
+/// The token GitHub Actions signs for a job, for `audience`.
+pub layer IdentityToken.GitHubActions(move job: GitHubJob, audience: str): IdentityToken needs { http.Client, std.sys.Clock } {
+    fn token() -> Secret fails { CredentialsError } {
+        let place = job.url.clone()
+        push_query(mut place, "audience", audience)
+        ask_for_token("Asking GitHub Actions for an identity token", get_request(place, [("authorization", "Bearer ${job.key.expose()}")]), "/value")?.secret.clone()
+    }
+}

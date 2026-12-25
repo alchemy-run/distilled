@@ -323,6 +323,15 @@ const RESPONSES = process.argv.includes("--responses");
 const BODIES = process.argv.includes("--bodies");
 /** What every call is answered with, for the calls that first ask for a token. The last is shown. */
 const TOKENS: Record<string, string> = {
+  /** Every provider's own spelling of a token, for a sign-in that trades for one. */
+  "*": JSON.stringify({
+    access_token: "traded",
+    token: "traded",
+    iamToken: "traded",
+    expires_in: 3600,
+    refresh_token: "rotated",
+    api_server: "https://api01.iq.questrade.com/",
+  }),
   azure: '{"access_token":"a.b.c","refresh_token":"d.e.f"}',
 };
 
@@ -340,6 +349,7 @@ const effectSends = async (
   env: Record<string, string>,
   sample: Sample,
   reply?: Reply,
+  all?: Sent[],
 ): Promise<Sent | End | string> => {
   const module: Record<string, any> = await import(path.join(sdk.modules, sample.module));
   const wanted = sample.operation.toLowerCase().replaceAll("_", "");
@@ -368,7 +378,8 @@ const effectSends = async (
         web.method === "GET" && own.body instanceof Uint8Array
           ? new TextDecoder().decode(own.body)
           : yield* Effect.promise(() => web.text());
-      if (sent && !TOKENS[sdk.name]) return HttpClientResponse.fromWeb(request, new Response("{}"));
+      if (sent && !TOKENS[sdk.name] && !all)
+        return HttpClientResponse.fromWeb(request, new Response("{}"));
       sent = {
         method: web.method,
         url: web.url,
@@ -381,9 +392,10 @@ const effectSends = async (
         },
         body,
       };
+      all?.push(sent);
       return HttpClientResponse.fromWeb(
         request,
-        new Response(reply?.body ?? TOKENS[sdk.name] ?? "{}", {
+        new Response(reply?.body ?? TOKENS[all ? "*" : sdk.name] ?? "{}", {
           status: reply?.status ?? 200,
           headers: { "content-type": "application/json", ...reply?.headers },
         }),
@@ -428,8 +440,11 @@ const testsOf = (
   client: string,
   env: Record<string, string>,
   samples: readonly Sample[],
+  /** Whether to show every request, the ones for a token too. */
+  all = false,
 ): string => {
   const fallible = /fn Config\.from_env\(\)[^{]*needs \{[^}]*\}\s*fails/.test(client);
+  const answer = TOKENS[all ? "*" : pkg];
   return [
     `namespace ${name}.compare`,
     "",
@@ -464,11 +479,13 @@ const testsOf = (
       `        let config = ${name}.Config.from_env()${fallible ? "?" : ""}`,
       `        ${grpc ? "provide { std.sys.Host, http.DnsLookup } { " : ""}provide { http.Client.Stub(http.ClientStubConfig.empty()), ${name}.Credentials.Of(move config), ${(EXTRA[pkg]?.blood ?? []).map((l) => `${l}, `).join("")}distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {`,
       "            http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, body: std.bytes.of_str(" +
-        str(TOKENS[pkg] ?? "{}") +
+        str(answer ?? "{}") +
         ") }))",
       `            try { let _ = ${s.call.replace(/<T>/g, "<std.json.Value>")} } catch { _ => {} }`,
       "            let seen = http.ClientStubCtrl.requests()",
-      `            if seen.len() > 0 { provide { std.sys.SystemStdio } { show(${i}, seen[${TOKENS[pkg] ? "seen.len() - 1" : "0"}]) } }`,
+      all
+        ? `            provide { std.sys.SystemStdio } { for n in 0..seen.len() { show(${i} * 100 + n, seen[n]) } }`
+        : `            if seen.len() > 0 { provide { std.sys.SystemStdio } { show(${i}, seen[${answer ? "seen.len() - 1" : "0"}]) } }`,
       `        }${grpc ? " }" : ""}`,
       "    }",
       "}",
@@ -477,16 +494,29 @@ const testsOf = (
   ].join("\n");
 };
 
-/** `body` inside the envelope the package's client reads its results from. */
-const enveloped = (client: string, body: unknown): string => {
+/** `body` as the package's client takes it for a success: with what says so, in its envelope. */
+const enveloped = (client: string, body: unknown): { sent: string; body: unknown } => {
+  const own = structuredClone(body) as any;
+  // `.Not { at: "/status", ok: ["0"] }`: a member that says all is well.
+  for (const [, at, ok] of client.matchAll(/\.Not \{ at: "([^"]*)", ok: \["([^"]*)"/g)) {
+    const path = at.slice(1).split("/");
+    let holder = own;
+    for (const key of path.slice(0, -1)) holder = holder?.[key];
+    const last = path.at(-1)!;
+    if (holder && typeof holder === "object" && last in holder)
+      holder[last] = typeof holder[last] === "number" ? Number(ok) : ok;
+  }
   const at = /result_at: "\/?([^"]*)"/.exec(client)?.[1];
-  return JSON.stringify(
-    at
-      ? { success: true, ok: true, status: "ok", ...{ [at]: body } }
-      : /fails_when: \.(Is|Not)/.test(client) && body !== null && !Array.isArray(body)
-        ? { ...(body as object), success: true, ok: true }
-        : body,
-  );
+  const whole = at
+    ? { success: true, status: "ok", [at]: own }
+    : own !== null && typeof own === "object" && !Array.isArray(own)
+      ? {
+          ...own,
+          ...("success" in own ? { success: true } : {}),
+          ...("ok" in own ? { ok: true } : {}),
+        }
+      : own;
+  return { sent: JSON.stringify(whole), body: at ? own : whole };
 };
 
 const bodyTestsOf = (
@@ -509,7 +539,7 @@ const bodyTestsOf = (
       "    provide { std.sys.Env.Fixed(move vars) } {",
       `        let config = ${name}.Config.from_env()${fallible ? "?" : ""}`,
       `        provide { http.Client.Stub(http.ClientStubConfig.empty()), ${name}.Credentials.Of(move config), ${(EXTRA[pkg]?.blood ?? []).map((l) => `${l}, `).join("")}distilled.Retry.Off, distilled.Telemetry.Off, distilled.Validation.Of(distilled.Mode.Strict), std.sys.Clock.Fixed, std.sys.Random.Fixed, std.sys.SystemStdio } {`,
-      `            http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, body: std.bytes.of_str(${str(enveloped(client, s.output))}) }))`,
+      `            http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, body: std.bytes.of_str(${str(enveloped(client, s.output).sent)}) }))`,
       "            try {",
       `                let got = ${s.call}`,
       `                std.sys.Stdio.eprintln("\\n@@${i} \${std.json.encode(got)}")`,
@@ -555,7 +585,9 @@ const compareBodies = (
     [...said.matchAll(/^.*?@@(\d+) (.*)$/gm)].map((m) => [Number(m[1]), m[2]] as const),
   );
   const lines: string[] = [];
-  for (const [i, s] of samples.entries()) {
+  const source = readFileSync(path.join(repo, "blood", sdk.name, "client.blood"), "utf8");
+  for (const [i, { output, ...of }] of samples.entries()) {
+    const s = { ...of, output: enveloped(source, output).body };
     let back: unknown;
     try {
       back = JSON.parse(got.get(i) ?? '"it did not run"');
@@ -736,9 +768,10 @@ const bloodSends = (
   name: string,
   env: Record<string, string>,
   samples: readonly Sample[],
+  all = false,
 ): Map<number, Sent> => {
   const said = runTests(pkg, samples, (grpc, client) =>
-    testsOf(pkg, name, grpc, client, env, samples),
+    testsOf(pkg, name, grpc, client, env, samples, all),
   );
   const out = new Map<number, Sent>();
   for (const m of said.matchAll(/^.*?@@(\d+) (\{.*\})\s*$/gm)) {
@@ -753,7 +786,7 @@ const bloodSends = (
       body: r.body,
     });
   }
-  if (out.size < samples.length) {
+  if (!all && out.size < samples.length) {
     // Say why, for the calls that never reached the client.
     const why = said.split("\n").filter((l) => /rejected|failed|refused|error|assert/i.test(l));
     const kinds = new Map(why.map((l) => [l.replace(/^refused \S+ \w+: |\(.*/g, ""), l]));
@@ -921,9 +954,12 @@ for (const arg of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
       },
     );
     if (run.status !== 0) throw new Error(run.stderr.slice(0, 2000));
-    const made: { name: string; env: Record<string, string>; samples: Sample[] } = JSON.parse(
-      readFileSync(path.join(dir, `${pkg}.json`), "utf8"),
-    );
+    const made: {
+      name: string;
+      env: Record<string, string>;
+      ways: Record<string, string>[];
+      samples: Sample[];
+    } = JSON.parse(readFileSync(path.join(dir, `${pkg}.json`), "utf8"));
     const env = ENV[pkg] ?? made.env;
     if (services.length)
       made.samples = made.samples.filter((s) => services.includes(path.basename(s.module, ".ts")));
@@ -949,6 +985,33 @@ for (const arg of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
     const step = Math.max(1, Math.floor(left.length / Math.max(1, LIMIT - picked.length)));
     for (let i = 0; i < left.length && picked.length < LIMIT; i += step) picked.push(left[i]);
     uncompiled.clear();
+    if (process.argv.includes("--sign-ins")) {
+      // One call with each of the client's other sign-ins, and every request it takes.
+      const call = made.samples.filter((s) => !s.streams).slice(0, 1);
+      for (const env of made.ways) {
+        const theirs: Sent[] = [];
+        const ended = await effectSends(sdk, env, call[0], undefined, theirs);
+        const mine = [...bloodSends(pkg, made.name, env, call, true).values()];
+        const found =
+          mine.length === theirs.length && mine.length > 0
+            ? mine.flatMap((m, i) =>
+                // That a token request asks for JSON changes nothing.
+                differences(m, theirs[i]).filter(
+                  (d) => i === mine.length - 1 || !d.startsWith("header accept"),
+                ),
+              )
+            : [
+                `blood sent ${mine.length} requests, effect ${theirs.length}`,
+                JSON.stringify(ended).slice(0, 300),
+              ];
+        if (found.length) bad++;
+        console.log(
+          `${arg} by ${Object.keys(env).join(", ")}: ${found.length ? "differs" : "the same"}`,
+        );
+        for (const f of found) console.log(`    ${f}`);
+      }
+      continue;
+    }
     if (BODIES) {
       if (!compareBodies(sdk, made.name, env, made.samples)) bad++;
       continue;

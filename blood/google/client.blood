@@ -75,17 +75,12 @@ pub layer Credentials.From(move source: Source, move settings: Settings): Creden
     }
 }
 
-/// Identity tokens of another platform, for `Source.Federated`: a GitHub Actions or a Vercel OIDC
-/// token. It is asked for each exchange, so it can answer with a new one.
-pub shareable service SubjectToken {
-    fn token() -> distilled.Secret fails { distilled.CredentialsError }
-}
-
-/// [[Credentials.From]], for a `Source.Federated`.
-pub layer Credentials.Federated(move source: Federation, move settings: Settings): Credentials needs { SubjectToken, http.Client, std.sys.Clock } {
+/// Tokens a workload identity pool gives for this workload's own: a GitHub Actions or a Vercel
+/// OIDC token.
+pub layer Credentials.Federated(move source: Federation, move settings: Settings): Credentials needs { distilled.IdentityToken, http.Client, std.sys.Clock } {
     let cache: std.sync.Shared<std.sync.Mutex<distilled.TokenState>> = distilled.token_cache()
     fn resolve() -> Config fails { distilled.CredentialsError } {
-        let t = match distilled.refreshing<distilled.CredentialsError>(cache, { => try { source.exchange(SubjectToken.token()?)? } }) { .Ok(t) => t, .Err(e) => fail e }
+        let t = match distilled.refreshing<distilled.CredentialsError>(cache, { => try { source.exchange(distilled.IdentityToken.token()?)? } }) { .Ok(t) => t, .Err(e) => fail e }
         configured(t, .Metadata { account: "default", scopes: [] }, settings)
     }
 }
@@ -351,7 +346,7 @@ pub fn source_of(json: std.json.Value, path: str, scopes: Vec<str>) -> Source fa
         "external_account" => {
             let source = json.get_view("credential_source") ?? json
             if !(source.get_view("environment_id") is .None) || !(source.get_view("executable") is .None) {
-                fail distilled.ConfigError { message: "The external account in $path uses an AWS or executable credential_source, which this SDK does not support. Use Credentials.Federated with a SubjectToken of your own." }
+                fail distilled.ConfigError { message: "The external account in $path uses an AWS or executable credential_source, which this SDK does not support. Use Credentials.Federated with a distilled.IdentityToken of your own." }
             }
             let seconds: i64 = if distilled.value_at(json, "/service_account_impersonation/token_lifetime_seconds") is .Some(v) { (try std.num.parse_i64(std.json.Value.encode(v))).ok() ?? 3_600 } else { 3_600 }
             let pool = Federation {
