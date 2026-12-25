@@ -891,6 +891,8 @@ const spanTestsOf = (
     "",
     "/// Prints what a span has, as the harness reads it.",
     "layer Spy(i: u64): distilled.Telemetry needs { std.sys.Stdio } {",
+    "    fn enter(within: distilled.Trace, step: str, attributes: [(str, distilled.Attr)]) -> distilled.Trace { distilled.Trace {} }",
+    "    fn leave(part: distilled.Trace, step: str, attributes: [(str, distilled.Attr)], error: Option<str>) {}",
     `    fn start(op: distilled.Operation) -> distilled.Trace { distilled.Trace { id: 1, trace_id: ${str(TRACE)}, span_id: ${str(SPAN)}, sampled: true } }`,
     "    fn link(trace: distilled.Trace, to: distilled.Trace, attributes: [(str, distilled.Attr)]) {",
     '        std.sys.Stdio.eprintln("\\n@+$i ${std.json.encode(to.span_id)}")',

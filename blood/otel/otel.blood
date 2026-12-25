@@ -87,6 +87,52 @@ pub layer Spans(move tracer: otel.Tracer, move spans: otel.SharedBatchProcessor,
         let done = std.sync.Shared.with_mutex(recording, { mut r => end(mut r, trace, attributes, error, now) })
         if move done is .Some(data) { let _ = spans.on_end(move data) }
     }
+    fn enter(within: distilled.Trace, step: str, attributes: [(str, distilled.Attr)]) -> distilled.Trace { distilled.Trace {} }
+    fn leave(part: distilled.Trace, step: str, attributes: [(str, distilled.Attr)], error: Option<str>) {}
+}
+
+/// A part of a call as a span under `within`, whose context is all it needs: the call's own span
+/// can be over while its stream is read.
+priv fn begin_part(mut r: Recording, within: distilled.Trace, step: str, attributes: [(str, distilled.Attr)], now: u64) -> distilled.Trace {
+    let .Some(parent) = within.context() else { return distilled.Trace {} }
+    let kind: otel.SpanKind = if step.starts_with("http.client ") { .Client } else { .Internal }
+    let span = r.tracer.start_span(step, kind, parent, now)
+    if !span.is_recording() { return distilled.Trace {} }
+    for a in attributes { span.set_attribute(a.0, value_of(a.1)) }
+    let trace = distilled.Trace { id: r.next, trace_id: span.context.trace_id.to_hex(), span_id: span.context.span_id.to_hex(), sampled: span.context.is_sampled() }
+    r.open.insert(r.next, move span)
+    r.next += 1
+    trace
+}
+
+/// [[Spans]], and under each call a span for every try, its HTTP request, and what the SDK does
+/// around them: signing, the wait before a retry, reading a stream. What the Effect SDKs record
+/// with `TelemetryDebug`.
+pub layer DebugSpans(move tracer: otel.Tracer, move spans: otel.SharedBatchProcessor, parent: otel.SpanContext): distilled.Telemetry
+    needs { std.sys.Clock } {
+    let recording: std.sync.Shared<std.sync.Mutex<Recording>> = recording_with(move tracer)
+    defer otel.SharedBatchProcessor.release(move spans)
+    fn start(op: distilled.Operation) -> distilled.Trace {
+        let now = std.sys.Clock.wall().ns.to_u64()
+        std.sync.Shared.with_mutex(recording, { mut r => begin(mut r, op, parent, now) })
+    }
+    fn link(trace: distilled.Trace, to: distilled.Trace, attributes: [(str, distilled.Attr)]) {
+        std.sync.Shared.with_mutex(recording, { mut r => join(mut r, trace, to, attributes) })
+    }
+    fn finish(trace: distilled.Trace, op: distilled.Operation, attributes: [(str, distilled.Attr)], error: Option<str>) {
+        let now = std.sys.Clock.wall().ns.to_u64()
+        let done = std.sync.Shared.with_mutex(recording, { mut r => end(mut r, trace, attributes, error, now) })
+        if move done is .Some(data) { let _ = spans.on_end(move data) }
+    }
+    fn enter(within: distilled.Trace, step: str, attributes: [(str, distilled.Attr)]) -> distilled.Trace {
+        let now = std.sys.Clock.wall().ns.to_u64()
+        std.sync.Shared.with_mutex(recording, { mut r => begin_part(mut r, within, step, attributes, now) })
+    }
+    fn leave(part: distilled.Trace, step: str, attributes: [(str, distilled.Attr)], error: Option<str>) {
+        let now = std.sys.Clock.wall().ns.to_u64()
+        let done = std.sync.Shared.with_mutex(recording, { mut r => end(mut r, part, attributes, error, now) })
+        if move done is .Some(data) { let _ = spans.on_end(move data) }
+    }
 }
 
 /// The buckets the RPC and HTTP conventions recommend, in seconds.
@@ -111,20 +157,44 @@ pub layer Durations(move histogram: metrics.HistogramVec): distilled.Telemetry n
         histogram.observe([op.system.clone(), op.method.clone(), error.clone() ?? ""], seconds) ?? ()
         distilled.Telemetry.finish(trace, op, attributes, error)
     }
+    fn enter(within: distilled.Trace, step: str, attributes: [(str, distilled.Attr)]) -> distilled.Trace { distilled.Telemetry.enter(within, step, attributes) }
+    fn leave(part: distilled.Trace, step: str, attributes: [(str, distilled.Attr)], error: Option<str>) { distilled.Telemetry.leave(part, step, attributes, error) }
 }
 
-/// Writes a debug log line when a call starts and when it ends: the operation, its attributes
-/// and its error. Never an input, an output, a header or a URL, which can hold secrets.
+/// Writes the debug log lines the Effect SDKs write: `call S3.PutObject`, `-> PUT` and the host,
+/// `<- 200`, then `ok S3.PutObject` or `failed S3.PutObject: NoSuchBucket`. Never an input, an
+/// output, a header or a URL, which can hold secrets.
 pub layer Logs: distilled.Telemetry needs { distilled.Telemetry, std.Log } {
     fn start(op: distilled.Operation) -> distilled.Trace {
-        std.Log.emit(.Debug, "distilled", .None, "-> ${op.name}", [])
+        say("call ${op.name}")
         distilled.Telemetry.start(op)
     }
     fn link(trace: distilled.Trace, to: distilled.Trace, attributes: [(str, distilled.Attr)]) { distilled.Telemetry.link(trace, to, attributes) }
     fn finish(trace: distilled.Trace, op: distilled.Operation, attributes: [(str, distilled.Attr)], error: Option<str>) {
-        let line: str = "<- ${op.name} ${error ?? "ok"}"
-        for a in attributes { if a.0 == "http.response.status_code" && a.1 is .Int(n) { line.push(" ${n}") } }
-        std.Log.emit(.Debug, "distilled", .None, line, [])
+        say(if error is .Some(name) { "failed ${op.name}: $name" } else { "ok ${op.name}" })
         distilled.Telemetry.finish(trace, op, attributes, error)
     }
+    fn enter(within: distilled.Trace, step: str, attributes: [(str, distilled.Attr)]) -> distilled.Trace {
+        if step.starts_with("http.client ") { say("-> ${step[12..]} ${host_in(attributes)}") }
+        distilled.Telemetry.enter(within, step, attributes)
+    }
+    fn leave(part: distilled.Trace, step: str, attributes: [(str, distilled.Attr)], error: Option<str>) {
+        if step.starts_with("http.client ") {
+            for a in attributes { if a.0 == "http.response.status_code" && a.1 is .Int(n) { say("<- $n") } }
+        }
+        distilled.Telemetry.leave(part, step, attributes, error)
+    }
+}
+
+priv fn say(line: str) needs { std.Log } { std.Log.emit(.Debug, "distilled", .None, line, []) }
+
+/// A request's host, with its port when that is not a usual one.
+priv fn host_in(attributes: [(str, distilled.Attr)]) -> str {
+    let host: str = ""
+    let port: i64 = 443
+    for a in attributes {
+        if a.0 == "server.address" && a.1 is .Str(s) { host = s.clone() }
+        if a.0 == "server.port" && a.1 is .Int(n) { port = n }
+    }
+    if port == 443 || port == 80 { host } else { "$host:$port" }
 }

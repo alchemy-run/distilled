@@ -86,7 +86,7 @@ pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.
     if !config.directory_url.starts_with("https://") && !config.directory_url.starts_with("http://") {
         fail distilled.CredentialsError { message: "the ACME directory is not a URL" }
     }
-    distilled.Endpoint { base_url: "", message_at: ["/detail", "/type"], code_at: ["/type"], hide_text: true }
+    distilled.Endpoint { base_url: "", message_at: ["/detail", "/type"], code_at: ["/type"], hide_text: true, problems_only: true }
 }
 
 priv fn jose_error(message: str) -> distilled.CredentialsError { distilled.CredentialsError { message: message.clone() } }

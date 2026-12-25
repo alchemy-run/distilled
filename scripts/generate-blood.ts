@@ -282,8 +282,8 @@ const CLIENT_FACTS: Record<string, Partial<BloodClient>> = {
     fallible: true,
     resultAt: "/result",
     // Valid tokens flake under load, and say so in these words.
-    more: 'transient_when: "(?i)authentication error|unable to authenticate request|^internal error"',
-    messageAt: ["/errors/0/message", "/message", "/error/message", "/error", ""],
+    more: 'transient_when: "(?i)authentication error|unable to authenticate request|^internal error",\n        whole_message: true, errors_at: "/errors", error_at: "/error"',
+    messageAt: ["/errors/0/message", "/error/message", "/message"],
   },
   microsoft: {
     settings: [
@@ -356,7 +356,6 @@ const CLIENT_FACTS: Record<string, Partial<BloodClient>> = {
     messageAt: ["/detail", "/error", "/title"],
     more: listed('.After { usual: "" }', `at: "/errors", name: "/location", text: ["/message"]`),
   },
-  "fly-io": { more: listed(".Otherwise", `at: "/errors"`) },
   gitlab: {
     more: listed(
       ".Instead",
@@ -365,7 +364,7 @@ const CLIENT_FACTS: Record<string, Partial<BloodClient>> = {
   },
   jira: {
     messageAt: ["/message"],
-    more: listed(".Before", `at: "/errorMessages"`, `at: "/errors"`),
+    more: listed(".Before", `at: "/errorMessages"`, `at: "/errors", entries: true`),
   },
   mux: { more: listed(".Instead", `at: "/error/messages"`) },
   polar: {
@@ -374,7 +373,7 @@ const CLIENT_FACTS: Record<string, Partial<BloodClient>> = {
   proxmox: {
     more: listed(
       '.After { usual: "Parameter verification failed." }',
-      `at: "/errors", kept_as: .Names`,
+      `at: "/errors", kept_as: .Names, entries: true`,
     ).replace('"; "', '"\\n"'),
   },
   shotstack: {
@@ -396,18 +395,25 @@ const CLIENT_FACTS: Record<string, Partial<BloodClient>> = {
   },
   telegram: { more: 'wait_at: "/parameters/retry_after"' },
   tiktok: {
-    messageAt: ["/error/message", "/error/code", "/error_description", "/error"],
+    messageAt: ["/error/message"],
+    more: `only_with: [("/error_description", "/error")],
+        ${listed(
+          '.Otherwise { last: ["/error_description", "/error"] }',
+          `at: "/error", name: "/code", bare_name: true, text: [], before: "TikTok API error: "`,
+        )}`,
     failsWhen: '.Not { at: "/error/code", ok: ["ok", ""] }',
   },
   "tiktok-business": { failsWhen: '.Not { at: "/code", ok: ["0", "20001"] }' },
   viber: {
     messageAt: ["/status_message", "/message", "/error"],
+    more: 'only_with: [("/status_message", "/status")]',
     failsWhen: '.Not { at: "/status", ok: ["0"] }',
   },
   wechat: {
     messageAt: ["/errmsg", ""],
     codeAt: ["/errcode"],
     failsWhen: '.Not { at: "/errcode", ok: ["0"] }',
+    ownToken: true,
   },
   zerossl: {
     messageAt: ["/error/info", "/error/type"],
@@ -900,24 +906,30 @@ const loadServices = async (
     )
   ).map((e) =>
     // Tencent's class is the part of the code before its first dot.
-    pkg === "tencentcloud" && e.matchers.every((m) => m.status === undefined)
+    pkg === "rivet" && e.name === "EngineNotReady"
       ? {
           ...e,
-          matchers: [{ body: { "/Response/Error/Code": { matches: `^${e.name}(\\.|$)` } } }],
+          matchers: extra?.[e.name] ?? e.matchers,
+          says: "The Rivet engine did not answer: its endpoint returned a 404 without x-rivet-ray-id (${message})",
         }
-      : // AWS knows an error by its code, which is the class's name.
-        pkg === "aws" && e.matchers.length === 0
-        ? { ...e, matchers: [{ codeName: e.name }] }
-        : {
+      : pkg === "tencentcloud" && e.matchers.every((m) => m.status === undefined)
+        ? {
             ...e,
-            matchers: [...e.matchers, ...(extra?.[e.name] ?? [])].map((m) =>
-              ENVELOPE_AT[pkg] &&
-              m.status !== undefined &&
-              Object.keys(m).every((k) => k === "status" || k === "order")
-                ? { ...m, body: { [ENVELOPE_AT[pkg]]: { matches: "." } } }
-                : m,
-            ),
-          },
+            matchers: [{ body: { "/Response/Error/Code": { matches: `^${e.name}(\\.|$)` } } }],
+          }
+        : // AWS knows an error by its code, which is the class's name.
+          pkg === "aws" && e.matchers.length === 0
+          ? { ...e, matchers: [{ codeName: e.name }] }
+          : {
+              ...e,
+              matchers: [...e.matchers, ...(extra?.[e.name] ?? [])].map((m) =>
+                ENVELOPE_AT[pkg] &&
+                m.status !== undefined &&
+                Object.keys(m).every((k) => k === "status" || k === "order")
+                  ? { ...m, body: { [ENVELOPE_AT[pkg]]: { matches: "." } } }
+                  : m,
+              ),
+            },
   );
   for (const [file, text] of [...models].sort(([a], [b]) => a.localeCompare(b))) {
     models.delete(file);

@@ -39,5 +39,6 @@ pub layer TokenService.Standard: TokenService { fn base_url() -> str { "https://
 
 /// Serves `StsProtocol`.
 pub fn sts_endpoint() -> distilled.Endpoint needs { TokenService } {
-    distilled.Endpoint { base_url: TokenService.base_url(), message_at: ["/error_description", "/error"], code_at: ["/error"] }
+    distilled.Endpoint { base_url: TokenService.base_url(), message_at: ["/error"], code_at: ["/error"],
+        words: .Listed { place: .Instead, between: "; ", lists: [distilled.Listed { at: "", name: "/error", text: ["/error_description"] }] } }
 }

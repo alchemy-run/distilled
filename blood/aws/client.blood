@@ -119,6 +119,12 @@ pub fn plain_json(move to: distilled.Endpoint) -> distilled.Endpoint {
     to
 }
 
+/// `to` for a service that speaks JSON, its errors too.
+pub fn json(move to: distilled.Endpoint) -> distilled.Endpoint {
+    to.xml_is_text = true
+    to
+}
+
 /// `to` for a service that speaks CBOR.
 pub fn cbor(move to: distilled.Endpoint) -> distilled.Endpoint {
     to.cbor = true

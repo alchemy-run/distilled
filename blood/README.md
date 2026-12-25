@@ -32,7 +32,8 @@ A walk (`_pages`, `_items`) and a stream stop early when their callback fails.
 | --- | --- |
 | `distilled.Retry.Off`, `distilled.Retry.Of(backoff)` | no retries, or your own policy |
 | `distilled.Validation.Of(.Strict)` | an undeclared response key fails the call |
-| `distilled.otel.Spans(..)`, `Durations(..)`, `Logs` | OpenTelemetry spans, a duration histogram, debug logs |
+| `distilled.otel.Spans(..)`, `Durations(..)` | OpenTelemetry spans, a duration histogram |
+| `distilled.otel.DebugSpans(..)`, `Logs` | what `TelemetryDebug` adds: a span for each try, its request, signing and backoff, and debug log lines |
 
 Every SDK reads the environment variables its Effect twin reads. `Credentials.With(headers)` adds headers to every call a provider makes: a Stripe version, an Inngest environment.
 
@@ -79,6 +80,8 @@ let issue = linear_api.issue<Issue>(linear_api.IssueArgs { id: "ENG-1" })?
 
 ### What differs from the Effect runtime
 
+- Debug log lines hold no input or output, and debug spans no source line of the caller: Blood has neither at run time.
+- On AWS, a 5xx without an error code is worth another try whatever the service speaks. The Effect SDK retries it for the REST services only.
 - A response is always decoded into its type, so there is no mode that returns a mismatched body unchecked.
 - A GraphQL selection is the struct it decodes into (`distilled.graphql.Selection`), not a lazy query plan. The server, not the compiler, checks that its fields exist.
 - Core modules with no counterpart, because the language or its packages do the job: the schema runtime and bundle-size helpers, the Workers and Node HTTP/2 transports, protobuf and HPACK codecs, base64, hashing and constant-time comparison.

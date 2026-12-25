@@ -62,7 +62,7 @@ priv fn begin(op: Operation, to: Endpoint, call: Call, read: (Failure) -> Match)
     let record = Record {}
     try {
         let req = request_of(op, to, call, trace)?
-        match move attempts(op, req, to, false, mut record, read)? {
+        match move attempts(op, trace, req, to, false, mut record, read)? {
             .Failed { failure, found } => {
                 Telemetry.finish(trace, op, finished(record), .Some(found.name.clone()))
                 .Failed { failure, found }
@@ -82,9 +82,20 @@ priv fn begin(op: Operation, to: Endpoint, call: Call, read: (Failure) -> Match)
     }
 }
 
+/// The reading of a stream that its call's span lasts for.
+priv struct Reading { part: Trace, items: u64 = 0, bytes: u64 = 0 }
+
+priv fn reading_of(op: Operation, trace: Trace) -> Reading needs { Telemetry } {
+    Reading { part: if op.until_read { Telemetry.enter(trace, "distilled.read_stream", [("distilled.stream.member", .Str(op.stream_member.clone()))]) } else { Trace {} } }
+}
+
 /// Ends a span that lasts until its stream does.
-priv fn read_to(op: Operation, trace: Trace, facts: Vec<(str, Attr)>, error: Option<str>) needs { Telemetry } {
-    if op.until_read { Telemetry.finish(trace, op, facts, error) }
+priv fn read_to(op: Operation, trace: Trace, facts: Vec<(str, Attr)>, reading: Reading, error: Option<str>) needs { Telemetry } {
+    if !op.until_read { return }
+    let read: Vec<(str, Attr)> = [("distilled.stream.items", .Int(reading.items.to_i64()))]
+    if reading.bytes > 0 { read.push(("distilled.stream.bytes", .Int(reading.bytes.to_i64()))) }
+    Telemetry.leave(reading.part, "distilled.read_stream", read, error)
+    Telemetry.finish(trace, op, facts, error)
 }
 
 /// What an item of a stream tells its span.
@@ -112,7 +123,8 @@ pub fn stream<T: std.Json>(op: Operation, to: Endpoint, call: Call, read: (Failu
         .Failed { failure, found } => return .Failed { failure, found }
         .Open { opened, trace, facts } => (opened, trace, facts)
     }
-    errdefer read_to(op, trace, facts, .Some("_OTHER"))
+    let reading = reading_of(op, trace)
+    errdefer read_to(op, trace, facts, reading, .Some("_OTHER"))
     let (status, headers, body) = http.OpenedResponse.into_parts(move opened)
     defer http.Client.close_body_quiet(move body)
     let head = http.ClientResponse { status, headers, method: call.method, url: "${to.base_url}${call.target}" }
@@ -130,10 +142,10 @@ pub fn stream<T: std.Json>(op: Operation, to: Endpoint, call: Call, read: (Failu
                     let .Some(e) = event else { break }
                     match frame_of(e, options) {
                         .Skip => {}
-                        .End => { read_to(op, trace, facts, .None); return .Done(head.headers.clone()) }
+                        .End => { read_to(op, trace, facts, reading, .None); return .Done(head.headers.clone()) }
                         .Failure(why) => fail why
-                        .Item(text) => { note_item(op, mut facts, text, began_ns); f(item<T>(head, text)?)? }
-                        .Last(text) => { note_item(op, mut facts, text, began_ns); f(item<T>(head, text)?)?; read_to(op, trace, facts, .None); return .Done(head.headers.clone()) }
+                        .Item(text) => { reading.items += 1; note_item(op, mut facts, text, began_ns); f(item<T>(head, text)?)? }
+                        .Last(text) => { reading.items += 1; note_item(op, mut facts, text, began_ns); f(item<T>(head, text)?)?; read_to(op, trace, facts, reading, .None); return .Done(head.headers.clone()) }
                     }
                 }
             }
@@ -146,7 +158,7 @@ pub fn stream<T: std.Json>(op: Operation, to: Endpoint, call: Call, read: (Failu
                     at += size
                     match event_frame(message, options) {
                         .Failure(why) => fail why
-                        .Item(text) | .Last(text) => { note_item(op, mut facts, text, began_ns); f(item<T>(head, text)?)? }
+                        .Item(text) | .Last(text) => { reading.items += 1; note_item(op, mut facts, text, began_ns); f(item<T>(head, text)?)? }
                         .End | .Skip => {}
                     }
                 }
@@ -170,7 +182,7 @@ pub fn stream<T: std.Json>(op: Operation, to: Endpoint, call: Call, read: (Failu
                         let found = read(failure)
                         return .Failed { failure, found }
                     }
-                    read_to(op, trace, facts, .None)
+                    read_to(op, trace, facts, reading, .None)
                     return .Done(head.headers.clone())
                 }
                 if at > 0 { pending = pending[at..].to_vec() }
@@ -191,7 +203,7 @@ pub fn stream<T: std.Json>(op: Operation, to: Endpoint, call: Call, read: (Failu
     }
     let rest = std.text.from_utf8_lossy(line.view_of())
     if rest.trim() != "" { f(item<T>(head, rest)?)? }
-    read_to(op, trace, facts, .None)
+    read_to(op, trace, facts, reading, .None)
     .Done(head.headers.clone())
 }
 
@@ -259,14 +271,17 @@ pub fn download(op: Operation, to: Endpoint, call: Call, read: (Failure) -> Matc
     needs { Runtime } fails { http.ClientError, E } {
     match move begin(op, to, call, read)? {
         .Failed { failure, found } => .Failed { failure, found }
-        .Open { opened, .. } => {
+        .Open { opened, trace, facts } => {
             let (_, headers, body) = http.OpenedResponse.into_parts(move opened)
             defer http.Client.close_body_quiet(move body)
+            let reading = reading_of(op, trace)
+            errdefer read_to(op, trace, facts, reading, .Some("_OTHER"))
             loop {
                 let chunk = try { http.Client.read_body(mut body, http.CLIENT_READ_CHUNK_BYTES)? } catch { e => fail without_credentials(move e) }
-                if chunk.data.len() > 0 { f(chunk.data)? }
+                if chunk.data.len() > 0 { reading.items += 1; reading.bytes += chunk.data.len(); f(chunk.data)? }
                 if chunk.done { break }
             }
+            read_to(op, trace, facts, reading, .None)
             .Done(headers)
         }
     }

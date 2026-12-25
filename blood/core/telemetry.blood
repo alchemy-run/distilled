@@ -49,6 +49,8 @@ pub struct Operation {
     pub until_read: bool = false
     /// Gets the seconds from the span's start to a stream's first item.
     pub first_item: Option<str> = .None
+    /// The output member a stream is, for the span of its reading.
+    pub stream_member: str = ""
     /// Attributes read from a stream's items.
     pub item_facts: Vec<ItemFact> = []
     /// Numbers over the retry policy in scope.
@@ -200,6 +202,11 @@ pub shareable service Telemetry {
     fn link(trace: Trace, to: Trace, attributes: [(str, Attr)])
     /// The call ended: what it recorded, and its error's name if it failed.
     fn finish(trace: Trace, op: Operation, attributes: [(str, Attr)], error: Option<str>)
+    /// A part of a call begins: `Attempt` for each try, `http.client GET` for its request, and the
+    /// steps around them. A layer that records only calls answers `Trace {}`.
+    fn enter(within: Trace, step: str, attributes: [(str, Attr)]) -> Trace
+    /// The part [[Telemetry.enter]] began has ended.
+    fn leave(part: Trace, step: str, attributes: [(str, Attr)], error: Option<str>)
 }
 
 /// Records nothing.
@@ -207,6 +214,8 @@ pub layer Telemetry.Off: Telemetry {
     fn start(op: Operation) -> Trace { Trace {} }
     fn link(trace: Trace, to: Trace, attributes: [(str, Attr)]) {}
     fn finish(trace: Trace, op: Operation, attributes: [(str, Attr)], error: Option<str>) {}
+    fn enter(within: Trace, step: str, attributes: [(str, Attr)]) -> Trace { Trace {} }
+    fn leave(part: Trace, step: str, attributes: [(str, Attr)], error: Option<str>) {}
 }
 
 /// A span name from a template such as `{db.operation.name} {db.namespace}`, or `None` when the

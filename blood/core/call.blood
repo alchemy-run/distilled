@@ -43,6 +43,20 @@ pub struct Endpoint {
     pub code_at: Vec<str> = ["/code"]
     /// Whether a number there is not a code.
     pub text_codes: bool = false
+    /// Whether a failure's XML is only text, for an API that speaks JSON.
+    pub xml_is_text: bool = false
+    /// Pointers of `message_at` that count only beside another: `/errorMessage` with `/errorType`.
+    pub only_with: Vec<(str, str)> = []
+    /// Pointers of `message_at` that don't count beside another: `/message` with a list of `/errors`.
+    pub not_with: Vec<(str, str)> = []
+    /// The list of errors that `whole_message` says in place of the body, when it has one.
+    pub errors_at: str = ""
+    /// The one error, a value with members, that it says as a list when there is no such list.
+    pub error_at: str = ""
+    /// Whether only an RFC 9457 `application/problem+json` body says anything.
+    pub problems_only: bool = false
+    /// Whether `whole_message` leaves out a 5xx that has no class of its own.
+    pub whole_when_known: bool = false
     /// The region the caller works in, for spans. A global service is signed for another.
     pub cloud_region: str = ""
     /// Whether a body that is not JSON is left out of the message.
@@ -122,8 +136,8 @@ pub enum Place {
     Within
     /// The parts, or the message when there are none.
     Instead
-    /// The message, or the parts without one.
-    Otherwise
+    /// The message, or the parts without one, or else what `last` points to.
+    Otherwise { last: Vec<str> }
 }
 
 @derive(Copy, std.Eq)
@@ -139,6 +153,11 @@ pub struct Listed {
     pub name: str = ""
     /// In an item, the pointers to what is said, the first that is there.
     pub text: Vec<str> = [""]
+    /// Before each part.
+    pub before: str = ""
+    /// Whether an object's members count only when each is one text, and a list is one of them
+    /// whose names are places in it.
+    pub entries: bool = false
     /// Between the two.
     pub after: str = ": "
     /// Whether an item that says nothing is worth its name.
@@ -408,7 +427,7 @@ priv fn judge(result: Result<Sent, http.ClientError>, to: Endpoint) -> Verdict n
 }
 
 /// Sends until an attempt settles: a success, an error not worth another try, or no retry left.
-priv fn attempts(op: Operation, req: http.ClientRequest, to: Endpoint, whole: bool, mut record: Record, read: (Failure) -> Match) -> Sent
+priv fn attempts(op: Operation, trace: Trace, req: http.ClientRequest, to: Endpoint, whole: bool, mut record: Record, read: (Failure) -> Match) -> Sent
     needs { Runtime } fails { http.ClientError } {
     let policy = Retry.backoff().with(op.retry)
     let host = host_of(req.url)
@@ -426,8 +445,15 @@ priv fn attempts(op: Operation, req: http.ClientRequest, to: Endpoint, whole: bo
     }
     for c in op.copies { record.also(op, c) }
     loop (n: u64 = 0) {
-        let result = try attempt(op, signed(req.clone(), to.sign, std.sys.Clock.wall(), entropy_for(to.sign))?, to, whole, mut record, read)
+        let part = Telemetry.enter(trace, "Attempt", numbered_try(n))
+        let ready = signed_within(op, trace, part, req, to)?
+        let step = "http.client ${http.method_name(req.method)}"
+        let exchange = Telemetry.enter(part, step, record.of_request())
+        let result = try attempt(op, ready, to, whole, mut record, read)
         let Verdict { transient, throttling, name, hint } = judge(result, to)
+        let error: Option<str> = if name == "" { .None } else { .Some(name.clone()) }
+        if result is .Err(_) { Telemetry.leave(exchange, step, [], error) } else { Telemetry.leave(exchange, step, record.of_response(), .None) }
+        Telemetry.leave(part, "Attempt", record.attributes, error)
         if name == "" { Retry.succeeded(host, spent) }
         let wait: Option<u64> = if transient && (throttling || !policy.throttling_only) {
             policy.delay_ms(n, throttling, hint, random_unit())
@@ -443,12 +469,48 @@ priv fn attempts(op: Operation, req: http.ClientRequest, to: Endpoint, whole: bo
         }
         spent = paid ?? 0
         let ms = wait ?? 0
-        record.errors.push(name)
+        record.errors.push(name.clone())
         record.waited_ms += ms
-        std.sys.Clock.sleep(std.time.millis(ms.to_i64()))
+        back_off(trace, n, ms, name)
         continue(n + 1)
     }
 }
+
+priv fn numbered_try(n: u64) -> Vec<(str, Attr)> { [("distilled.attempt", .Int((n + 1).to_i64())), ("http.request.resend_count", .Int(n.to_i64()))] }
+
+/// Waits before try `n + 2`.
+priv fn back_off(trace: Trace, n: u64, ms: u64, why: str) needs { Telemetry, std.sys.Clock } {
+    let waiting = Telemetry.enter(trace, "distilled.retry.backoff", [
+        ("distilled.retry.attempt", .Int((n + 1).to_i64())), ("distilled.retry.delay_ms", .Int(ms.to_i64())), ("distilled.retry.reason", .Str(why.clone())),
+    ])
+    std.sys.Clock.sleep(std.time.millis(ms.to_i64()))
+    Telemetry.leave(waiting, "distilled.retry.backoff", [], .None)
+}
+
+/// `req` as one try sends it: signed, and with the span of the try when there is one.
+priv fn signed_within(op: Operation, trace: Trace, part: Trace, req: http.ClientRequest, to: Endpoint) -> http.ClientRequest
+    needs { Runtime } fails { http.ClientError } {
+    let ready = req.clone()
+    if part.id != 0 && part.header(op.propagation) is .Some(own) && trace.header(op.propagation) is .Some(usual) && req.headers.get(usual.0) == .Some(usual.1.clone()) {
+        ready.headers.set(own.0, own.1) ?? ()
+    }
+    if !(to.sign is .SigV4(_)) || op.system != "aws-api" { return signed(ready, to.sign, std.sys.Clock.wall(), entropy_for(to.sign))? }
+    let facts: Vec<(str, Attr)> = if to.sign is .SigV4(k) { [("aws.signing.name", .Str(k.signing_name.clone()))] } else { [] }
+    let signing = Telemetry.enter(part, "aws.endpoint_and_sign", facts)
+    let done = try signed(ready, to.sign, std.sys.Clock.wall(), entropy_for(to.sign))
+    Telemetry.leave(signing, "aws.endpoint_and_sign", [], .None)
+    match move done {
+        .Ok(r) => r
+        .Err(e) => { Telemetry.leave(part, "Attempt", [], .Some(transport_name(e))); fail e }
+    }
+}
+
+/// The host, port and method of a call's request.
+priv fn Record.of_request(r: Record) -> Vec<(str, Attr)> {
+    [a.clone() for a in r.attributes if a.0 == "http.request.method" || a.0 == "server.address" || a.0 == "server.port"]
+}
+
+priv fn Record.of_response(r: Record) -> Vec<(str, Attr)> { [a.clone() for a in r.attributes if a.0 == "http.response.status_code"] }
 
 /// Randomness for the signatures that need it.
 priv fn entropy_for(signer: Signer) -> Vec<u8> needs { std.sys.Random } {
@@ -594,10 +656,16 @@ pub fn execute_noting<T>(op: Operation, to: Endpoint, call: Call, read: (Failure
     let trace = span_of(op)
     let record = Record {}
     try {
-        let req = request_of(op, to, call, trace)?
-        match move attempts(op, req, to, true, mut record, read)? {
+        let writing = if op.system == "aws-api" { Telemetry.enter(trace, "aws.serialize", []) } else { Trace {} }
+        let made = try request_of(op, to, call, trace)
+        if op.system == "aws-api" { Telemetry.leave(writing, "aws.serialize", [], .None) }
+        let req = match move made { .Ok(r) => r, .Err(e) => fail e }
+        match move attempts(op, trace, req, to, true, mut record, read)? {
             .Whole { response } => {
-                let value = match decode(response, Validation.mode()) { .Ok(v) => v, .Err(e) => fail e }
+                let reading = if op.system == "aws-api" { Telemetry.enter(trace, "aws.deserialize", []) } else { Trace {} }
+                let got = decode(response, Validation.mode())
+                if op.system == "aws-api" { Telemetry.leave(reading, "aws.deserialize", [], if got is .Err(e) { .Some(transport_name(e)) } else { .None }) }
+                let value = match move got { .Ok(v) => v, .Err(e) => fail e }
                 let all = finished(record)
                 if trace.id != 0 { for n in note(trace, value) { all.push(n.clone()) } }
                 Telemetry.finish(trace, op, all, .None)
@@ -698,16 +766,21 @@ pub fn run<T>(op: Operation, url: str, read: (Failure) -> Match, attempt: (Trace
     let policy = Retry.backoff().with(op.retry)
     let spent: u64 = 0
     loop (n: u64 = 0) {
-        let Tried { result, answered } = attempt(trace)
+        let part = Telemetry.enter(trace, "Attempt", numbered_try(n))
+        let exchange = Telemetry.enter(part, "http.client POST", record.of_request())
+        let Tried { result, answered } = attempt(if part.id == 0 { trace.clone() } else { part.clone() })
         if answered is .Some(answer) { record.answered(op, answer) }
+        Telemetry.leave(exchange, "http.client POST", record.of_response(), .None)
         match move result {
             .Ok(value) => {
+                Telemetry.leave(part, "Attempt", record.attributes, .None)
                 Retry.succeeded(host, spent)
                 Telemetry.finish(trace, op, finished(record), .None)
                 break .Done(value)
             }
             .Err(failure) => {
                 let found = read(failure)
+                Telemetry.leave(part, "Attempt", record.attributes, .Some(found.name.clone()))
                 let wait = wait_for(policy, n, host, found, failure)
                 let .Some((ms, cost)) = wait else {
                     Telemetry.finish(trace, op, finished(record), .Some(found.name.clone()))
@@ -716,7 +789,7 @@ pub fn run<T>(op: Operation, url: str, read: (Failure) -> Match, attempt: (Trace
                 spent = cost
                 record.errors.push(found.name.clone())
                 record.waited_ms += ms
-                std.sys.Clock.sleep(std.time.millis(ms.to_i64()))
+                back_off(trace, n, ms, found.name)
             }
         }
         continue(n + 1)

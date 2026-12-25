@@ -20,7 +20,7 @@ pub layer Credentials.Of(move config: Config): Credentials {
 
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     distilled.Endpoint {
-        base_url: distilled.trim_slashes(Credentials.resolve().url), message_at: ["/error/reason", "/message", "/error"], code_at: ["/code"],
+        base_url: distilled.trim_slashes(Credentials.resolve().url), message_at: ["/error/reason", "/message", "/error"], only_with: [("/error/reason", "/error/kind")], code_at: ["/code"],
         words: .Kinded,
     }
 }

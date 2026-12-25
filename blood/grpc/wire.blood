@@ -30,7 +30,7 @@ priv fn open(op: distilled.Operation, to: distilled.Endpoint, path: str, bytes: 
     if trace.header(op.propagation) is .Some(h) { meta.append(std.text.lower(h.0), h.1)? }
     let opts = grpc.CallOptions { metadata: meta }
     if options.timeout_ms is .Some(ms) { opts.deadline = .Timeout { ns: std.u64.saturating_mul(ms, 1_000_000) } }
-    let channel = grpc.Channel.open(channel_config(to.base_url, options, limits)?)?
+    let channel = if to.base_url.starts_with("unix:") { open_unix("${to.base_url[5..]}", limits)? } else { grpc.Channel.open(channel_config(to.base_url, options, limits)?)? }
     let receiver = try { grpc.Channel.server_stream(mut channel, path, bytes, move opts)? } catch {
         s => {
             grpc.Channel.close(move channel)

@@ -45,6 +45,8 @@ export interface BloodServiceError {
   readonly categories: readonly string[];
   readonly transient: boolean;
   readonly throttling: boolean;
+  /** Its message, around the answer's own: `The engine did not answer (${message})`. */
+  readonly says?: string;
   /** Its number, when core knows it by one. */
   readonly id?: number;
   /** The status AWS documents for it. */
@@ -695,7 +697,9 @@ export const generateApiErrors = (
     "    match id {",
     ...serviceErrors.map(
       (e, i) =>
-        `        ${e.id ?? i + 1} => .${e.name} { message, code, ${fieldsOf(i)
+        `        ${e.id ?? i + 1} => .${e.name} { message${e.says ? `: "${e.says}"` : ""}, code, ${fieldsOf(
+          i,
+        )
           .map((x) => `${x.name}: f.field<${x.type}>(${str(x.wire)}), `)
           .join("")}response }`,
     ),
@@ -829,7 +833,8 @@ const jsonValue = (v: unknown): string =>
       : `std.json.Value.parse(${str(JSON.stringify(v))}) ?? .Null`;
 
 /** An endpoint as the service signs and encodes. */
-const wrapped = (aws: AwsService, at: string): string => {
+const wrapped = (aws: AwsService, place: string): string => {
+  const at = /json/i.test(aws.protocol) ? `aws.json(${place})` : place;
   if (aws.auth !== "sigv4") return `aws.${aws.auth}(${at})${aws.auth === "bearer" ? "?" : ""}`;
   // These two check the signature by a hash they are sent.
   if (aws.sdkId === "Glacier") return `aws.glacier(${at}, ${str(aws.version)})`;
@@ -1119,6 +1124,23 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
   );
   const ns = modelNamespace(all, shapes, target.namespace);
   const io = new Map(all.map((op) => [op.id, ensureNamedIo(shapes, op, ns)] as const));
+
+  // A list can be walked by page number where the spec types `page` as a cursor object alone. It
+  // takes both, as the lists beside it say.
+  for (const op of all) {
+    const paged = op.def.traits?.["smithy.api#paginated"];
+    if (aws || paged?.mode !== "page" || typeof paged.inputToken !== "string") continue;
+    const input = shapes[io.get(op.id)!.input];
+    const page = input?.members?.[paged.inputToken];
+    if (shapes[page?.target]?.type !== "structure") continue;
+    const both = `${page.target}Number`;
+    shapes[both] = {
+      type: "union",
+      members: { number: { target: "smithy.api#Integer" }, cursor: { target: page.target } },
+      traits: {},
+    };
+    input.members = { ...input.members, [paged.inputToken]: { ...page, target: both } };
+  }
 
   // ---- Names of shapes ----
   const typeNames = new Names(TAKEN);
@@ -2084,6 +2106,13 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     errorFieldCache.set(id, out);
     return out;
   };
+  /** Whether what an error says is not to be shown. */
+  const hidden = (id: string): boolean =>
+    Object.entries<any>(shapes[id]?.members ?? {}).some(
+      ([member, m]) =>
+        member.toLowerCase() === "message" &&
+        (has(m.traits, "sensitive") || has(shapes[m.target]?.traits, "sensitive")),
+    );
   const opErrors = new Map<string, BloodServiceError>();
   const opError = (id: string): BloodServiceError | undefined => {
     const cached = opErrors.get(id);
@@ -3202,6 +3231,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       ...(streamed
         ? [
             "until_read: true",
+            ...(streamed.member ? [`stream_member: ${str(streamed.member)}`] : []),
             ...(streamed.firstChunk ? [`first_item: .Some(${str(streamed.firstChunk)})`] : []),
             `item_facts: [${Object.entries<any[]>(streamed.events ?? {})
               .flatMap(([event, rules]) =>
@@ -3419,10 +3449,11 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           ]
         : undefined;
     if (file && !upload) refuse("a file without a place to upload it");
+    const ownToken = fields.find((f) => f.wire === target.tokenMember && f.kind === "option");
     const setup = [
       ...(says.length ? ["    let params: Vec<(str, std.json.Value)> = []", ...says] : []),
       ...planeLines,
-      `    let to = ${anonymous && !plane ? `distilled.anonymous(${place})` : place}`,
+      `    let to = ${anonymous && !plane ? `distilled.anonymous(${place})` : ownToken ? place.replace("endpoint()", `endpoint_with(req.${ownToken.name})`) : place}`,
       ...(target.tokenMember && !fields.some((f) => f.wire === target.tokenMember)
         ? ["    to.query = []"]
         : []),
@@ -3977,7 +4008,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       `        let step = pager.step(distilled.to_value(page), ${at.linked ? "about" : ".None"})`,
       "        if step is .Drop { break }",
       ...each,
-      `        match step { .Next(at) => { ${set("at")} }, _ => break }`,
+      `        match step { .Next(at) => { ${set("at")} else { break } }, _ => break }`,
       "    }",
       "}",
       "",
@@ -4529,7 +4560,13 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     .flatMap((id) => [
       ...doc(shapes[id].traits?.["smithy.api#documentation"]),
       `pub struct ${typeName(id)} {`,
+      ...(hidden(id)
+        ? [
+            "    /// `<redacted>`: the API marks what it says here as sensitive. See `secret_message`.",
+          ]
+        : []),
       "    pub message: str",
+      ...(hidden(id) ? ["    pub secret_message: distilled.Secret"] : []),
       "    pub code: Option<str>",
       ...errorFields(id).flatMap((f) => [
         ...doc(f.doc).map((l) => `    ${l}`),
@@ -4539,7 +4576,9 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       "}",
       "",
       `pub fn ${typeName(id)}.of(f: distilled.Failure) -> ${typeName(id)} {`,
-      `    ${typeName(id)} { message: f.message.clone(), code: f.code.clone(), ${errorFields(id)
+      `    ${typeName(id)} { message: ${hidden(id) ? '"<redacted>", secret_message: distilled.Secret.new(f.message.clone())' : "f.message.clone()"}, code: f.code.clone(), ${errorFields(
+        id,
+      )
         .map(
           (f) => `${f.name}: f.${f.header ? "header_field" : "field"}<${f.type}>(${str(f.wire)}), `,
         )

@@ -25,7 +25,8 @@ pub fn sprites_endpoint() -> distilled.Endpoint needs { SpritesCredentials } {
     distilled.Endpoint {
         base_url: "https://api.sprites.dev/v1",
         headers: [("authorization", "Bearer ${config.token.expose()}")],
-        message_at: ["/error/message", "/message", "/detail", "/errors/0", "/title", "/error"],
+        message_at: ["/error/message", "/message", "/detail"],
+        words: .Listed { place: .Otherwise { last: ["/title", "/error"] }, between: "; ", lists: [distilled.Listed { at: "/errors" }] },
         code_at: ["/error/code", "/code", "/error"],
         json_lines: true, hide_html: true,
     }

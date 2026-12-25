@@ -1,0 +1,47 @@
+namespace distilled.grpc.tests
+
+/// Answers each message with itself.
+struct Echo { priv seen: u64 = 0 }
+
+impl grpc.ServerHandler for Echo {
+    fn start(mut h: Self, mut call: grpc.ServerCall) fails { grpc.Status } { if !call.path_eq("/demo.Greeter/Hello") { fail grpc.Status.unimplemented("no such method") } }
+    fn message(mut h: Self, mut call: grpc.ServerCall, payload: Vec<u8>) fails { grpc.Status } { h.seen += 1; call.send_message(payload.clone())? }
+    fn half_close(mut h: Self, mut call: grpc.ServerCall) fails { grpc.Status } { call.finish(grpc.Status.ok()) }
+    fn cancel(mut h: Self, mut call: grpc.ServerCall, cause: grpc.CancelCause) {}
+}
+
+/// Serves one connection until `until`.
+fn echo_once(listener: std.os.Fd, until: u64) needs { std.sys.Unix, std.sys.Net, std.sys.Poll, std.sys.Clock } {
+    let got: Result<std.os.Fd, std.sys.IoError> = try std.sys.Unix.accept(listener)
+    let peer = match move got { .Ok(fd) => fd, .Err(_) => return }
+    let accepted: Result<http.H2Socket, http.FetchError> = try http.H2Socket.accept(move peer, http.H2Config.streaming())
+    let socket = match move accepted { .Ok(s) => s, .Err(_) => return }
+    let conn = grpc.ServerConnection.new(move socket, Echo {})
+    while !conn.is_closed() && std.sys.Clock.now() < until { conn.poll(std.sys.Clock.now() + 20_000_000) }
+    conn.close()
+}
+
+test "a call goes over the Unix socket a URL names" {
+    provide { std.sys.Host, http.DnsLookup, std.tasks.Tasks = std.tasks.PoolTasks, http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults } {
+        // Under `/tmp`, so that the path fits a socket's.
+        let root = "/tmp/distilled_grpc_${std.sys.Clock.wall().ns}"
+        std.sys.Fs.create_dir_mode(root, 448)?
+        defer { std.sys.Fs.remove_tree(root) ?? () }
+        let path = std.path.join(root, "api.sock")
+        let listener = std.sys.Unix.listen(path, 4)?
+        defer { std.sys.Net.close(move listener) ?? () }
+        let until = std.sys.Clock.now() + 3_000_000_000
+        scope {
+            let server: std.tasks.Task<(), std.tasks.NoError> = fork { echo_once(listener, until) }
+            let there = distilled.Endpoint { base_url: "unix:$path", headers: [("x-client", "8")] }
+            let out = distilled.grpc.call<Hello, Hello>(op(), there, "/demo.Greeter/Hello", Hello { name: "sam" }, distilled.grpc.Options { timeout_ms: .Some(2_000) }, { f => read(f) })
+            assert out is .Done(h) && h.name == "sam"
+            let _ = std.tasks.Task.join<(), std.tasks.NoError>(move server)
+        }
+        let nowhere = distilled.Endpoint { base_url: "unix:$root/none.sock" }
+        let once = op()
+        once.retry.max_attempts = .Some(1)
+        let missing = distilled.grpc.call<Hello, Hello>(once, nowhere, "/demo.Greeter/Hello", Hello { name: "sam" }, distilled.grpc.Options {}, { f => read(f) })
+        assert missing is .Failed { found, .. } && found.name == "Unavailable"
+    }
+}

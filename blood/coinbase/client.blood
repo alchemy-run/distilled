@@ -41,7 +41,7 @@ pub layer Credentials.Of(move config: Config): Credentials {
 }
 
 priv fn at(base: str) -> distilled.Endpoint {
-    distilled.Endpoint { base_url: distilled.trim_slashes(base), message_at: ["/errorMessage", ""], code_at: ["/errorType"], no_accept: true }
+    distilled.Endpoint { base_url: distilled.trim_slashes(base), message_at: ["/errorMessage", ""], only_with: [("/errorMessage", "/errorType")], code_at: ["/errorType"], no_accept: true }
 }
 
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {

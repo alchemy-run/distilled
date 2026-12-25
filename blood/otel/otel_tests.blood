@@ -49,3 +49,25 @@ test "a duration is recorded per operation and outcome" {
         assert histogram.len() == 2
     }
 }
+
+test "debug spans show each try, its request and the wait between" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        let spans = otel.SharedBatchProcessor.new(otel.Resource.with_service_name("t"))
+        defer otel.SharedBatchProcessor.release(move spans)
+        provide { distilled.otel.DebugSpans(otel.Tracer.seeded(otel.TracerConfig {}, 7), spans.share(), otel.SpanContext.invalid()) } {
+            http.ClientStubCtrl.on_get("/down", 503, "")
+            call("/down")?
+        }
+        let seen = spans.drain_all()
+        let names: Vec<str> = [s.name.clone() for s in seen]
+        assert names[..4] == ["http.client GET", "Attempt", "distilled.retry.backoff", "http.client GET"]
+        let whole = seen[seen.len() - 1]
+        assert whole.name == "Demo.Get"
+        // A request carries the span of its own try, which is under the call's.
+        let requests = http.ClientStubCtrl.requests()
+        assert requests[0].headers.get("traceparent") == .Some("00-${whole.context.trace_id.to_hex()}-${seen[1].context.span_id.to_hex()}-01")
+        assert requests[1].headers.get("traceparent") != requests[0].headers.get("traceparent")
+        let texts: Vec<str> = [a.key.clone() for a in seen[1].attributes]
+        for want in ["distilled.attempt", "http.request.resend_count", "http.response.status_code", "error.type"] { assert texts.contains(want) }
+    }
+}

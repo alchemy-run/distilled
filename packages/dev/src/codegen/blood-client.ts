@@ -100,6 +100,8 @@ export interface BloodClient {
   readonly addresses: ReadonlyMap<string, string>;
   readonly seen: Seen;
   readonly messageAt: readonly string[];
+  /** Whether a call can bring its own token, so that a sign-in must wait until one doesn't. */
+  readonly ownToken?: boolean;
   readonly codeAt: readonly string[];
   readonly resultAt: string;
   readonly failsWhen: string | undefined;
@@ -1316,7 +1318,14 @@ export const settingsOf = (client: BloodClient): Record<string, string>[] => {
     ...[...client.apart.values()].map((s) => s.tweaks ?? []),
   ])
     walk(tweaks, known);
-  for (const s of client.settings ?? []) out.push({ ...known, [s.env]: "nl-ams" });
+  for (const s of client.settings ?? []) {
+    const value = s.base
+      ? "https://other.example.com"
+      : /NAMESPACE/.test(s.env)
+        ? "/companies/acme"
+        : "nl-ams";
+    out.push({ ...known, [s.env]: value });
+  }
   for (const name of client.required) {
     const { [name]: value, ...rest } = known;
     for (const older of client.aliases.get(name) ?? []) out.push({ ...rest, [older]: value });
@@ -1675,10 +1684,10 @@ ${[...(several ? ["        auth: Auth.from_env()?,"] : []), ...envs.map(([e, req
 ${authSource}
 /// Where every call reads its credentials and endpoint.
 pub shareable service Credentials {
-    fn resolve() -> Config${fails}
+    fn resolve() -> Config${fails}${client.ownToken ? "\n    /// The same, without a token traded for: all a call that brings its own needs.\n    fn unsigned() -> Config" : ""}
 }
 
-${layers}
+${client.ownToken ? layers.replace(/(\n)( {4}fn resolve\(\) -> Config)/, "$1    fn unsigned() -> Config { config.clone() }\n$2") : layers}
 
 ${(client.settings ?? [])
   .flatMap(({ env, label }) =>
@@ -1697,7 +1706,7 @@ pub layer Credentials.With(move headers: Vec<(str, str)>): Credentials needs { C
         let config = Credentials.resolve()${q}
         for h in headers { config.headers.push(h.clone()) }
         config
-    }
+    }${client.ownToken ? "\n    fn unsigned() -> Config {\n        let config = Credentials.unsigned()\n        for h in headers { config.headers.push(h.clone()) }\n        config\n    }" : ""}
 }
 
 /// The API's base URL, for \`config\`.
@@ -1724,7 +1733,19 @@ ${bases
 
 /// Where requests go, and how the API words a failure.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials }${fails} {
-    let config = Credentials.resolve()${q}
+    ${
+      client.ownToken
+        ? `endpoint_from(Credentials.resolve()${q})
+}
+
+/// [[endpoint]], for a call that can bring its own token and then needs no other.
+pub fn endpoint_with(token: Option<distilled.Secret>) -> distilled.Endpoint needs { Credentials }${fails} {
+    if token is .Some(_) { endpoint_from(Credentials.unsigned()) } else { endpoint()${q} }
+}
+
+priv fn endpoint_from(config: Config) -> distilled.Endpoint {`
+        : `let config = Credentials.resolve()${q}`
+    }
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [${headers.join(", ")}],${client.seen.query.size && !several ? `\n        query: [${[...client.seen.query].map(([name, t]) => `(${str(name)}, distilled.Secret.new(${expr(t)}))`).join(", ")}],` : ""}

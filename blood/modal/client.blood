@@ -14,6 +14,17 @@ pub struct Config {
     /// Sent in place of the token pair, to a sandbox's command router: see
     /// [[Credentials.Router]].
     pub bearer_token: Option<distilled.Secret> = .None
+    /// Whether calls go over the socket Modal gives each of its containers, which knows the caller:
+    /// see [[Config.in_container]].
+    pub container: bool = false
+}
+
+/// What code in a Modal container calls Modal with: the container's own socket, and no token.
+/// Modal authorizes each call as the container's App and environment. Anywhere else this fails.
+pub fn Config.in_container() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    let url = distilled.env("MODAL_SERVER_URL") ?? ""
+    if !url.starts_with("unix:") { fail distilled.ConfigError { message: "Not in a Modal container: MODAL_SERVER_URL isn't a unix: socket", key: .Some("MODAL_SERVER_URL") } }
+    Config { token_id: distilled.Secret.new(""), token_secret: distilled.Secret.new(""), api_base_url: url, container: true }
 }
 
 pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
@@ -35,19 +46,20 @@ pub layer Credentials.Of(move config: Config): Credentials {
 }
 
 /// Modal gates features on the client a call says it comes from: the official JavaScript one.
-priv fn client_headers() -> Vec<(str, str)> {
-    [("x-modal-client-type", "8"), ("x-modal-client-version", "1.6.3"), ("x-modal-libmodal-version", "modal-js/0.11.1")]
+priv fn client_headers(container: bool = false) -> Vec<(str, str)> {
+    [("x-modal-client-type", if container { "3" } else { "8" }), ("x-modal-client-version", "1.6.3"), ("x-modal-libmodal-version", "modal-js/0.11.1")]
 }
 
 /// Where requests go.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
     let config = Credentials.resolve()?
-    let headers = client_headers()
+    let headers = client_headers(config.container)
     if config.bearer_token is .Some(token) {
         headers.push(("authorization", "Bearer ${token.expose()}"))
         return distilled.Endpoint { base_url: config.api_base_url.clone(), headers }
     }
     if config.auth_token is .Some(token) { headers.push(("x-modal-auth-token", "${token.expose()}")) }
+    if config.container { return distilled.Endpoint { base_url: config.api_base_url.clone(), headers } }
     headers.push(("x-modal-token-id", "${config.token_id.expose()}"))
     headers.push(("x-modal-token-secret", "${config.token_secret.expose()}"))
     distilled.Endpoint { base_url: config.api_base_url.clone(), headers }

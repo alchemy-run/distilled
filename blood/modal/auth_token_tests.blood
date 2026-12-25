@@ -1,5 +1,18 @@
 namespace modal
 
+test "a container signs in with its socket alone" {
+    let env = std.sys.EnvMap.set(std.sys.EnvMap.empty(), "MODAL_SERVER_URL", "unix:/run/modal.sock")?
+    provide { std.sys.Env.Fixed(move env) } {
+        provide { Credentials.Of(Config.in_container()?) } {
+            let to = endpoint()?
+            assert to.base_url == "unix:/run/modal.sock"
+            assert to.headers[0] == ("x-modal-client-type", "3")
+            for h in to.headers { assert !h.0.starts_with("x-modal-token") }
+        }
+    }
+    provide { std.sys.Env.Fixed(std.sys.EnvMap.empty()) } { assert (try Config.in_container()) is .Err(_) }
+}
+
 test "class parameters are the message Modal reads" {
     let text = serialize_class_parameters([.Text { name: "a", value: "x" }, .Int { name: "n", value: 5 }, .Bool { name: "b", value: true }])
     // As packages/modal's serializeClassParameters gives.
