@@ -699,16 +699,18 @@ const enveloped = (client: string, body: unknown): { sent: string; body: unknown
       holder[last] = typeof holder[last] === "number" ? Number(ok) : ok;
   }
   const at = /result_at: "\/?([^"]*)"/.exec(client)?.[1];
-  const whole = at
+  // A page keeps its envelope, which the cursor is in.
+  const inside = at && !(own !== null && typeof own === "object" && at in own);
+  const whole = inside
     ? { success: true, status: "ok", [at]: own }
     : own !== null && typeof own === "object" && !Array.isArray(own)
       ? {
           ...own,
-          ...("success" in own ? { success: true } : {}),
+          ...("success" in own ? { success: typeof own.success === "number" ? 1 : true } : {}),
           ...("ok" in own ? { ok: true } : {}),
         }
       : own;
-  return { sent: JSON.stringify(whole), body: at ? own : whole };
+  return { sent: JSON.stringify(whole), body: inside ? own : whole };
 };
 
 const bodyTestsOf = (
@@ -817,6 +819,7 @@ const comparePages = async (
     ]),
   );
   const lines: string[] = [];
+  let unwalked = 0;
   const plain = (url: string, body: string): string => {
     const at = new URL(url);
     let json = body;
@@ -827,7 +830,7 @@ const comparePages = async (
   };
   for (const [i, s] of samples.entries()) {
     const theirs: Sent[] = [];
-    await effectSends(
+    const ended = await effectSends(
       sdk,
       env,
       s,
@@ -835,6 +838,11 @@ const comparePages = async (
       theirs,
       true,
     );
+    // The Effect SDK gives some lists no walk.
+    if (ended === "it has no pages") {
+      unwalked++;
+      continue;
+    }
     const a = (mine.get(i) ?? ["it did not run"]).map((u) => {
       const at = u.indexOf(" ");
       return at === -1 || !URL.canParse(u.slice(0, at))
@@ -842,6 +850,13 @@ const comparePages = async (
         : plain(u.slice(0, at), u.slice(at + 1));
     });
     const b = theirs.map((t) => plain(t.url, t.body));
+    // Blood ends a walk that comes back to a page. The Effect SDK can ask for it again first.
+    if (
+      a.length < b.length &&
+      a.every((x, n) => x === b[n]) &&
+      b.slice(a.length).every((x) => a.includes(x))
+    )
+      continue;
     // The Effect SDK follows a number that never changes for as long as it is asked to.
     if (b.length === PAGES && a.length < PAGES && a.every((x, n) => x === b[n])) continue;
     if (JSON.stringify(a) === JSON.stringify(b)) continue;
@@ -853,18 +868,18 @@ const comparePages = async (
     );
   }
   console.log(
-    `${sdk.name}: ${samples.length - lines.length / 3} of ${samples.length} walks the same`,
+    `${sdk.name}: ${samples.length - unwalked - lines.length / 3} of ${samples.length - unwalked} walks the same`,
   );
   if (lines.length) console.log(lines.join("\n"));
   return lines.length === 0;
 };
 
-const compareBodies = (
+const compareBodies = async (
   sdk: BloodSdk,
   name: string,
   env: Record<string, string>,
   all: readonly Sample[],
-): boolean => {
+): Promise<boolean> => {
   const some = all.filter((s) => s.output !== undefined && !/<T>/.test(s.call));
   const step = Math.max(1, Math.floor(some.length / LIMIT));
   const samples = some.filter((_, i) => i % step === 0).slice(0, LIMIT);
@@ -891,6 +906,14 @@ const compareBodies = (
     } catch {
       back = got.get(i);
     }
+    if (back === "it failed") {
+      // An operation that ended in an error, say: both have to take it for one.
+      const ended = await effectSends(sdk, env, s, {
+        status: 200,
+        body: enveloped(source, output).sent,
+      });
+      if (Array.isArray(ended) && ended[0] !== "ok") continue;
+    }
     // Members read from headers are not in the body.
     const kept =
       back !== null && typeof back === "object" && !Array.isArray(back)
@@ -907,6 +930,19 @@ const compareBodies = (
         `      sent ${sorted(s.output).slice(0, 600)}`,
         `      read ${(typeof kept === "string" ? kept : sorted(kept)).slice(0, 600)}`,
       );
+    else {
+      // The Effect SDK has to take the same body for a success.
+      const ended = await effectSends(sdk, env, s, {
+        status: 200,
+        body: enveloped(source, output).sent,
+      });
+      if (Array.isArray(ended) && ended[0] !== "ok")
+        lines.push(
+          `  ${s.operation} (${s.module})`,
+          `      sent ${enveloped(source, output).sent.slice(0, 300)}`,
+          `      effect ${ended.join(": ").slice(0, 300)}`,
+        );
+    }
   }
   console.log(
     `${sdk.name}: ${samples.length - lines.length / 3} of ${samples.length} bodies read back the same`,
@@ -1362,7 +1398,7 @@ for (const arg of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
       continue;
     }
     if (BODIES) {
-      if (!compareBodies(sdk, made.name, env, made.samples)) bad++;
+      if (!(await compareBodies(sdk, made.name, env, made.samples))) bad++;
       continue;
     }
     if (RESPONSES) {

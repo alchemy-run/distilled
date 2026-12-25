@@ -81,6 +81,8 @@ export interface BloodTarget {
   readonly endpoint?: string | undefined;
   /** The hand-written endpoint of an operation that does not go to the package's. */
   readonly endpointOf?: (name: string, uri: string, server?: string) => BloodEndpoint | undefined;
+  /** Whether an operation reads the envelope that the others are read from inside of. */
+  readonly wholeBody?: (operation: string) => boolean;
   /** The package's own way to send a call, when it does more than core's `execute`: `acme.send`. */
   readonly send?: string | undefined;
   /** What the package's own `endpoint()` can fail with. */
@@ -2410,7 +2412,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
               : [each((item) => push(as(item)).trim())];
           }
           if (target.wire?.flat) return [push(`distilled.flat_text(distilled.to_value(${value}))`)];
-          const base = has(f.traits, "queryParams") ? '""' : wire;
+          const base = has(f.traits, "queryParams") && !has(f.traits, "deepQuery") ? '""' : wire;
           const style = has(f.traits, "deepObject") ? ".Brackets" : ".Dotted";
           return [
             `    distilled.push_query_value(mut target, ${base}, distilled.to_value(${value}), ${style})`,
@@ -3138,6 +3140,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       ...(says.length ? ["    let params: Vec<(str, std.json.Value)> = []", ...says] : []),
       ...planeLines,
       `    let to = ${anonymous && !plane ? `distilled.anonymous(${place})` : place}`,
+      ...(target.wholeBody?.(local(op.id)) ? ['    to.result_at = ""'] : []),
       ...(graphql ? [`    to.result_at = ${str(`/data/${graphql.field}`)}`] : []),
       ...(unsigned
         ? [

@@ -1007,6 +1007,9 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
       serviceErrors,
       emptyJsonBody: (operation) =>
         EMPTY_JSON_BODY.has(facts.get(`${module} ${operationKey(operation)}`)?.protocol ?? ""),
+      wholeBody: (operation) =>
+        facts.get(`${module} ${operationKey(operation)}`)?.protocol ===
+        "ClickHouseCloudPaginatedProtocol",
       send: sends ? `${name}.send` : undefined,
       strategyOf: (operation) => facts.get(`${module} ${operationKey(operation)}`)?.strategy,
       lastItemCursor: pkg === "resend" || pkg === "stripe",
