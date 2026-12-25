@@ -36,7 +36,7 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";
 import { type BloodSdk, bloodSdks } from "../packages/dev/src/codegen/blood-sdks.ts";
-import { str } from "../packages/dev/src/codegen/blood.ts";
+import { segment, str } from "../packages/dev/src/codegen/blood.ts";
 
 const repo = path.resolve(import.meta.dirname, "..");
 /** Calls compared per package: one of a dozen services, then one of each signature. */
@@ -46,6 +46,7 @@ const LIMIT = Number(/--limit=(\d+)/.exec(process.argv.join(" "))?.[1] ?? 24);
 const ENV: Record<string, Record<string, string>> = {
   azure: { AZURE_BEARER_TOKEN: "tok_test", AZURE_SUBSCRIPTION_ID: "sub_test" },
   boxd: { BOXD_API_KEY: "bxd_test" },
+  google: { GOOGLE_ACCESS_TOKEN: "ya29.test" },
   linear: { LINEAR_API_KEY: "lin_test" },
   resend: { RESEND_API_KEY: "re_test" },
   aws: { AWS_ACCESS_KEY_ID: "AKIDEXAMPLE", AWS_SECRET_ACCESS_KEY: "s", AWS_REGION: "eu-west-1" },
@@ -545,7 +546,9 @@ const compareBodies = (
     return true;
   }
   uncompiled.clear();
-  const said = runTests(sdk.name, (_, client) => bodyTestsOf(sdk.name, name, client, env, samples));
+  const said = runTests(sdk.name, samples, (_, client) =>
+    bodyTestsOf(sdk.name, name, client, env, samples),
+  );
   for (const i of [...uncompiled].slice(0, 5))
     console.log(said.split("\n").find((l) => l.startsWith("refused") && l.includes(`.${i} `)));
   const got = new Map(
@@ -564,7 +567,12 @@ const compareBodies = (
       back !== null && typeof back === "object" && !Array.isArray(back)
         ? Object.fromEntries(Object.entries(back).filter(([k]) => k in Object(s.output as object)))
         : back;
-    if (sorted(kept) !== sorted(s.output))
+    // An answer read with its headers holds the body in one of its members.
+    const whole =
+      Array.isArray(s.output) && back !== null && typeof back === "object"
+        ? Object.values(back).some((v) => sorted(v) === sorted(s.output))
+        : false;
+    if (!whole && sorted(kept) !== sorted(s.output))
       lines.push(
         `  ${s.operation} (${s.module})`,
         `      sent ${sorted(s.output).slice(0, 600)}`,
@@ -639,7 +647,7 @@ const replyTestsOf = (
       `                    let _ = ${s.call.replace(/<T>/g, "<std.json.Value>")}`,
       `                    say(${i}, n, "ok", "")`,
       "                } catch {",
-      ...s.errors.map(
+      ...[...new Set(s.errors)].map(
         (e) =>
           `                    ${e} { message, .. } => say(${i}, n, ${str(e.split(".").at(-1)!)}, message)`,
       ),
@@ -647,6 +655,7 @@ const replyTestsOf = (
         (v) =>
           `                    ${name}.ApiError.${v} { message, .. } => say(${i}, n, ${str(v)}, message)`,
       ),
+      `                    http.ClientError.Request { kind, .. } => say(${i}, n, "Unsent", "\${kind}")`,
       `                    http.ClientError.Response { .. } => say(${i}, n, "ParseError", "")`,
       `                    _ => say(${i}, n, "other", "")`,
       "                }",
@@ -660,15 +669,29 @@ const replyTestsOf = (
 };
 
 /** Runs a test file in a copy of the package's workspace, and returns what it printed. */
-const runTests = (pkg: string, testFile: (grpc: boolean, client: string) => string): string => {
+const runTests = (
+  pkg: string,
+  samples: readonly Sample[],
+  testFile: (grpc: boolean, client: string) => string,
+): string => {
+  // The services called, and not the hundreds of others some SDKs have.
+  const called = new Set(samples.map((s) => segment(path.basename(s.module, ".ts"))));
   const dir = mkdtempSync(path.join(tmpdir(), "compare-blood-"));
   try {
     const grpc = readFileSync(path.join(repo, "blood", pkg, "package.blood"), "utf8").includes(
       "distilled.grpc",
     );
     const members = ["core", ...(grpc ? ["grpc"] : []), pkg];
-    for (const d of members)
-      cpSync(path.join(repo, "blood", d), path.join(dir, d), { recursive: true });
+    for (const d of members) {
+      const from = path.join(repo, "blood", d);
+      cpSync(from, path.join(dir, d), {
+        recursive: true,
+        filter: (at) => {
+          const [top, ...rest] = path.relative(from, at).split(path.sep);
+          return d !== pkg || !top || top.endsWith(".blood") || called.has(top) || rest.length > 0;
+        },
+      });
+    }
     const workspace = readFileSync(path.join(repo, "blood/workspace.blood"), "utf8").replace(
       /members: \[[^\]]*\]/,
       `members: ${JSON.stringify(members)}`,
@@ -714,7 +737,9 @@ const bloodSends = (
   env: Record<string, string>,
   samples: readonly Sample[],
 ): Map<number, Sent> => {
-  const said = runTests(pkg, (grpc, client) => testsOf(pkg, name, grpc, client, env, samples));
+  const said = runTests(pkg, samples, (grpc, client) =>
+    testsOf(pkg, name, grpc, client, env, samples),
+  );
   const out = new Map<number, Sent>();
   for (const m of said.matchAll(/^.*?@@(\d+) (\{.*\})\s*$/gm)) {
     const r = JSON.parse(m[2]);
@@ -769,6 +794,7 @@ const differences = (ours: Sent, theirs: Sent): string[] => {
   };
   say("method", ours.method, theirs.method);
   const urlOf = (u: string): string => {
+    if (!URL.canParse(u)) return u;
     const url = new URL(u);
     return `${url.origin}${url.pathname}?${[...url.searchParams]
       .map(([k, v]) => `${k}=${v}`)
@@ -819,7 +845,7 @@ const compareReplies = async (
   const samples = [...chosen.values()].slice(0, 6);
   const replies = [...REPLIES, ...(OWN_REPLIES[sdk.name] ?? [])];
   uncompiled.clear();
-  const said = runTests(sdk.name, (_, client) =>
+  const said = runTests(sdk.name, samples, (_, client) =>
     replyTestsOf(sdk.name, name, client, env, samples, replies),
   );
   const ours = new Map(

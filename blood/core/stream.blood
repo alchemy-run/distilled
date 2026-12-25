@@ -19,11 +19,14 @@ pub enum Framing {
     Sse(SseOptions)
     Ndjson
     EventStream(EventStreamOptions)
+    /// Fly's exec frames: byte 1 starts stdout, 2 starts stderr, and 3 is followed by the exit
+    /// code. No length goes with them, so an output byte of 1, 2 or 3 reads as a marker.
+    Exec
 }
 
 /// The `Accept` a streaming call sends.
 pub fn Framing.media_type(f: Framing) -> str {
-    match f { .Sse(_) => "text/event-stream", .Ndjson => "application/x-ndjson", .EventStream(_) => "application/vnd.amazon.eventstream" }
+    match f { .Sse(_) => "text/event-stream", .Ndjson => "application/x-ndjson", .EventStream(_) => "application/vnd.amazon.eventstream", .Exec => "" }
 }
 
 /// An event that reported a failure after the stream had begun.
@@ -92,6 +95,7 @@ pub fn stream<T: std.Json>(op: Operation, to: Endpoint, call: Call, read: (Failu
     let parser = http.SseParser.new()
     let line = std.bytes.Bytes.new()
     let pending: Vec<u8> = []
+    let exec = ExecFrames {}
     loop {
         let chunk = try { http.Client.read_body(mut body, http.CLIENT_READ_CHUNK_BYTES)? } catch { e => fail without_credentials(move e) }
         match framing {
@@ -124,6 +128,9 @@ pub fn stream<T: std.Json>(op: Operation, to: Endpoint, call: Call, read: (Failu
                 }
                 if at > 0 { pending = pending[at..].to_vec() }
             }
+            .Exec => {
+                for text in exec_items(mut exec, chunk.data) { f(item<T>(head, text)?)? }
+            }
             .Ndjson => {
                 for b in chunk.data {
                     if b != '\n' { line.push_byte(b); continue }
@@ -138,6 +145,60 @@ pub fn stream<T: std.Json>(op: Operation, to: Endpoint, call: Call, read: (Failu
     let rest = std.text.from_utf8_lossy(line.view_of())
     if rest.trim() != "" { f(item<T>(head, rest)?)? }
     .Done(head.headers.clone())
+}
+
+/// Where a reader of exec frames is.
+priv struct ExecFrames {
+    errors: bool = false
+    exit_next: bool = false
+    /// The start of a character whose end has not come, of each output.
+    out_rest: Vec<u8> = []
+    err_rest: Vec<u8> = []
+}
+
+priv fn exec_items(mut s: ExecFrames, bytes: [u8]) -> Vec<str> {
+    let out: Vec<str> = []
+    let start: u64 = 0
+    for i in 0..bytes.len {
+        let b = bytes[i]
+        if s.exit_next {
+            out.push("{\"type\":\"exit\",\"exit_code\":${b}}")
+            s.exit_next = false
+            start = i + 1
+        } else if b == 1 || b == 2 || b == 3 {
+            push_output(mut s, bytes[start..i], mut out)
+            if b == 3 { s.exit_next = true } else { s.errors = b == 2 }
+            start = i + 1
+        }
+    }
+    if !s.exit_next { push_output(mut s, bytes[start..], mut out) }
+    out
+}
+
+priv fn push_output(mut s: ExecFrames, bytes: [u8], mut out: Vec<str>) {
+    if bytes.len == 0 { return }
+    let all: Vec<u8> = if s.errors { s.err_rest.clone() } else { s.out_rest.clone() }
+    all.push_bytes(bytes)
+    let whole = std.num.min(all.len(), all.len() - cut_character(all))
+    let rest = all[whole..].to_vec()
+    if s.errors { s.err_rest = rest } else { s.out_rest = rest }
+    if whole == 0 { return }
+    out.push("{\"type\":${if s.errors { "\"stderr\"" } else { "\"stdout\"" }},\"data\":${std.json.encode(std.text.from_utf8_lossy(all[..whole]))}}")
+}
+
+/// How many bytes at the end begin a UTF-8 character they do not finish.
+priv fn cut_character(b: [u8]) -> u64 {
+    let back: u64 = 1
+    while back <= 3 && back <= b.len {
+        let c = b[b.len - back]
+        if c >= 0xC0 {
+            let want: u64 = if c >= 0xF0 { 4 } else if c >= 0xE0 { 3 } else { 2 }
+            return if want > back { back } else { 0 }
+        }
+        if c < 0x80 { return 0 }
+        back += 1
+    }
+    0
 }
 
 priv fn item<T: std.Json>(head: http.ClientResponse, text: str) -> T fails { http.ClientError } {

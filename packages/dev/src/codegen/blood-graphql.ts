@@ -58,6 +58,12 @@ export const graphqlToSmithy = (model: GraphQLModel, uri: string): any => {
   const shapes: Record<string, any> = {};
   const operations: Array<{ target: string }> = [];
 
+  /** The operations' names. */
+  const roots = new Set(
+    [model.queryType, model.mutationType].flatMap((root) =>
+      Object.keys((root && model.types[root]?.fields) || {}).map((f) => f.toLowerCase()),
+    ),
+  );
   /** The shape of an input type, made on first use. */
   const shapeOf = (type: string): string => {
     const bare = type.replace(/!$/, "");
@@ -83,7 +89,8 @@ export const graphqlToSmithy = (model: GraphQLModel, uri: string): any => {
       return id;
     }
     if (def?.kind === "INPUT_OBJECT") {
-      const id = `${NS}#${bare}`;
+      // An operation can have the name of its own input.
+      const id = `${NS}#${bare}${roots.has(bare.toLowerCase()) ? "Input" : ""}`;
       if (!shapes[id]) {
         const shape = { type: "structure", members: {} as Record<string, unknown> };
         shapes[id] = shape;

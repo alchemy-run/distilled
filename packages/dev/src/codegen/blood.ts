@@ -303,7 +303,7 @@ const HANDLED = new Set(
     "eventPayload eventHeader xmlAttribute nullable sensitive httpLabel httpQuery httpHeader httpPayload idempotencyToken commaDelimited " +
     "deepObject deepQuery queryParams jsonHeader rawResponse envelopePayload binaryResponseBody " +
     "formDataFile spread stringEncoded labelEncoding timestampFormat xmlName xmlFlattened ec2QueryName " +
-    "hostLabel httpResponseCode httpPrefixHeaders httpQueryParams xmlText xmlItemName"
+    "hostLabel httpResponseCode httpPrefixHeaders httpQueryParams xmlText xmlItemName family media mediaContentType"
   ).split(" "),
 );
 
@@ -312,7 +312,7 @@ const HTTP_KEYS = new Set(
   (
     "method uri code contentType bodyMediaType accept server apiVersion nextLink baseUrl " +
     "host hostRaw hostDefaults apiVersionHeader query headers emptyBody storage xmlRoot " +
-    "jsonContentType authScheme audience audienceByHost tokenExchange"
+    "jsonContentType authScheme audience audienceByHost tokenExchange rawDownload media"
   ).split(" "),
 );
 
@@ -324,7 +324,7 @@ const OPERATION_TRAITS = new Set(
     "optionalAuth serverStreaming jurisdiction httpChecksumRequired externalDocumentation private streamWhen " +
     "requestCompression verbatimPayload baseUrl iamAction conditionKeys staticContextParams " +
     "actionPermissionDescription controlPlane dataPlane clientDiscoveredEndpoint requiredActions httpChecksum " +
-    "clientEndpointDiscovery presignable operationContextParams supportsStreaming graphql restliMethod"
+    "clientEndpointDiscovery presignable operationContextParams supportsStreaming graphql restliMethod mediaUpload execFrames"
   ).split(" "),
 );
 
@@ -642,7 +642,9 @@ type Binding =
   | "host"
   | "code"
   | "prefix"
-  | "params";
+  | "params"
+  | "media"
+  | "mediaType";
 
 interface Field {
   /** Smithy member name. */
@@ -968,6 +970,48 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
   }
 
   const all = collectOperations(shapes);
+  // A path label the model gives no member is one of the operation's inputs all the same.
+  for (const op of all) {
+    const uri = String(op.def.traits?.["smithy.api#http"]?.uri ?? "").split("?")[0];
+    const input = shapes[op.def.input?.target];
+    if (input?.type !== "structure") continue;
+    const given = Object.entries<any>(input.members ?? {}).flatMap(([name, m]) => [
+      name,
+      smithyWireName(m.traits ?? {}, name, "label"),
+    ]);
+    const spread = Object.values<any>(input.members ?? {}).some((m) => has(m.traits, "spread"));
+    for (const [, label] of uri.matchAll(/\{\+?([^}+]+)\+?\}/g)) {
+      if (given.includes(label) || spread || op.def.traits["smithy.api#http"].host) continue;
+      input.members = {
+        ...input.members,
+        [label]: {
+          target: "smithy.api#String",
+          traits: { "smithy.api#httpLabel": {}, "smithy.api#required": {} },
+        },
+      };
+    }
+  }
+  // An answer of any shape at all is the body as it is.
+  for (const op of all) {
+    if (op.def.output?.target !== "smithy.api#Document") continue;
+    const id = `com.distilled.any#${local(op.id)}Response`;
+    shapes[id] = {
+      type: "structure",
+      members: {
+        body: {
+          target: "smithy.api#Document",
+          traits: { "com.distilled.openapi#rawResponse": {} },
+        },
+      },
+    };
+    op.def.output = { target: id };
+  }
+  /** Inputs sent as a form of parts, whose bytes are files. JSON has none: there they are text. */
+  const inParts = new Set(
+    all
+      .filter((op) => op.def.traits?.["smithy.api#http"]?.contentType === "multipart")
+      .map((op) => op.def.input?.target),
+  );
   const ns = modelNamespace(all, shapes, target.namespace);
   const io = new Map(all.map((op) => [op.id, ensureNamedIo(shapes, op, ns)] as const));
 
@@ -1073,6 +1117,8 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         return aws || proto3 || target.grpc ? "distilled.Blob" : "Vec<u8>";
     }
     const def = shapes[id];
+    if (def === undefined && local(id) === "Document") return "std.json.Value";
+    if (local(id) === "MultipartFile") return "distilled.File";
     if (isEvents(id)) return `Vec<${typeName(id)}>`;
     if (def && has(def.traits, "sensitive") && def.type === "string") return "distilled.Secret";
     const element = (m: any): string => {
@@ -1196,7 +1242,11 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
                             ? "payload"
                             : has(traits, "formDataFile")
                               ? "file"
-                              : "body";
+                              : has(traits, "media")
+                                ? "media"
+                                : has(traits, "mediaContentType")
+                                  ? "mediaType"
+                                  : "body";
       const format = traits["smithy.api#timestampFormat"];
       const isTime = m.target === "smithy.api#Timestamp" || shapes[m.target]?.type === "timestamp";
       const natural = typeRef(m.target);
@@ -1205,7 +1255,11 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           ? "str"
           : aws && binding === "payload" && natural === "distilled.Blob"
             ? "Vec<u8>"
-            : natural;
+            : binding === "body" && natural.includes("Vec<u8>") && !inParts.has(owner) && !aws
+              ? natural.replace("Vec<u8>", "str")
+              : binding === "media"
+                ? "Vec<u8>"
+                : natural;
       const type = has(traits, "console")
         ? `${target.root}.ConsoleLocation`
         : has(traits, "sensitive") && base === "str"
@@ -1214,9 +1268,11 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
             ? "distilled.File"
             : holding(owner, m.target, base);
       const deep = traitOf(traits, "deepQuery");
+      // Members numbered without an end, `net0`, `net1`: one map of them, by their full names.
+      const family = has(traits, "family");
       out.push({
         member,
-        name: names.take(ident(member)),
+        name: names.take(ident(family ? member.replace("[n]", "") : member)),
         wire:
           xml && binding === "body"
             ? aws!.protocol === "ec2Query" && fromInputs.has(owner)
@@ -1237,7 +1293,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         target: m.target,
         traits,
         required,
-        inner: type,
+        inner: family ? `Map<str, ${type}>` : type,
         // Left out, null and a value differ only in what a caller sends; a
         // reader gets `.None` for both of the first two. A response header can
         // always be missing.
@@ -1437,7 +1493,10 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     const extraName = fields.some((f) => f.name === "extra") ? "additional_properties" : "extra";
     // Blood's JSON derive runs out of compile-time steps on a wide struct.
     const manual =
-      !plainInput && (open || fields.length > 40 || fields.some((f) => f.kind === "patch"));
+      !plainInput &&
+      (open ||
+        fields.length > 40 ||
+        fields.some((f) => f.kind === "patch" || f.wire === "" || has(f.traits, "family")));
     const lines = [...doc(def.traits?.["smithy.api#documentation"])];
     const derive = !plainInput && !manual && !xml;
     if (derive) lines.push("@derive(std.Json)");
@@ -1451,7 +1510,6 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         fields.some((x) => x !== f && x.binding === "body" && x.wire === f.wire)
           ? `header:${f.wire}`
           : f.wire;
-      if (key === "") refuse("a JSON member without a name");
       if (f.name !== key) attrs.push(`rename: ${str(key)}`);
       if (f.kind !== "plain" && !(f.required && f.binding === "body"))
         attrs.push("omit_empty: true");
@@ -1483,7 +1541,11 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         [
           "let w = std.json.Writer.new()",
           "w.object { w =>",
-          ...fields.map((f) => `    ${writeField(f, `x.${f.name}`)}`),
+          ...fields.map((f) =>
+            has(f.traits, "family")
+              ? `    ${given(f, "x", (v) => `for key in ${v}.keys_view() { if ${v}.get_view(key) is .Some(one) { w.field(key, one) } }`)}`
+              : `    ${writeField(f, `x.${f.name}`)}`,
+          ),
           ...(open
             ? [
                 `    for key in x.${extraName}.keys_view() {`,
@@ -1513,8 +1575,9 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           `${name} {`,
           ...fields.map((f) => {
             const wire = str(f.wire);
-            const read =
-              f.kind === "patch"
+            const read = has(f.traits, "family")
+              ? `distilled.numbered<${f.inner.slice(9, -1)}>(raw, ${str(f.wire.replace("[n]", ""))})?`
+              : f.kind === "patch"
                 ? `c.patch_field<${f.inner}>(${wire})?`
                 : f.required
                   ? `c.field(${wire})?.decode<${typeOf(f)}>()?`
@@ -2023,6 +2086,25 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     return name;
   };
 
+  /** Statements that fill the labels of a second path, a file's. */
+  const mediaLabels = (path: string, labels: readonly Field[]): string[] => {
+    const out: string[] = [];
+    const parts = path.split(/\{([^}]+)\}/);
+    for (let i = 1; i < parts.length; i += 2) {
+      const label = parts[i].replace(/^\+|\+$/g, "");
+      const f =
+        labels.find((l) => l.member === label || l.wire === label) ??
+        refuse(`no member for the label ${label}`);
+      out.push(
+        ...present(f, (v) => [
+          `    distilled.push_${/^\+|\+$/.test(parts[i]) ? "greedy_" : ""}label(mut media_target, ${str(f.member)}, ${text(f, v)})?`,
+        ]),
+      );
+      if (parts[i + 1]) out.push(`    media_target.push(${str(parts[i + 1])})`);
+    }
+    return out;
+  };
+
   const functions = new Names();
   /** Operations that hand what arrives to a function. */
   const callbacks = new Set<string>();
@@ -2119,7 +2201,10 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
 
     // ---- Path ----
     const body: string[] = [];
-    const [path, fixedQuery] = String(http.uri).split("?");
+    // Google's paths come without their first slash.
+    const [path, fixedQuery] = String(http.uri)
+      .replace(/^(?!\/)/, "/")
+      .split("?");
     const parts = path.split(/\{([^}]+)\}/);
     let linkQuery = false;
     body.push(`    let target: str = ${str(parts[0])}`);
@@ -2227,6 +2312,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         `    target.push(${str(constants.join("&"))})`,
       );
     }
+    if (http.rawDownload === true) body.push('    distilled.push_query(mut target, "dl", "1")');
     if (http.apiVersion !== undefined && http.apiVersionHeader === undefined) {
       body.push(
         `    distilled.push_query(mut target, "api-version", ${str(String(http.apiVersion))})`,
@@ -2490,7 +2576,21 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     } else if (multipart) {
       random = true;
       bodyLines.push("    let form = distilled.Multipart.new()?");
-      for (const f of payload ? refuse("a multipart payload") : bodyFields) {
+      if (payload) {
+        const kind = payload.inner;
+        bodyLines.push(
+          ...present(payload, (v) => [
+            kind === "Vec<u8>"
+              ? `    form.push_file("file", distilled.File { name: "file", data: ${v}.clone() })`
+              : kind === "Vec<distilled.File>"
+                ? `    for item in ${v} { form.push_file("file", item) }`
+                : kind.startsWith("Map<")
+                  ? `    distilled.push_parts(mut form, distilled.to_value(${v}))`
+                  : refuse("a multipart payload"),
+          ]),
+        );
+      }
+      for (const f of payload ? [] : bodyFields) {
         const def = shapes[f.target];
         bodyLines.push(
           ...present(f, (v) => {
@@ -2580,13 +2680,19 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         "    let w = std.json.Writer.new()",
         "    w.object { w =>",
         ...bodyFields.map((f) =>
-          tokens.includes(f)
-            ? `        w.field_str(${str(f.wire)}, token)`
-            : target.wire?.digits && f.inner === "bool"
-              ? present(f, (v) => [`w.field(${str(f.wire)}, distilled.digit(${v}))`])
-                  .map((l) => `    ${l}`)
-                  .join("\n")
-              : `        ${writeField(f, `req.${f.name}`)}`,
+          has(f.traits, "family")
+            ? present(f, (v) => [
+                `    for key in ${v}.keys_view() { if ${v}.get_view(key) is .Some(value) { w.field(key, value) } }`,
+              ])
+                .map((l) => `    ${l}`)
+                .join("\n")
+            : tokens.includes(f)
+              ? `        w.field_str(${str(f.wire)}, token)`
+              : target.wire?.digits && f.inner === "bool"
+                ? present(f, (v) => [`w.field(${str(f.wire)}, distilled.digit(${v}))`])
+                    .map((l) => `    ${l}`)
+                    .join("\n")
+                : `        ${writeField(f, `req.${f.name}`)}`,
         ),
         "    }",
         "    let data = std.json.Writer.finish(move w)",
@@ -2655,7 +2761,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       outBody.length === 1 && outBody[0].binding === "payload" ? outBody[0] : undefined;
     if (!outPayload && outBody.some((f) => f.binding !== "body"))
       if (!out.some((f) => isEvents(f.target))) refuse("a payload beside response members");
-    const streaming = traitOf(traits, "serverStreaming");
+    const streaming = traitOf(traits, "serverStreaming") ?? traitOf(traits, "execFrames");
     const events = out.find((f) => isEvents(f.target));
     const download = outPayload?.inner === "Vec<u8>";
     if (!download && !events && outBody.some((f) => hasBytes(f.inner)))
@@ -2880,6 +2986,18 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           has(shapes[payload.target]?.traits, "streaming") &&
           !SIGNS_STREAMS.has(aws.sdkId)));
     const placedLabels = labels.filter((f) => has(f.traits, "contextParam") && f.inner === "str");
+    const file = by("media")[0];
+    const upload =
+      file && http.media
+        ? [
+            `    let media_target: str = ${str(String(http.media.path).split("{")[0])}`,
+            ...mediaLabels(String(http.media.path), labels),
+            ...present(file, (v) => [
+              `    call = distilled.media_call(mut to, call, media_target, distilled.Media { root: ${str(String(http.media.root))}, resumable: ${http.media.resumable === true}, data: ${v}.clone(), content_type: req.${by("mediaType")[0]?.name ?? refuse("a file without a type")}.clone() })?`,
+            ]),
+          ]
+        : undefined;
+    if (file && !upload) refuse("a file without a place to upload it");
     const setup = [
       ...(says.length ? ["    let params: Vec<(str, std.json.Value)> = []", ...says] : []),
       ...planeLines,
@@ -2901,6 +3019,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       graphql
         ? `    let call = distilled.graphql.request<${graphql.result}>(${str(graphql.head)}, ${str(graphql.root)}, ${str(graphql.name)}, target, ${bodyExpr ? "data" : '"{}"'})`
         : `    let call = distilled.Call { ${call} }`,
+      ...(upload ? upload : []),
       ...(nextLink
         ? [
             `    if req.${nextLink.name} is .Some(url) { call = distilled.follow_link(mut to, call, url, ${http.apiVersion === undefined || http.apiVersionHeader !== undefined ? '""' : str(`api-version=${http.apiVersion}`)})? }`,
@@ -2926,7 +3045,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       q("ApiError"),
       ...(labelled || nextLink || says.length ? ["distilled.InvalidInput"] : []),
       "http.ClientError",
-      ...(random ? ["std.os.Errno"] : []),
+      ...(random || upload ? ["std.os.Errno"] : []),
       ...(special?.fails ?? target.endpointFails ?? []).filter(
         (f) => f !== "distilled.InvalidInput" || !(labelled || nextLink || says.length),
       ),
@@ -2942,6 +3061,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
 
     /** How the frames of a stream become its items. */
     const framingOf = (mediaType: string | undefined): string => {
+      if (has(traits, "execFrames")) return ".Exec";
       if (mediaType?.includes("ndjson") || (mediaType === undefined && !target.sse))
         return ".Ndjson";
       if (mediaType !== undefined && !mediaType.includes("event-stream"))
@@ -3114,6 +3234,42 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         "",
       );
     } else lines.push(...fn(name, "pub", outType, decode, about));
+    if (file && http.media?.resumable === true) {
+      // The setup of the call, with the session's request in place of the file's.
+      const from = setup.findIndex((l) => l.includes("distilled.media_call("));
+      const opens = setup.map((l, i) =>
+        i === from
+          ? `    call = distilled.open_session_call(mut to, call, media_target, ${str(String(http.media.root))}, file)`
+          : l,
+      );
+      if (file.kind !== "plain") (opens.splice(from + 1, 1), opens.splice(from - 1, 1));
+      const settle = (done: string): string[] => [
+        `        .Done(value) => ${done}`,
+        ...raise,
+        "    }",
+        "}",
+        "",
+      ];
+      const read1 = decode
+        .replace(/^\{ (res|_), (mode|_) => /, "{ $1 => ")
+        .replaceAll("mode", "distilled.Mode.AdditionalProperties");
+      lines.push(
+        `/// Opens a session to upload the file of \`${name}\` in chunks, and returns its URL. The file in`,
+        "/// `req` is not read.",
+        `pub fn ${functions.take(`${name}_open`)}(req: ${reqType}, file: distilled.SessionFile) -> distilled.Secret`,
+        ...effects(),
+        ...opens,
+        `    match move distilled.execute(op, to, call, ${read}, { res, _ => distilled.opened_session(res) })? {`,
+        ...settle("value"),
+        `/// Sends a chunk to a session \`${name}_open\` opened, or with no bytes asks what it has.`,
+        `pub fn ${functions.take(`${name}_send`)}(session: distilled.Secret, chunk: distilled.Chunk) -> distilled.Progress<${outType}>`,
+        `    needs { distilled.Runtime${credentials && `, ${credentials}`} }`,
+        `    fails { ${fails.filter((f) => f !== "distilled.InvalidInput" && f !== "std.os.Errno").join(", ")} } {`,
+        `    let to = ${place}`,
+        `    match move distilled.send_chunk<${outType}>(to, session, chunk, ${read}, ${read1})? {`,
+        ...settle("value"),
+      );
+    }
     if (streamWhen) {
       const item = typeRef(streamWhen.items);
       const ask = Object.entries(streamWhen.input).map(([member, value]) => {
@@ -3475,7 +3631,13 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     return refuse("no sample");
   };
   /** A value for a member that picks a host, which made-up text can't. */
-  const placed = (f: Field, http: any): { ts: string; wire: string } | undefined => {
+  const placed = (
+    f: Field,
+    http: any,
+    params: readonly string[],
+  ): { ts: string; wire: string } | undefined => {
+    if (f.inner === "str" && params.includes(f.name.replace(/^r#/, "")))
+      return { ts: "my-thing", wire: "my-thing" };
     if (typeof http?.host === "string" && f.binding === "host" && f.inner === "str") {
       // A whole URL, unless the template has its scheme.
       const url = http.hostRaw?.includes(f.member) && http.host.startsWith("{");
@@ -3496,8 +3658,16 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         : "my-thing";
     return { ts: text, wire: text };
   };
+  /** The names Effect code gives a shape's members, and those a member spreads into it. */
   const tsNames = (id: string): Map<string, string> =>
-    new Map(memberBases(shapes[id], target.samples!.memberName).map((m) => [m.name, m.tsName]));
+    new Map([
+      ...Object.values<any>(shapes[id].members ?? {}).flatMap((m) =>
+        has(m.traits, "spread") && shapes[m.target] ? [...tsNames(m.target)] : [],
+      ),
+      ...memberBases(shapes[id], target.samples!.memberName).map(
+        (m) => [m.name, m.tsName] as [string, string],
+      ),
+    ]);
   const sampleStruct = (id: string, depth: number): { ts: any; wire: any } => {
     const ts: Record<string, unknown> = {};
     const wire: Record<string, unknown> = {};
@@ -3556,6 +3726,8 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     const kinds = new Set<string>();
     const token = op.def.traits?.["smithy.api#paginated"]?.inputToken;
     const fields = fieldsOf(input);
+    const http = op.def.traits?.["smithy.api#http"];
+    const params = target.endpointOf?.(local(op.id), String(http?.uri), http?.server)?.params ?? [];
     for (const f of fields) {
       if (f.binding === "payload" && !f.required && fields.some((x) => x.binding === "body"))
         continue;
@@ -3566,7 +3738,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           values[names.get(f.member)!] = { _tag: "Remote", consoleId: "cd:2" };
           continue;
         }
-        const v = placed(f, op.def.traits?.["smithy.api#http"]) ?? sampleField(f, 0);
+        const v = placed(f, http, params) ?? sampleField(f, 0);
         const made = xml ? literalOf(f.target, v.wire) : undefined;
         values[names.get(f.member)!] = v.ts;
         const literal =
@@ -3585,7 +3757,6 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         if (!(e instanceof Unsupported) || f.required) throw e;
       }
     }
-    const http = op.def.traits?.["smithy.api#http"];
     const callback = callbacks.has(op.id)
       ? `, { ${downloads.has(op.id) ? "" : "move "}_ => () }`
       : "";

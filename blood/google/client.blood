@@ -1,0 +1,405 @@
+/// Google credentials, and where a service's requests go.
+///
+/// ```blood
+/// provide {
+///     http.DnsLookup, http.ClientFetch(http.ClientFetchConfig.default()), distilled.Defaults,
+///     google.Credentials.From(google.application_default()?, google.Settings {}),
+/// } {
+///     let bucket = google.storage_v1.get_buckets(google.storage_v1.GetBucketsRequest { bucket: "logs" })?
+/// }
+/// ```
+namespace google
+
+/// One access token, and what goes with it.
+pub struct Config {
+    /// `GOOGLE_ACCESS_TOKEN`
+    pub access_token: distilled.Secret
+    /// `GOOGLE_PROJECT_ID`
+    pub project: Option<str> = .None
+    pub settings: Settings = Settings {}
+}
+
+/// What a program sets of its calls, whoever they are made as.
+pub struct Settings {
+    pub project: Option<str> = .None
+    /// The project billed for quota. User credentials need one for many APIs.
+    pub quota_project: Option<str> = .None
+    /// Sends every request here instead, such as to an emulator: `GOOGLE_API_ENDPOINT`.
+    pub endpoint: Option<str> = .None
+    pub regional: Regional = .Required
+}
+
+/// When a call that names a location goes to that location's own host.
+pub enum Regional {
+    /// For the services that answer nowhere else, such as Secret Manager's regional secrets.
+    Required
+    /// Wherever the service has one.
+    Prefer
+    Never
+}
+
+/// Reads `GOOGLE_ACCESS_TOKEN`, and the optional `GOOGLE_PROJECT_ID` and `GOOGLE_API_ENDPOINT`.
+/// A token lasts an hour: [[application_default]] finds credentials that last.
+pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    Config {
+        access_token: distilled.require_secret("GOOGLE_ACCESS_TOKEN")?, project: distilled.env("GOOGLE_PROJECT_ID"),
+        settings: Settings.from_env()?,
+    }
+}
+
+pub fn Settings.from_env() -> Settings needs { std.sys.Env } fails { distilled.ConfigError } {
+    let place = distilled.env("GOOGLE_API_ENDPOINT")
+    if place is .Some(url) && !url.starts_with("https://") && !url.starts_with("http://") {
+        fail distilled.ConfigError { message: "GOOGLE_API_ENDPOINT must be an absolute http(s) URL, such as http://localhost:8085", key: .Some("GOOGLE_API_ENDPOINT") }
+    }
+    Settings { quota_project: distilled.env("GOOGLE_CLOUD_QUOTA_PROJECT"), endpoint: if place is .Some(url) { .Some(distilled.trim_slashes(url)) } else { .None } }
+}
+
+/// Where every call reads its credentials.
+pub shareable service Credentials {
+    fn resolve() -> Config fails { distilled.CredentialsError }
+}
+
+/// One access token, never refreshed.
+pub layer Credentials.Of(move config: Config): Credentials {
+    fn resolve() -> Config { config.clone() }
+}
+
+/// Tokens from `source`, cached until five minutes before they expire. Calls that need a new one
+/// at once share its request.
+pub layer Credentials.From(move source: Source, move settings: Settings): Credentials needs { http.Client, std.sys.Clock, std.sys.Fs } {
+    let cache: std.sync.Shared<std.sync.Mutex<distilled.TokenState>> = distilled.token_cache()
+    fn resolve() -> Config fails { distilled.CredentialsError } {
+        let t = match distilled.refreshing<distilled.CredentialsError>(cache, { => try { source.mint()? } }) { .Ok(t) => t, .Err(e) => fail e }
+        configured(t, source, settings)
+    }
+}
+
+/// Identity tokens of another platform, for `Source.Federated`: a GitHub Actions or a Vercel OIDC
+/// token. It is asked for each exchange, so it can answer with a new one.
+pub shareable service SubjectToken {
+    fn token() -> distilled.Secret fails { distilled.CredentialsError }
+}
+
+/// [[Credentials.From]], for a `Source.Federated`.
+pub layer Credentials.Federated(move source: Federation, move settings: Settings): Credentials needs { SubjectToken, http.Client, std.sys.Clock } {
+    let cache: std.sync.Shared<std.sync.Mutex<distilled.TokenState>> = distilled.token_cache()
+    fn resolve() -> Config fails { distilled.CredentialsError } {
+        let t = match distilled.refreshing<distilled.CredentialsError>(cache, { => try { source.exchange(SubjectToken.token()?)? } }) { .Ok(t) => t, .Err(e) => fail e }
+        configured(t, .Metadata { account: "default", scopes: [] }, settings)
+    }
+}
+
+priv fn configured(t: distilled.Token, source: Source, settings: Settings) -> Config {
+    let learned = t.fields.get_cloned("project")
+    let project: str = if settings.project is .Some(own) { own.clone() } else if learned is .Some(p) { "${p.expose()}" } else { source.project() ?? "" }
+    let out = settings.clone()
+    if out.quota_project is .None { out.quota_project = source.quota_project() }
+    Config { access_token: t.secret.clone(), project: if project == "" { .None } else { .Some(project) }, settings: out }
+}
+
+// ---- Where tokens come from ----
+
+pub const CLOUD_PLATFORM: str = "https://www.googleapis.com/auth/cloud-platform"
+priv const TOKEN_URL: str = "https://oauth2.googleapis.com/token"
+
+/// A service account's key.
+pub struct ServiceAccountKey {
+    pub client_email: str
+    /// The key file's `private_key`, a PEM.
+    pub private_key: distilled.Secret
+    pub private_key_id: Option<str> = .None
+    /// `cloud-platform` when empty.
+    pub scopes: Vec<str> = []
+    pub token_url: str = "https://oauth2.googleapis.com/token"
+    /// A Google Workspace user to act as (domain-wide delegation).
+    pub subject: Option<str> = .None
+    pub project: Option<str> = .None
+    pub quota_project: Option<str> = .None
+}
+
+/// A person's login, as `gcloud auth application-default login` keeps it.
+pub struct AuthorizedUser {
+    pub client_id: str
+    pub client_secret: distilled.Secret
+    pub refresh_token: distilled.Secret
+    /// The scopes granted at login when empty.
+    pub scopes: Vec<str> = []
+    pub token_url: str = "https://oauth2.googleapis.com/token"
+    pub quota_project: Option<str> = .None
+}
+
+/// A workload identity pool, which trusts another platform's tokens.
+pub struct Federation {
+    /// `//iam.googleapis.com/projects/<number>/locations/global/workloadIdentityPools/<pool>/providers/<provider>`
+    pub audience: str
+    pub subject_token_type: str = "urn:ietf:params:oauth:token-type:jwt"
+    /// The service account to act as. Without one the pool's principal needs the roles.
+    pub service_account: Option<str> = .None
+    pub scopes: Vec<str> = []
+    pub lifetime_seconds: i64 = 3_600
+    pub token_url: str = "https://sts.googleapis.com/v1/token"
+}
+
+/// Where an `external_account` file says its subject token is.
+pub enum Subject {
+    File(str)
+    Url { url: str, headers: Vec<(str, str)> }
+}
+
+pub enum Source {
+    Key(ServiceAccountKey)
+    User(AuthorizedUser)
+    /// The metadata server of Compute Engine, Cloud Run, GKE and Cloud Functions.
+    Metadata { account: str, scopes: Vec<str> }
+    /// Another account, as whichever `via` is.
+    Impersonated { account: str, scopes: Vec<str>, delegates: Vec<str>, subject: Option<str>, via: distilled.Boxed<Source> }
+    /// `field` names the token in a JSON subject; "" for one that is the token itself.
+    External { pool: Federation, from: Subject, field: str }
+}
+
+pub fn Source.project(s: Source) -> Option<str> { match s { .Key(k) => k.project.clone(), .User(u) => u.quota_project.clone(), _ => .None } }
+pub fn Source.quota_project(s: Source) -> Option<str> { match s { .Key(k) => k.quota_project.clone(), .User(u) => u.quota_project.clone(), _ => .None } }
+
+priv fn no_token(message: str) -> distilled.CredentialsError { distilled.CredentialsError { message: message.clone() } }
+
+priv fn scopes_or_all(scopes: Vec<str>) -> str { if scopes.len() == 0 { "https://www.googleapis.com/auth/cloud-platform" } else { std.text.join(scopes, " ") } }
+
+/// A new access token.
+pub fn Source.mint(s: Source) -> distilled.Token needs { http.Client, std.sys.Clock, std.sys.Fs } fails { distilled.CredentialsError } {
+    match s {
+        .Key(k) => k.mint()?
+        .User(u) => u.mint()?
+        .Metadata { account, scopes } => from_metadata(account, scopes)?
+        .Impersonated { account, scopes, delegates, subject, via } => {
+            let source = via.get().mint()?
+            if subject is .Some(user) { sign_for(account, user, scopes, source.secret)? }
+            else { impersonate(account, scopes, delegates, 3_600, source.secret)? }
+        }
+        .External { pool, from, field } => {
+            let text = match from {
+                .File(path) => try { std.sys.Fs.read_text(path)? } catch { _ => fail no_token("Could not read the subject token file $path.") }
+                .Url { url, headers } => {
+                    let res = try { distilled.send(distilled.get_request(url, headers))? } catch { _ => fail no_token("Fetching the workload identity subject token failed.") }
+                    if res.status < 200 || res.status >= 300 { fail distilled.CredentialsError { message: "Fetching the workload identity subject token failed with status ${res.status}.", status: .Some(res.status) } }
+                    std.text.from_utf8_lossy(res.bytes())
+                }
+            }
+            let token: Option<str> = if field == "" { .Some(text.trim()) } else {
+                let json = std.json.Value.parse(text) ?? .Null
+                if json.get_view(field) is .Some(v) && v.as_str() is .Some(t) { .Some(t.clone()) } else { .None }
+            }
+            let .Some(subject) = token else { fail no_token("The subject token has no string field $field.") }
+            pool.exchange(distilled.Secret.new(subject))?
+        }
+    }
+}
+
+priv fn ServiceAccountKey.mint(k: ServiceAccountKey) -> distilled.Token needs { http.Client, std.sys.Clock } fails { distilled.CredentialsError } {
+    let assertion = try {
+        let key = distilled.PrivateKey.from_pem("${k.private_key.expose()}")?
+        let header: Vec<(str, str)> = if k.private_key_id is .Some(id) { [("kid", id.clone())] } else { [] }
+        distilled.sign_jwt(key, .Rs256, header, claims(k.client_email, k.scopes, k.token_url, k.subject), [])?
+    } catch { distilled.BadKey { .. } => fail no_token("Could not sign a JWT with the private key of ${k.client_email}; it must be an RSA key in PEM form.") }
+    bearer_grant("Exchanging the key of ${k.client_email} for an access token", k.token_url, assertion)?
+}
+
+priv fn claims(email: str, scopes: Vec<str>, audience: str, subject: Option<str>) -> std.json.Value needs { std.sys.Clock } {
+    let now = distilled.now_ms() / 1_000
+    let w = std.json.Writer.new()
+    w.object { w =>
+        w.field_str("iss", email)
+        w.field_str("scope", scopes_or_all(scopes))
+        w.field_str("aud", audience)
+        w.field("iat", now)
+        w.field("exp", now + 3_600)
+        if subject is .Some(user) { w.field_str("sub", user) }
+    }
+    std.json.Value.parse(std.json.Writer.finish(move w)) ?? .Null
+}
+
+priv fn bearer_grant(step: str, url: str, assertion: distilled.Secret) -> distilled.Token needs { http.Client, std.sys.Clock } fails { distilled.CredentialsError } {
+    distilled.ask_for_token(step, distilled.form_request(url, [("grant_type", "urn:ietf:params:oauth:grant-type:jwt-bearer"), ("assertion", "${assertion.expose()}")]))?
+}
+
+priv fn AuthorizedUser.mint(u: AuthorizedUser) -> distilled.Token needs { http.Client, std.sys.Clock } fails { distilled.CredentialsError } {
+    let fields: Vec<(str, str)> = [
+        ("grant_type", "refresh_token"), ("client_id", u.client_id.clone()), ("client_secret", "${u.client_secret.expose()}"),
+        ("refresh_token", "${u.refresh_token.expose()}"),
+    ]
+    if u.scopes.len() > 0 { fields.push(("scope", std.text.join(u.scopes, " "))) }
+    try { distilled.ask_for_token("Refreshing the user's access token", distilled.form_request(u.token_url, fields))? } catch {
+        distilled.CredentialsError { message, code, status } => fail distilled.CredentialsError { message: "$message. Run `gcloud auth application-default login` if the login has expired.", code, status }
+    }
+}
+
+priv fn metadata_url(path: str) -> str { "http://metadata.google.internal/computeMetadata/v1/$path" }
+
+priv fn from_metadata(account: str, scopes: Vec<str>) -> distilled.Token needs { http.Client, std.sys.Clock } fails { distilled.CredentialsError } {
+    let path: str = "instance/service-accounts/"
+    try { distilled.push_label(mut path, "account", account)? } catch { distilled.InvalidInput { .. } => fail no_token("The service account can't be a URL path segment.") }
+    path.push("/token")
+    if scopes.len() > 0 { distilled.push_query(mut path, "scopes", std.text.join(scopes, ",")) }
+    let t = distilled.ask_for_token("Fetching an access token from the metadata server", distilled.get_request(metadata_url(path), [("Metadata-Flavor", "Google")]))?
+    // No project is not an error.
+    let named = try distilled.send(distilled.get_request(metadata_url("project/project-id"), [("Metadata-Flavor", "Google")]))
+    if named is .Ok(res) && res.status == 200 {
+        let project = std.text.from_utf8_lossy(res.bytes()).trim()
+        if project != "" { t.fields.insert("project", distilled.Secret.new(project)) }
+    }
+    t
+}
+
+/// Whether a metadata server answers within three seconds.
+pub fn is_on_google() -> bool needs { http.Client } {
+    let probe = distilled.get_request(metadata_url(""), [("Metadata-Flavor", "Google")])
+    probe.timeout = http.ClientTimeout { connect_ms: 3_000, headers_ms: 3_000, total_ms: 3_000, idle_ms: 3_000 }
+    (try distilled.send(probe)).ok() is .Some(res) && res.headers.get("metadata-flavor") == .Some("Google")
+}
+
+/// Trades another platform's token at Google's Security Token Service (RFC 8693).
+pub fn Federation.exchange(f: Federation, subject: distilled.Secret) -> distilled.Token needs { http.Client, std.sys.Clock } fails { distilled.CredentialsError } {
+    // Impersonation needs cloud-platform on this token. The caller's scopes go on the next.
+    let scopes: str = if f.service_account is .Some(_) { "https://www.googleapis.com/auth/cloud-platform" } else { scopes_or_all(f.scopes) }
+    let t = distilled.ask_for_token("The workload identity token exchange", distilled.form_request(f.token_url, [
+        ("grant_type", "urn:ietf:params:oauth:grant-type:token-exchange"), ("audience", f.audience.clone()), ("scope", scopes),
+        ("requested_token_type", "urn:ietf:params:oauth:token-type:access_token"),
+        ("subject_token", "${subject.expose()}"), ("subject_token_type", f.subject_token_type.clone()),
+    ]))?
+    if f.service_account is .Some(account) { impersonate(account, f.scopes, [], f.lifetime_seconds, t.secret)? } else { t }
+}
+
+priv fn account_url(account: str, action: str) -> str fails { distilled.CredentialsError } {
+    let url: str = "https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/"
+    try { distilled.push_label(mut url, "service_account", account)? } catch { distilled.InvalidInput { .. } => fail no_token("The service account can't be a URL path segment.") }
+    "$url:$action"
+}
+
+priv fn impersonate(account: str, scopes: Vec<str>, delegates: Vec<str>, seconds: i64, with: distilled.Secret) -> distilled.Token needs { http.Client, std.sys.Clock } fails { distilled.CredentialsError } {
+    let step = "Impersonating $account"
+    let all: Vec<str> = if scopes.len() == 0 { [CLOUD_PLATFORM] } else { scopes.clone() }
+    let more = if delegates.len() == 0 { "" } else { ",\"delegates\":${std.json.encode(delegates)}" }
+    let reply = distilled.ask(step, distilled.json_request(account_url(account, "generateAccessToken")?, "{\"scope\":${std.json.encode(all)},\"lifetime\":\"${seconds}s\"$more}", [("authorization", "Bearer ${with.expose()}")]))?
+    let (.Some(token), .Some(until)) = (reply.text("/accessToken"), reply.text("/expireTime")) else { fail no_token("$step returned no accessToken or expireTime.") }
+    let .Some(at) = (try std.time.parse_rfc3339(until)).ok() else { fail no_token("$step returned an expireTime that is not a time.") }
+    distilled.Token { secret: distilled.Secret.new(token.clone()), refresh_at_ms: at.ns / 1_000_000 - 300_000 }
+}
+
+/// A token of the Workspace user `user`, signed by a service account whose key stays at Google.
+priv fn sign_for(account: str, user: str, scopes: Vec<str>, with: distilled.Secret) -> distilled.Token needs { http.Client, std.sys.Clock } fails { distilled.CredentialsError } {
+    let step = "Signing a token for $user as $account"
+    let payload = std.json.Value.encode(claims(account, scopes, TOKEN_URL, .Some(user.clone())))
+    let reply = distilled.ask(step, distilled.json_request(account_url(account, "signJwt")?, "{\"payload\":${std.json.encode(payload)}}", [("authorization", "Bearer ${with.expose()}")]))?
+    let .Some(jwt) = reply.text("/signedJwt") else { fail no_token("$step returned no signedJwt.") }
+    bearer_grant("Exchanging the token signed for $user", TOKEN_URL, distilled.Secret.new(jwt.clone()))?
+}
+
+// ---- Application default credentials ----
+
+/// The credentials Google's own tools find: the file `GOOGLE_APPLICATION_CREDENTIALS` names, then
+/// the login of `gcloud auth application-default login`, then the metadata server.
+pub fn application_default(scopes: Vec<str> = []) -> Source needs { std.sys.Env, std.sys.Fs, http.Client } fails { distilled.ConfigError } {
+    if distilled.env("GOOGLE_APPLICATION_CREDENTIALS") is .Some(path) {
+        let .Some(found) = source_in(path, scopes)? else { fail distilled.ConfigError { message: "GOOGLE_APPLICATION_CREDENTIALS is set to $path, which does not exist.", key: .Some("GOOGLE_APPLICATION_CREDENTIALS") } }
+        return found
+    }
+    let folder: Option<str> = if distilled.env("CLOUDSDK_CONFIG") is .Some(d) { .Some(d.clone()) } else if distilled.env("HOME") is .Some(home) { .Some("$home/.config/gcloud") } else { .None }
+    if folder is .Some(d) && source_in("$d/application_default_credentials.json", scopes)? is .Some(found) { return found.clone() }
+    if is_on_google() { return .Metadata { account: "default", scopes: scopes.clone() } }
+    fail distilled.ConfigError { message: "Could not find Application Default Credentials. Run `gcloud auth application-default login`, set GOOGLE_APPLICATION_CREDENTIALS to a credentials file, or run on Google Cloud." }
+}
+
+priv fn source_in(path: str, scopes: Vec<str>) -> Option<Source> needs { std.sys.Fs } fails { distilled.ConfigError } {
+    if !(std.sys.Fs.exists(path) ?? false) { return .None }
+    let text = try { std.sys.Fs.read_text(path)? } catch { _ => fail distilled.ConfigError { message: "Could not read the credentials file $path." } }
+    let .Some(json) = (try std.json.Value.parse(text)).ok() else { fail distilled.ConfigError { message: "The credentials file $path is not JSON." } }
+    .Some(source_of(json, path, scopes)?)
+}
+
+priv fn member(json: std.json.Value, name: str) -> Option<str> {
+    if json.get_view(name) is .Some(v) && v.as_str() is .Some(s) && s != "" { .Some(s.clone()) } else { .None }
+}
+
+priv fn need(json: std.json.Value, name: str, path: str) -> str fails { distilled.ConfigError } {
+    let .Some(found) = member(json, name) else { fail distilled.ConfigError { message: "The credentials in $path are missing $name." } }
+    found
+}
+
+/// The credentials a JSON file describes: `authorized_user`, `service_account`,
+/// `external_account` or `impersonated_service_account`.
+pub fn source_of(json: std.json.Value, path: str, scopes: Vec<str>) -> Source fails { distilled.ConfigError } {
+    let quota = member(json, "quota_project_id")
+    match member(json, "type") ?? "" {
+        "authorized_user" => .User(AuthorizedUser {
+            client_id: need(json, "client_id", path)?, client_secret: distilled.Secret.new(need(json, "client_secret", path)?),
+            refresh_token: distilled.Secret.new(need(json, "refresh_token", path)?), scopes: scopes.clone(),
+            token_url: member(json, "token_uri") ?? "https://oauth2.googleapis.com/token", quota_project: quota,
+        })
+        "service_account" => .Key(ServiceAccountKey {
+            client_email: need(json, "client_email", path)?, private_key: distilled.Secret.new(need(json, "private_key", path)?),
+            private_key_id: member(json, "private_key_id"), scopes: scopes.clone(),
+            token_url: member(json, "token_uri") ?? "https://oauth2.googleapis.com/token", project: member(json, "project_id"), quota_project: quota,
+        })
+        "impersonated_service_account" => {
+            let account = impersonated(need(json, "service_account_impersonation_url", path)?, path)?
+            let source = json.get_view("source_credentials") ?? json
+            let delegates: Vec<str> = []
+            if json.get_view("delegates") is .Some(all) { for i in 0..all.len() { if all.at_view(i) is .Some(d) && d.as_str() is .Some(name) { delegates.push(name.clone()) } } }
+            // The source's token has to reach IAM, whatever the caller asks of the account's.
+            .Impersonated { account, scopes: scopes.clone(), delegates, subject: .None, via: distilled.Boxed.of(source_of(source, path, [])?) }
+        }
+        "external_account" => {
+            let source = json.get_view("credential_source") ?? json
+            if !(source.get_view("environment_id") is .None) || !(source.get_view("executable") is .None) {
+                fail distilled.ConfigError { message: "The external account in $path uses an AWS or executable credential_source, which this SDK does not support. Use Credentials.Federated with a SubjectToken of your own." }
+            }
+            let seconds: i64 = if distilled.value_at(json, "/service_account_impersonation/token_lifetime_seconds") is .Some(v) { (try std.num.parse_i64(std.json.Value.encode(v))).ok() ?? 3_600 } else { 3_600 }
+            let pool = Federation {
+                audience: need(json, "audience", path)?, subject_token_type: need(json, "subject_token_type", path)?, scopes: scopes.clone(),
+                token_url: member(json, "token_url") ?? "https://sts.googleapis.com/v1/token", lifetime_seconds: seconds,
+                service_account: if member(json, "service_account_impersonation_url") is .Some(url) { .Some(impersonated(url, path)?) } else { .None },
+            }
+            let field: str = if source.get_view("format") is .Some(f) && member(f, "type") == .Some("json") { member(f, "subject_token_field_name") ?? "access_token" } else { "" }
+            let from: Subject = if member(source, "file") is .Some(file) { .File(file.clone()) } else if member(source, "url") is .Some(url) {
+                let headers: Vec<(str, str)> = []
+                if source.get_view("headers") is .Some(.Object { keys, values }) { for i in 0..keys.len() { headers.push((keys[i].clone(), values[i].as_str() ?? "")) } }
+                .Url { url: url.clone(), headers }
+            } else { fail distilled.ConfigError { message: "The external account in $path uses a credential_source this SDK does not read (only \"file\" and \"url\")." } }
+            .External { pool, from, field }
+        }
+        other => fail distilled.ConfigError { message: "The credentials file $path has type \"$other\"; expected authorized_user, service_account, external_account or impersonated_service_account." }
+    }
+}
+
+/// `.../serviceAccounts/<email>:generateAccessToken` as `<email>`.
+priv fn impersonated(url: str, path: str) -> str fails { distilled.ConfigError } {
+    let start = (url.find("/serviceAccounts/") ?? url.len()) + 17
+    let end = url.find(":generateAccessToken") ?? 0
+    if start >= end { fail distilled.ConfigError { message: "The service_account_impersonation_url in $path names no service account." } }
+    std.text.replace("${url[start..end]}", "%40", "@")
+}
+
+// ---- Endpoints ----
+
+pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } { endpoint_at("https://www.googleapis.com/")? }
+
+/// A service's endpoint: `place` is its base URL.
+pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
+    let config = Credentials.resolve()?
+    let to = distilled.Endpoint {
+        base_url: distilled.trim_slashes(place), headers: [("authorization", "Bearer ${config.access_token.expose()}")],
+        message_at: ["/error/message", "/error/errors/0/message"], code_at: ["/error/code"], fails_when: .Operation, bare_status: true, no_accept: true,
+        // Some services answer in Atom unless asked.
+        query: [("alt", distilled.Secret.new("json"))],
+    }
+    if config.settings.quota_project is .Some(p) { distilled.set_header(mut to, "x-goog-user-project", p) }
+    if config.settings.endpoint is .Some(own) {
+        let path = place.find_from("/", (place.find("://") ?? 0) + 3) ?? place.len()
+        to.base_url = distilled.trim_slashes("$own${place[path..]}")
+        return to
+    }
+    let required = place.starts_with("https://aiplatform.") || place.starts_with("https://secretmanager.") || place.starts_with("https://parametermanager.")
+    let regional = match config.settings.regional { .Required => required, .Prefer => true, .Never => false }
+    if regional { to.by_location = regional_hosts(distilled.trim_slashes(place)) }
+    to
+}

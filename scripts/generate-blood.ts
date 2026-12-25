@@ -248,7 +248,6 @@ const CLIENT_FACTS: Record<string, Partial<BloodClient>> = {
 const OWN_HTTP = new Set([
   "aws",
   "boxd",
-  "google",
   "hashnode",
   "linear",
   "microsoft",
@@ -522,6 +521,19 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
     write(
       "partitions.blood",
       `${GENERATED} by pnpm generate:blood. Do not edit.\nnamespace aws.rules\n\n/// AWS's partitions: the regions of each, and its DNS suffixes.\npub const PARTITIONS: str = ${str(JSON.stringify(listed))}\n`,
+    );
+  }
+  if (pkg === "google") {
+    const { REGIONAL_ENDPOINTS } = await import(path.join(src, "regional-endpoints.ts"));
+    const arms = Object.entries<{ template: string; locations: string[] }[]>(
+      REGIONAL_ENDPOINTS,
+    ).map(
+      ([base, hosts]) =>
+        `        ${str(base.replace(/\/$/, ""))} => [${hosts.map((h) => `(${str(h.template)}, [${h.locations.map(str).join(", ")}])`).join(", ")}]`,
+    );
+    write(
+      "regions.blood",
+      `${GENERATED} by pnpm generate:blood. Do not edit.\nnamespace google\n\n/// The regional hosts of the service at \`base\`, the preferred first, each with its locations.\npriv fn regional_hosts(base: str) -> Vec<(str, Vec<str>)> {\n    match base {\n${arms.join("\n")}\n        _ => []\n    }\n}\n`,
     );
   }
   const descriptors = path.join(src, "descriptors.ts");

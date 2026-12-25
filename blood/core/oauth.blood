@@ -128,3 +128,33 @@ pub fn jwt_claims(token: str) -> Option<std.json.Value> {
     let .Some(bytes) = (try std.enc.base64_decode_vec(token[first + 1..second], .UrlNoPad)).ok() else { return .None }
     (try std.json.Value.parse(std.text.from_utf8_lossy(bytes))).ok()
 }
+
+/// No credentials could be had for a call: a sign-in, an exchange or a refresh failed.
+pub struct CredentialsError {
+    pub message: str
+    /// The provider's own code, such as `invalid_grant`.
+    pub code: Option<str> = .None
+    /// The status it answered with, when it answered.
+    pub status: Option<u16> = .None
+}
+
+impl Categorized for CredentialsError { fn has(x: Self, category: Category) -> bool { category is .Auth } }
+
+/// Sends a token request and reads its token, or says why there is none. `step` names the
+/// request: `Refreshing the access token`.
+pub fn ask_for_token(step: str, req: http.ClientRequest, at: str = "/access_token", early_ms: i64 = 300_000) -> Token
+    needs { http.Client, std.sys.Clock } fails { CredentialsError } {
+    let issued = now_ms()
+    let reply = ask(step, req)?
+    let .Some(t) = reply.token(issued, early_ms, at) else { fail CredentialsError { message: "$step returned no token", status: .Some(reply.status) } }
+    t
+}
+
+/// Sends a request a sign-in makes, and refuses an answer that is not a 2xx.
+pub fn ask(step: str, req: http.ClientRequest, retry: TokenRetry = TokenRetry {}) -> TokenReply needs { http.Client, std.sys.Clock } fails { CredentialsError } {
+    let reply = match send_token_request(req, retry) { .Ok(r) => r, .Err(why) => fail CredentialsError { message: "$step failed: the server $why" } }
+    if reply.status < 200 || reply.status >= 300 {
+        fail CredentialsError { message: "$step failed with status ${reply.status}: ${reply.reason()}", code: reply.text("/error"), status: .Some(reply.status) }
+    }
+    reply
+}

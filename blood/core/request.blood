@@ -169,6 +169,15 @@ pub fn Multipart.push_file(mut m: Multipart, name: str, file: File) {
     m.out.push_str("\r\n")
 }
 
+/// Appends a part for each entry of a JSON object: text as it is, anything else as JSON.
+pub fn push_parts(mut m: Multipart, value: std.json.Value) {
+    let .Object { keys, values } = value else { return }
+    for i in 0..keys.len() {
+        if values[i].is_null() { continue }
+        m.push(keys[i], if values[i].as_str() is .Some(s) { s.clone() } else { std.json.Value.encode(values[i]) })
+    }
+}
+
 pub fn Multipart.content_type(m: Multipart) -> str { "multipart/form-data; boundary=${m.boundary}" }
 
 pub fn Multipart.finish(move m: Multipart) -> http.ClientBody {

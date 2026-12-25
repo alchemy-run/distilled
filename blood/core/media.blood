@@ -1,0 +1,185 @@
+/// Files sent to a Google API, in one of its three ways: alone, beside their metadata, or in
+/// chunks to a session that survives a broken connection.
+namespace distilled
+
+/// The most of a file one request of a session carries.
+pub const UPLOAD_CHUNK: u64 = 8_388_608
+/// How often a session is asked what it has, after a lost answer or a 5xx.
+priv const STATUS_QUERIES: u64 = 4
+
+pub struct Media {
+    /// The upload host, `https://www.googleapis.com/`.
+    pub root: str
+    pub resumable: bool
+    pub data: Vec<u8>
+    pub content_type: Option<str> = .None
+}
+
+/// A file whose session a call opens.
+pub struct Upload { pub data: Vec<u8>, pub content_type: str }
+
+/// `call` with a file, sent to the operation's upload path.
+pub fn media_call(mut to: Endpoint, call: Call, path: str, media: Media) -> Call needs { std.sys.Random } fails { std.os.Errno } {
+    let query = call.target.find("?") ?? call.target.len()
+    let sent = call.clone()
+    let kind: str = "${media.content_type ?? "application/octet-stream"}"
+    let metadata: Option<str> = match call.body { .Json { data } | .Text { data } => .Some(data.clone()), _ => .None }
+    to.base_url = trim_slashes(upload_root(to.base_url, media.root))
+    sent.target = "/$path${call.target[query..]}"
+    let way: str = if media.resumable && (!(metadata is .None) || media.data.len() > UPLOAD_CHUNK) { "resumable" } else if metadata is .None { "media" } else { "multipart" }
+    push_query(mut sent.target, "uploadType", way)
+    match way {
+        "resumable" => {
+            sent.headers.push(("X-Upload-Content-Type", kind.clone()))
+            sent.headers.push(("X-Upload-Content-Length", "${media.data.len()}"))
+            to.upload = .Some(Upload { data: media.data.clone(), content_type: kind })
+        }
+        "media" => {
+            sent.headers.push(("Content-Type", kind))
+            sent.body = .Bytes { data: media.data.clone() }
+        }
+        _ => {
+            let boundary = "distilled_${std.text.replace(std.Uuid.v4()?.text(), "-", "")}"
+            let out = std.bytes.Bytes.new()
+            out.push_str("--$boundary\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${metadata ?? "{}"}\r\n--$boundary\r\nContent-Type: $kind\r\n\r\n")
+            out.push_bytes(media.data)
+            out.push_str("\r\n--$boundary--")
+            sent.headers.push(("Content-Type", "multipart/related; boundary=$boundary"))
+            sent.body = .Bytes { data: std.bytes.Bytes.into_vec(move out) }
+        }
+    }
+    sent
+}
+
+/// The upload host, unless the caller sends every request elsewhere, such as to an emulator.
+priv fn upload_root(base: str, root: str) -> str {
+    if base.contains("googleapis.com") || base.contains("googleusercontent.com") { root.clone() } else if base.ends_with("/") { base.clone() } else { "$base/" }
+}
+
+priv fn upload_failed(url: str, why: str) -> http.ClientError {
+    http.ClientError.Request { method: http.Method.Put, url: without_query(url), kind: .InvalidUrl { detail: why.clone() } }
+}
+
+/// The session's URL. Every request to it carries the caller's token, so it must be on the
+/// origin it was opened on, or on Google's.
+pub fn session_url(opened: str, location: Option<str>) -> str fails { http.ClientError } {
+    let .Some(place) = location else { fail upload_failed(opened, "the session answered with no Location") }
+    let urls: Option<(http.Url, http.Url)> = try {
+        let from = http.parse_url(opened)?
+        let next = http.resolve_location(from, place)?
+        .Some((from, next))
+    } catch { _ => .None }
+    let .Some(found) = urls else { fail upload_failed(opened, "the session's Location is not a URL") }
+    let host = std.text.lower(found.1.host)
+    let google = found.1.scheme is .Https && (host == "googleapis.com" || host.ends_with(".googleapis.com"))
+    if !google && !http.same_origin(found.0, found.1) { fail upload_failed(opened, "the session is not on Google's upload host") }
+    http.url_text(found.1)
+}
+
+/// `bytes 0-9/10`, or `bytes */10` for no bytes. An unknown size is `*`.
+pub fn content_range(offset: u64, length: u64, size: Option<u64>) -> str {
+    let of: str = if size is .Some(n) { "${n}" } else { "*" }
+    if length == 0 { "bytes */$of" } else { "bytes ${offset}-${offset + length - 1}/$of" }
+}
+
+/// The next byte the server wants, from a 308's `Range: bytes=0-<last>`.
+pub fn received_up_to(headers: http.ClientHeaders) -> u64 {
+    let range = headers.get("range") ?? ""
+    if !range.starts_with("bytes=0-") { return 0 }
+    if (try std.num.parse_u64(range[8..])).ok() is .Some(last) { last + 1 } else { 0 }
+}
+
+/// One PUT to a session: a chunk, or a question of what it has when `bytes` is empty.
+pub fn put_to_session(req: http.ClientRequest, url: str, bytes: [u8], range: str, content_type: str) -> http.ClientResponse needs { http.Client } fails { http.ClientError } {
+    let put = http.ClientRequest { method: http.Method.Put, url: url.clone(), body: .Bytes { data: bytes.to_vec() }, timeout: req.timeout, max_response_bytes: req.max_response_bytes }
+    for h in req.headers.entries() {
+        let name = std.text.lower(h.name)
+        if name.starts_with("content-") || name.starts_with("x-upload-") { continue }
+        put.headers.append_bytes(h.name, h.value) ?? ()
+    }
+    put.headers.set("content-range", range) ?? ()
+    put.headers.set("content-type", content_type) ?? ()
+    send(put)?
+}
+
+/// Sends the file to the session `opened` began, and returns the answer that ends it.
+priv fn send_file(req: http.ClientRequest, opened: http.ClientResponse, file: Upload) -> http.ClientResponse needs { http.Client, std.sys.Clock } fails { http.ClientError } {
+    let url = session_url(req.url, opened.headers.get("location"))?
+    let size = file.data.len()
+    let offset: u64 = 0
+    let stalled: u64 = 0
+    loop {
+        let end = std.num.min(offset + UPLOAD_CHUNK, size)
+        let sent = try put_to_session(req, url, file.data[offset..end], content_range(offset, end - offset, .Some(size)), file.content_type)
+        let asked: u64 = 0
+        loop {
+            let settled = match sent { .Ok(r) => r.status < 500, .Err(_) => false }
+            if settled || asked >= STATUS_QUERIES { break }
+            std.sys.Clock.sleep(std.time.seconds(1i64 << asked.to_i64()))
+            sent = try put_to_session(req, url, [], content_range(offset, 0, .Some(size)), file.content_type)
+            asked += 1
+        }
+        let res = match move sent { .Ok(r) => r, .Err(e) => fail e }
+        if res.status != 308 { return res }
+        let next = received_up_to(res.headers)
+        stalled = if next > offset { 0 } else { stalled + 1 }
+        if stalled > STATUS_QUERIES || next > size { fail upload_failed(url, "the session stopped receiving bytes") }
+        offset = next
+    }
+}
+
+// ---- Sessions the caller keeps ----
+
+/// The file a session is opened for, which the caller sends in chunks of its own.
+pub struct SessionFile {
+    pub content_type: str = "application/octet-stream"
+    /// Its length, when it is known before it is read.
+    pub size: Option<u64> = .None
+}
+
+/// One chunk of a session's file. No bytes at all asks how much has arrived.
+pub struct Chunk {
+    pub offset: u64 = 0
+    pub bytes: Vec<u8> = []
+    /// The length of the file: required with its last chunk.
+    pub size: Option<u64> = .None
+    pub content_type: str = "application/octet-stream"
+}
+
+/// What a session has: the bytes before `next`, or the whole file and what became of it.
+pub enum Progress<T> {
+    Incomplete { next: u64 }
+    Complete(T)
+}
+
+/// The call that opens a session for a file, in place of one that sends it.
+pub fn open_session_call(mut to: Endpoint, call: Call, path: str, root: str, file: SessionFile) -> Call {
+    let query = call.target.find("?") ?? call.target.len()
+    let sent = call.clone()
+    to.base_url = trim_slashes(upload_root(to.base_url, root))
+    sent.target = "/$path${call.target[query..]}"
+    push_query(mut sent.target, "uploadType", "resumable")
+    sent.headers.push(("X-Upload-Content-Type", file.content_type.clone()))
+    if file.size is .Some(n) { sent.headers.push(("X-Upload-Content-Length", "${n}")) }
+    sent
+}
+
+/// The URL of the session `res` opened. Keep it: whoever has it can send the file.
+pub fn opened_session(res: http.ClientResponse) -> Result<Secret, http.ClientError> {
+    try { .Ok(Secret.new(session_url(res.url, res.headers.get("location"))?)) } catch { e => .Err(e) }
+}
+
+/// Sends one chunk to a session, or asks how much it has. A session that is gone answers 404 or
+/// 410, which is raised as the operation's own error.
+pub fn send_chunk<T>(to: Endpoint, session: Secret, chunk: Chunk, read: (Failure) -> Match, decode: (http.ClientResponse) -> Result<T, http.ClientError>) -> Outcome<Progress<T>>
+    needs { http.Client } fails { http.ClientError } {
+    let url = session_url("https://www.googleapis.com/", .Some("${session.expose()}"))?
+    let base = http.ClientRequest { method: http.Method.Put, url: url.clone(), timeout: Call { method: http.Method.Put, target: "" }.timeout }
+    for h in to.headers { base.headers.set(h.0, h.1) ?? () }
+    let res = put_to_session(base, url, chunk.bytes, content_range(chunk.offset, chunk.bytes.len(), chunk.size), chunk.content_type)?
+    if res.status == 308 { return .Done(.Incomplete { next: received_up_to(res.headers) }) }
+    if res.status >= 200 && res.status < 300 { return match decode(res) { .Ok(v) => .Done(.Complete(v)), .Err(e) => fail e } }
+    let failure = Failure.of(res, to)
+    let found = read(failure)
+    .Failed { failure, found }
+}

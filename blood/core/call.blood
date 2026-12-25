@@ -66,6 +66,11 @@ pub struct Endpoint {
     pub query: Vec<(str, Secret)> = []
     /// Whether bodies are CBOR, which is read as JSON.
     pub cbor: bool = false
+    /// Hosts that serve some locations alone, `{location}` in their URL: a call whose path names one
+    /// goes there.
+    pub by_location: Vec<(str, Vec<str>)> = []
+    /// Whether a failure that says nothing is worded as its status alone.
+    pub bare_status: bool = false
     /// What a call is wrapped in.
     pub wrap: Wrap = .None
     /// Members every JSON body also has, for an API that takes its key there.
@@ -83,6 +88,8 @@ pub struct Endpoint {
     pub throttled_wait_ms: Option<u64> = .None
     /// What a message says when any failure is worth another try, as a regular expression.
     pub transient_when: str = ""
+    /// A file to send once the call has opened a session for it.
+    pub upload: Option<Upload> = .None
     /// How each attempt is signed.
     pub sign: Signer = .None
 }
@@ -110,6 +117,8 @@ pub enum FailsWhen {
     Is { at: str, is: str }
     /// The body has a scalar at the pointer that is none of `ok`: TikTok's `/code`, not `0`.
     Not { at: str, ok: Vec<str> }
+    /// Google's long-running operations: it is done, with an error.
+    Operation
     /// Any of these.
     Any(Vec<FailsWhen>)
 }
@@ -123,6 +132,7 @@ priv fn reports_failure(res: http.ClientResponse, when: FailsWhen) -> bool {
 priv fn fails_by(body: std.json.Value, when: FailsWhen) -> bool {
     match when {
         .Never => false
+        .Operation => !(operation_status(body) is .None)
         .Not { at, ok } => value_at(body, at) is .Some(v) && !v.is_null() && !v.is_object() && !v.is_array()
             && !ok.contains(v.as_str() ?? std.json.Value.encode(v))
         .Any(rules) => {
@@ -133,6 +143,27 @@ priv fn fails_by(body: std.json.Value, when: FailsWhen) -> bool {
         .Present(at) => value_at(body, at) is .Some(v) && !v.is_null() && !(v.is_array() && v.len() == 0)
         .Is { at, is } => value_at(body, at) is .Some(v) && std.json.Value.encode(v) == is
     }
+}
+
+priv fn whole_at(body: std.json.Value, at: str) -> Option<i64> {
+    let .Some(v) = value_at(body, at) else { return .None }
+    if v.is_number() { (try std.num.parse_i64(std.json.Value.encode(v))).ok() } else { .None }
+}
+
+/// The status of a finished, failed operation: a `google.longrunning.Operation`, or one of
+/// Compute's.
+priv fn operation_status(body: std.json.Value) -> Option<u16> {
+    let code = whole_at(body, "/error/code")
+    if value_at(body, "/done") is .Some(.Bool { value: true }) && code is .Some(c) && c != 0 {
+        return .Some(match c {
+            1 => 499, 3 | 9 | 11 => 400, 4 => 504, 5 => 404, 6 | 10 => 409, 7 => 403, 8 => 429, 12 => 501, 14 => 503, 16 => 401, _ => 500
+        })
+    }
+    if text_at(body, "/status") == .Some("DONE") && value_at(body, "/error/errors/0") is .Some(_) {
+        let said = whole_at(body, "/httpErrorStatusCode") ?? 0
+        return .Some(if said >= 400 && said < 600 { said.to_u16() } else { 200 })
+    }
+    .None
 }
 
 /// Which typed error a failure is. `id` is the generated code's own number for it.
@@ -190,8 +221,8 @@ priv fn transport_name(e: http.ClientError) -> str {
 priv fn host_of(url: str) -> str { try { http.parse_url(url)?.host.clone() } catch { http.BadUrl { .. } => "" } }
 
 priv fn request_of(op: Operation, to: Endpoint, call: Call, trace: Trace) -> http.ClientRequest fails { http.ClientError } {
-    let req = http.ClientRequest { method: call.method, url: "${to.base_url}${call.target}", body: call.body.clone(), timeout: call.timeout, max_response_bytes: call.max_response_bytes }
-    for q in to.query { push_query(mut req.url, q.0, "${q.1.expose()}") }
+    let req = http.ClientRequest { method: call.method, url: "${base_of(to, call.target)}${call.target}", body: call.body.clone(), timeout: call.timeout, max_response_bytes: call.max_response_bytes }
+    for q in to.query { if !req.url.contains("?${q.0}=") && !req.url.contains("&${q.0}=") { push_query(mut req.url, q.0, "${q.1.expose()}") } }
     if to.wrap is .Mcp { to_tool_call(mut req, to.base_url, call.target) }
     try {
         if to.wrap is .Mcp { req.headers.set("accept", "application/json, text/event-stream")? } else if call.accept != "" && !to.no_accept { req.headers.set("accept", call.accept)? }
@@ -207,6 +238,19 @@ priv fn request_of(op: Operation, to: Endpoint, call: Call, trace: Trace) -> htt
         }
     } catch { err => fail http.ClientError.Request { method: call.method, url: without_query(req.url), kind: .InvalidHeader(err) } }
     req
+}
+
+/// Where `target` is served: the host of the location it names, when it has one of its own.
+pub fn base_of(to: Endpoint, target: str) -> str {
+    if to.by_location.len() == 0 { return to.base_url.clone() }
+    let found = target.find("/locations/") ?? target.len()
+    if found == target.len() { return to.base_url.clone() }
+    let start = found + 11
+    let end = start
+    while end < target.len() && target.byte(end) != '/' && target.byte(end) != '?' && target.byte(end) != ':' { end += 1 }
+    let location = "${target[start..end]}"
+    for h in to.by_location { if h.1.contains(location) { return trim_slashes(h.0.replace("{location}", location)) } }
+    to.base_url.clone()
 }
 
 priv fn to_tool_call(mut req: http.ClientRequest, base: str, target: str) {
@@ -347,7 +391,7 @@ priv fn random_unit() -> f64 needs { std.sys.Random } {
 }
 
 priv fn attempt(op: Operation, req: http.ClientRequest, to: Endpoint, whole: bool, mut record: Record, read: (Failure) -> Match) -> Sent
-    needs { http.Client } fails { http.ClientError } {
+    needs { http.Client, std.sys.Clock } fails { http.ClientError } {
     let opened = open(req)?
     let (status, headers, body) = http.OpenedResponse.into_parts(move opened)
     record.set("http.response.status_code", .Int(status.to_i64()))
@@ -357,6 +401,10 @@ priv fn attempt(op: Operation, req: http.ClientRequest, to: Endpoint, whole: boo
     let ok = status >= 200 && status < 300
     if ok && !whole { return .Open { opened: http.OpenedResponse.new(status, move headers, move body) } }
     let res = read_all(http.OpenedResponse.new(status, move headers, move body), req)?
+    if ok && to.upload is .Some(file) {
+        res = send_file(req, res, file)?
+        ok = res.status >= 200 && res.status < 300
+    }
     if to.cbor && cbor_to_json(res.bytes()) is .Some(json) { res.body = std.bytes.of_str(json) }
     if ok && to.wrap is .Mcp {
         from_tool_call(mut res)
@@ -372,6 +420,7 @@ priv fn attempt(op: Operation, req: http.ClientRequest, to: Endpoint, whole: boo
         }
         return .Whole { response: move res }
     }
+    if ok && to.fails_when is .Operation && (try res.json<std.json.Value>()).ok() is .Some(body) && operation_status(body) is .Some(n) { res.status = n }
     let failure = Failure.of(res, to)
     let found = read(failure)
     if to.transient_when != "" && failure.message_matches(to.transient_when) { found.transient = true }

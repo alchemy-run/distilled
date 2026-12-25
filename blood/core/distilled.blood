@@ -104,6 +104,20 @@ impl std.Json for Blob {
     fn absent() -> Self fails { std.json.Bad } { fail missing("Blob") }
 }
 
+/// The members of a JSON object named `prefix` and a number: `net0`, `net1`.
+pub fn numbered<T: std.Json>(raw: [u8], prefix: str) -> Option<Map<str, T>> fails { std.json.Bad } {
+    let c = std.json.Cursor.new(raw)
+    let out: Map<str, T> = Map.new()
+    while c.next_field()? is .Some(f) {
+        let key = f.key_str()?
+        if key.len() <= prefix.len() || !key.starts_with(prefix) { continue }
+        let digits = true
+        for i in prefix.len()..key.len() { if key.byte(i) < '0' || key.byte(i) > '9' { digits = false } }
+        if digits { out.insert(key.clone(), f.value.decode<T>()?) }
+    }
+    if out.len() == 0 { .None } else { .Some(out) }
+}
+
 /// A JSON list of `items`.
 pub fn list_value(items: Vec<std.json.Value>) -> std.json.Value {
     let out = std.buf.new<std.json.Value>()
@@ -160,7 +174,7 @@ pub fn Failure.of(res: http.ClientResponse, from: Endpoint) -> Failure {
     if from.words is .Named && json is .Some(v) && text_at(v, "/name") is .Some(name) && name != "" && found is .Some(m) && m != name { found = .Some("$name: $m") }
     let message: str = match found {
         .Some(m) => m.clone()
-        .None => "HTTP ${status}"
+        .None => if from.bare_status { "${status}" } else { "HTTP ${status}" }
     }
     let code: Option<str> = match json {
         .Some(v) => {
