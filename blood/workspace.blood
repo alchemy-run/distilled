@@ -1,4 +1,5 @@
-/// The Blood SDKs: `core` is the shared runtime, every other member is one provider.
+/// The shared packages and one SDK. Blood loads every member at once, so list the SDKs you use here
+/// rather than all of them.
 Workspace {
     members: ["core", "otel", "grpc", "resend"]
     grants: [

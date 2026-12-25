@@ -40,7 +40,17 @@ Every SDK reads the environment variables its Effect twin reads. `Credentials.Wi
 
 ```sh
 pnpm generate:blood neon                                    # one SDK, or all of them without a name
-cd blood && blood check neon && blood test core otel grpc resend
+cd blood && blood test core otel grpc resend
+```
+
+Blood loads every member of a workspace at once, and all of these are too many. `workspace.blood` lists the shared packages and Resend. Add the SDKs you use, then lock and check them:
+
+```blood
+members: ["core", "neon"]
+```
+
+```sh
+blood pkg lock && blood check neon
 ```
 
 `scripts/compare-blood.ts` calls an operation of both SDKs with the same input and reports what differs:
