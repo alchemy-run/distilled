@@ -278,3 +278,30 @@ pub layer IdentityToken.GitHubActions(move job: GitHubJob, audience: str): Ident
         ask_for_token("Asking GitHub Actions for an identity token", get_request(place, [("authorization", "Bearer ${job.key.expose()}")]), "/value")?.secret.clone()
     }
 }
+
+/// Where a program gets the access tokens of someone who signed in to it: its own store, and its
+/// own way to renew one. A client's `Credentials.OAuth` calls the API with them.
+///
+/// ```blood
+/// layer Mine: distilled.AccessTokens needs { … } {
+///     fn load() -> distilled.Token fails { distilled.CredentialsError } { … }
+///     fn renew(last: distilled.Token) -> distilled.Token fails { distilled.CredentialsError } { … }
+/// }
+/// ```
+pub shareable service AccessTokens {
+    /// The token that is stored. `refresh_at_ms` says when it needs to be renewed.
+    fn load() -> Token fails { CredentialsError }
+    /// A new one, in place of a token that is stale.
+    fn renew(last: Token) -> Token fails { CredentialsError }
+}
+
+/// The token to use now: the one a layer has in `cache`, or the stored one, renewed when it is
+/// stale.
+pub fn access_token(cache: std.sync.Shared<std.sync.Mutex<TokenState>>) -> Token needs { AccessTokens, std.sys.Clock } fails { CredentialsError } {
+    match refreshing<CredentialsError>(cache, { => try { current_token(last_token(cache))? } }) { .Ok(t) => t, .Err(e) => fail e }
+}
+
+priv fn current_token(held: Option<Token>) -> Token needs { AccessTokens, std.sys.Clock } fails { CredentialsError } {
+    let t = match held { .Some(t) => t.clone(), .None => AccessTokens.load()? }
+    if now_ms() < t.refresh_at_ms { t } else { AccessTokens.renew(t)? }
+}

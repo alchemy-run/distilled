@@ -13,7 +13,8 @@ priv fn no_keys(message: str) -> R2KeysError { R2KeysError { message: message.cl
 /// `fedramp-high`. The keys last as long as the token does.
 pub fn r2_keys(account_id: Option<str> = .None, jurisdiction: str = "default") -> distilled.S3Keys
     needs { distilled.Runtime, Credentials } fails { R2KeysError } {
-    let token = match Credentials.resolve().auth {
+    let config = try { Credentials.resolve()? } catch { e => fail no_keys(e.message) }
+    let token = match config.auth {
         .ApiToken(token) => token.clone()
         _ => fail no_keys("R2's S3 API signs with an API token; the Cloudflare credentials are another kind.")
     }

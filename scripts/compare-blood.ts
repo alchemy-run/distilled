@@ -1056,7 +1056,7 @@ const runTests = (
       .filter((f) => f.endsWith(".blood") && !f.endsWith("_tests.blood"))
       .map((f) => readFileSync(path.join(repo, "blood", pkg, f), "utf8"))
       .filter((text) => !text.startsWith("// AUTO-GENERATED"))
-      .flatMap((text) => [...text.matchAll(/\b([a-z]\w*)\.\w/g)].map((m) => m[1])),
+      .flatMap((text) => [...text.matchAll(/\b([a-z]\w*)(?=\.\w)/g)].map((m) => m[1])),
   ]);
   const dir = mkdtempSync(path.join(tmpdir(), "compare-blood-"));
   try {

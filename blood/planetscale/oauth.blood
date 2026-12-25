@@ -1,0 +1,11 @@
+/// Calls as a PlanetScale user who signed in with OAuth.
+namespace planetscale
+
+/// Credentials from an OAuth access token. PlanetScale renews one only with the app's secret, so
+/// that is the program's to do.
+pub fn oauth_config(access_token: distilled.Secret, organization: str) -> Config {
+    Config {
+        api_token_id: distilled.Secret.new(""), api_token: distilled.Secret.new(""), organization: organization.clone(),
+        headers: [("authorization", "Bearer ${access_token.expose()}")],
+    }
+}

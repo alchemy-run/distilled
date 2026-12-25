@@ -1,0 +1,47 @@
+/// A session of a SurrealDB Cloud user, for the calls that a personal access token can't make.
+namespace surrealdb_cloud
+
+/// Signs in with `config`'s token when a call first needs a session, and again a minute before the
+/// session or the token ends.
+pub layer Credentials.Session(move config: Config): Credentials needs { http.Client, std.sys.Clock } {
+    let cache: std.sync.Shared<std.sync.Mutex<distilled.TokenState>> = distilled.token_cache()
+    fn resolve() -> Config fails { distilled.CredentialsError } {
+        let t = match distilled.refreshing<distilled.CredentialsError>(cache, { => try {
+            let t = session(config, config.cloud_token)?
+            t
+        } }) { .Ok(t) => t, .Err(e) => fail e }
+        with_session(config, config.cloud_token, t.secret)
+    }
+}
+
+/// [[Credentials.Session]], for a login whose own token is renewed too.
+pub layer Credentials.OAuth(move config: Config): Credentials needs { distilled.AccessTokens, http.Client, std.sys.Clock } {
+    let logins: std.sync.Shared<std.sync.Mutex<distilled.TokenState>> = distilled.token_cache()
+    let cache: std.sync.Shared<std.sync.Mutex<distilled.TokenState>> = distilled.token_cache()
+    fn resolve() -> Config fails { distilled.CredentialsError } {
+        let login = distilled.access_token(logins)?.secret
+        let t = match distilled.refreshing<distilled.CredentialsError>(cache, { => try {
+            let t = session(config, login)?
+            t
+        } }) { .Ok(t) => t, .Err(e) => fail e }
+        with_session(config, login, t.secret)
+    }
+}
+
+priv fn with_session(config: Config, login: distilled.Secret, held: distilled.Secret) -> Config {
+    let out = config.clone()
+    out.cloud_token = login.clone()
+    out.cloud_session_token = .Some(held.clone())
+    out
+}
+
+priv fn session(config: Config, login: distilled.Secret) -> distilled.Token needs { http.Client, std.sys.Clock } fails { distilled.CredentialsError } {
+    let token = "${login.expose()}"
+    let req = distilled.json_request("${config.base()}/api/cloud/v0/signin", std.json.encode(token), [("authorization", "Bearer $token")])
+    let step = "SurrealDB Cloud sign-in"
+    let reply = distilled.ask(step, req)?
+    let .Some(found) = reply.text("/token") else { fail distilled.CredentialsError { message: "$step failed: the response has no session token", status: .Some(reply.status) } }
+    let until: Option<i64> = distilled.jwt_expiry(found)
+    if distilled.jwt_expiry(token) is .Some(login_ends) { until = .Some(if until is .Some(u) && u < login_ends { u } else { login_ends }) }
+    distilled.Token { secret: distilled.Secret.new(found.clone()), refresh_at_ms: match until { .Some(at) => at - 60_000, .None => distilled.now_ms() + 300_000 } }
+}

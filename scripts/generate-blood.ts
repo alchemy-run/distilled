@@ -274,6 +274,8 @@ function atlassian(prefix: string): Login {
 const CLIENT_FACTS: Record<string, Partial<BloodClient>> = {
   // Every Cloudflare v4 response wraps its result.
   cloudflare: {
+    // An OAuth login is renewed.
+    fallible: true,
     resultAt: "/result",
     // Valid tokens flake under load, and say so in these words.
     more: 'transient_when: "(?i)authentication error|unable to authenticate request|^internal error"',
@@ -316,6 +318,8 @@ const CLIENT_FACTS: Record<string, Partial<BloodClient>> = {
       { env: "DAYTONA_REGION", doc: "the region that creates and searches of sandboxes go to" },
     ],
   },
+  // A session is signed in to.
+  "surrealdb-cloud": { fallible: true },
   // Its workload token is a file that is read again for each call.
   namespacelabs: { fallible: true },
   scaleway: {
