@@ -1339,7 +1339,11 @@ for (const arg of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
         encoding: "utf8",
         maxBuffer: 1 << 28,
         // oxlint-disable-next-line node/no-process-env -- the child runs in this environment
-        env: { ...process.env, BLOOD_SAMPLES: dir },
+        env: {
+          ...process.env,
+          BLOOD_SAMPLES: dir,
+          BLOOD_SAMPLES_LEAST: process.argv.includes("--least") ? "1" : "",
+        },
       },
     );
     if (run.status !== 0) throw new Error(run.stderr.slice(0, 2000));

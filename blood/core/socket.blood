@@ -1,0 +1,344 @@
+/// WebSockets, for the few APIs that answer over one: a sandbox's processes, a terminal, a tunnel.
+namespace distilled
+
+/// What opening and using a socket takes. `http.DnsLookup` is the layer that finds hosts.
+pub bundle Sockets = { std.sys.Net, std.sys.Poll, std.sys.Clock, std.sys.Random, std.sys.TlsRoots, http.HostLookup }
+
+/// A socket did not open, or broke while in use.
+pub struct SocketError {
+    pub message: str
+    /// What the server answered in place of opening the socket, such as 401.
+    pub status: Option<u16> = .None
+    /// The wait ran out, and nothing else is wrong.
+    pub timed_out: bool = false
+}
+
+impl Categorized for SocketError {
+    fn has(x: Self, category: Category) -> bool {
+        if x.status is .Some(status) { return status_category(status, category) }
+        (category is .Network) || (x.timed_out && (category is .Timeout))
+    }
+}
+
+priv fn status_category(status: u16, category: Category) -> bool {
+    match category {
+        .Auth => status == 401 || status == 403
+        .NotFound => status == 404
+        .Throttling => status == 429
+        .BadRequest => status == 400
+        .Server => status >= 500
+        _ => false
+    }
+}
+
+/// How a socket is opened.
+pub struct SocketOptions {
+    /// Sent with the opening request, such as `authorization`.
+    pub headers: Vec<(str, str)> = []
+    /// The subprotocols to offer, the preferred one first.
+    pub protocols: Vec<str> = []
+    /// How long opening may take, and how long a message may take to leave.
+    pub timeout_ms: u64 = 15_000
+    /// The longest message that is read.
+    pub max_message_bytes: u64 = 67_108_864
+}
+
+/// What the other side sent.
+@derive(std.Eq, std.Show)
+pub enum SocketMessage {
+    Text(str)
+    Binary(Vec<u8>)
+    /// The socket is closed, and nothing more comes. `code` is 1006 when it broke off.
+    Closed { code: u16, reason: str }
+}
+
+/// An open WebSocket. Close it on every path: `defer socket.close()`.
+pub linear struct Socket {
+    priv wire: http.Socket
+    priv client: http.WsClient
+    priv timeout_ms: u64
+    /// Read and not handed out yet, the oldest last.
+    priv ahead: Vec<SocketMessage>
+    /// What broke after those.
+    priv broken: Option<SocketError>
+    priv closed: Option<(u16, str)>
+    priv protocol: Option<str>
+}
+
+/// The `ws://` or `wss://` form of an `http://` or `https://` URL.
+pub fn socket_url(url: str) -> str {
+    if url.starts_with("http") { "ws${url[4..url.len()]}" } else { url.clone() }
+}
+
+const BAD_SOCKET_URL: str = "the socket's URL isn't one that can be opened"
+
+/// Opens a socket. The URL can hold a token, so no error repeats it.
+pub fn Socket.open(url: str, options: SocketOptions) -> Socket from {} needs { Sockets } fails { SocketError } {
+    let to = try { http.ws_parse_url(socket_url(url))? } catch { _ => fail SocketError { message: BAD_SOCKET_URL } }
+    let until = http.read_deadline(std.sys.Clock.now(), options.timeout_ms)
+    let host = if to.port == http.default_port(to.scheme) { to.host.clone() } else { "${to.host}:${to.port}" }
+    let config = http.WsClientConfig { max_frame_bytes: options.max_message_bytes, max_message_bytes: options.max_message_bytes }
+    let nonce: [u8; 16] = [0u8; 16]
+    let random = random_bytes(16)?
+    for i in 0u64..16 { nonce[i] = random[i] }
+    let client = try { http.WsClient.connect(host, to.target, nonce, options.headers.view_of(), .None, config)? } catch { e => fail refused_by_protocol(e) }
+    let request = opening(client.tx_view(), options.protocols)?
+    let sent = client.tx_view().len()
+    client.consume_tx(sent)
+    let wire = dial(to, until)?
+    let s = Socket { wire, client, timeout_ms: options.timeout_ms, ahead: [], broken: .None, closed: .None, protocol: .None }
+    let why: Option<SocketError> = try { s.shake(request.view_of(), options.protocols, until)?; .None } catch { e => .Some(e) }
+    if why is .Some(e) {
+        s.drop()
+        fail e.clone()
+    }
+    s
+}
+
+/// The opening request with the subprotocols in it: the client below offers one at most.
+priv fn opening(request: [u8], protocols: Vec<str>) -> Vec<u8> fails { SocketError } {
+    let out: Vec<u8> = []
+    if protocols.len() == 0 { out.push_bytes(request); return out }
+    for p in protocols {
+        let ok = p.len() > 0
+        let bytes: [u8] = p
+        for b in bytes { if b <= 32 || b >= 127 || separator(b) { ok = false } }
+        if !ok { fail SocketError { message: "a socket's subprotocol can't hold spaces or separators" } }
+    }
+    out.push_bytes(request[0..request.len() - 2])
+    out.push_bytes("Sec-WebSocket-Protocol: ${std.text.join(protocols, ", ")}\r\n\r\n")
+    out
+}
+
+/// The characters RFC 9110 keeps out of a token.
+priv fn separator(b: u8) -> bool {
+    let all: [u8] = "()<>@,;:\\\"/[]?={}"
+    for c in all { if b == c { return true } }
+    false
+}
+
+priv fn random_bytes(n: u64) -> Vec<u8> needs { std.sys.Random } fails { SocketError } {
+    let bytes = try { std.sys.Random.bytes(n)? } catch { _ => fail SocketError { message: "the system gave no random bytes" } }
+    if bytes.len() < n { fail SocketError { message: "the system gave no random bytes" } }
+    bytes
+}
+
+/// Connects to the first address of the host that answers.
+priv fn dial(to: http.Url, until: u64) -> http.Socket from {} needs { Sockets } fails { SocketError } {
+    let hosts = try { http.HostLookup.resolve(to.host)? } catch { _ => fail SocketError { message: "no address was found for ${to.host}" } }
+    let why: str = "no address was found for ${to.host}"
+    for host in hosts {
+        let now = std.sys.Clock.now()
+        if now >= until { fail SocketError { message: "the socket timed out", timed_out: true } }
+        let left = until - now
+        let wait: Option<std.os.Timespec> = .Some(std.os.Timespec { sec: (left / 1_000_000_000).to_i64(), nsec: (left % 1_000_000_000).to_i64() })
+        let address = try { std.sys.SocketAddr.parse_ip(host, to.port)? } catch { _ => continue }
+        let connected = try std.sys.Net.connect(address, wait)
+        match move connected {
+            .Ok(fd) => return secured(move fd, to, until)?
+            .Err(e) => { why = "$e" }
+        }
+    }
+    fail SocketError { message: why }
+}
+
+priv fn secured(move fd: std.os.Fd, to: http.Url, until: u64) -> http.Socket from {} needs { Sockets } fails { SocketError } {
+    if to.scheme is .Http { return try { http.Socket.from_fd(move fd)? } catch { e => fail io_error(e) } }
+    let config = try {
+        tls.ClientConfig { server_name: tls.ServerName.parse(to.host)?, roots: tls.TrustStore.system()?, alpn: ["http/1.1"] }
+    } catch { _ => { std.sys.Net.close_quiet(move fd); fail SocketError { message: "the host has no name a certificate could prove, or the system no roots to prove it with" } } }
+    let random = try { random_bytes(32)? } catch { e => { std.sys.Net.close_quiet(move fd); fail e } }
+    let seed: [u8; 32] = [0u8; 32]
+    for i in 0u64..32 { seed[i] = random[i] }
+    let hands = tls.io.Handshake.client_manual(config, move fd, seed, std.sys.Clock.wall())
+    try { http.Socket.handshake(move hands, until)? } catch {
+        std.sys.IoError { kind, path } => fail io_error(std.sys.IoError { kind, path })
+        e => fail SocketError { message: "$e" }
+    }
+}
+
+priv fn io_error(e: std.sys.IoError) -> SocketError {
+    if e.kind is .TimedOut { SocketError { message: "the socket timed out", timed_out: true } } else { SocketError { message: "$e" } }
+}
+
+priv fn refused_by_protocol(e: http.WsError) -> SocketError {
+    match e {
+        .BadUrl { .. } => SocketError { message: BAD_SOCKET_URL }
+        .BadUpgrade { status, .. } if status != 101 => SocketError { message: "the server answered $status and opened no socket", status: .Some(status) }
+        .InvalidState => SocketError { message: "the socket is closed" }
+        why => SocketError { message: "$why" }
+    }
+}
+
+/// Sends the opening request, and reads until the server has agreed.
+priv fn Socket.shake(mut s: Socket, request: [u8], protocols: Vec<str>, until: u64) needs { Sockets } fails { SocketError } {
+    s.write(request, until)?
+    let head = std.bytes.Bytes.new()
+    loop {
+        if head_end(head.view_of()) is .Some(end) {
+            let bytes = head.view_of()
+            let told: Vec<u8> = []
+            let first = true
+            let lines: str = std.bytes.to_str(bytes[0..end]) catch { _ => "" }
+            for line in lines.split("\r\n") {
+                if std.text.lower(line).starts_with("sec-websocket-protocol:") {
+                    let chosen = std.text.trim(line[23..line.len()])
+                    if !protocols.contains(chosen) { fail SocketError { message: "the server chose a subprotocol that was not offered" } }
+                    s.protocol = .Some(chosen)
+                    continue
+                }
+                if !first { told.push_bytes("\r\n") }
+                first = false
+                told.push_bytes(line)
+            }
+            told.push_bytes(bytes[end..bytes.len()])
+            s.take(told.view_of(), until)
+            if s.broken is .Some(e) && !(s.client.phase() is .Open) { fail e.clone() }
+            return
+        }
+        if head.view_of().len() > 65536 { fail SocketError { message: "the server's answer has no end" } }
+        if s.read(mut head, until)? == 0 { fail SocketError { message: "the connection closed before the socket opened" } }
+    }
+}
+
+/// Where the blank line of a response head starts.
+priv fn head_end(bytes: [u8]) -> Option<u64> {
+    if bytes.len() < 4 { return .None }
+    for i in 0u64..bytes.len() - 3 { if bytes[i] == 13 && bytes[i + 1] == 10 && bytes[i + 2] == 13 && bytes[i + 3] == 10 { return .Some(i) } }
+    .None
+}
+
+priv fn Socket.read(mut s: Socket, mut into: std.bytes.Bytes, until: u64) -> u64 needs { Sockets } fails { SocketError } {
+    try { s.wire.read(mut into, 65536, until)? } catch {
+        std.sys.IoError { kind, path } => fail io_error(std.sys.IoError { kind, path })
+        e => fail SocketError { message: "$e" }
+    }
+}
+
+priv fn Socket.write(mut s: Socket, data: [u8], until: u64) needs { Sockets } fails { SocketError } {
+    try { s.wire.write_all(data, until)? } catch {
+        std.sys.IoError { kind, path } => fail io_error(std.sys.IoError { kind, path })
+        e => fail SocketError { message: "$e" }
+    }
+}
+
+/// Four fresh bytes, as each frame that leaves is masked with.
+priv fn mask() -> [u8; 4] needs { std.sys.Random } fails { SocketError } {
+    let b = random_bytes(4)?
+    [b[0], b[1], b[2], b[3]]
+}
+
+/// Sends what the client has queued. A frame that left in part can't be sent again, so a failure
+/// ends the socket.
+priv fn Socket.flush(mut s: Socket, until: u64) needs { Sockets } fails { SocketError } {
+    let out: Vec<u8> = []
+    out.push_bytes(s.client.tx_view())
+    if out.len() == 0 { return }
+    s.client.consume_tx(out.len())
+    let why: Option<SocketError> = try { s.write(out.view_of(), until)?; .None } catch { e => .Some(e) }
+    if why is .Some(e) {
+        if s.closed is .None { s.closed = .Some((1006, "")) }
+        fail e.clone()
+    }
+}
+
+/// Takes in bytes: the messages they complete, and the answers a ping or a goodbye asks for.
+priv fn Socket.take(mut s: Socket, data: [u8], until: u64) needs { Sockets } {
+    let events: Vec<http.WsEvent> = []
+    let why: Option<SocketError> = try { s.client.receive(data, mut events)?; .None } catch { e => .Some(refused_by_protocol(e)) }
+    let next: Vec<SocketMessage> = []
+    for event in events {
+        match event {
+            .Message(.Text(text)) => next.push(.Text(text.clone()))
+            .Message(.Binary(data)) => next.push(.Binary(data.clone()))
+            .Closed(.Clean(.Status { code, reason })) => next.push(.Closed { code, reason: reason.clone() })
+            .Closed(.Clean(.NoStatus)) => next.push(.Closed { code: 1005, reason: "" })
+            .Closed(.Abnormal) => next.push(.Closed { code: 1006, reason: "" })
+            _ => {}
+        }
+    }
+    queue(next, mut s.ahead)
+    let floor = http.read_deadline(std.sys.Clock.now(), 5_000)
+    let unsent: Option<SocketError> = try {
+        while s.client.has_pending_reply() { let _ = s.client.encode_next_reply(mask()?) }
+        s.flush(if until > floor { until } else { floor })?
+        .None
+    } catch { e => .Some(e) }
+    s.broken = if why is .Some(_) { why } else { unsent }
+}
+
+/// `next` before what is there: `ahead` is read from its end.
+priv fn queue(next: Vec<SocketMessage>, mut ahead: Vec<SocketMessage>) {
+    let all: Vec<SocketMessage> = []
+    for i in 0u64..next.len() { all.push(next[next.len() - 1 - i].clone()) }
+    for m in ahead { all.push(m.clone()) }
+    ahead = all
+}
+
+/// The next message, or `Closed` from the moment the socket is. `wait_ms` bounds the wait, and
+/// `.None` waits for as long as it takes. Pings are answered here, so a server that sends them
+/// drops a socket nobody reads from.
+pub fn Socket.receive(mut s: Socket, wait_ms: Option<u64>) -> SocketMessage needs { Sockets } fails { SocketError } {
+    let until = match wait_ms { .Some(ms) => http.read_deadline(std.sys.Clock.now(), ms), .None => std.u64.MAX }
+    loop {
+        if (try s.ahead.pop()) is .Ok(message) {
+            if message is .Closed { code, reason } { s.closed = .Some((code, reason.clone())) }
+            return message
+        }
+        if s.broken is .Some(e) {
+            let why = e.clone()
+            s.broken = .None
+            if s.closed is .None { s.closed = .Some((1006, "")) }
+            fail why
+        }
+        if s.closed is .Some(end) { return .Closed { code: end.0, reason: end.1.clone() } }
+        let data = std.bytes.Bytes.new()
+        if s.read(mut data, until)? == 0 { s.closed = .Some((1006, "")) } else { s.take(data.view_of(), until) }
+    }
+}
+
+/// The subprotocol the server chose.
+pub fn Socket.protocol(s: Socket) -> Option<str> { s.protocol.clone() }
+
+pub fn Socket.send_text(mut s: Socket, text: str) needs { Sockets } fails { SocketError } {
+    try { s.client.send_text(text, mask()?)? } catch { SocketError { message, status, timed_out } => fail SocketError { message, status, timed_out }, e => fail refused_by_protocol(e) }
+    s.flush(http.read_deadline(std.sys.Clock.now(), s.timeout_ms))?
+}
+
+pub fn Socket.send_binary(mut s: Socket, data: [u8]) needs { Sockets } fails { SocketError } {
+    try { s.client.send_binary(data, mask()?)? } catch { SocketError { message, status, timed_out } => fail SocketError { message, status, timed_out }, e => fail refused_by_protocol(e) }
+    s.flush(http.read_deadline(std.sys.Clock.now(), s.timeout_ms))?
+}
+
+/// Asks the other side for a sign of life. Its answer is taken in by `receive`.
+pub fn Socket.ping(mut s: Socket) needs { Sockets } fails { SocketError } {
+    let nothing: Vec<u8> = []
+    try { s.client.send_ping(nothing.view_of(), mask()?)? } catch { SocketError { message, status, timed_out } => fail SocketError { message, status, timed_out }, e => fail refused_by_protocol(e) }
+    s.flush(http.read_deadline(std.sys.Clock.now(), s.timeout_ms))?
+}
+
+/// Says goodbye, waits up to two seconds for the same, and closes the connection.
+pub fn Socket.close(move s: Socket) needs { Sockets } { s.close_with(1000, "") }
+
+/// [[Socket.close]] with a code of the API's own, 3000 to 4999.
+pub fn Socket.close_with(move s: Socket, code: u16, reason: str) needs { Sockets } {
+    let until = http.read_deadline(std.sys.Clock.now(), 2_000)
+    let _: Option<()> = try {
+        if s.closed is .None && s.broken is .None && (s.client.phase() is .Open) {
+            s.client.close(.Status { code, reason: reason.clone() }, mask()?)?
+            s.flush(until)?
+            loop {
+                if s.receive(.Some(2_000))? is .Closed { .. } { break }
+                if std.sys.Clock.now() >= until { break }
+            }
+        }
+        .Some(())
+    } catch { _ => .None }
+    s.drop()
+}
+
+/// Closes the connection as it is.
+pub fn Socket.drop(move s: Socket) needs { Sockets } {
+    let Socket { wire, .. } = move s
+    wire.close_before(0)
+}

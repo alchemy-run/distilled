@@ -96,7 +96,7 @@ export interface BloodTarget {
   /** Runs a set of AWS's endpoint rules for a region: undefined where they refuse it. */
   readonly awsRegions?: (ruleSet: any) => BloodRegions;
   /** Also make up a call of each operation, for `scripts/compare-blood.ts`. */
-  readonly samples?: { readonly memberName: (name: string) => string };
+  readonly samples?: { readonly memberName: (name: string) => string; readonly least?: boolean };
 }
 
 /** Where a set of AWS's endpoint rules says each region is. */
@@ -4103,6 +4103,8 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       if (f.binding === "payload" && !f.required && fields.some((x) => x.binding === "body"))
         continue;
       if (f.member === "nextLink" && token === "nextLink") continue;
+      // Without what can be left out, a call shows the defaults.
+      if (target.samples?.least && f.kind !== "plain") continue;
       try {
         if (has(f.traits, "console")) {
           literals.push(`${f.name}: .Some(${f.inner}.Remote { console_id: "cd:2" })`);

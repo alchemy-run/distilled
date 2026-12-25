@@ -1,0 +1,138 @@
+/// Reads a `multipart/*` response: a file, or an error, for each thing that was asked for.
+namespace distilled
+
+pub struct Part {
+    pub name: Option<str> = .None
+    pub filename: Option<str> = .None
+    /// By lowercase name.
+    pub headers: Vec<(str, str)> = []
+    pub data: Vec<u8> = []
+}
+
+/// The `boundary` of a `multipart/*` content type.
+pub fn boundary_of(content_type: str) -> Option<str> {
+    if !std.text.lower(std.text.trim(content_type)).starts_with("multipart/") { return .None }
+    parameter(content_type, "boundary")
+}
+
+/// A parameter of a header such as `form-data; name="a"; filename*=utf-8''b`. The `*` form wins,
+/// where it can be read.
+priv fn parameter(header: str, name: str) -> Option<str> {
+    let plain: Option<str> = .None
+    let extended: Option<str> = .None
+    for (key, value, quoted) in parameters(header) {
+        if key == name && plain is .None { plain = .Some(value.clone()) }
+        if key == "$name*" && !quoted && extended is .None { extended = extended_value(value) }
+    }
+    if extended is .Some(_) { extended } else { plain }
+}
+
+/// `utf-8'en'a%20b`, read.
+priv fn extended_value(value: str) -> Option<str> {
+    let bytes: [u8] = value
+    let quotes = 0u64
+    let start = 0u64
+    for i in 0u64..bytes.len() { if bytes[i] == 39 && quotes < 2 { quotes += 1; start = i + 1 } }
+    if quotes < 2 { return .None }
+    try { .Some(std.bytes.to_str(std.enc.percent_decode_bytes(bytes[start..bytes.len()])?)?) } catch { _ => .None }
+}
+
+/// Each `key=value` after a `;`, with the key in lowercase and whether the value was quoted.
+priv fn parameters(header: str) -> Vec<(str, str, bool)> {
+    let out: Vec<(str, str, bool)> = []
+    let bytes: [u8] = header
+    let at = 0u64
+    while at < bytes.len() && bytes[at] != 59 { at += 1 }
+    while at < bytes.len() {
+        at += 1
+        let start = at
+        while at < bytes.len() && bytes[at] != 61 && bytes[at] != 59 { at += 1 }
+        let key = std.text.lower(std.text.trim(text_of(bytes[start..at])))
+        if at >= bytes.len() || bytes[at] == 59 { continue }
+        at += 1
+        while at < bytes.len() && bytes[at] == 32 { at += 1 }
+        let value: Vec<u8> = []
+        let quoted = at < bytes.len() && bytes[at] == 34
+        if quoted {
+            at += 1
+            while at < bytes.len() && bytes[at] != 34 {
+                if bytes[at] == 92 && at + 1 < bytes.len() { at += 1 }
+                value.push(bytes[at])
+                at += 1
+            }
+        }
+        while at < bytes.len() && bytes[at] != 59 { if !quoted { value.push(bytes[at]) }; at += 1 }
+        let read = text_of(value.view_of())
+        out.push((key, if quoted { read } else { std.text.trim(read) }, quoted))
+    }
+    out
+}
+
+priv fn text_of(bytes: [u8]) -> str { std.text.from_utf8_lossy(bytes) }
+
+priv fn at_text(bytes: [u8], at: u64, text: str) -> bool {
+    let want: [u8] = text
+    if at + want.len() > bytes.len() { return false }
+    for i in 0u64..want.len() { if bytes[at + i] != want[i] { return false } }
+    true
+}
+
+/// The length of the line ending at `at`, and 0 when there is none.
+priv fn line_end(bytes: [u8], at: u64) -> u64 {
+    if at_text(bytes, at, "\r\n") { 2 } else if at_text(bytes, at, "\n") { 1 } else { 0 }
+}
+
+/// A line that is a boundary: where the data before it ends, where the line ends, and whether it
+/// is the last one.
+priv fn next_boundary(body: [u8], dash: str, from: u64) -> Option<(u64, u64, bool)> {
+    let i = from
+    while i + dash.len() <= body.len() {
+        if body[i] != 45 || !at_text(body, i, dash) || (i > 0 && body[i - 1] != 10) { i += 1; continue }
+        let data_end = if i == 0 { 0u64 } else if i >= 2 && body[i - 2] == 13 { i - 2 } else { i - 1 }
+        let p = i + dash.len()
+        let last = at_text(body, p, "--")
+        if last { p += 2 }
+        while p < body.len() && (body[p] == 32 || body[p] == 9) { p += 1 }
+        let end = line_end(body, p)
+        if end > 0 || (last && p == body.len()) { return .Some((data_end, p + end, last)) }
+        i += 1
+    }
+    .None
+}
+
+/// The parts of a multipart body. A part the body breaks off in is left out.
+pub fn parse_multipart(body: [u8], boundary: str) -> Vec<Part> {
+    let out: Vec<Part> = []
+    let dash = "--$boundary"
+    let .Some(first) = next_boundary(body, dash, 0) else { return out }
+    if first.2 { return out }
+    let start = first.1
+    loop {
+        // The line ending before a boundary is the boundary's, and an empty part has only that.
+        let .Some(next) = next_boundary(body, dash, start) else { return out }
+        if next.0 >= start { if part_of(body[start..next.0]) is .Some(part) { out.push(part.clone()) } }
+        if next.2 { return out }
+        start = next.1
+    }
+}
+
+priv fn part_of(content: [u8]) -> Option<Part> {
+    let part = Part {}
+    let at = 0u64
+    loop {
+        let end = at
+        while end < content.len() && line_end(content, end) == 0 { end += 1 }
+        if end >= content.len() { return .None }
+        let line = text_of(content[at..end])
+        at = end + line_end(content, end)
+        if line == "" { break }
+        if (try line.find(":")) is .Ok(colon) {
+            if colon > 0 { part.headers.push((std.text.lower(std.text.trim(line[0..colon])), std.text.trim(line[colon + 1..line.len()]))) }
+        }
+    }
+    let disposition = header_named(part.headers, "content-disposition")
+    part.name = parameter(disposition, "name")
+    part.filename = parameter(disposition, "filename")
+    part.data = content[at..content.len()].to_vec()
+    .Some(part)
+}

@@ -736,6 +736,9 @@ interface Service {
 /** With this set, sample calls of each package are written here for `scripts/compare-blood.ts`. */
 // oxlint-disable-next-line node/no-process-env -- one script tells the other
 const SAMPLES = process.env.BLOOD_SAMPLES;
+/** Whether those calls leave out all they can. */
+// oxlint-disable-next-line node/no-process-env -- set by scripts/compare-blood.ts for this process
+const LEAST = process.env.BLOOD_SAMPLES_LEAST === "1";
 
 /** Read a package's patched models into `services`, and return its service errors. */
 const loadServices = async (
@@ -1040,7 +1043,9 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
       strategyOf: (operation) => facts.get(`${module} ${operationKey(operation)}`)?.strategy,
       lastItemCursor: pkg === "resend" || pkg === "stripe",
       ...(awsRegions ? { awsRegions } : {}),
-      ...(SAMPLES ? { samples: { memberName: memberName ?? ((n: string) => n) } } : {}),
+      ...(SAMPLES
+        ? { samples: { memberName: memberName ?? ((n: string) => n), least: LEAST } }
+        : {}),
     });
     const dir = at.join("/");
     if (service.emitted > 0 || roots?.length) {

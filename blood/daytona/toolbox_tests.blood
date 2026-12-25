@@ -1,0 +1,116 @@
+namespace daytona
+
+priv fn stub(url: str, body: str) needs { http.ClientStubCtrl } {
+    http.ClientStubCtrl.add_route(http.StubRoute.any(.Url { url: url.clone() }, .Ok { status: 200, body: std.bytes.of_str(body) }))
+}
+
+/// Runs `what` against a daemon that gives `answers`: what it was sent, then what came of it.
+priv fn against(what: str, answers: Vec<Vec<distilled.SocketMessage>>) -> Vec<str>
+    needs { ToolboxSockets, http.ClientStubCtrl, std.tasks.Tasks } fails { std.sys.IoError } {
+    let listener = std.sys.Net.listen(std.sys.SocketAddr.localhost(0), std.sys.ListenOptions {})?
+    defer std.sys.Net.close_quiet(move listener)
+    let port = std.sys.Net.local_port(listener)?
+    let until = http.read_deadline(std.sys.Clock.now(), 5_000)
+    stub("https://daytona.test/sandbox/sb/ports/1/preview-url", "{\"sandboxId\":\"sb\",\"url\":\"u\",\"token\":\"t/k\"}")
+    provide { Sandbox.Of(SandboxConfig { sandbox_id: "sb", base_url: "http://127.0.0.1:$port/{sandboxId}" }) } {
+        scope {
+            let server: std.tasks.Task<Vec<str>, std.tasks.NoError> = fork { distilled.testing.answer_socket(listener, answers, until) }
+            let seen = result_of(what)
+            let heard: Vec<str> = match std.tasks.Task.join<Vec<str>, std.tasks.NoError>(move server) { .Ok(heard) => heard, .Err { .. } => [] }
+            heard.push(seen)
+            heard
+        }
+    }
+}
+
+priv fn result_of(what: str) -> str needs { ToolboxSockets } {
+    try {
+        match what {
+            "code" => {
+                let r = execute_interpreter_code(InterpreterCode { code: "x", envs: [("A", "1")], timeout: .Some(2.0) })?
+                "${r.stdout}|${r.stderr}|${if r.error is .Some(e) { e.name.clone() } else { "" }}"
+            }
+            "logs" => {
+                let all: Vec<str> = []
+                follow_session_command_logs("s 1", "c", { piece => all.push("$piece") })?
+                std.text.join(all, " ")
+            }
+            _ => {
+                let pty = create_pty("p", CreatePtyOptions { cwd: .Some("/w"), envs: [("A", "1")] })?
+                defer pty.disconnect()
+                pty.write("ls\n")?
+                let out = ""
+                loop {
+                    let .Some(bytes) = pty.next()? else { break }
+                    out.push(std.text.from_utf8_lossy(bytes.view_of()))
+                }
+                let exit = pty.wait()?
+                "$out|${exit.exit_code}|${exit.reason ?? ""}"
+            }
+        }
+    } catch {
+        InterpreterTimeout { message } => "timeout: $message"
+        PtyConnectionRefused { message } => "refused: $message"
+        ToolboxSocketError { message, close_code } => "socket: $message ${close_code ?? 0}"
+        _ => "another failure"
+    }
+}
+
+test "code runs in the interpreter, and its output is put together" {
+    provide { std.sys.Net.Live, std.sys.Poll.Live, std.sys.Clock.Live, std.sys.Random.Live, std.sys.TlsRoots.Empty, http.LiteralLookup, std.tasks.Tasks = std.tasks.PoolTasks, http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, Credentials.Of(Config { api_key: distilled.Secret.new("k"), api_url: .Some("https://daytona.test") }), Sandbox.Of(SandboxConfig { sandbox_id: "sb" }) } {
+        let seen = against("code", [[], [.Text("{\"type\":\"stdout\",\"text\":\"a\"}"), .Text("{\"type\":\"stderr\",\"text\":\"b\"}"), .Text("{\"type\":\"error\",\"name\":\"E\",\"value\":\"v\",\"traceback\":\"\"}"), .Text("{\"type\":\"stdout\",\"text\":\"c\"}"), .Text("{\"type\":\"control\",\"text\":\"completed\"}")]])?
+        assert seen == [
+            "GET /sb/process/interpreter/execute?DAYTONA_SANDBOX_AUTH_KEY=t%2Fk HTTP/1.1",
+            "Sec-WebSocket-Protocol: X-Daytona-SDK-Version~0.229.2",
+            "{\"code\":\"x\",\"envs\":{\"A\":\"1\"},\"timeout\":2}",
+            "ac|b|E",
+        ]
+    }
+}
+
+test "a run that takes too long is a timeout" {
+    provide { std.sys.Net.Live, std.sys.Poll.Live, std.sys.Clock.Live, std.sys.Random.Live, std.sys.TlsRoots.Empty, http.LiteralLookup, std.tasks.Tasks = std.tasks.PoolTasks, http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, Credentials.Of(Config { api_key: distilled.Secret.new("k"), api_url: .Some("https://daytona.test") }), Sandbox.Of(SandboxConfig { sandbox_id: "sb" }) } {
+        let seen = against("code", [[], [.Text("{\"type\":\"control\",\"text\":\"interrupted\"}"), .Closed { code: 4008, reason: "" }]])?
+        assert seen[3] == "timeout: Execution timed out"
+    }
+}
+
+test "logs are split by their markers" {
+    provide { std.sys.Net.Live, std.sys.Poll.Live, std.sys.Clock.Live, std.sys.Random.Live, std.sys.TlsRoots.Empty, http.LiteralLookup, std.tasks.Tasks = std.tasks.PoolTasks, http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, Credentials.Of(Config { api_key: distilled.Secret.new("k"), api_url: .Some("https://daytona.test") }), Sandbox.Of(SandboxConfig { sandbox_id: "sb" }) } {
+        let seen = against("logs", [[.Binary([1, 1, 1, 97, 2, 2]), .Binary([2, 98]), .Closed { code: 1000, reason: "" }]])?
+        assert seen[0] == "GET /sb/process/session/s%201/command/c/logs?follow=true&DAYTONA_SANDBOX_AUTH_KEY=t%2Fk HTTP/1.1"
+        assert seen[2] == "LogOutput.Stdout { 0: a } LogOutput.Stderr { 0: b }"
+    }
+}
+
+test "a terminal is written to, and says how it ended" {
+    provide { std.sys.Net.Live, std.sys.Poll.Live, std.sys.Clock.Live, std.sys.Random.Live, std.sys.TlsRoots.Empty, http.LiteralLookup, std.tasks.Tasks = std.tasks.PoolTasks, http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, Credentials.Of(Config { api_key: distilled.Secret.new("k"), api_url: .Some("https://daytona.test") }), Sandbox.Of(SandboxConfig { sandbox_id: "sb" }) } {
+        let seen = against("pty", [[.Text("{\"type\":\"control\",\"status\":\"connected\"}")], [.Text("{\"a\":1}"), .Binary([104, 105]), .Text("{\"type\":\"control\",\"status\":\"exited\",\"exitCode\":3,\"exitReason\":\"non-zero exit\"}")]])?
+        assert seen[1] == "Sec-WebSocket-Protocol: X-Daytona-SDK-Version~0.229.2, X-Daytona-Pty-Envs~eyJBIjoiMSJ9, X-Daytona-Pty-Exit-Control"
+        assert seen[2] == "0x6c730a"
+        assert seen[3] == "{\"a\":1}hi|3|non-zero exit"
+    }
+}
+
+test "a marker and a character can straddle two frames" {
+    let d = LogDemuxer {}
+    assert d.push(b"\x01\x01\x01a\xc3", false) == [.Stdout("a")]
+    assert d.push(b"\xa9\x02\x02", false) == [.Stdout("é")]
+    assert d.push(b"\x02b\x01", false) == [.Stderr("b")]
+    assert d.push(b"", true) == [.Stderr("\u{1}")]
+}
+
+test "files go up and come down in one request each" {
+    provide { std.sys.Net.Live, std.sys.Poll.Live, std.sys.Clock.Live, std.sys.Random.Live, std.sys.TlsRoots.Empty, http.LiteralLookup, std.tasks.Tasks = std.tasks.PoolTasks, http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, Credentials.Of(Config { api_key: distilled.Secret.new("k"), api_url: .Some("https://daytona.test") }), Sandbox.Of(SandboxConfig { sandbox_id: "sb" }) } {
+        stub("https://proxy.app.daytona.io/toolbox/sb/files/bulk-upload", "{\"files\":[{\"path\":\"/a\",\"bytes\":2}]}")
+        let written = upload_files([UploadEntry { path: "/a", content: [104, 105] }])?
+        assert written.len() == 1 && written[0].path == "/a" && written[0].bytes == 2
+        let body = "--B\r\nContent-Disposition: form-data; name=\"file\"; filename=\"/a\"\r\n\r\nhi\r\n--B\r\nContent-Disposition: form-data; name=\"error\"; filename=\"/b\"\r\n\r\n{\"statusCode\":404,\"message\":\"gone\",\"code\":\"FILE_NOT_FOUND\"}\r\n--B--\r\n"
+        let headers = http.ClientHeaders.new()
+        headers.set("content-type", "multipart/form-data; boundary=B")?
+        http.ClientStubCtrl.add_route(http.StubRoute.any(.Url { url: "https://proxy.app.daytona.io/toolbox/sb/files/bulk-download" }, .Ok { status: 200, headers, body: std.bytes.of_str(body) }))
+        let got = download_files(["/a", "/b"])?
+        assert got.files.len() == 1 && got.files[0].path == "/a" && std.bytes.eq(got.files[0].content.view_of(), b"hi")
+        assert got.errors.len() == 1 && got.errors[0].path == "/b" && got.errors[0].status_code == 404 && got.errors[0].code == .Some("FILE_NOT_FOUND")
+    }
+}

@@ -187,7 +187,7 @@ priv fn push_output(mut s: ExecFrames, bytes: [u8], mut out: Vec<str>) {
 }
 
 /// How many bytes at the end begin a UTF-8 character they do not finish.
-priv fn cut_character(b: [u8]) -> u64 {
+pub fn cut_character(b: [u8]) -> u64 {
     let back: u64 = 1
     while back <= 3 && back <= b.len {
         let c = b[b.len - back]

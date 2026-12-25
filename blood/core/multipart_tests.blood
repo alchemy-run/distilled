@@ -1,0 +1,19 @@
+namespace distilled
+
+test "a multipart body is its parts, whatever their line endings" {
+    let crlf = "--B\r\nContent-Disposition: form-data; name=\"file\"; filename=\"/a \\\"b\\\".txt\"\r\n\r\none\r\n--Bx\r\n--B \r\ncontent-disposition: form-data; name=error; filename=\"x\"; filename*=utf-8''caf%C3%A9\r\n\r\n\r\n--B--\r\n"
+    let parts = distilled.parse_multipart(crlf, "B")
+    assert parts.len() == 2
+    assert parts[0].name == .Some("file") && parts[0].filename == .Some("/a \"b\".txt")
+    assert std.bytes.eq(parts[0].data.view_of(), b"one\r\n--Bx")
+    assert parts[1].name == .Some("error") && parts[1].filename == .Some("café") && parts[1].data.len() == 0
+    let lf = distilled.parse_multipart("--B\nA: b\n\nx\n--B--", "B")
+    assert lf.len() == 1 && std.bytes.eq(lf[0].data.view_of(), b"x") && lf[0].headers[0] == ("a", "b")
+    assert distilled.parse_multipart("--B\r\nA: b\r\n\r\ncut off", "B").len() == 0
+}
+
+test "a boundary is read from its content type" {
+    assert distilled.boundary_of("multipart/form-data; boundary=\"a b\"") == .Some("a b")
+    assert distilled.boundary_of("Multipart/Mixed; charset=x; BOUNDARY=ab; q=1") == .Some("ab")
+    assert distilled.boundary_of("text/plain; boundary=ab") is .None
+}

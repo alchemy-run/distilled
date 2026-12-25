@@ -1,0 +1,334 @@
+/// Commands in a running sandbox, over the socket `create_sandbox_connection` opens. A process
+/// keeps running when its socket closes; `attach` picks it up again.
+namespace archil.process
+
+/// The process socket failed, or the runtime reported an error.
+pub struct ProcessError { pub message: str, pub error: Option<str> = .None }
+
+impl distilled.Categorized for ProcessError { fn has(x: Self, category: distilled.Category) -> bool { category is .Server } }
+
+pub struct TerminalSize { pub cols: i64 = 80, pub rows: i64 = 24 }
+
+pub struct RunOptions {
+    /// Working directory inside the sandbox.
+    pub cwd: Option<str> = .None
+    /// Environment for the process.
+    pub env: Vec<(str, str)> = []
+    /// Allocate a pseudo-terminal of this size.
+    pub terminal: Option<TerminalSize> = .None
+    /// Kill the process after this many seconds.
+    pub timeout_seconds: Option<i64> = .None
+}
+
+@derive(Copy, std.Eq, std.Show)
+pub enum Stream { Stdout, Stderr }
+
+/// A chunk of process output, at its offset in the combined output.
+pub struct Output { pub stream: Stream, pub offset: u64, pub data: Vec<u8> }
+
+/// How a process ended.
+pub struct Exit {
+    pub status: str
+    pub exit_code: Option<i64>
+    pub exit_reason: Option<str>
+    /// Output offset at exit, for a later `attach`.
+    pub cursor: u64
+}
+
+/// A finished process with its collected output.
+pub struct Finished { pub exit: Exit, pub stdout: str, pub stderr: str }
+
+/// A process attached over one socket. `detach` it on every path: the process keeps running.
+pub linear struct Process {
+    priv socket: distilled.Socket
+    priv id: str
+    priv cursor: u64
+    priv exit: Option<Exit>
+}
+
+@derive(std.Json)
+priv struct Event {
+    @std.Json(rename: "type")
+    kind: str
+    process_id: Option<str> = .None
+    status: Option<str> = .None
+    exit_code: Option<i64> = .None
+    exit_reason: Option<str> = .None
+    cursor: Option<u64> = .None
+    error: Option<str> = .None
+    message: Option<str> = .None
+}
+
+@derive(std.Json)
+priv struct Size { cols: i64, rows: i64 }
+
+@derive(std.Json)
+priv struct Start {
+    @std.Json(rename: "type")
+    kind: str = "start"
+    command: str
+    @std.Json(omit_empty: true)
+    cwd: Option<str>
+    env: Map<str, str>
+    @std.Json(omit_empty: true)
+    terminal: Option<Size>
+    @std.Json(omit_empty: true)
+    timeout_seconds: Option<i64>
+}
+
+@derive(std.Json)
+priv struct Attach {
+    @std.Json(rename: "type")
+    kind: str = "attach"
+    process_id: str
+    offset: u64
+}
+
+@derive(std.Json)
+priv struct Control {
+    @std.Json(rename: "type")
+    kind: str
+    process_id: str
+    @std.Json(omit_empty: true)
+    cols: Option<i64>
+    @std.Json(omit_empty: true)
+    rows: Option<i64>
+}
+
+const STDIN_CHUNK_BYTES: u64 = 1_048_576
+
+/// What every function here needs.
+pub bundle Processes = { distilled.Runtime, distilled.Sockets, archil.Credentials }
+
+priv fn broken(message: str) -> ProcessError { ProcessError { message: message.clone() } }
+
+priv fn open(sid: str) -> distilled.Socket
+    needs { Processes }
+    fails { ProcessError, archil.NotFoundShape, archil.SandboxTerminated, archil.ApiError, distilled.InvalidInput, http.ClientError } {
+    let made = archil.create_sandbox_connection(archil.CreateSandboxConnectionRequest { sid: sid.clone() })?
+    dial("${made.data.url.expose()}")?
+}
+
+priv fn dial(move url: str) -> distilled.Socket needs { distilled.Sockets } fails { ProcessError } {
+    try { distilled.Socket.open(url, distilled.SocketOptions {})? } catch {
+        _ => fail broken("Process connection failed")
+    }
+}
+
+/// The frame as an event, or the error for a frame that is none.
+priv fn event_of(text: str) -> Event fails { ProcessError } {
+    try { std.json.decode<Event>(text)? } catch {
+        _ => fail broken("Invalid process event frame: ${text[0..std.text.floor_char_boundary(text, 200)]}")
+    }
+}
+
+priv fn reported(e: Event) -> ProcessError { ProcessError { message: "${e.message ?? ""}", error: e.error.clone() } }
+
+/// `[1 byte stream][8 byte offset][payload]`, less what was delivered before a reconnect. Nothing
+/// when all of it was.
+priv fn output_of(data: [u8], mut cursor: u64) -> Option<Output> fails { ProcessError } {
+    if data.len() < 9 || (data[0] != 1 && data[0] != 2) { fail broken("Invalid process output frame") }
+    let offset: u64 = 0
+    for i in 1u64..9 { offset = (offset << 8) | data[i].to_u64() }
+    let end = offset + (data.len() - 9)
+    if end <= cursor { return .None }
+    let skip = if cursor > offset { cursor - offset } else { 0u64 }
+    cursor = end
+    .Some(Output { stream: if data[0] == 1 { Stream.Stdout } else { Stream.Stderr }, offset: offset + skip, data: data[9 + skip..data.len()].to_vec() })
+}
+
+/// Sends the first frame, and waits until the process is there.
+priv fn connect(sid: str, request: str, cursor: u64) -> Process
+    needs { Processes }
+    fails { ProcessError, archil.NotFoundShape, archil.SandboxTerminated, archil.ApiError, distilled.InvalidInput, http.ClientError } {
+    let socket = open(sid)?
+    let id = try { begun(mut socket, request)? } catch { e => { socket.close(); fail e } }
+    Process { socket, id, cursor, exit: .None }
+}
+
+priv fn begun(mut socket: distilled.Socket, request: str) -> str needs { distilled.Sockets } fails { ProcessError } {
+    try { socket.send_text(request)? } catch { _ => fail broken("Process connection closed before ready") }
+    loop {
+        let next = try { socket.receive(.None)? } catch { _ => fail broken("Process connection closed before ready") }
+        match next {
+            .Text(text) => {
+                let event = event_of(text)?
+                if event.kind == "started" || event.kind == "attached" { return event.process_id ?? "" }
+                if event.kind == "error" { fail reported(event) }
+            }
+            .Binary(_) => {}
+            .Closed { .. } => fail broken("Process connection closed before ready")
+        }
+    }
+}
+
+/// Starts a command in a running sandbox and attaches to it.
+pub fn run(sid: str, command: str, options: RunOptions) -> Process
+    needs { Processes }
+    fails { ProcessError, archil.NotFoundShape, archil.SandboxTerminated, archil.ApiError, distilled.InvalidInput, http.ClientError } {
+    let env: Map<str, str> = Map.new()
+    for v in options.env { env.insert(v.0.clone(), v.1.clone()) }
+    let terminal: Option<Size> = match options.terminal { .Some(t) => .Some(Size { cols: t.cols, rows: t.rows }), .None => .None }
+    let start = Start { command: command.clone(), cwd: options.cwd.clone(), env, terminal, timeout_seconds: options.timeout_seconds }
+    connect(sid, std.json.encode(start), 0)?
+}
+
+/// Attaches to a running process again, from `offset` in its output.
+pub fn attach(sid: str, process_id: str, offset: u64) -> Process
+    needs { Processes }
+    fails { ProcessError, archil.NotFoundShape, archil.SandboxTerminated, archil.ApiError, distilled.InvalidInput, http.ClientError } {
+    connect(sid, std.json.encode(Attach { process_id: process_id.clone(), offset }), offset)?
+}
+
+pub fn Process.id(p: Process) -> str { p.id.clone() }
+
+/// The next chunk of output, and nothing once the process has exited.
+pub fn Process.next(mut p: Process) -> Option<Output> needs { distilled.Sockets } fails { ProcessError } {
+    loop {
+        if p.exit is .Some(_) { return .None }
+        let next = try { p.socket.receive(.None)? } catch { _ => fail broken("Process connection closed before exit") }
+        match next {
+            .Binary(data) => { if output_of(data.view_of(), mut p.cursor)? is .Some(output) { return .Some(output.clone()) } }
+            .Text(text) => {
+                let event = event_of(text)?
+                if event.kind == "error" { fail reported(event) }
+                if event.kind == "exit" {
+                    let at = event.cursor ?? 0
+                    p.exit = .Some(Exit { status: event.status ?? "", exit_code: event.exit_code, exit_reason: event.exit_reason.clone(), cursor: if at > p.cursor { at } else { p.cursor } })
+                }
+            }
+            .Closed { .. } => fail broken("Process connection closed before exit")
+        }
+    }
+}
+
+/// Waits for the process to exit, past any output that is left.
+pub fn Process.wait(mut p: Process) -> Exit needs { distilled.Sockets } fails { ProcessError } {
+    while p.next()? is .Some(_) {}
+    p.exit.clone() ?? fail broken("Process connection closed before exit")
+}
+
+/// Writes to stdin.
+pub fn Process.write(mut p: Process, data: [u8]) needs { distilled.Sockets } fails { ProcessError } {
+    let at = 0u64
+    while at < data.len() {
+        let end = if data.len() - at > STDIN_CHUNK_BYTES { at + STDIN_CHUNK_BYTES } else { data.len() }
+        try { p.socket.send_binary(data[at..end])? } catch { _ => fail broken("Process is disconnected") }
+        at = end
+    }
+}
+
+pub fn Process.close_stdin(mut p: Process) needs { distilled.Sockets } fails { ProcessError } {
+    try { p.socket.send_text("{\"type\":\"close_stdin\"}")? } catch { _ => fail broken("Process is disconnected") }
+}
+
+/// Closes the socket. The process keeps running.
+pub fn Process.detach(move p: Process) needs { distilled.Sockets } {
+    let Process { socket, .. } = move p
+    socket.close()
+}
+
+priv fn control(sid: str, request: Control, expected: str)
+    needs { Processes }
+    fails { ProcessError, archil.NotFoundShape, archil.SandboxTerminated, archil.ApiError, distilled.InvalidInput, http.ClientError } {
+    let socket = open(sid)?
+    defer socket.close()
+    let next = try { socket.send_text(std.json.encode(request))?; socket.receive(.None)? } catch {
+        _ => fail broken("Process ${request.kind} connection closed")
+    }
+    let .Text(text) = next else { fail broken("Process ${request.kind} connection closed") }
+    let event = event_of(text)?
+    if event.kind == "error" { fail reported(event) }
+    if event.kind != expected { fail broken("Expected $expected, received ${event.kind}") }
+}
+
+/// Kills a running process.
+pub fn kill(sid: str, process_id: str)
+    needs { Processes }
+    fails { ProcessError, archil.NotFoundShape, archil.SandboxTerminated, archil.ApiError, distilled.InvalidInput, http.ClientError } {
+    control(sid, Control { kind: "kill", process_id: process_id.clone(), cols: .None, rows: .None }, "killed")?
+}
+
+/// Resizes a running process's pseudo-terminal.
+pub fn resize(sid: str, process_id: str, size: TerminalSize)
+    needs { Processes }
+    fails { ProcessError, archil.NotFoundShape, archil.SandboxTerminated, archil.ApiError, distilled.InvalidInput, http.ClientError } {
+    control(sid, Control { kind: "resize", process_id: process_id.clone(), cols: .Some(size.cols), rows: .Some(size.rows) }, "resized")?
+}
+
+/// Output as text; bytes that are no text become U+FFFD.
+priv fn text_of(data: [u8]) -> str {
+    let bytes = std.bytes.Bytes.new()
+    bytes.push_bytes(data)
+    std.bytes.Bytes.into_str_lossy(move bytes)
+}
+
+/// Everything a process writes until it exits.
+priv fn collect(mut p: Process, mut out: Vec<u8>, mut err: Vec<u8>) -> Exit needs { distilled.Sockets } fails { ProcessError } {
+    loop {
+        let .Some(chunk) = p.next()? else { break }
+        if chunk.stream == Stream.Stdout { out.push_bytes(chunk.data.view_of()) } else { err.push_bytes(chunk.data.view_of()) }
+    }
+    p.wait()?
+}
+
+/// Runs a command to completion and collects its output.
+pub fn exec(sid: str, command: str, options: RunOptions) -> Finished
+    needs { Processes }
+    fails { ProcessError, archil.NotFoundShape, archil.SandboxTerminated, archil.ApiError, distilled.InvalidInput, http.ClientError } {
+    let p = run(sid, command, options)?
+    defer p.detach()
+    let out: Vec<u8> = []
+    let err: Vec<u8> = []
+    let exit = collect(mut p, mut out, mut err)?
+    Finished { exit, stdout: text_of(out.view_of()), stderr: text_of(err.view_of()) }
+}
+
+const UPLOAD_COMMAND: str = "set -eu\nmkdir -p \"$$ARCHIL_FILE_PARENT\"\ntrap 'rm -f \"$$ARCHIL_FILE_TEMP\"' EXIT HUP INT TERM\n: > \"$$ARCHIL_FILE_TEMP\"\ncat > \"$$ARCHIL_FILE_TEMP\"\nchmod \"$$ARCHIL_FILE_MODE\" \"$$ARCHIL_FILE_TEMP\"\nmv -f \"$$ARCHIL_FILE_TEMP\" \"$$ARCHIL_FILE_TARGET\"\ntrap - EXIT HUP INT TERM"
+
+priv fn absolute(path: str) -> str { if path.starts_with("/") { path.clone() } else { "/$path" } }
+
+priv fn parent_of(path: str) -> str {
+    let last = 0u64
+    let bytes: [u8] = path
+    for i in 0u64..bytes.len() { if bytes[i] == 47 { last = i } }
+    if last == 0 { "/" } else { path[0..last].clone() }
+}
+
+priv fn succeeded(exit: Exit, stderr: [u8], what: str) fails { ProcessError } {
+    if exit.exit_code is .Some(0) { return }
+    let code = match exit.exit_code { .Some(code) => "$code", .None => exit.status.clone() }
+    let said = std.text.trim(text_of(stderr))
+    fail broken(if said == "" { "$what failed (exit $code)" } else { "$what failed (exit $code): $said" })
+}
+
+/// Writes a file in a running sandbox: whole, or not at all. `mode` is octal, such as "644".
+pub fn upload_file(sid: str, remote_path: str, data: [u8], mode: str)
+    needs { Processes }
+    fails { ProcessError, archil.NotFoundShape, archil.SandboxTerminated, archil.ApiError, distilled.InvalidInput, http.ClientError } {
+    let path = absolute(remote_path)
+    let parent = parent_of(path)
+    let id = try { std.Uuid.v4()?.text() } catch { _ => fail broken("No name could be made for the upload") }
+    let p = run(sid, UPLOAD_COMMAND, RunOptions { env: [("ARCHIL_FILE_PARENT", parent.clone()), ("ARCHIL_FILE_TARGET", path.clone()), ("ARCHIL_FILE_TEMP", "$parent/.archil-upload-$id"), ("ARCHIL_FILE_MODE", mode.clone())] })?
+    defer p.detach()
+    p.write(data)?
+    p.close_stdin()?
+    let out: Vec<u8> = []
+    let err: Vec<u8> = []
+    let exit = collect(mut p, mut out, mut err)?
+    succeeded(exit, err.view_of(), "Upload of $path")?
+}
+
+/// Reads a file from a running sandbox.
+pub fn download_file(sid: str, remote_path: str) -> Vec<u8>
+    needs { Processes }
+    fails { ProcessError, archil.NotFoundShape, archil.SandboxTerminated, archil.ApiError, distilled.InvalidInput, http.ClientError } {
+    let path = absolute(remote_path)
+    let p = run(sid, "cat -- \"$$ARCHIL_FILE_PATH\"", RunOptions { env: [("ARCHIL_FILE_PATH", path.clone())] })?
+    defer p.detach()
+    let out: Vec<u8> = []
+    let err: Vec<u8> = []
+    let exit = collect(mut p, mut out, mut err)?
+    succeeded(exit, err.view_of(), "Download of $path")?
+    out
+}

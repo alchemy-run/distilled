@@ -1,0 +1,82 @@
+/// What the tests of socket clients share.
+namespace distilled.testing
+
+/// Plays the server of one socket on `listener`: the first line of the request, the
+/// subprotocols it offered (the last is chosen), then each message
+/// as it came, is written down. The first of `answers` is sent as the socket opens, and each other
+/// one for a message. It ends when the client closes, or once it has sent `Closed`.
+pub fn answer_socket(listener: std.os.Fd, answers: Vec<Vec<distilled.SocketMessage>>, until: u64) -> Vec<str>
+    needs { std.sys.Net, std.sys.Poll, std.sys.Clock } {
+    let heard: Vec<str> = []
+    try { play(listener, answers, until, mut heard)? } catch { _ => heard.push("(broke off)") }
+    heard
+}
+
+/// The text of a message, or its bytes in hex after `0x`.
+priv fn written(opcode: u8, payload: [u8]) -> str {
+    if opcode == 1 { return std.bytes.to_str(payload) catch { _ => "(not text)" } }
+    "0x${std.enc.hex_str(payload)}"
+}
+
+priv fn accept_before(listener: std.os.Fd, until: u64) -> std.os.Fd from {} needs { std.sys.Net, std.sys.Clock } fails { std.sys.IoError } {
+    std.sys.Net.set_nonblocking(listener, true)?
+    loop {
+        if (try std.sys.Net.accept_nonblocking(listener)) is .Ok(fd) { return fd }
+        if std.sys.Clock.now() > until { fail std.sys.io(.TimedOut, "nothing connected") }
+        std.sys.Clock.sleep(std.time.millis(2))
+    }
+}
+
+priv fn say(mut sock: http.Socket, messages: Vec<distilled.SocketMessage>, until: u64)
+    needs { std.sys.Net, std.sys.Poll, std.sys.Clock } fails { std.sys.IoError, tls.Error } {
+    for message in messages {
+        let frame = match message {
+            .Text(text) => http.ws_encode_frame(true, 1, text, .None)
+            .Binary(data) => http.ws_encode_frame(true, 2, data.view_of(), .None)
+            .Closed { code, reason } => {
+                let end: Vec<u8> = [(code >> 8).to_u8(), (code & 255).to_u8()]
+                end.push_bytes(reason)
+                http.ws_encode_frame(true, 8, end.view_of(), .None)
+            }
+        }
+        sock.write_all(frame.view_of(), until)?
+    }
+}
+
+priv fn play(listener: std.os.Fd, answers: Vec<Vec<distilled.SocketMessage>>, until: u64, mut heard: Vec<str>)
+    needs { std.sys.Net, std.sys.Poll, std.sys.Clock }
+    fails { std.sys.IoError, tls.Error, std.io.TooLong, std.Malformed } {
+    let sock = http.Socket.from_fd(accept_before(listener, until)?)?
+    defer sock.close_before(until)
+    let key = ""
+    let protocol = ""
+    loop {
+        let .Some(line) = sock.read_line_str(16384, until)? else { return }
+        if line == "" { break }
+        if heard.len() == 0 { heard.push(line.clone()) }
+        if line.starts_with("Sec-WebSocket-Key: ") { key = line[19..line.len()].clone() }
+        if line.starts_with("Sec-WebSocket-Protocol: ") {
+            heard.push(line.clone())
+            let offer = "${line[24..line.len()]}"
+            for offered in offer.split(", ") { protocol = "Sec-WebSocket-Protocol: $offered\r\n" }
+        }
+    }
+    sock.write_all("HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${http.websocket_accept_key(key)}\r\n$protocol\r\n", until)?
+    let rx = std.bytes.Bytes.new()
+    let at = 0u64
+    if answers.len() > 0 { say(mut sock, answers[0], until)? }
+    loop {
+        match move http.ws_decode_frame(rx.view_of(), 16_777_216) {
+            .Incomplete => { if sock.read(mut rx, 65536, until)? == 0 { return } }
+            .Frame { frame, consumed } => {
+                rx.consume(consumed)
+                if frame.opcode == 8 { return }
+                if frame.opcode == 9 || frame.opcode == 10 { continue }
+                heard.push(written(frame.opcode, frame.payload.view_of()))
+                at += 1
+                if at < answers.len() { say(mut sock, answers[at], until)? }
+            }
+            _ => return
+        }
+    }
+}
