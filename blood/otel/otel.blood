@@ -44,6 +44,21 @@ priv fn begin(mut r: Recording, op: distilled.Operation, parent: otel.SpanContex
     trace
 }
 
+priv fn join(mut r: Recording, trace: distilled.Trace, to: distilled.Trace, attributes: [(str, distilled.Attr)]) {
+    let .Some(context) = to.context() else { return }
+    let .Some(span) = r.open.remove(trace.id) else { return }
+    let all: Vec<otel.Attribute> = []
+    for a in attributes { all.push(otel.Attribute { key: a.0.clone(), value: value_of(a.1) }) }
+    span.add_link(context, move all)
+    r.open.insert(trace.id, move span)
+}
+
+/// The span context a trace names, or `None` when its ids are none.
+priv fn distilled.Trace.context(t: distilled.Trace) -> Option<otel.SpanContext> {
+    let .Some(parent) = distilled.Trace.traceparent(t) else { return .None }
+    (try otel.parse_traceparent(parent)).ok()
+}
+
 priv fn end(mut r: Recording, trace: distilled.Trace, attributes: [(str, distilled.Attr)], error: Option<str>, now: u64) -> Option<otel.SpanData> {
     let .Some(span) = r.open.remove(trace.id) else { return .None }
     for a in attributes { span.set_attribute(a.0, value_of(a.1)) }
@@ -63,6 +78,9 @@ pub layer Spans(move tracer: otel.Tracer, move spans: otel.SharedBatchProcessor,
     fn start(op: distilled.Operation) -> distilled.Trace {
         let now = std.sys.Clock.wall().ns.to_u64()
         std.sync.Shared.with_mutex(recording, { mut r => begin(mut r, op, parent, now) })
+    }
+    fn link(trace: distilled.Trace, to: distilled.Trace, attributes: [(str, distilled.Attr)]) {
+        std.sync.Shared.with_mutex(recording, { mut r => join(mut r, trace, to, attributes) })
     }
     fn finish(trace: distilled.Trace, op: distilled.Operation, attributes: [(str, distilled.Attr)], error: Option<str>) {
         let now = std.sys.Clock.wall().ns.to_u64()
@@ -87,6 +105,7 @@ pub layer Durations(move histogram: metrics.HistogramVec): distilled.Telemetry n
         trace.started_ns = std.sys.Clock.now()
         trace
     }
+    fn link(trace: distilled.Trace, to: distilled.Trace, attributes: [(str, distilled.Attr)]) { distilled.Telemetry.link(trace, to, attributes) }
     fn finish(trace: distilled.Trace, op: distilled.Operation, attributes: [(str, distilled.Attr)], error: Option<str>) {
         let seconds = std.u64.saturating_sub(std.sys.Clock.now(), trace.started_ns).to_f64() / 1_000_000_000.0
         histogram.observe([op.system.clone(), op.method.clone(), error.clone() ?? ""], seconds) ?? ()
@@ -101,6 +120,7 @@ pub layer Logs: distilled.Telemetry needs { distilled.Telemetry, std.Log } {
         std.Log.emit(.Debug, "distilled", .None, "-> ${op.name}", [])
         distilled.Telemetry.start(op)
     }
+    fn link(trace: distilled.Trace, to: distilled.Trace, attributes: [(str, distilled.Attr)]) { distilled.Telemetry.link(trace, to, attributes) }
     fn finish(trace: distilled.Trace, op: distilled.Operation, attributes: [(str, distilled.Attr)], error: Option<str>) {
         let line: str = "<- ${op.name} ${error ?? "ok"}"
         for a in attributes { if a.0 == "http.response.status_code" && a.1 is .Int(n) { line.push(" ${n}") } }

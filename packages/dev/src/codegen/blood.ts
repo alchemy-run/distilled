@@ -2288,6 +2288,52 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     return { times, blobs };
   };
 
+  /** The service's facts, once an operation has shown them. */
+  let described: any;
+  /** What every operation of the service records and sends, whatever is called. */
+  const describe = (): string[] => {
+    if (described === undefined) return [];
+    const pairs = (of: Record<string, unknown> | undefined): string =>
+      Object.entries(of ?? {})
+        .map(([from, to]) => `(${str(from)}, ${str(String(to))})`)
+        .join(", ");
+    const seen = new Set<string>();
+    const headers = ((described.responseHeaders ?? []) as any[]).filter(
+      (h) => !seen.has(h.header) && seen.add(h.header),
+    );
+    return [
+      "/// What each operation of the service records of an answer, and how it sends its span on.",
+      "priv fn described(move op: distilled.Operation) -> distilled.Operation {",
+      ...(described.propagation === "w3c"
+        ? []
+        : [`    op.propagation = .${described.propagation === "xray" ? "Xray" : "Off"}`]),
+      ...(headers.length
+        ? [
+            `    op.response_headers = [${headers.map((h) => `(${str(h.header)}, ${str(h.name)})`).join(", ")}]`,
+          ]
+        : []),
+      ...(described.hosts?.length
+        ? [
+            `    op.hosts = [${(described.hosts as any[])
+              .map(
+                (h) =>
+                  `distilled.HostRule { suffix: ${str(h.suffix)}${h.hostLabel ? `, host_label: .Some(${str(h.hostLabel)})` : ""}${h.copy ? `, copies: [${pairs(h.copy)}]` : ""}${
+                    h.attributes
+                      ? `, attributes: [${Object.entries(h.attributes)
+                          .map(([k, v]) => `(${str(k)}, .Str(${str(String(v))}))`)
+                          .join(", ")}]`
+                      : ""
+                  } }`,
+              )
+              .join(", ")}]`,
+          ]
+        : []),
+      "    op",
+      "}",
+      "",
+    ];
+  };
+
   const emitOperation = (op: OpEntry): string[] => {
     const { input, output } = io.get(op.id)!;
     const name = functionNames.get(op.id)!;
@@ -3090,24 +3136,225 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
 
     // ---- The call ----
     const telemetry = traitOf(traits, "operation") ?? {};
-    const attributes = [
-      `("url.template", .Str(${str(path)}))`,
-      ...labels
-        .filter((f) => f.inner === "str" && f.kind === "plain")
-        .flatMap((f) =>
-          ((traitOf(f.traits, "attributes") ?? []) as any[])
-            .filter((rule) => !rule.transform && !rule.field)
-            .map((rule) => `(${str(rule.name)}, .Str(req.${f.name}.clone()))`),
-        ),
-    ];
-    const service = serviceTraits["com.distilled.telemetry#service"];
+    const service =
+      serviceTraits["com.distilled.telemetry#service"] ??
+      model.metadata?.["com.distilled.telemetry#service"];
+    /** An attribute with a value the model states. */
+    const attr = (value: unknown): string =>
+      typeof value === "boolean"
+        ? `.Bool(${value})`
+        : typeof value === "number"
+          ? Number.isInteger(value)
+            ? `.Int(${value})`
+            : `.Float(${value})`
+          : `.Str(${str(String(value))})`;
+    const stated = Object.entries({
+      ...service?.attributes,
+      ...(telemetry.name === undefined ? { "url.template": path } : {}),
+      ...telemetry.attributes,
+    })
+      .filter(([, value]) => value !== null)
+      .map(([name, value]) => `(${str(name)}, ${attr(value)})`);
+    /** The lines that record what a member says of a call, from its value `v`. */
+    const factLines = (f: Field, rule: any, v: string): string[] => {
+      if (f.inner === "distilled.Secret" || f.inner.includes("Vec<u8>")) return [];
+      const set = (value: string): string[] => [
+        `    distilled.set_fact(mut facts, ${str(rule.name)}, ${value})`,
+      ];
+      const isEnum = shapes[f.target]?.type === "enum";
+      const words = f.inner === "str" ? `${v}.clone()` : isEnum ? `${v}.to_str()` : undefined;
+      if (rule.field === undefined) {
+        if (rule.transform === undefined && words) return set(`.Str(${words})`);
+        if (rule.transform === undefined && f.inner === "i64") return set(`.Int(${v})`);
+        if (rule.transform === undefined && f.inner === "bool") return set(`.Bool(${v})`);
+        if (rule.transform === "list" && words) return set(`.Strs([${words}])`);
+        if (rule.transform === "count" && f.inner.startsWith("Vec<"))
+          return set(`.Int(${v}.len().to_i64())`);
+        if (rule.transform === "lastPathSegment" && words)
+          return set(`.Str(distilled.after_last(${v}, "/"))`);
+        if (rule.transform === "arnResource" && words)
+          return set(`.Str(distilled.after_last(${v}, ":"))`);
+      }
+      const at = rule.field ? `/${String(rule.field).replaceAll(".", "/")}` : "";
+      return [
+        `    distilled.push_fact(mut facts, ${str(rule.name)}, distilled.to_value(${v}), ${str(at)}, .${upperFirst(rule.transform ?? "plain")})`,
+      ];
+    };
+    const factRules = (f: Field): any[] => traitOf(f.traits, "attributes") ?? [];
+    // Plain text is told where the operation is. The rest takes statements.
+    const simple = (f: Field, rule: any): boolean =>
+      f.kind === "plain" && f.inner === "str" && !rule.transform && !rule.field;
+    const known = new Set(Object.keys({ ...service?.attributes, ...telemetry.attributes }));
+    const inline = fields.flatMap((f) =>
+      factRules(f)
+        .filter((rule) => simple(f, rule) && !known.has(rule.name))
+        .map((rule) => `(${str(rule.name)}, .Str(req.${f.name}.clone()))`),
+    );
+    const told = fields.flatMap((f) =>
+      factRules(f)
+        .filter((rule) => !simple(f, rule) || known.has(rule.name))
+        .flatMap((rule) => {
+          const lines = factLines(f, rule, f.kind === "plain" ? `req.${f.name}` : "v");
+          return lines.length ? present(f, () => lines) : [];
+        }),
+    );
+    const factual = told.length > 0 || telemetry.nameTemplate !== undefined;
+    const attributes = [...stated, ...inline];
+    if (service) described = service;
     const policy = traitOf(traits, "policy");
     const override = policy
       ? `, retry: distilled.RetryOverride { ${Object.entries(policy)
           .map(([k, v]) => `${snake(k)}: .Some(${k === "factor" ? Number(v).toFixed(2) : v})`)
           .join(", ")} }`
       : "";
-    const operation = `distilled.Operation { name: ${str(telemetry.name ?? `${upperFirst(target.root)}.${local(op.id)}`)}, method: ${str(telemetry.method ?? `${upperFirst(target.root)}/${local(op.id)}`)}, system: ${str(service?.system ?? target.system)}, attributes: [${attributes.join(", ")}]${override} }`;
+    const spanName = str(telemetry.name ?? `${upperFirst(target.root)}.${local(op.id)}`);
+    const streamed = telemetry.stream;
+    const operation = `${service ? "described(" : ""}distilled.Operation { ${[
+      `name: ${telemetry.nameTemplate ? `distilled.span_name(${str(telemetry.nameTemplate)}, facts) ?? ${spanName}` : spanName}`,
+      `method: ${str(telemetry.method ?? `${upperFirst(target.root)}/${local(op.id)}`)}`,
+      `system: ${str(service?.system ?? target.system)}`,
+      ...(telemetry.kind && telemetry.kind !== "client"
+        ? [`kind: .${upperFirst(telemetry.kind)}`]
+        : []),
+      `attributes: ${factual ? "facts" : `[${attributes.join(", ")}]`}`,
+      ...(telemetry.copy
+        ? [
+            `copies: [${Object.entries(telemetry.copy)
+              .map(([from, to]) => `(${str(from)}, ${str(String(to))})`)
+              .join(", ")}]`,
+          ]
+        : []),
+      ...(streamed
+        ? [
+            "until_read: true",
+            ...(streamed.firstChunk ? [`first_item: .Some(${str(streamed.firstChunk)})`] : []),
+            `item_facts: [${Object.entries<any[]>(streamed.events ?? {})
+              .flatMap(([event, rules]) =>
+                rules.map(
+                  (rule) =>
+                    `distilled.ItemFact { at: ${str(`/${event}${rule.field ? `/${rule.field.replaceAll(".", "/")}` : ""}`)}, name: ${str(rule.name)}, how: .${upperFirst(rule.transform ?? "plain")} }`,
+                ),
+              )
+              .join(", ")}]`,
+          ]
+        : []),
+    ].join(", ")}${override} }${service ? ")" : ""}`;
+    const facts = factual
+      ? [`    let facts: Vec<(str, distilled.Attr)> = [${attributes.join(", ")}]`, ...told]
+      : [];
+    // ---- Messages that carry the span ----
+    const carried = telemetry.inject ?? telemetry.extract;
+    const carrier = carried
+      ? (fields.find((f) => f.member === (carried.list ?? carried.member)) ??
+        (telemetry.extract ? fields[0] : undefined))
+      : undefined;
+    const injected: string[] = [];
+    if (carrier && telemetry.inject) {
+      const { format, list, member } = telemetry.inject;
+      const holder = list ? "entry" : "req";
+      const put = (() => {
+        if (format === "lambdaClientContext")
+          return [
+            `req.${carrier.name} = .Some(distilled.client_context(req.${carrier.name} ?? "", trace))`,
+          ];
+        const inner = list
+          ? fieldsOf(shapes[carrier.target].member.target).find((f) => f.member === member)!
+          : carrier;
+        if (format === "xrayTraceHeader")
+          return [
+            `if ${holder}.${inner.name} is .None && trace.header(.Xray) is .Some(h) { ${holder}.${inner.name} = .Some(h.1) }`,
+          ];
+        const of = typeRef(shapes[inner.target].value.target);
+        return [
+          `let held: Map<str, ${of}> = match ${holder}.${inner.name} { .Some(m) => m.clone(), .None => Map.new() }`,
+          "let names: Vec<str> = []",
+          "for key in held.keys_view() { names.push(key.clone()) }",
+          `if distilled.takes_traceparent(names) && trace.traceparent() is .Some(v) {`,
+          `    held.insert("traceparent", ${of} { data_type: "String", string_value: .Some(v) })`,
+          `    ${holder}.${inner.name} = .Some(held)`,
+          "}",
+        ];
+      })();
+      const into =
+        list && carrier.kind === "plain"
+          ? [`for entry in mut req.${carrier.name} {`, ...put.map((l) => `    ${l}`), "}"]
+          : list
+            ? [
+                `if req.${carrier.name} is .Some(given) {`,
+                "    let all = given.clone()",
+                "    for entry in mut all {",
+                ...put.map((l) => `        ${l}`),
+                "    }",
+                `    req.${carrier.name} = .Some(all)`,
+                "}",
+              ]
+            : put;
+      injected.push(...into);
+    }
+    if (telemetry.extract) {
+      const { request, systemRequest } = telemetry.extract;
+      const names = fields.find((f) => f.member === request)!;
+      const system = fields.find((f) => f.member === systemRequest)!;
+      const kind = typeRef(shapes[system.target].member.target);
+      injected.push(
+        `req.${names.name} = .Some(distilled.asked_for(req.${names.name}, "traceparent"))`,
+        `let kinds: Vec<${kind}> = req.${system.name} ?? []`,
+        "let asked = false",
+        'for k in kinds { if k.to_str() == "All" || k.to_str() == "AWSTraceHeader" { asked = true } }',
+        `if !asked { kinds.push(${kind}.from_str("AWSTraceHeader")) }`,
+        `req.${system.name} = .Some(kinds)`,
+      );
+    }
+    const begins = injected.length
+      ? [
+          ...facts,
+          `    let op = ${operation}`,
+          "    let trace = distilled.Telemetry.start(op)",
+          "    op.begun = .Some(trace.clone())",
+          "    let req = req.clone()",
+          "    if trace.id != 0 {",
+          ...injected.map((l) => `        ${l}`),
+          "    }",
+        ]
+      : [];
+    // ---- What the result says ----
+    const noted = fieldsOf(output).flatMap((f) =>
+      factRules(f).flatMap((rule) => {
+        const plain = f.kind === "plain";
+        const lines = factLines(f, rule, plain ? `value.${f.name}` : "v");
+        if (lines.length === 0) return [];
+        return plain
+          ? lines
+          : [`    if value.${f.name} is .Some(v) {`, ...lines.map((l) => `    ${l}`), "    }"];
+      }),
+    );
+    if (telemetry.extract) {
+      const { list, member, envelope, system, messageId } = telemetry.extract;
+      const all = fieldsOf(output).find((f) => f.member === list)!;
+      const message = fieldsOf(shapes[all.target].member.target);
+      const at = (name: string): string => `m.${message.find((f) => f.member === name)!.name}`;
+      noted.push(
+        `    if value.${all.name} is .Some(all) {`,
+        "        for m in all {",
+        "            let carried: Option<str> = .None",
+        `            if ${at(member)} is .Some(held) && held.get_cloned("traceparent") is .Some(a) { carried = a.string_value.clone() }`,
+        "            let xray: Option<str> = .None",
+        `            if ${at(system)} is .Some(held) { xray = held.get_cloned("AWSTraceHeader") }`,
+        `            distilled.link_message(trace, carried, ${at(envelope)}, xray, ${at(messageId)})`,
+        "        }",
+        "    }",
+      );
+    }
+    const noting =
+      noted.length > 0 && !target.send
+        ? [
+            "{ trace, value =>",
+            "        let facts: Vec<(str, distilled.Attr)> = []",
+            ...noted.map((l) => `    ${l}`),
+            "        facts",
+            "    }",
+          ].join("\n")
+        : undefined;
     const hasHeaders = headerLines.length > 0;
     // AWS and Tencent name none; a download or text can be of any type.
     const accept: string =
@@ -3215,6 +3462,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         : []),
       ...hostLines,
       ...body,
+      ...begins,
       ...(says.length && placedLabels.length
         ? [
             "    let named: Vec<str> = []",
@@ -3240,7 +3488,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
             `    if req.${nextLink.name} is .Some(url) { call = distilled.follow_link(mut to, call, url, ${http.apiVersion === undefined || http.apiVersionHeader !== undefined ? '""' : str(`api-version=${http.apiVersion}`)})? }`,
           ]
         : []),
-      `    let op = ${operation}`,
+      ...(begins.length ? [] : [...facts, `    let op = ${operation}`]),
       ...(graphql?.mutation ? ["    op.retry.max_attempts = .Some(1)"] : []),
     ];
     const raise = own.length
@@ -3318,6 +3566,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         `    let to = ${anonymous ? `${q("public_endpoint")}()${target.endpointFails?.length ? "?" : ""}` : place}`,
         ...body,
         ...bodyLines,
+        ...facts,
         `    let op = ${operation}`,
         method[2]
           ? `    match move distilled.grpc.json_stream<${q("Schema")}, ${decoded}>(${call}, { move item => f(move item) })? {`
@@ -3420,7 +3669,9 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       `${vis} fn ${fnName}${graphql?.generic ? "<T: distilled.graphql.Selection + std.Json>" : ""}(req: ${reqType}) -> ${type}`,
       ...effects(),
       ...setup,
-      `    match move ${target.send ?? "distilled.execute"}(op, ${endpointExpr}, call, ${read}, ${decoding})? {`,
+      noting && !linked
+        ? `    match move distilled.execute_noting(op, ${endpointExpr}, call, ${read}, ${decoding}, ${noting})? {`
+        : `    match move ${target.send ?? "distilled.execute"}(op, ${endpointExpr}, call, ${read}, ${decoding})? {`,
       "        .Done(value) => value",
       ...raise,
       "    }",
@@ -4329,6 +4580,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     types: file(target.namespace, types),
     errors: file(target.namespace, errors),
     operations: file(target.namespace, [
+      ...(operations.length ? describe() : []),
       ...(Object.keys(xmlTable).length
         ? [
             "/// How the types of this service's XML bodies are spelled: see `azure.xml_document`.",

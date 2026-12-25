@@ -48,3 +48,23 @@ pub fn client_context(given: str, trace: Trace) -> str {
     let encoded = std.enc.base64_str(std.json.Value.encode(out.finish()), .Standard)
     if encoded.len() > MAX_CLIENT_CONTEXT { given.clone() } else { encoded }
 }
+
+/// `names` with `name` in it, unless they ask for all.
+pub fn asked_for(names: Option<Vec<str>>, name: str) -> Vec<str> {
+    let all: Vec<str> = match names { .Some(given) => given.clone(), .None => [] }
+    if !all.contains("All") && !all.contains(".*") && !all.contains(name) { all.push(name.clone()) }
+    all
+}
+
+/// Links a call's span to the ones that sent a message: what its `traceparent` attribute or its
+/// SNS envelope names, and what X-Ray's own header does when that is another.
+pub fn link_message(trace: Trace, attribute: Option<str>, body: Option<str>, xray: Option<str>, id: Option<str>) needs { Telemetry } {
+    let about: Vec<(str, Attr)> = match id { .Some(v) => [("messaging.message.id", .Str(v.clone()))], .None => [] }
+    let sender: Option<Trace> = if attribute is .Some(v) { Trace.parse_w3c(v) } else { .None }
+    if sender is .None && body is .Some(text) { sender = notification_trace(text) }
+    if sender is .Some(t) { Telemetry.link(trace, t, about) }
+    if xray is .Some(v) && Trace.parse_xray(v) is .Some(t) {
+        if sender is .Some(s) && s.span_id == t.span_id { return }
+        Telemetry.link(trace, t, about)
+    }
+}

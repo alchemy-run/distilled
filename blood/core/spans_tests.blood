@@ -1,0 +1,46 @@
+namespace distilled
+
+priv fn read_fact(v: std.json.Value, at: str, how: Fact) -> Vec<(str, Attr)> {
+    let facts: Vec<(str, Attr)> = []
+    push_fact(mut facts, "x", v, at, how)
+    facts
+}
+
+test "a value becomes an attribute the way its rule says" {
+    let v = std.json.Value.parse("{\"s\":\"a/b:c\",\"n\":3,\"z\":0,\"l\":[1,2],\"o\":{\"k\":1},\"arn\":\"arn:x\"}")?
+    assert read_fact(v, "/s", .Plain) == [("x", .Str("a/b:c"))]
+    assert read_fact(v, "/s", .LastPathSegment) == [("x", .Str("b:c"))]
+    assert read_fact(v, "/s", .ArnResource) == [("x", .Str("c"))]
+    assert read_fact(v, "/s", .List) == [("x", .Strs(["a/b:c"]))]
+    assert read_fact(v, "/s", .Arn).len() == 0 && read_fact(v, "/arn", .Arn) == [("x", .Str("arn:x"))]
+    assert read_fact(v, "/n", .NonZero) == [("x", .Int(3))] && read_fact(v, "/z", .NonZero).len() == 0
+    assert read_fact(v, "/l", .Count) == [("x", .Int(2))] && read_fact(v, "/l", .JsonList) == [("x", .Strs(["1", "2"]))]
+    assert read_fact(v, "/o", .Keys) == [("x", .Strs(["k"]))] && read_fact(v, "/o", .JsonList) == [("x", .Strs(["{\"k\":1}"]))]
+    assert read_fact(v, "/gone", .Plain).len() == 0
+}
+
+/// Keeps what a span ended with, in the log of the test's stub client: a request to `span:`.
+layer Kept: Telemetry needs { http.Client } {
+    fn start(op: Operation) -> Trace { Trace { id: 1 } }
+    fn link(trace: Trace, to: Trace, attributes: [(str, Attr)]) {}
+    fn finish(trace: Trace, op: Operation, attributes: [(str, Attr)], error: Option<str>) {
+        let names: Vec<str> = []
+        for a in attributes { names.push(a.0.clone()) }
+        let _: Option<http.ClientResponse> = try send(http.ClientRequest { method: http.Method.Get, url: "https://span.test/${std.text.join(names, ",")}/${error ?? "ok"}" })
+    }
+}
+
+test "a span that lasts until its stream ends has what the items said" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()) } {
+        provide { Kept, Retry.Off, Validation.Open, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+            http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, body: std.bytes.of_str("data: {\"a\":1}\n\ndata: {\"usage\":{\"n\":7}}\n\n") }))
+            let op = Operation { name: "x", method: "x/x", system: "x", until_read: true, first_item: .Some("first"), item_facts: [ItemFact { at: "/usage/n", name: "tokens" }] }
+            let n = 0u64
+            let _ = stream<std.json.Value>(op, Endpoint { base_url: "https://a.test" }, Call { method: http.Method.Get, target: "/s" }, { _ => Match { id: 0, name: "E" } }, .Sse(SseOptions {}), { move _item => n += 1 })?
+            assert n == 2
+            let sent = http.ClientStubCtrl.requests()
+            assert sent.len() == 2
+            assert sent[1].url.ends_with(",first,tokens/ok")
+        }
+    }
+}

@@ -36,10 +36,115 @@ pub struct Operation {
     pub propagation: Propagation = .W3c
     /// Fixed attributes, then those read from the input. Never a secret.
     pub attributes: Vec<(str, Attr)> = []
-    /// Response headers recorded as attributes: header, attribute.
+    /// Response headers recorded as attributes: header, attribute. An `http.response.header.*`
+    /// one is a list, as the conventions have it.
     pub response_headers: Vec<(str, str)> = []
+    /// What the host of a request says of it: a service that others speak too.
+    pub hosts: Vec<HostRule> = []
+    /// Attributes recorded under a second name: from, to.
+    pub copies: Vec<(str, str)> = []
+    /// The span, when the call's messages carry it and it had to begin before they were made.
+    pub begun: Option<Trace> = .None
+    /// The span lasts until a stream has been read, and not just until the response begins.
+    pub until_read: bool = false
+    /// Gets the seconds from the span's start to a stream's first item.
+    pub first_item: Option<str> = .None
+    /// Attributes read from a stream's items.
+    pub item_facts: Vec<ItemFact> = []
     /// Numbers over the retry policy in scope.
     pub retry: RetryOverride = RetryOverride {}
+}
+
+/// How a value becomes an attribute's.
+@derive(Copy, std.Eq)
+pub enum Fact {
+    /// A scalar, or a list of them.
+    Plain
+    /// Text, as a list of one.
+    List
+    /// An object's keys.
+    Keys
+    /// How long a list is.
+    Count
+    /// What follows the last `/`.
+    LastPathSegment
+    /// What follows the last `:`.
+    ArnResource
+    /// The text, when it is an ARN.
+    Arn
+    /// Each member as JSON.
+    JsonList
+    /// The number, unless it is 0.
+    NonZero
+}
+
+/// An attribute read from the items of a stream that have a value at `at`, a JSON pointer.
+pub struct ItemFact { pub at: str, pub name: str, pub how: Fact = Fact.Plain }
+
+priv fn scalar(v: std.json.Value) -> Option<Attr> {
+    if v.as_str() is .Some(s) { return .Some(.Str(s.clone())) }
+    let text = std.json.Value.encode(v)
+    if text == "true" { return .Some(.Bool(true)) }
+    if text == "false" { return .Some(.Bool(false)) }
+    if !v.is_number() { return .None }
+    if (try std.num.parse_i64(text)).ok() is .Some(n) { return .Some(.Int(n)) }
+    if (try std.num.parse_f64(text)).ok() is .Some(x) { .Some(.Float(x)) } else { .None }
+}
+
+/// `value` as an attribute's, or `None` when it isn't of the kind that `how` reads.
+pub fn fact_of(value: std.json.Value, how: Fact) -> Option<Attr> {
+    match how {
+        .Plain => {
+            if scalar(value) is .Some(one) { return .Some(one) }
+            if !(value is .List { .. }) || value.len() == 0 { return .None }
+            let all: Vec<str> = []
+            for i in 0u64..value.len() {
+                let .Some(v) = value.at_view(i) else { return .None }
+                match scalar(v) { .Some(.Str(s)) => all.push(s), .Some(_) => all.push(std.json.Value.encode(v)), .None => return .None }
+            }
+            .Some(.Strs(all))
+        }
+        .List => if value.as_str() is .Some(s) { .Some(.Strs([s.clone()])) } else { .None }
+        .Keys => if value is .Object { keys, .. } { .Some(.Strs(names_in(value))) } else { .None }
+        .Count => if value is .List { .. } { .Some(.Int(value.len().to_i64())) } else { .None }
+        .LastPathSegment => if value.as_str() is .Some(s) { .Some(.Str(after_last(s, "/"))) } else { .None }
+        .ArnResource => if value.as_str() is .Some(s) { .Some(.Str(after_last(s, ":"))) } else { .None }
+        .Arn => if value.as_str() is .Some(s) && s.starts_with("arn:") { .Some(.Str(s.clone())) } else { .None }
+        .JsonList => {
+            if value is .List { .. } {
+                let all: Vec<str> = []
+                for i in 0u64..value.len() { if value.at_view(i) is .Some(v) { all.push(std.json.Value.encode(v)) } }
+                return .Some(.Strs(all))
+            }
+            if value is .Object { .. } { .Some(.Strs([std.json.Value.encode(value)])) } else { .None }
+        }
+        .NonZero => { let one = scalar(value); if one is .None || one is .Some(.Int(0)) || one is .Some(.Str(_)) || one is .Some(.Bool(_)) { .None } else { one } }
+    }
+}
+
+priv fn names_in(object: std.json.Value) -> Vec<str> {
+    let all: Vec<str> = []
+    if object is .Object { keys, .. } { for i in 0u64..keys.len() { all.push(keys[i].clone()) } }
+    all
+}
+
+/// `text` from its last `mark` on.
+pub fn after_last(text: str, mark: str) -> str {
+    let last: str = ""
+    for part in text.split(mark) { last = "$part" }
+    last
+}
+
+/// Records what `value` has at `at`, a JSON pointer, in place of an attribute of the same name.
+pub fn push_fact(mut facts: Vec<(str, Attr)>, name: str, value: std.json.Value, at: str = "", how: Fact = Fact.Plain) {
+    let found: Option<std.json.Value> = if at == "" { .Some(value.clone()) } else { value_at(value, at) }
+    let .Some(v) = found else { return }
+    if fact_of(v, how) is .Some(a) { set_fact(mut facts, name, a) }
+}
+
+pub fn set_fact(mut facts: Vec<(str, Attr)>, name: str, value: Attr) {
+    for i in 0u64..facts.len() { if facts[i].0 == name { facts[i] = (name.clone(), value.clone()); return } }
+    facts.push((name.clone(), value.clone()))
 }
 
 /// The span of a call in progress; `id` 0 when none is recorded. Without one, `trace_id` and
@@ -91,6 +196,8 @@ pub fn Trace.parse_xray(value: str) -> Option<Trace> {
 pub shareable service Telemetry {
     /// The operation is about to be called.
     fn start(op: Operation) -> Trace
+    /// The call handles what another span sent, such as a message it received.
+    fn link(trace: Trace, to: Trace, attributes: [(str, Attr)])
     /// The call ended: what it recorded, and its error's name if it failed.
     fn finish(trace: Trace, op: Operation, attributes: [(str, Attr)], error: Option<str>)
 }
@@ -98,6 +205,7 @@ pub shareable service Telemetry {
 /// Records nothing.
 pub layer Telemetry.Off: Telemetry {
     fn start(op: Operation) -> Trace { Trace {} }
+    fn link(trace: Trace, to: Trace, attributes: [(str, Attr)]) {}
     fn finish(trace: Trace, op: Operation, attributes: [(str, Attr)], error: Option<str>) {}
 }
 
@@ -131,6 +239,8 @@ pub struct HostRule {
     pub attributes: Vec<(str, Attr)> = []
     /// Gets the host label before the suffix, such as an account id.
     pub host_label: Option<str> = .None
+    /// Attributes such a request has under a second name: from, to.
+    pub copies: Vec<(str, str)> = []
 }
 
 pub fn HostRule.read(rule: HostRule, host: str, mut out: Vec<(str, Attr)>) {

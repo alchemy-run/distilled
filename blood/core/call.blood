@@ -222,6 +222,19 @@ priv fn transport_name(e: http.ClientError) -> str {
     }
 }
 
+priv fn port_of(url: str) -> i64 { try { http.parse_url(url)?.port.to_i64() } catch { http.BadUrl { .. } => 0 } }
+
+/// Records an attribute of the call under a second name, when it has it.
+priv fn Record.also(mut r: Record, op: Operation, names: (str, str)) {
+    let found: Option<Attr> = .None
+    for a in op.attributes { if a.0 == names.0 { found = .Some(a.1.clone()) } }
+    for a in r.attributes { if a.0 == names.0 { found = .Some(a.1.clone()) } }
+    if found is .Some(v) { r.set(names.1, v.clone()) }
+}
+
+/// The span of a call: the one that began with its messages, or a new one.
+pub fn span_of(op: Operation) -> Trace needs { Telemetry } { if op.begun is .Some(t) { t.clone() } else { Telemetry.start(op) } }
+
 priv fn host_of(url: str) -> str { try { http.parse_url(url)?.host.clone() } catch { http.BadUrl { .. } => "" } }
 
 priv fn request_of(op: Operation, to: Endpoint, call: Call, trace: Trace) -> http.ClientRequest fails { http.ClientError } {
@@ -352,6 +365,16 @@ priv fn attempts(op: Operation, req: http.ClientRequest, to: Endpoint, whole: bo
     let spent: u64 = 0
     record.set("http.request.method", .Str(http.method_name(req.method)))
     record.set("server.address", .Str(host.clone()))
+    record.set("server.port", .Int(port_of(req.url)))
+    if op.system == "aws-api" && to.sign is .SigV4(k) { record.set("cloud.region", .Str(k.aws_region.clone())) }
+    for rule in op.hosts {
+        if !host.ends_with(rule.suffix) { continue }
+        let told: Vec<(str, Attr)> = []
+        rule.read(host, mut told)
+        for t in told { record.set(t.0, t.1.clone()) }
+        for c in rule.copies { record.also(op, c) }
+    }
+    for c in op.copies { record.also(op, c) }
     loop (n: u64 = 0) {
         let result = try attempt(op, signed(req.clone(), to.sign, std.sys.Clock.wall(), entropy_for(to.sign))?, to, whole, mut record, read)
         let Verdict { transient, throttling, name, hint } = judge(result, to)
@@ -405,7 +428,7 @@ priv fn attempt(op: Operation, req: http.ClientRequest, to: Endpoint, whole: boo
     let (status, headers, body) = http.OpenedResponse.into_parts(move opened)
     record.set("http.response.status_code", .Int(status.to_i64()))
     for h in op.response_headers {
-        if headers.get(h.0) is .Some(v) { record.set(h.1, .Strs([v.clone()])) }
+        if headers.get(h.0) is .Some(v) { record.set(h.1, if h.1.starts_with("http.response.header.") { Attr.Strs([v.clone()]) } else { Attr.Str(v.clone()) }) }
     }
     let ok = status >= 200 && status < 300
     if ok && !whole { return .Open { opened: http.OpenedResponse.new(status, move headers, move body) } }
@@ -440,14 +463,22 @@ priv fn attempt(op: Operation, req: http.ClientRequest, to: Endpoint, whole: boo
 /// names the typed error of a failure, which decides both whether to retry and what to raise.
 pub fn execute<T>(op: Operation, to: Endpoint, call: Call, read: (Failure) -> Match, decode: (http.ClientResponse, Mode) -> Result<T, http.ClientError>) -> Outcome<T>
     needs { Runtime } fails { http.ClientError } {
-    let trace = Telemetry.start(op)
+    execute_noting<T>(op, to, call, { f => read(f) }, { res, mode => decode(res, mode) }, { _, _ => [] })?
+}
+
+/// [[execute]], whose span also gets what `note` reads from the result.
+pub fn execute_noting<T>(op: Operation, to: Endpoint, call: Call, read: (Failure) -> Match, decode: (http.ClientResponse, Mode) -> Result<T, http.ClientError>, note: (Trace, T) -> Vec<(str, Attr)>) -> Outcome<T>
+    needs { Runtime } fails { http.ClientError } {
+    let trace = span_of(op)
     let record = Record {}
     try {
         let req = request_of(op, to, call, trace)?
         match move attempts(op, req, to, true, mut record, read)? {
             .Whole { response } => {
                 let value = match decode(response, Validation.mode()) { .Ok(v) => v, .Err(e) => fail e }
-                Telemetry.finish(trace, op, finished(record), .None)
+                let all = finished(record)
+                if trace.id != 0 { for n in note(trace, value) { all.push(n.clone()) } }
+                Telemetry.finish(trace, op, all, .None)
                 .Done(value)
             }
             .Failed { failure, found } => {
@@ -516,7 +547,7 @@ pub fn undecodable(res: http.ClientResponse, detail: str) -> http.ClientError {
 @inline
 pub fn run<T>(op: Operation, host: str, read: (Failure) -> Match, attempt: (Trace) -> Result<T, Failure>) -> Outcome<T>
     needs { Retry, Telemetry, std.sys.Clock, std.sys.Random } {
-    let trace = Telemetry.start(op)
+    let trace = span_of(op)
     let record = Record {}
     record.set("server.address", .Str(host.clone()))
     let policy = Retry.backoff().with(op.retry)

@@ -50,14 +50,15 @@ priv fn frame_of(e: http.SseEvent, o: SseOptions) -> Frame {
 
 /// A streamed call up to its response: open, or failed.
 priv linear enum Begun {
-    Open { opened: http.OpenedResponse }
+    /// `facts` is what a span that isn't finished yet has recorded.
+    Open { opened: http.OpenedResponse, trace: Trace, facts: Vec<(str, Attr)> }
     Failed { failure: Failure, found: Match }
 }
 
 /// Sends a call whose body is read as it arrives. Its span covers the call up to the response:
 /// the reader decides how long the rest takes.
 priv fn begin(op: Operation, to: Endpoint, call: Call, read: (Failure) -> Match) -> Begun needs { Runtime } fails { http.ClientError } {
-    let trace = Telemetry.start(op)
+    let trace = span_of(op)
     let record = Record {}
     try {
         let req = request_of(op, to, call, trace)?
@@ -67,8 +68,9 @@ priv fn begin(op: Operation, to: Endpoint, call: Call, read: (Failure) -> Match)
                 .Failed { failure, found }
             }
             .Open { opened } => {
-                Telemetry.finish(trace, op, finished(record), .None)
-                .Open { opened }
+                let facts = finished(record)
+                if !op.until_read { Telemetry.finish(trace, op, facts, .None) }
+                .Open { opened, trace: trace.clone(), facts }
             }
             .Whole { .. } => fail http.ClientError.Request { method: call.method, url: without_query(req.url), kind: .Cancelled }
         }
@@ -80,6 +82,24 @@ priv fn begin(op: Operation, to: Endpoint, call: Call, read: (Failure) -> Match)
     }
 }
 
+/// Ends a span that lasts until its stream does.
+priv fn read_to(op: Operation, trace: Trace, facts: Vec<(str, Attr)>, error: Option<str>) needs { Telemetry } {
+    if op.until_read { Telemetry.finish(trace, op, facts, error) }
+}
+
+/// What an item of a stream tells its span.
+priv fn note_item(op: Operation, mut facts: Vec<(str, Attr)>, text: str, began_ns: u64) needs { std.sys.Clock } {
+    if !op.until_read { return }
+    if op.first_item is .Some(name) {
+        let known = false
+        for f in facts { if f.0 == name { known = true } }
+        if !known { facts.push((name.clone(), .Float(std.u64.saturating_sub(std.sys.Clock.now(), began_ns).to_f64() / 1_000_000_000.0))) }
+    }
+    if op.item_facts.len() == 0 { return }
+    let value = std.json.Value.parse(text) ?? .Null
+    for rule in op.item_facts { push_fact(mut facts, rule.name, value, rule.at, rule.how) }
+}
+
 /// Runs a streaming operation, calling `f` with each item as it arrives. The connection closes
 /// when the stream ends or `f` fails, so failing is how a reader stops early. Retries apply until
 /// the response begins; after that a broken stream is the caller's to resume.
@@ -87,10 +107,12 @@ pub fn stream<T: std.Json>(op: Operation, to: Endpoint, call: Call, read: (Failu
     needs { Runtime } fails { http.ClientError, StreamFailed, E } {
     let framed = call.clone()
     framed.accept = framing.media_type()
-    let opened = match move begin(op, to, framed, read)? {
+    let began_ns = std.sys.Clock.now()
+    let (opened, trace, facts) = match move begin(op, to, framed, read)? {
         .Failed { failure, found } => return .Failed { failure, found }
-        .Open { opened } => opened
+        .Open { opened, trace, facts } => (opened, trace, facts)
     }
+    errdefer read_to(op, trace, facts, .Some("_OTHER"))
     let (status, headers, body) = http.OpenedResponse.into_parts(move opened)
     defer http.Client.close_body_quiet(move body)
     let head = http.ClientResponse { status, headers, method: call.method, url: "${to.base_url}${call.target}" }
@@ -108,10 +130,10 @@ pub fn stream<T: std.Json>(op: Operation, to: Endpoint, call: Call, read: (Failu
                     let .Some(e) = event else { break }
                     match frame_of(e, options) {
                         .Skip => {}
-                        .End => return .Done(head.headers.clone())
+                        .End => { read_to(op, trace, facts, .None); return .Done(head.headers.clone()) }
                         .Failure(why) => fail why
-                        .Item(text) => f(item<T>(head, text)?)?
-                        .Last(text) => { f(item<T>(head, text)?)?; return .Done(head.headers.clone()) }
+                        .Item(text) => { note_item(op, mut facts, text, began_ns); f(item<T>(head, text)?)? }
+                        .Last(text) => { note_item(op, mut facts, text, began_ns); f(item<T>(head, text)?)?; read_to(op, trace, facts, .None); return .Done(head.headers.clone()) }
                     }
                 }
             }
@@ -124,7 +146,7 @@ pub fn stream<T: std.Json>(op: Operation, to: Endpoint, call: Call, read: (Failu
                     at += size
                     match event_frame(message, options) {
                         .Failure(why) => fail why
-                        .Item(text) | .Last(text) => f(item<T>(head, text)?)?
+                        .Item(text) | .Last(text) => { note_item(op, mut facts, text, began_ns); f(item<T>(head, text)?)? }
                         .End | .Skip => {}
                     }
                 }
@@ -148,6 +170,7 @@ pub fn stream<T: std.Json>(op: Operation, to: Endpoint, call: Call, read: (Failu
                         let found = read(failure)
                         return .Failed { failure, found }
                     }
+                    read_to(op, trace, facts, .None)
                     return .Done(head.headers.clone())
                 }
                 if at > 0 { pending = pending[at..].to_vec() }
@@ -168,6 +191,7 @@ pub fn stream<T: std.Json>(op: Operation, to: Endpoint, call: Call, read: (Failu
     }
     let rest = std.text.from_utf8_lossy(line.view_of())
     if rest.trim() != "" { f(item<T>(head, rest)?)? }
+    read_to(op, trace, facts, .None)
     .Done(head.headers.clone())
 }
 
@@ -235,7 +259,7 @@ pub fn download(op: Operation, to: Endpoint, call: Call, read: (Failure) -> Matc
     needs { Runtime } fails { http.ClientError, E } {
     match move begin(op, to, call, read)? {
         .Failed { failure, found } => .Failed { failure, found }
-        .Open { opened } => {
+        .Open { opened, .. } => {
             let (_, headers, body) = http.OpenedResponse.into_parts(move opened)
             defer http.Client.close_body_quiet(move body)
             loop {

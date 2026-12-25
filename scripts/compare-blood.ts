@@ -38,6 +38,7 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";
+import * as Tracer from "effect/Tracer";
 import { layerOf } from "../packages/dev/src/codegen/blood-client.ts";
 import { type BloodSdk, bloodSdks } from "../packages/dev/src/codegen/blood-sdks.ts";
 import { segment, str } from "../packages/dev/src/codegen/blood.ts";
@@ -526,6 +527,22 @@ const secrets = (v: any): any =>
         : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, secrets(x)]))
       : v;
 
+const TRACE = "0af7651916cd43dd8448eb211c80319c";
+const SPAN = "b7ad6b7169203331";
+
+/** A tracer that keeps its spans. A tracer of the app's own is what makes the SDK record. */
+const recording = (spans: Tracer.Span[]): Tracer.Tracer =>
+  Tracer.make({
+    span: (options) => {
+      const span = Object.defineProperties(new Tracer.NativeSpan(options), {
+        traceId: { value: TRACE },
+        spanId: { value: SPAN },
+      }) as Tracer.Span;
+      spans.push(span);
+      return span;
+    },
+  });
+
 const effectSends = async (
   sdk: BloodSdk,
   env: Record<string, string>,
@@ -533,6 +550,8 @@ const effectSends = async (
   reply?: Reply,
   all?: Sent[],
   pages = false,
+  /** Collects the spans of the call, whose ids are the ones Blood's tracer gives. */
+  spans?: Tracer.Span[],
 ): Promise<Sent | End | string> => {
   const module: Record<string, any> = await import(path.join(sdk.modules, sample.module));
   const wanted = sample.operation.toLowerCase().replaceAll("_", "");
@@ -619,9 +638,11 @@ const effectSends = async (
         ConfigProvider.ConfigProvider,
         ConfigProvider.fromUnknown({ ...env, ...EFFECT_ENV[sdk.name] }),
       ),
+      spans ? Effect.provideService(Tracer.Tracer, recording(spans)) : (x: any) => x,
       Effect.timeout("10 seconds"),
     ) as Effect.Effect<any, any>,
   );
+  if (spans) return sent ?? "sent nothing";
   if (reply && !pages) {
     if (exit._tag === "Success") return ["ok", ""];
     const error: any = Cause.squash(exit.cause);
@@ -754,6 +775,166 @@ const bodyTestsOf = (
       "",
     ]),
   ].join("\n");
+};
+
+/** Headers each answer has: the ids providers give their requests. */
+const ANSWER_HEADERS = {
+  "x-request-id": "req-1",
+  "request-id": "req-2",
+  "x-amzn-requestid": "amz-1",
+  "x-amz-id-2": "amz-2",
+  "cf-ray": "ray-1",
+  "x-ms-request-id": "ms-1",
+  "x-ms-correlation-request-id": "ms-2",
+};
+
+const spanTestsOf = (
+  pkg: string,
+  name: string,
+  client: string,
+  env: Record<string, string>,
+  samples: readonly Sample[],
+  bodies: readonly string[],
+): string =>
+  [
+    ...testsOf(pkg, name, false, client, env, []).split("\n"),
+    'priv fn word(v: distilled.Attr) -> str { match v { .Str(s) => std.json.encode(s), .Int(n) => "$n", .Float(x) => distilled.num_text(x), .Bool(b) => "$b", .Strs(all) => std.json.encode(all) } }',
+    "",
+    "/// Prints what a span has, as the harness reads it.",
+    "layer Spy(i: u64): distilled.Telemetry needs { std.sys.Stdio } {",
+    `    fn start(op: distilled.Operation) -> distilled.Trace { distilled.Trace { id: 1, trace_id: ${str(TRACE)}, span_id: ${str(SPAN)}, sampled: true } }`,
+    "    fn link(trace: distilled.Trace, to: distilled.Trace, attributes: [(str, distilled.Attr)]) {",
+    '        std.sys.Stdio.eprintln("\\n@+$i ${std.json.encode(to.span_id)}")',
+    "    }",
+    "    fn finish(trace: distilled.Trace, op: distilled.Operation, attributes: [(str, distilled.Attr)], error: Option<str>) {",
+    "        let all: Vec<str> = []",
+    '        for a in op.attributes { all.push("[${std.json.encode(a.0)},${word(a.1)}]") }',
+    '        for a in attributes { all.push("[${std.json.encode(a.0)},${word(a.1)}]") }',
+    '        let kind = match op.kind { .Client => "client", .Producer => "producer", .Consumer => "consumer" }',
+    '        std.sys.Stdio.eprintln("\\n@!$i {\\"name\\":${std.json.encode(op.name)},\\"method\\":${std.json.encode(op.method)},\\"system\\":${std.json.encode(op.system)},\\"kind\\":\\"$kind\\",\\"attributes\\":[${std.text.join(all, ",")}]}")',
+    "    }",
+    "}",
+    "",
+    ...samples.flatMap((s, i) => [
+      `test ${str(`${i} ${s.operation}`)} {`,
+      "    let vars = std.sys.EnvMap.empty()",
+      ...Object.entries(env).map(
+        ([k, v]) => `    vars = std.sys.EnvMap.set(move vars, ${str(k)}, ${str(v)})?`,
+      ),
+      "    provide { std.sys.Env.Fixed(move vars) } {",
+      ...providing(pkg, name, client).config,
+      `        provide { std.sys.SystemStdio, ${providing(pkg, name, client).layers}, distilled.Retry.Off, Spy(${i}), distilled.Validation.Open, std.sys.Clock.Fixed, std.sys.Random.Fixed } {`,
+      ...providing(pkg, name, client).routes,
+      "            let headers = http.ClientHeaders.new()",
+      ...Object.entries({
+        "content-type": bodies[i].startsWith("<") ? "text/xml" : "application/json",
+        ...ANSWER_HEADERS,
+      }).map(([k, v]) => `            headers.set(${str(k)}, ${str(v)}) ?? ()`),
+      `            http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, headers, body: std.bytes.of_str(${str(bodies[i])}) }))`,
+      `            try { let _ = ${s.call.replace(/<T>/g, "<std.json.Value>")} } catch { _ => {} }`,
+      "            let seen = http.ClientStubCtrl.requests()",
+      `            if seen.len() > 0 { show(${i}, seen[seen.len() - 1]) }`,
+      "        }",
+      "    }",
+      "}",
+      "",
+    ]),
+  ].join("\n");
+
+/** What each SDK records of a call that succeeds, and what of it a request carries. */
+const compareSpans = async (
+  sdk: BloodSdk,
+  name: string,
+  env: Record<string, string>,
+  picked: readonly Sample[],
+): Promise<boolean> => {
+  const samples = picked.filter((s) => !s.streams);
+  const source = readFileSync(path.join(repo, "blood", sdk.name, "client.blood"), "utf8");
+  const bodies = samples.map((s) =>
+    s.output === undefined ? "{}" : enveloped(source, s.output).sent,
+  );
+  uncompiled.clear();
+  const said = runTests(sdk.name, samples, (_, client) =>
+    spanTestsOf(sdk.name, name, client, env, samples, bodies),
+  );
+  for (const i of [...uncompiled].slice(0, 5))
+    console.log(said.split("\n").find((l) => l.startsWith("refused") && l.includes(`.${i} `)));
+  const read = (mark: string): Map<number, any[]> => {
+    const out = new Map<number, any[]>();
+    for (const line of said.split("\n")) {
+      const m = /@([@!+])(\d+) (.*)$/.exec(line);
+      if (m?.[1] === mark)
+        out.set(Number(m[2]), [...(out.get(Number(m[2])) ?? []), JSON.parse(m[3])]);
+    }
+    return out;
+  };
+  const [spans, links, requests] = [read("!"), read("+"), read("@")];
+  const lines: string[] = [];
+  let same = 0;
+  for (const [i, s] of samples.entries()) {
+    const theirs: Tracer.Span[] = [];
+    const sent = await effectSends(
+      sdk,
+      env,
+      s,
+      { status: 200, body: bodies[i], headers: { ...ANSWER_HEADERS } },
+      undefined,
+      false,
+      theirs,
+    );
+    const span = theirs.at(-1);
+    const mine = spans.get(i)?.at(-1);
+    const found: string[] = [];
+    const say = (what: string, a: unknown, b: unknown) => {
+      if (sorted(a) !== sorted(b))
+        found.push(`    ${what}:`, `      blood  ${sorted(a)}`, `      effect ${sorted(b)}`);
+    };
+    if (span === undefined && mine === undefined) {
+      same++;
+      continue;
+    }
+    if (mine === undefined || span === undefined) {
+      lines.push(`  ${s.operation} (${s.module}): ${mine ? "effect" : "blood"} recorded nothing`);
+      continue;
+    }
+    say("name", mine.name, span.name);
+    say("kind", mine.kind, span.kind);
+    const ours = Object.fromEntries([
+      ["rpc.system.name", mine.system],
+      ["rpc.method", mine.method],
+      ...mine.attributes,
+    ]);
+    const its = Object.fromEntries(span.attributes);
+    for (const key of new Set([...Object.keys(ours), ...Object.keys(its)]))
+      say(key, ours[key], its[key]);
+    say(
+      "links",
+      links.get(i) ?? [],
+      span.links.map((l) => l.span.spanId),
+    );
+    const request = requests.get(i)?.at(-1);
+    if (request && typeof sent !== "string" && !Array.isArray(sent)) {
+      const header = (n: string) =>
+        request.headers.find(([k]: [string]) => k.toLowerCase() === n)?.[1];
+      for (const n of ["traceparent", "x-amzn-trace-id", "x-amz-client-context"])
+        say(`header ${n}`, header(n), (sent as Sent).headers[n]);
+      if (/traceparent|Root=/.test((sent as Sent).body)) {
+        const plain = (body: string): string => {
+          try {
+            return sorted(JSON.parse(body));
+          } catch {
+            return [...new URLSearchParams(body)].map(String).sort().join("&");
+          }
+        };
+        say("body", plain(request.body), plain((sent as Sent).body));
+      }
+    }
+    if (found.length) lines.push(`  ${s.operation} (${s.module})`, ...found);
+    else same++;
+  }
+  console.log(`${sdk.name}: ${same} of ${samples.length} spans the same`);
+  if (lines.length) console.log(lines.join("\n"));
+  return lines.length === 0;
 };
 
 const sorted = (v: unknown): string =>
@@ -1344,31 +1525,35 @@ globalThis.crypto.getRandomValues = (<T extends ArrayBufferView>(into: T): T => 
 let bad = 0;
 for (const arg of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
   const [pkg, ...services] = arg.split("/");
-  const dir = mkdtempSync(path.join(tmpdir(), "blood-samples-"));
+  // With `--samples=dir` a package is generated once, for every mode that is run on it.
+  const kept = process.argv.find((a) => a.startsWith("--samples="))?.slice("--samples=".length);
+  const dir = kept ?? mkdtempSync(path.join(tmpdir(), "blood-samples-"));
   mkdirSync(dir, { recursive: true });
   try {
     const sdk = bloodSdks(repo).find((s) => s.name === pkg);
     if (sdk === undefined) throw new Error("no SDK has that name");
-    const run = spawnSync(
-      process.execPath,
-      [
-        "--conditions=bun",
-        "--max-old-space-size=12000",
-        path.join(repo, "scripts/generate-blood.ts"),
-        pkg,
-      ],
-      {
-        encoding: "utf8",
-        maxBuffer: 1 << 28,
-        // oxlint-disable-next-line node/no-process-env -- the child runs in this environment
-        env: {
-          ...process.env,
-          BLOOD_SAMPLES: dir,
-          BLOOD_SAMPLES_LEAST: process.argv.includes("--least") ? "1" : "",
+    if (!existsSync(path.join(dir, `${pkg}.json`))) {
+      const run = spawnSync(
+        process.execPath,
+        [
+          "--conditions=bun",
+          "--max-old-space-size=12000",
+          path.join(repo, "scripts/generate-blood.ts"),
+          pkg,
+        ],
+        {
+          encoding: "utf8",
+          maxBuffer: 1 << 28,
+          // oxlint-disable-next-line node/no-process-env -- the child runs in this environment
+          env: {
+            ...process.env,
+            BLOOD_SAMPLES: dir,
+            BLOOD_SAMPLES_LEAST: process.argv.includes("--least") ? "1" : "",
+          },
         },
-      },
-    );
-    if (run.status !== 0) throw new Error(run.stderr.slice(0, 2000));
+      );
+      if (run.status !== 0) throw new Error(run.stderr.slice(0, 2000));
+    }
     const made: {
       name: string;
       env: Record<string, string>;
@@ -1382,6 +1567,11 @@ for (const arg of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
       made.samples = JSON.parse(
         JSON.stringify(made.samples).replaceAll("url a/b&c", "https://ca.example.com/a/b?c=%2F"),
       );
+    const only = process.argv
+      .find((a) => a.startsWith("--only="))
+      ?.slice(7)
+      .split(",");
+    if (only) made.samples = made.samples.filter((s) => only.includes(s.operation));
     if (services.length)
       made.samples = made.samples.filter((s) => services.includes(path.basename(s.module, ".ts")));
     const picked: Sample[] = [];
@@ -1471,6 +1661,10 @@ for (const arg of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
       if (lines.length) console.log(lines.join("\n"));
       continue;
     }
+    if (process.argv.includes("--spans")) {
+      if (!(await compareSpans(sdk, made.name, env, picked))) bad++;
+      continue;
+    }
     if (process.argv.includes("--pages")) {
       if (!(await comparePages(sdk, made.name, env, made.samples))) bad++;
       continue;
@@ -1513,7 +1707,7 @@ for (const arg of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
     bad++;
     console.log(`${arg}: could not compare: ${e instanceof Error ? e.message : String(e)}`);
   } finally {
-    if (!process.env.KEEP) rmSync(dir, { recursive: true, force: true });
+    if (kept === undefined) rmSync(dir, { recursive: true, force: true });
   }
 }
 process.exit(bad ? 1 : 0);
