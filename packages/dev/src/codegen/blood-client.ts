@@ -10,14 +10,13 @@
  * and reads where the markers came out. Nothing goes over the network.
  */
 
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import * as path from "node:path";
 import { getAnn } from "@distilled.cloud/core/annotations";
 import { categoriesKey, isThrottling, isTransientError } from "@distilled.cloud/core/category";
 import { HTTP_STATUS_MAP } from "@distilled.cloud/core/errors";
 import * as core from "@distilled.cloud/core/pagination";
-import { getPropAnn, getProps } from "@distilled.cloud/core/protocol-http";
-import { getErrorMatchers, headerSymbol, httpSymbol } from "@distilled.cloud/core/trait";
+import { getErrorMatchers, httpSymbol } from "@distilled.cloud/core/trait";
 import * as Cause from "effect/Cause";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
@@ -52,12 +51,45 @@ interface Seen {
   readonly bare: boolean;
 }
 
+/** What a variable that need not be set changes. */
+interface Tweak {
+  readonly env: string;
+  /** The one value that does it, for a variable that names one of a few: `production`. */
+  readonly value?: string;
+  readonly seen: Seen;
+  /** What other variables change once this one is set. */
+  readonly inner?: readonly Tweak[];
+}
+
+/** A variable that no header or host shows. */
+interface Setting {
+  readonly env: string;
+  readonly doc: string;
+  /** The path label it stands for when a call leaves that out, and what stands for it. */
+  readonly label?: { readonly member: string; readonly usual: string };
+}
+
+/** One of the client's own hosts, or a service with a client of its own. */
+interface Place {
+  readonly base: Template;
+  readonly tweaks: readonly Tweak[];
+}
+
 export interface BloodClient {
   /** The values the client was read with. */
   readonly env: ReadonlyMap<string, string>;
   readonly required: readonly string[];
   /** What each optional variable changes. */
-  readonly optional: ReadonlyArray<{ readonly env: string; readonly seen: Seen }>;
+  readonly optional: readonly Tweak[];
+  /** What a call reads besides credentials and hosts, such as the region its paths name. */
+  readonly settings?: readonly Setting[];
+  /** The older names of a variable, which are read when it is not set. */
+  readonly aliases: ReadonlyMap<string, readonly string[]>;
+  /**
+   * The variables whose address needs no scheme: `acme.example.com` is `https://acme.example.com`.
+   * With what follows a name alone: `.zendesk.com`, or nothing when a name alone is no address.
+   */
+  readonly addresses: ReadonlyMap<string, string>;
   readonly seen: Seen;
   readonly messageAt: readonly string[];
   readonly codeAt: readonly string[];
@@ -66,13 +98,13 @@ export interface BloodClient {
   /** The base URL of each other host the API's operations name. */
   /** More fields of the endpoint, as Blood source. */
   readonly more?: string;
-  readonly servers: ReadonlyMap<string, Template>;
+  readonly servers: ReadonlyMap<string, Place>;
   /** The headers a public operation sends as well. */
   readonly publicHeaders: readonly string[];
   /** Service modules no operation of which could be called, and why: nothing says how they differ. */
   readonly unread: readonly string[];
   /** Service modules sent to a host, or with headers, of their own. */
-  readonly apart: ReadonlyMap<string, Seen>;
+  readonly apart: ReadonlyMap<string, Seen & { readonly tweaks?: readonly Tweak[] }>;
   /** Why the operations of a service module need a client of their own, by its file. */
   readonly foreign: ReadonlyMap<string, string>;
   /** Why single operations do, by `<module> <operation key>`. */
@@ -198,12 +230,6 @@ export const operationKey = (name: string): string => name.toLowerCase().replace
 const HTTP_ERROR = "distilled-aws/http-error" as any;
 
 /** The headers an operation's own members are sent as. */
-const headerMembers = (op: any): string[] =>
-  getProps(op.input.ast).flatMap((p) => {
-    const header = getPropAnn(p, headerSymbol);
-    return typeof header === "string" ? [header.toLowerCase()] : [];
-  });
-
 /** What the generated TypeScript says of an operation. */
 export interface OperationFacts {
   /** The name `protocol.ts` gives the protocol it is sent with. */
@@ -382,6 +408,11 @@ const guesses = (name: string, i: number): string[] => {
       : [...plain, url, host];
 };
 
+/** Values of the optional variables that take one form only. */
+const OPTIONAL_HINTS: Record<string, readonly string[]> = {
+  LINKEDIN_API_VERSION: ["209912"],
+};
+
 /** Variables that say where a tool keeps its files, not what a call is made with. */
 const IGNORED =
   /^(HOME|PATH|USERPROFILE|XDG_|APPDATA|AWS_(PROFILE|SHARED|CONFIG)|DISTILLED_|NODE_)|_(FILE|PATH|DIR|PROFILE)$/;
@@ -393,6 +424,15 @@ export const probeClient = async (
   apart: boolean,
 ): Promise<BloodClient> => {
   const credentials: Record<string, any> = await import(path.join(sdk.src, "credentials.ts"));
+  // The words its credentials know: what a variable that names one of a few can be. They are
+  // quoted, or the keys of a table of addresses.
+  const source = readFileSync(path.join(sdk.src, "credentials.ts"), "utf8");
+  const words = [
+    ...new Set([
+      ...[...source.matchAll(/"([A-Za-z0-9][\w-]{1,24})"/g)].map((m) => m[1]),
+      ...[...source.matchAll(/^\s+([a-z][\w-]{1,24}):\s*["`]/gm)].map((m) => m[1]),
+    ]),
+  ].filter((w) => !/^[A-Z0-9]+_[A-Z0-9_]+$/.test(w));
   const token = TOKEN_LAYERS[sdk.name];
   const fromEnv =
     layerOf(sdk.name, credentials, (name) =>
@@ -485,6 +525,8 @@ export const probeClient = async (
         main,
         byServer,
         apart ? byModule : new Map(),
+        undefined,
+        words,
       );
       const used = [
         client.seen.base,
@@ -517,6 +559,7 @@ export const probeClient = async (
   if (found === undefined) throw failure;
   // The other ways in: what the SDK asks for once the ones known are not to be had.
   const ways: Way[] = [];
+  const aliases = new Map(found.aliases);
   const banned = new Set(found.required.filter(isSecret));
   const main = found === best ? foundWith : undefined;
   for (let i = 0; main && !token && i < 3; i++) {
@@ -528,13 +571,19 @@ export const probeClient = async (
       const shape = (w: Way): string =>
         JSON.stringify([[...w.seen.headers], [...w.seen.query]]).replace(/\{"env":"[^"]*"\}/g, "#");
       // A variable's older name is no other way.
-      if ([found, ...ways].some((w) => shape(w) === shape(way))) continue;
+      const same = [found, ...ways].find((w) => shape(w) === shape(way));
+      if (same) {
+        const newer = same.required.find((name) => isSecret(name));
+        if (newer && secrets.length === 1 && !aliases.get(newer)?.includes(secrets[0]))
+          aliases.set(newer, [...(aliases.get(newer) ?? []), secrets[0]]);
+        continue;
+      }
       ways.push(way);
     } catch {
       break;
     }
   }
-  return { ...found, ways };
+  return { ...found, ways, aliases };
 };
 
 interface Probe {
@@ -572,6 +621,7 @@ const probeWith = async (
   byModule: ReadonlyMap<string, readonly Probe[]>,
   /** Only to see what is sent with other credentials than those. */
   other?: { readonly known: ReadonlyMap<string, string>; readonly banned: ReadonlySet<string> },
+  words: readonly string[] = [],
 ): Promise<BloodClient> => {
   const { uri } = main;
 
@@ -723,7 +773,6 @@ const probeWith = async (
   };
   const SKIP = new Set([
     "content-type",
-    "user-agent",
     "content-length",
     "traceparent",
     "b3",
@@ -746,9 +795,8 @@ const probeWith = async (
           ([name, value]) =>
             // The runtime names the usual types itself.
             !(name.toLowerCase() === "accept" && /^(application\/json|\*\/\*)$/.test(value)) &&
-            // Nor the tokens and members of the one operation that was called.
-            !SKIP.has(name.toLowerCase()) &&
-            !headerMembers(probe.op).includes(name.toLowerCase()),
+            // Nor the tokens of the one operation that was called.
+            !SKIP.has(name.toLowerCase()),
         )
         .map(([name, value]) => [name, templateOf(value, values)] as const),
     ),
@@ -770,6 +818,8 @@ const probeWith = async (
     foreign: new Map(),
     anonymous: new Set<string>(),
     optional: [],
+    aliases: new Map(),
+    addresses: new Map(),
     messageAt: [],
     codeAt: [],
     resultAt: "",
@@ -780,22 +830,120 @@ const probeWith = async (
   if (other) return { ...nothing, env, required, seen };
 
   // ---- What an optional variable changes ----
-  const optional: Array<{ env: string; seen: Seen }> = [];
-  for (const name of [...asked].filter((a) => !env.has(a) && /^[A-Z][A-Z0-9_]*$/.test(a))) {
-    if (IGNORED.test(name)) continue;
-    index.set(name, index.size);
-    for (const value of guesses(name, index.get(name)!)) {
-      const values = new Map([...env, [name, value]]);
-      const got = await call(values, new Set());
-      const sent = operationSent(got.sent);
-      if (sent === undefined || got.sent.length > 1) continue;
-      const changed = seenOf(sent, values);
-      const same =
-        JSON.stringify([changed.base, [...changed.headers]]) ===
-        JSON.stringify([seen.base, [...seen.headers]]);
-      if (!same) optional.push({ env: name, seen: changed });
+  const shapeOf = (s: Seen): string =>
+    JSON.stringify([s.base, [...s.headers], [...s.query]]).replace(/\{"env":"[^"]*"\}/g, "#");
+  const aliases = new Map<string, string[]>();
+  const alias = (of: string, name: string): void => {
+    aliases.set(of, [...(aliases.get(of) ?? []), name]);
+  };
+  /** The optional variables the credentials look for with `given` set. */
+  const openTo = (given: ReadonlyMap<string, string>): string[] =>
+    [...asked].filter((a) => !given.has(a) && /^[A-Z][A-Z0-9_]*$/.test(a) && !IGNORED.test(a));
+  /** What `probe` is sent with when `given` is set, or nothing when it is not sent. */
+  const sentWith = async (
+    given: ReadonlyMap<string, string>,
+    probe: Probe,
+    values = given,
+  ): Promise<Seen | undefined> => {
+    const got = await call(given, asked, 200, {}, probe);
+    const sent = operationSent(got.sent, probe.uri);
+    return sent === undefined || got.sent.length > 1 ? undefined : seenOf(sent, values, probe);
+  };
+  const differs = (a: Seen, b: Seen): boolean =>
+    JSON.stringify([a.base, [...a.headers], [...a.query]]) !==
+    JSON.stringify([b.base, [...b.headers], [...b.query]]);
+  const tweaksOf = async (
+    probe: Probe,
+    given: ReadonlyMap<string, string>,
+    plain: Seen,
+    nested = false,
+  ): Promise<Tweak[]> => {
+    const out: Tweak[] = [];
+    // A variable can be looked for only once another is set, so this goes on while names turn up.
+    const done = new Set<string>();
+    for (let name; (name = openTo(given).find((n) => !done.has(n))); done.add(name)) {
+      if ([...aliases.values()].some((a) => a.includes(name))) continue;
+      if (!index.has(name)) index.set(name, index.size);
+      let hit = false;
+      for (const value of [...(OPTIONAL_HINTS[name] ?? []), ...guesses(name, index.get(name)!)]) {
+        const changed = await sentWith(new Map([...given, [name, value]]), probe);
+        if (changed === undefined) continue;
+        if (differs(changed, plain)) {
+          const uses = JSON.stringify([changed.base, [...changed.headers], [...changed.query]]);
+          // A value that was refused can still change what is sent.
+          if (!uses.includes(`{"env":"${name}"}`)) break;
+          hit = true;
+          const older = out.find(
+            (o) => o.value === undefined && shapeOf(o.seen) === shapeOf(changed),
+          );
+          if (older) {
+            alias(older.env, name);
+            break;
+          }
+          out.push({ env: name, seen: changed });
+        }
+        break;
+      }
+      if (hit) continue;
+      // One of a few words. The rest change nothing, or are refused.
+      const known = new Set([JSON.stringify([plain.base, [...plain.headers]])]);
+      for (const value of words) {
+        const changed = await sentWith(new Map([...given, [name, value]]), probe, given);
+        if (changed === undefined) continue;
+        const key = JSON.stringify([changed.base, [...changed.headers]]);
+        if (known.has(key)) continue;
+        known.add(key);
+        out.push({ env: name, value, seen: changed });
+      }
+    }
+    if (nested) return out;
+    for (const [i, o] of out.entries()) {
+      if (o.value !== undefined) continue;
+      const set = new Map([
+        ...given,
+        [o.env, (OPTIONAL_HINTS[o.env] ?? guesses(o.env, index.get(o.env)!))[0]] as const,
+      ]);
+      const alone = await sentWith(set, probe);
+      if (alone === undefined || differs(alone, o.seen)) continue;
+      const inner = (await tweaksOf(probe, set, alone, true)).filter(
+        (t) => !out.some((x) => x.env === t.env),
+      );
+      if (inner.length) out[i] = { ...o, inner };
+    }
+    return out;
+  };
+  const optional = await tweaksOf(main, env, seen);
+  // A name that does for a required one.
+  for (const name of openTo(env)) {
+    if (optional.some((o) => o.env === name || o.inner?.some((t) => t.env === name))) continue;
+    for (const of of required) {
+      if (isSecret(of) !== isSecret(name)) continue;
+      const without = new Map([...env].filter(([k]) => k !== of));
+      const changed = await sentWith(new Map([...without, [name, env.get(of)!]]), main);
+      if (changed === undefined || shapeOf(changed) !== shapeOf(seen)) continue;
+      alias(of, name);
       break;
     }
+  }
+
+  // ---- Addresses without a scheme ----
+  const addresses = new Map<string, string>();
+  for (const { name, base, given } of [
+    ...required.map((name) => ({ name, base: seen.base, given: env })),
+    ...optional
+      .filter((o) => o.value === undefined)
+      .map((o) => ({ name: o.env, base: o.seen.base, given: env })),
+  ]) {
+    const [first] = base;
+    if (typeof first === "string" || first === undefined || !("env" in first) || first.env !== name)
+      continue;
+    const at = async (value: string): Promise<string | undefined> =>
+      operationSent((await call(new Map([...given, [name, value]]), new Set())).sent)?.url;
+    if (!(await at("zqhost.example.com"))?.startsWith("https://zqhost.example.com")) continue;
+    addresses.set(
+      name,
+      /^https:\/\/zqhost(\.[a-z0-9.-]+)/.exec((await at("zqhost")) ?? "")?.[1] ?? "",
+    );
   }
 
   // ---- How failures are worded ----
@@ -873,19 +1021,19 @@ const probeWith = async (
     }
   }
   // ---- The other hosts ----
-  const others = new Map<string, Template>();
+  const others = new Map<string, Place>();
   for (const [name, probe] of byServer) {
-    const sent = operationSent((await call(env, new Set(), 200, {}, probe)).sent, probe.uri);
-    if (sent === undefined) continue;
-    others.set(
-      name,
-      templateOf(decodeURI(sent.url.split("?")[0]).slice(0, -probe.uri.length), env),
+    const usual = await sentWith(env, probe);
+    if (usual === undefined) continue;
+    const tweaks = (await tweaksOf(probe, env, usual)).filter(
+      (t) => !equal(t.seen.base, usual.base),
     );
+    others.set(name, { base: usual.base, tweaks });
   }
   // ---- Services with a client of their own ----
   const foreign = new Map<string, string>();
   const anonymous = new Set<string>();
-  const apart = new Map<string, Seen>();
+  const apart = new Map<string, Seen & { readonly tweaks?: readonly Tweak[] }>();
   const unread: string[] = [];
   // What every request says of the client goes with a public one too.
   const publicHeaders = new Set([...seen.headers.keys()].filter((h) => /^accept$/i.test(h)));
@@ -976,6 +1124,7 @@ const probeWith = async (
     );
     if (agree)
       apart.set(name, {
+        tweaks: await tweaksOf(from, env, own),
         base,
         headers: own.headers,
         query: own.query,
@@ -993,6 +1142,8 @@ const probeWith = async (
     anonymous,
     env,
     required,
+    aliases,
+    addresses,
     optional,
     seen,
     messageAt,
@@ -1024,13 +1175,22 @@ const fieldNames = (names: readonly string[], pkg: string): Map<string, string> 
 };
 
 const isSecret = (env: string): boolean =>
-  /KEY|TOKEN|SECRET|PASS|AUTH(?!0)|CREDENTIAL|COOKIE|DSN/.test(env) && !/^AUTH0_DOMAIN$/.test(env);
+  /KEY|TOKEN|SECRET|PASS|AUTH(?!0)|CREDENTIAL|COOKIE|DSN/.test(env) &&
+  !/^AUTH0_DOMAIN$|_(TYPE|SCHEME|URL)$/.test(env);
 
 /** A template as a Blood string, its variables read from `config`. */
-const exprOf = (names: ReadonlyMap<string, string>, t: Template, optional?: string): string => {
+const exprOf = (
+  names: ReadonlyMap<string, string>,
+  t: Template,
+  /** Names bound by a test around it, by variable. */
+  bound: Readonly<Record<string, string>> = {},
+  addresses: ReadonlyMap<string, string> = new Map(),
+): string => {
   const value = (env: string): string => {
-    const base = env === optional ? "v" : `config.${names.get(env)}`;
-    return isSecret(env) ? `${base}.expose()` : base;
+    const base = bound[env] ?? `config.${names.get(env)}`;
+    const whole = isSecret(env) ? `${base}.expose()` : base;
+    const word = addresses.get(env);
+    return word === undefined ? whole : `distilled.address(${whole}, ${str(word)})`;
   };
   const inner = (parts: Template): string =>
     parts
@@ -1045,13 +1205,67 @@ const exprOf = (names: ReadonlyMap<string, string>, t: Template, optional?: stri
   return `"${inner(t)}"`;
 };
 
+/** Every variable that can be left out, whatever it changes. */
+const optionalNames = (client: BloodClient): string[] => {
+  const all = (tweaks: readonly Tweak[]): string[] =>
+    tweaks.flatMap((t) => [t.env, ...all(t.inner ?? [])]);
+  return [
+    ...new Set([
+      ...all(client.optional),
+      ...[...client.servers.values()].flatMap((s) => all(s.tweaks)),
+      ...[...client.apart.values()].flatMap((s) => all(s.tweaks ?? [])),
+      ...(client.settings ?? []).map((s) => s.env),
+    ]),
+  ].filter((name) => !client.required.includes(name));
+};
+
+/** The test a tweak applies by. Its value is `v` inside, and an inner one's is `w`. */
+const whenOf = (names: ReadonlyMap<string, string>, t: Tweak, as = "v"): string =>
+  t.value === undefined
+    ? `if config.${names.get(t.env)} is .Some(${as})`
+    : `if config.${names.get(t.env)} == .Some(${str(t.value)})`;
+
+/** The statements that change `to` from what is sent as `from` to what is sent with `tweaks`. */
+const tweakLines = (
+  names: ReadonlyMap<string, string>,
+  tweaks: readonly Tweak[],
+  from: Seen,
+  indent: string,
+  bound: Readonly<Record<string, string>> = {},
+): string[] =>
+  // An address that is given whole has the last word.
+  [...tweaks]
+    .sort((a, b) => Number(a.value === undefined) - Number(b.value === undefined))
+    .flatMap((t) => {
+      const as = Object.keys(bound).length ? "w" : "v";
+      const own = t.value === undefined ? { ...bound, [t.env]: as } : bound;
+      const text = (x: Template): string => exprOf(names, x, own);
+      const inside = [
+        ...(equal(t.seen.base, from.base) ? [] : [`to.base_url = ${text(t.seen.base)}`]),
+        ...[...t.seen.headers]
+          .filter(([name, x]) => !equal(x, from.headers.get(name)))
+          .map(([name, x]) => `distilled.set_header(mut to, ${str(name)}, ${text(x)})`),
+        ...[...from.headers.keys()]
+          .filter((name) => !t.seen.headers.has(name))
+          .map((name) => `distilled.remove_header(mut to, ${str(name)})`),
+        ...tweakLines(names, t.inner ?? [], t.seen, "", own),
+      ];
+      return inside.length
+        ? [
+            `${indent}${whenOf(names, t, as)} {`,
+            ...inside.map((l) => `${indent}    ${l}`),
+            `${indent}}`,
+          ]
+        : [];
+    });
+
 /** The variables of every sign-in, and of what else the client reads. */
 const namesOf = (client: BloodClient, pkg: string): Map<string, string> =>
   fieldNames(
     [
       ...new Set([
         ...client.required,
-        ...client.optional.map((o) => o.env),
+        ...optionalNames(client),
         ...client.ways.flatMap((w) => w.required),
         ...(client.login?.grants ?? []).flatMap((g) => g.vars.map((v) => v.replace(/\?$/, ""))),
       ]),
@@ -1065,7 +1279,7 @@ export const emitServiceEndpoint = (
   root: string,
   namespace: string,
   client: BloodClient,
-  own: Seen,
+  own: Seen & { readonly tweaks?: readonly Tweak[] },
 ): string => {
   const names = namesOf(client, pkg);
   const headers = [
@@ -1078,17 +1292,18 @@ export const emitServiceEndpoint = (
   ];
   const base = equal(own.base, client.seen.base)
     ? []
-    : [`    to.base_url = ${exprOf(names, own.base)}`];
+    : [`    to.base_url = ${exprOf(names, own.base, {}, client.addresses)}`];
   if (!equal([...own.query], [...client.seen.query])) {
     const pairs = [...own.query].map(
       ([name, t]) => `(${str(name)}, distilled.Secret.new(${exprOf(names, t)}))`,
     );
     headers.push(`    to.query = [${pairs.join(", ")}]`);
   }
+  const changed = tweakLines(names, own.tweaks ?? [], own, "    ");
   if (own.messageAt) headers.push(`    to.message_at = [${own.messageAt.map(str).join(", ")}]`);
   const [q, fails] = client.login ? ["?", " fails { distilled.CredentialsError }"] : ["", ""];
   const body = (from: string, lines: readonly string[]): string[] => [
-    ...(lines.some((l) => l.includes("${config."))
+    ...(lines.some((l) => l.includes("config."))
       ? [`    let config = ${root}.Credentials.resolve()${q}`]
       : []),
     `    let to = ${from}`,
@@ -1101,7 +1316,7 @@ namespace ${namespace}
 
 /// Where this service's requests go: it has a host or headers of its own.
 pub fn endpoint() -> distilled.Endpoint needs { ${root}.Credentials }${fails} {
-${body(`${root}.endpoint()${q}`, [...base, ...headers]).join("\n")}
+${body(`${root}.endpoint()${q}`, [...base, ...headers, ...changed]).join("\n")}
 
 /// [[endpoint]], for operations served from \`place\`.
 pub fn endpoint_at(place: str) -> distilled.Endpoint needs { ${root}.Credentials }${fails} {
@@ -1172,20 +1387,23 @@ export const emitClient = (pkg: string, namespace: string, client: BloodClient):
         ? `.${v.name}`
         : `.${v.name} { ${v.vars.map((x) => plain(x.env)).join(", ")} }`;
 
-  const expr = (t: Template, optional?: string): string => exprOf(names, t, optional);
-  const bases = client.optional.filter(({ seen }) => !equal(seen.base, client.seen.base));
-  const optionals = client.optional.flatMap(({ env, seen }) => {
-    const lines: string[] = [];
-    for (const [name, t] of seen.headers) {
-      if (!equal(t, client.seen.headers.get(name)))
-        lines.push(`        distilled.set_header(mut to, ${str(name)}, ${expr(t, env)})`);
-    }
-    for (const name of client.seen.headers.keys()) {
-      if (!seen.headers.has(name))
-        lines.push(`        distilled.remove_header(mut to, ${str(name)})`);
-    }
-    return lines.length ? [`    if config.${names.get(env)} is .Some(v) {`, ...lines, "    }"] : [];
-  });
+  const expr = (t: Template, optional?: string): string =>
+    exprOf(names, t, optional ? { [optional]: "v" } : {}, client.addresses);
+  // An address that is given whole comes before one that a word stands for.
+  const bases = client.optional
+    .filter(({ seen }) => !equal(seen.base, client.seen.base))
+    .sort((a, b) => Number(a.value !== undefined) - Number(b.value !== undefined));
+  // `Config.base` has said what they change of the address.
+  const optionals = tweakLines(
+    names,
+    client.optional.map((t) => ({
+      ...t,
+      seen: { ...t.seen, base: client.seen.base },
+      inner: t.inner?.map((i) => ({ ...i, seen: { ...i.seen, base: client.seen.base } })),
+    })),
+    client.seen,
+    "    ",
+  );
   const list = (pointers: readonly string[]): string => `[${pointers.map(str).join(", ")}]`;
   // The headers of every sign-in are the endpoint's, and those of one are set for it.
   const own = (t: Template | undefined): boolean =>
@@ -1193,7 +1411,7 @@ export const emitClient = (pkg: string, namespace: string, client: BloodClient):
       typeof p === "string"
         ? false
         : "env" in p
-          ? !shared.includes(p.env) && !client.optional.some((o) => o.env === p.env)
+          ? !shared.includes(p.env) && !optionalNames(client).includes(p.env)
           : own(p.base64),
     ) ?? false;
   const common = [...client.seen.headers].filter(
@@ -1213,6 +1431,12 @@ export const emitClient = (pkg: string, namespace: string, client: BloodClient):
       ? `        ${pattern(v)} => { ${lines.join("; ")} }`
       : `        .${v.name}${v.vars.length ? " { .. }" : ""} => {}`;
   });
+  const spelled = (fn: string, e: string): string => {
+    const older = client.aliases.get(e) ?? [];
+    return older.length
+      ? `distilled.${fn}_of([${[e, ...older].map(str).join(", ")}])`
+      : `distilled.${fn}(${str(e)})`;
+  };
   const read = (e: string, required: boolean): string => {
     const made = login?.derive?.[e];
     if (required && login?.grants.some((g) => g.also?.[e])) return `distilled.env(${str(e)}) ?? ""`;
@@ -1220,26 +1444,44 @@ export const emitClient = (pkg: string, namespace: string, client: BloodClient):
       return `distilled.env(${str(e)}) ?? ${str(made[1]).replace(`{${made[0]}}`, `\${distilled.require_env(${str(made[0])})?}`)}`;
     return isSecret(e)
       ? required
-        ? `distilled.require_secret(${str(e)})?`
-        : `distilled.secret_env(${str(e)})`
+        ? `${spelled("require_secret", e)}?`
+        : spelled("secret_env", e)
       : required
-        ? `distilled.require_env(${str(e)})?`
-        : `distilled.env(${str(e)})`;
+        ? `${spelled("require_env", e)}?`
+        : spelled("env", e);
   };
+  const extras = optionalNames(client);
   const envs = [
     ...shared.map((e) => [e, true] as const),
-    ...client.optional.map((o) => [o.env, false] as const),
+    ...extras.map((e) => [e, false] as const),
   ];
+  /** A variable, its older names, and the words it can be. */
+  const told = (e: string): string => {
+    const all = (tweaks: readonly Tweak[]): Tweak[] =>
+      tweaks.flatMap((t) => [t, ...all(t.inner ?? [])]);
+    const values = [
+      ...new Set(
+        [
+          ...all(client.optional),
+          ...[...client.servers.values()].flatMap((s) => all(s.tweaks)),
+          ...[...client.apart.values()].flatMap((s) => all(s.tweaks ?? [])),
+        ].flatMap((t) => (t.env === e && t.value !== undefined ? [`\`${t.value}\``] : [])),
+      ),
+    ];
+    const names = [e, ...(client.aliases.get(e) ?? [])].map((n) => `\`${n}\``).join(" or ");
+    const doc = client.settings?.find((s) => s.env === e)?.doc;
+    if (doc) return `${names}: ${doc}`;
+    return values.length ? `${names}: ${values.join(" or ")}, in place of the usual one` : names;
+  };
   const fields = [
     ...(several ? ["    pub auth: Auth"] : []),
-    ...shared.map((e) => `    /// \`${e}\`\n    pub ${names.get(e)}: ${typeOf(e)}`),
-    ...client.optional.map(
-      (o) => `    /// \`${o.env}\`\n    pub ${names.get(o.env)}: Option<${typeOf(o.env)}> = .None`,
+    ...shared.map((e) => `    /// ${told(e)}\n    pub ${names.get(e)}: ${typeOf(e)}`),
+    ...extras.map(
+      (e) => `    /// ${told(e)}\n    pub ${names.get(e)}: Option<${typeOf(e)}> = .None`,
     ),
   ];
   const fallible = client.required.length > 0;
-  const lookup = (env: string): string =>
-    `distilled.${isSecret(env) ? "secret_env" : "env"}(${str(env)})`;
+  const lookup = (env: string): string => spelled(isSecret(env) ? "secret_env" : "env", env);
   const signIns = variants
     .map((v) => v.vars.filter((x) => !x.optional).map((x) => x.env))
     .filter((e) => e.length)
@@ -1307,9 +1549,20 @@ pub shareable service Credentials {
 
 ${layers}
 
+${(client.settings ?? [])
+  .flatMap(({ env, label }) =>
+    label
+      ? [
+          `/// The ${label.member} of a call that names none.`,
+          `pub fn usual_${label.member}() -> str needs { Credentials }${fails} { Credentials.resolve()${q}.${names.get(env)} ?? ${str(label.usual)} }`,
+          "",
+        ]
+      : [],
+  )
+  .join("\n")}
 /// The API's base URL, for \`config\`.
 pub fn Config.base(config: Config) -> str {
-${bases.map(({ env, seen }) => `    if config.${names.get(env)} is .Some(v) { return ${expr(seen.base, env)} }`).join("\n")}
+${bases.map((t) => `    ${whenOf(names, t)} { return ${expr(t.seen.base, t.value === undefined ? t.env : undefined)} }`).join("\n")}
     ${expr(client.seen.base)}
 }
 
@@ -1332,8 +1585,26 @@ ${[...(several ? ["    match config.auth {", ...arms, "    }"] : []), ...optiona
 
 /// [[endpoint]], for operations served from \`place\`: a host the API names, or a base URL.
 pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials }${fails} {
-${[...client.servers.values()].some((t) => t.some((p) => typeof p !== "string")) ? `    let config = Credentials.resolve()${q}\n` : ""}    let to = endpoint()${q}
-${[...client.servers].map(([name, t]) => `    if place == ${str(name)} { to.base_url = ${expr(t)} }`).join("\n")}
+${[...client.servers.values()].some((s) => s.tweaks.length || s.base.some((p) => typeof p !== "string")) ? `    let config = Credentials.resolve()${q}\n` : ""}    let to = endpoint()${q}
+${[...client.servers]
+  .flatMap(([name, s]) => {
+    const from = { ...client.seen, base: s.base };
+    const lines = tweakLines(
+      names,
+      s.tweaks.map((t) => ({ ...t, inner: [], seen: { ...from, base: t.seen.base } })),
+      from,
+      "        ",
+    );
+    return lines.length
+      ? [
+          `    if place == ${str(name)} {`,
+          `        to.base_url = ${expr(s.base)}`,
+          ...lines,
+          "    }",
+        ]
+      : [`    if place == ${str(name)} { to.base_url = ${expr(s.base)} }`];
+  })
+  .join("\n")}
     if place.starts_with("https://")${client.seen.base.every((p) => typeof p === "string") ? ` && place != ${exprOf(names, client.seen.base)}` : ""} { to.base_url = place.clone() }
     to
 }

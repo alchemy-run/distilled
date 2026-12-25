@@ -278,6 +278,20 @@ const CLIENT_FACTS: Record<string, Partial<BloodClient>> = {
     more: 'transient_when: "(?i)authentication error|unable to authenticate request|^internal error"',
     messageAt: ["/errors/0/message", "/message", "/error/message", "/error", ""],
   },
+  scaleway: {
+    settings: [
+      {
+        env: "SCW_DEFAULT_REGION",
+        doc: "the region of a call that names none",
+        label: { member: "region", usual: "fr-par" },
+      },
+      {
+        env: "SCW_DEFAULT_ZONE",
+        doc: "the zone of a call that names none",
+        label: { member: "zone", usual: "fr-par-1" },
+      },
+    ],
+  },
   github: { more: 'reset_header: "x-ratelimit-reset",\n        throttled_wait_ms: .Some(60_000)' },
   mailchimp: { more: "words: .Problem" },
   slack: {
@@ -1033,6 +1047,12 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
       namespace,
       system: `${pkg}-api`,
       serviceErrors,
+      labelDefaults: Object.fromEntries(
+        (CLIENT_FACTS[pkg]?.settings ?? []).flatMap(({ label }) =>
+          label ? [[label.member, `${name}.usual_${label.member}()`]] : [],
+        ),
+      ),
+      ...(pkg === "wechat" ? { tokenMember: "access_token" } : {}),
       emptyJsonBody: (operation) =>
         EMPTY_JSON_BODY.has(facts.get(`${module} ${operationKey(operation)}`)?.protocol ?? ""),
       wholeBody: (operation) =>

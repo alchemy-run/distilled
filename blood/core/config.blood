@@ -31,6 +31,34 @@ pub fn secret_env(name: str) -> Option<Secret> needs { std.sys.Env } {
     if env(name) is .Some(value) { .Some(Secret.new(value.clone())) } else { .None }
 }
 
+/// The first of `names` that is set: a variable, then its older names.
+pub fn env_of(names: Vec<str>) -> Option<str> needs { std.sys.Env } {
+    for name in names { if env(name) is .Some(value) { return .Some(value.clone()) } }
+    .None
+}
+
+/// Like `env_of`, for a secret.
+pub fn secret_env_of(names: Vec<str>) -> Option<Secret> needs { std.sys.Env } {
+    if env_of(names) is .Some(value) { .Some(Secret.new(value.clone())) } else { .None }
+}
+
+/// The first of `names` that is set, one of which has to be.
+pub fn require_env_of(names: Vec<str>) -> str needs { std.sys.Env } fails { ConfigError } {
+    if env_of(names) is .Some(value) { return value.clone() }
+    fail ConfigError { message: "${std.text.join(names, " or ")} environment variable is required", key: .Some(names[0].clone()) }
+}
+
+/// Like `require_env_of`, for a secret.
+pub fn require_secret_of(names: Vec<str>) -> Secret needs { std.sys.Env } fails { ConfigError } { Secret.new(require_env_of(names)?) }
+
+/// The URL of an address that can leave its scheme out, or be a name alone, which `rest` follows.
+pub fn address(value: str, rest: str) -> str {
+    let at = trim_slashes(value)
+    if at.contains("://") { return at }
+    if at.contains(".") || at.contains(":") || rest == "" { return "https://$at" }
+    "https://$at$rest"
+}
+
 /// Whether `value` is one DNS host label, or with `dotted` a name made of them. Any other
 /// character in a host can move a request to another host, and no encoding fixes that.
 pub fn is_host_label(value: str, dotted: bool = false) -> bool {

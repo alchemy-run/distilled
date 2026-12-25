@@ -75,6 +75,10 @@ export interface BloodTarget {
   readonly wire?: BloodWire | undefined;
   /** Whether a POST without a body sends `{}`. */
   readonly emptyJsonBody?: (operation: string) => boolean;
+  /** What stands for a path label that a call leaves out, by member. */
+  readonly labelDefaults?: Readonly<Record<string, string>>;
+  /** The query member an operation has when it is sent with the client's token. */
+  readonly tokenMember?: string;
   /** The protobuf schema of an API that speaks only gRPC. */
   readonly grpc?: BloodGrpc;
   /** The file of the service's own `endpoint()`, when it has a host or headers of its own. */
@@ -705,6 +709,13 @@ interface Field {
   readonly binding: Binding;
   readonly doc: string | undefined;
 }
+
+/** How a body that is text is read, by the type it is read as. */
+const TEXT_BODIES: Readonly<Record<string, string>> = {
+  str: "text_body",
+  "Option<str>": "optional_text_body",
+  "distilled.Secret": "secret_text_body",
+};
 
 const typeOf = (f: Field): string =>
   f.kind === "plain"
@@ -2363,6 +2374,15 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         if (parts[i + 1]) body.push(`    target.push(${str(parts[i + 1])})`);
         continue;
       }
+      const usual = target.labelDefaults?.[f.member];
+      if (usual && !f.required) {
+        body.push(
+          `    let named_${label}: str = if req.${f.name} is .Some(v) { "\${${text(f, "v")}}" } else { ${usual} }`,
+          `    distilled.push_label(mut target, ${str(f.member)}, named_${label})?`,
+        );
+        if (parts[i + 1]) body.push(`    target.push(${str(parts[i + 1])})`);
+        continue;
+      }
       const push = (value: string): string =>
         `    distilled.push_${greedy ? "greedy_" : ""}label(mut target, ${str(f.member)}, ${text(f, value)}${f.required ? "" : ", true"})?`;
       body.push(...present(f, (v) => [push(v)]));
@@ -2809,7 +2829,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
             ]),
           );
           const empty =
-            bodyless || verbatim || http.method === "DELETE"
+            bodyless || verbatim || http.method === "DELETE" || target.root === "google"
               ? "http.ClientBody.Empty"
               : 'http.ClientBody.Json { data: "{}" }';
           bodyExpr = `if data.len() == 0 { ${empty} } else { http.ClientBody.${verbatim ? "Text" : "Json"} { data } }`;
@@ -2854,7 +2874,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       } else {
         if (mediaType) say(str(mediaType));
         bodyExpr =
-          bodyless || http.method === "DELETE"
+          bodyless || http.method === "DELETE" || target.root === "google"
             ? 'if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }'
             : "http.ClientBody.Json { data }";
       }
@@ -2954,8 +2974,8 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         ? has(traits, "s3UnwrappedXmlOutput")
           ? `aws.xml_unwrapped<${type}>(res, ${str(outBody[0].wire)})`
           : `aws.xml_body<${type}>(res, [${steps.map(str).join(", ")}])`
-        : type === "str"
-          ? "distilled.text_body(res)"
+        : TEXT_BODIES[type]
+          ? `distilled.${TEXT_BODIES[type]}(res)`
           : http.storage === true
             ? `distilled.json_body<${type}>(azure.from_xml(res, ${str(
                 xmlKind(outPayload ? outPayload.target : output),
@@ -3073,7 +3093,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           ? ""
           : target.root === "azure"
             ? (http.accept ?? "application/json")
-            : (http.accept ?? (download || outType === "str" ? "*/*" : "application/json"));
+            : (http.accept ?? (download || outType in TEXT_BODIES ? "*/*" : "application/json"));
     const call = [
       `method: http.Method.${method}`,
       "target",
@@ -3157,6 +3177,9 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       ...(says.length ? ["    let params: Vec<(str, std.json.Value)> = []", ...says] : []),
       ...planeLines,
       `    let to = ${anonymous && !plane ? `distilled.anonymous(${place})` : place}`,
+      ...(target.tokenMember && !fields.some((f) => f.wire === target.tokenMember)
+        ? ["    to.query = []"]
+        : []),
       ...(target.wholeBody?.(local(op.id)) ? ['    to.result_at = ""'] : []),
       ...(graphql ? [`    to.result_at = ${str(`/data/${graphql.field}`)}`] : []),
       ...(unsigned
@@ -4104,7 +4127,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         continue;
       if (f.member === "nextLink" && token === "nextLink") continue;
       // Without what can be left out, a call shows the defaults.
-      if (target.samples?.least && f.kind !== "plain") continue;
+      if (target.samples?.least && (!f.required || f.kind === "patch")) continue;
       try {
         if (has(f.traits, "console")) {
           literals.push(`${f.name}: .Some(${f.inner}.Remote { console_id: "cd:2" })`);

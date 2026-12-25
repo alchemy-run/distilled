@@ -482,6 +482,17 @@ pub fn text_body(res: http.ClientResponse) -> Result<str, http.ClientError> {
     try res.text()
 }
 
+/// Like `text_body`, for text that can be null.
+pub fn optional_text_body(res: http.ClientResponse) -> Result<Option<str>, http.ClientError> {
+    if (try res.json<Option<str>>()).ok() is .Some(text) { return .Ok(text) }
+    match (try res.text()) { .Ok(text) => .Ok(.Some(text)), .Err(e) => .Err(e) }
+}
+
+/// Like `text_body`, for a secret.
+pub fn secret_text_body(res: http.ClientResponse) -> Result<Secret, http.ClientError> {
+    match text_body(res) { .Ok(text) => .Ok(Secret.new(text)), .Err(e) => .Err(e) }
+}
+
 priv fn decoded<T: std.Json>(res: http.ClientResponse, mode: Mode) -> T fails { http.ClientError } {
     let value = res.json<T>()?
     if mode is .Strict {
