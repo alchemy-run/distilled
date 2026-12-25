@@ -234,3 +234,105 @@ pub fn sign_jwt(k: PrivateKey, alg: Alg, header: Vec<(str, str)>, claims: std.js
     let signed = "${base64url(std.bytes.of_str(head))}.${base64url(std.bytes.of_str(std.json.Value.encode(claims)))}"
     Secret.new("$signed.${base64url(k.sign(alg, std.bytes.of_str(signed), salt)?)}")
 }
+
+/// A new P-256 key as a private JSON Web Key.
+pub fn new_p256_jwk() -> Secret needs { std.sys.Random } fails { std.os.Errno } {
+    loop {
+        let some = std.sys.Random.bytes(32)?
+        let d: [u8; 32] = [0; 32]
+        for i in 0..32 { d[i] = some[i] }
+        if !tls.p256_scalar_valid(d) { continue }
+        let point: [u8; 65] = [0; 65]
+        tls.p256_public_into(d, mut point[..])
+        break Secret.new("{\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"${base64url(point[1..33])}\",\"y\":\"${base64url(point[33..65])}\",\"d\":\"${base64url(d)}\"}")
+    }
+}
+
+/// The primes below 2000, to rule most candidates out by.
+priv fn small_primes() -> Vec<u64> {
+    let out: Vec<u64> = []
+    for n in 3..2000u64 {
+        let whole = true
+        for p in out { if p * p > n { break }; if n % p == 0 { whole = false; break } }
+        if whole && n % 2 == 1 { out.push(n) }
+    }
+    out
+}
+
+const RSA_E: u64 = 65537
+
+priv fn small_mod(n: std.bigint.BigInt, m: u64) -> u64 fails { std.DivByZero } { n.rem(std.bigint.BigInt.from_u64(m))?.to_u64_wrapping() }
+
+/// A prime of `size` bytes, with its top two bits set, that is 3 more than a multiple of 4 and one
+/// more than no multiple of the public exponent.
+priv fn new_prime(size: u64, primes: Vec<u64>) -> std.bigint.BigInt needs { std.sys.Random } fails { std.os.Errno, std.DivByZero } {
+    loop {
+        let some = std.sys.Random.bytes(size)?
+        some[0] = some[0] | 0xC0
+        some[size - 1] = some[size - 1] | 3
+        let start = big(some)
+        let left: Vec<u64> = []
+        for p in primes { left.push(small_mod(start, p)?) }
+        let found: Option<std.bigint.BigInt> = .None
+        for k in 0..4000u64 {
+            let divides = false
+            for i in 0..primes.len() { if (left[i] + 4 * k) % primes[i] == 0 { divides = true; break } }
+            if divides { continue }
+            let n = start.add(std.bigint.BigInt.from_u64(4 * k))
+            if small_mod(n, RSA_E)? == 1 || !is_prime(n, size)? { continue }
+            found = .Some(n)
+            break
+        }
+        if found is .Some(n) && n.bit_len() == size * 8 { break n.clone() }
+    }
+}
+
+/// Miller and Rabin's test of an `n` that is 3 more than a multiple of 4, where each round is one
+/// power.
+priv fn is_prime(n: std.bigint.BigInt, size: u64) -> bool needs { std.sys.Random } fails { std.os.Errno, std.DivByZero } {
+    let one = std.bigint.BigInt.one()
+    let last = n.sub(one)
+    let half = bytes_of(last.shr(1))
+    for round in 0..8u64 {
+        let base = if round == 0 { std.bigint.BigInt.from_u64(2) } else { big(std.sys.Random.bytes(size - 1)?).add(std.bigint.BigInt.from_u64(2)) }
+        let power = mod_pow(base, half, n)?
+        if !power.sub(one).is_zero() && !power.sub(last).is_zero() { return false }
+    }
+    true
+}
+
+priv fn bytes_of(n: std.bigint.BigInt) -> Vec<u8> {
+    let hex = n.to_str_radix(16)
+    let even: str = if hex.len() % 2 == 1 { "0$hex" } else { hex }
+    std.enc.hex_decode_vec(even) ?? []
+}
+
+/// The inverse of the public exponent modulo `m`, which it does not divide: `(k * m + 1) / e`.
+priv fn inverse_e(m: std.bigint.BigInt) -> std.bigint.BigInt fails { std.DivByZero } {
+    let left = small_mod(m, RSA_E)?
+    // The exponent is prime, so a power is `left`'s inverse.
+    let inverse: u64 = 1
+    for _ in 0..RSA_E - 2 { inverse = inverse * left % RSA_E }
+    m.mul(std.bigint.BigInt.from_u64(RSA_E - inverse)).add(std.bigint.BigInt.one()).div(std.bigint.BigInt.from_u64(RSA_E))?
+}
+
+/// A new RSA key of `bits` bits as a private JSON Web Key, with 65537 as its public exponent.
+pub fn new_rsa_jwk(bits: u64 = 2048) -> Secret needs { std.sys.Random } fails { std.os.Errno, BadKey } {
+    let primes = small_primes()
+    let size = std.num.max(bits, 2048) / 16
+    try {
+        let one = std.bigint.BigInt.one()
+        let p = new_prime(size, primes)?
+        let q = new_prime(size, primes)?
+        while p.sub(q).is_zero() { q = new_prime(size, primes)? }
+        let (p1, q1) = (p.sub(one), q.sub(one))
+        let parts = [
+            ("n", p.mul(q)), ("e", std.bigint.BigInt.from_u64(RSA_E)), ("d", inverse_e(p1.mul(q1))?), ("p", p.clone()), ("q", q.clone()),
+            ("dp", inverse_e(p1)?), ("dq", inverse_e(q1)?), ("qi", mod_pow(q, bytes_of(p1.sub(one)), p)?),
+        ]
+        let out: str = "{\"kty\":\"RSA\""
+        for x in parts { out.push(",\"${x.0}\":\"${base64url(bytes_of(x.1))}\"") }
+        out.push("}")
+        Secret.new(out)
+    } catch { std.DivByZero { .. } => fail bad_key("no RSA key could be made"), std.os.Errno { code } => fail std.os.Errno { code } }
+}

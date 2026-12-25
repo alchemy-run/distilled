@@ -1,0 +1,285 @@
+/// ACME (RFC 8555): every request but the first two is a JSON Web Signature by the account's key,
+/// with a nonce the CA gave out, and goes to a URL the CA names in its directory.
+///
+/// ```blood
+/// let key = acme.generate_account_key()?
+/// provide {
+///     http.DnsLookup, http.ClientFetch(http.ClientFetchConfig.default()), distilled.Defaults,
+///     acme.Credentials.Of(acme.Config { directory_url: acme.LETS_ENCRYPT_STAGING, account_key: key }),
+/// } {
+///     let account = acme.new_account(acme.NewAccountRequest { terms_of_service_agreed: .Some(true) })?
+/// }
+/// ```
+namespace acme
+
+pub const LETS_ENCRYPT: str = "https://acme-v02.api.letsencrypt.org/directory"
+pub const LETS_ENCRYPT_STAGING: str = "https://acme-staging-v02.api.letsencrypt.org/directory"
+pub const ZERO_SSL: str = "https://acme.zerossl.com/v2/DV90"
+pub const GOOGLE_TRUST_SERVICES: str = "https://dv.acme-v02.api.pki.goog/directory"
+pub const GOOGLE_TRUST_SERVICES_STAGING: str = "https://dv.acme-v02.test-api.pki.goog/directory"
+
+/// What a CA that asks for one gives out on its dashboard, presented once with `new_account`.
+pub struct Binding {
+    pub key_id: str
+    /// Base64url.
+    pub hmac_key: distilled.Secret
+}
+
+pub struct Config {
+    /// The CA's directory.
+    pub directory_url: str = "https://acme-v02.api.letsencrypt.org/directory"
+    /// The account's private key as a JSON Web Key: P-256, or RSA. [[generate_account_key]] makes one.
+    pub account_key: distilled.Secret
+    /// The `location` of `new_account`'s answer. Until it is known, requests carry the public key.
+    pub account_url: Option<str> = .None
+    pub external_account_binding: Option<Binding> = .None
+}
+
+/// Reads `ACME_ACCOUNT_KEY`, and the optional `ACME_DIRECTORY_URL` (Let's Encrypt without it),
+/// `ACME_ACCOUNT_URL`, and `ACME_EAB_KID` with `ACME_EAB_HMAC_KEY`.
+pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
+    let binding: Option<Binding> = .None
+    if distilled.env("ACME_EAB_KID") is .Some(key_id) && distilled.secret_env("ACME_EAB_HMAC_KEY") is .Some(hmac_key) {
+        binding = .Some(Binding { key_id: key_id.clone(), hmac_key: hmac_key.clone() })
+    }
+    Config {
+        directory_url: distilled.env("ACME_DIRECTORY_URL") ?? LETS_ENCRYPT,
+        account_key: distilled.require_secret("ACME_ACCOUNT_KEY")?,
+        account_url: distilled.env("ACME_ACCOUNT_URL"),
+        external_account_binding: binding,
+    }
+}
+
+/// What a CA said that later calls need.
+pub struct Memory { priv found: Option<Directory> = .None, priv nonce: Option<str> = .None }
+
+/// Where every call reads its credentials, and what it learns about the CA.
+pub shareable service Credentials {
+    fn resolve() -> Config
+    /// The CA's directory, once a call has read it.
+    fn directory() -> Option<Directory>
+    fn keep_directory(found: Directory)
+    /// The last nonce no request has used. It is given out once.
+    fn take_nonce() -> Option<str>
+    fn keep_nonce(nonce: str)
+}
+
+/// Credentials from a `Config`, read once when the layer is provided.
+pub layer Credentials.Of(move config: Config): Credentials {
+    let memory: std.sync.Shared<std.sync.Mutex<Memory>> = std.sync.Shared.new_mutex(Memory {})
+    fn resolve() -> Config { config.clone() }
+    fn directory() -> Option<Directory> { std.sync.Shared.with_mutex(memory, { mut m => m.found.clone() }) }
+    fn keep_directory(found: Directory) { std.sync.Shared.with_mutex(memory, { mut m => m.found = .Some(found.clone()) }) }
+    fn take_nonce() -> Option<str> {
+        std.sync.Shared.with_mutex(memory, { mut m =>
+            let last = m.nonce.clone()
+            m.nonce = .None
+            last
+        })
+    }
+    fn keep_nonce(nonce: str) { std.sync.Shared.with_mutex(memory, { mut m => m.nonce = .Some(nonce.clone()) }) }
+}
+
+/// How the CA words a failure. Where a call goes is the directory's to say, or the caller's.
+pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
+    let config = Credentials.resolve()
+    if !config.directory_url.starts_with("https://") && !config.directory_url.starts_with("http://") {
+        fail distilled.CredentialsError { message: "the ACME directory is not a URL" }
+    }
+    distilled.Endpoint { base_url: "", message_at: ["/detail", "/type"], code_at: ["/type"], hide_text: true, bare_status: true }
+}
+
+priv fn jose_error(message: str) -> distilled.CredentialsError { distilled.CredentialsError { message: message.clone() } }
+
+/// An account key, read once per call.
+priv struct Account { jwk: std.json.Value, key: distilled.PrivateKey }
+
+priv fn account_of(key: distilled.Secret) -> Account fails { distilled.CredentialsError } {
+    let jwk = try { std.json.Value.parse("${key.expose()}")? } catch { _ => fail jose_error("the account key is not a JSON Web Key") }
+    let own = try { distilled.PrivateKey.from_jwk(jwk)? } catch { distilled.BadKey { message } => fail jose_error("the account key can't sign: $message") }
+    Account { jwk, key: own }
+}
+
+priv fn field(v: std.json.Value, name: str) -> str { if v.get_view(name) is .Some(x) { x.as_str() ?? "" } else { "" } }
+
+/// The public half of a key, with its members in RFC 7638's order.
+pub fn public_jwk(jwk: std.json.Value) -> std.json.Value {
+    let names: Vec<str> = if field(jwk, "kty") == "RSA" { ["e", "kty", "n"] } else { ["crv", "kty", "x", "y"] }
+    let out = std.json.object()
+    for name in names { out.push(name, .Str { value: field(jwk, name) }) }
+    out.finish()
+}
+
+priv fn public_text(jwk: std.json.Value) -> str { std.json.Value.encode(public_jwk(jwk)) }
+
+/// The key's RFC 7638 thumbprint.
+pub fn thumbprint(key: distilled.Secret) -> str fails { distilled.CredentialsError } {
+    distilled.base64url(std.crypto.sha256(public_text(account_of(key)?.jwk)))
+}
+
+/// What an `http-01` challenge serves at `/.well-known/acme-challenge/<token>`.
+pub fn key_authorization(token: str, key: distilled.Secret) -> str fails { distilled.CredentialsError } { "$token.${thumbprint(key)?}" }
+
+/// What a `dns-01` challenge's TXT record at `_acme-challenge.<domain>` says.
+pub fn dns_challenge_value(token: str, key: distilled.Secret) -> str fails { distilled.CredentialsError } {
+    distilled.base64url(std.crypto.sha256(key_authorization(token, key)?))
+}
+
+/// A new account key on P-256.
+pub fn generate_account_key() -> distilled.Secret needs { std.sys.Random } fails { std.os.Errno } { distilled.new_p256_jwk()? }
+
+/// A new RSA account key of 2048 bits, for a CA that takes no other. It takes some seconds.
+pub fn generate_rsa_account_key() -> distilled.Secret needs { std.sys.Random } fails { std.os.Errno, distilled.BadKey } { distilled.new_rsa_jwk(2048)? }
+
+priv fn encoded(text: str) -> str { distilled.base64url(std.bytes.of_str(text)) }
+
+priv fn flattened(head: str, payload: str, signature: [u8]) -> str {
+    "{\"protected\":\"$head\",\"payload\":\"$payload\",\"signature\":\"${distilled.base64url(signature)}\"}"
+}
+
+/// The JSON Web Signature of a request to `url`. An empty `payload` is a read.
+priv fn signed(account: Account, url: str, nonce: str, kid: Option<str>, payload: str) -> str fails { distilled.CredentialsError } {
+    let alg = account.key.alg()
+    let who = match kid { .Some(at) => "\"kid\":${std.json.encode(at)}", .None => "\"jwk\":${public_text(account.jwk)}" }
+    let head = encoded("{\"alg\":\"${alg.name()}\",\"nonce\":${std.json.encode(nonce)},\"url\":${std.json.encode(url)},$who}")
+    let body = encoded(payload)
+    let signature = try { account.key.sign(alg, std.bytes.of_str("$head.$body"), [])? } catch { distilled.BadKey { message } => fail jose_error("the account key can't sign: $message") }
+    flattened(head, body, signature)
+}
+
+/// The binding of the account's key to the CA's own (RFC 8555, section 7.3.4).
+priv fn bound(account: Account, url: str, to: Binding) -> str fails { distilled.CredentialsError } {
+    let own = "${to.hmac_key.expose()}"
+    let raw: str = "${own.replace("=", "").replace("+", "-").replace("/", "_")}"
+    let key = try { std.enc.base64_decode_vec(raw, .UrlNoPad)? } catch { std.Malformed { .. } => fail jose_error("the external account binding's key is not base64url") }
+    if key.len() == 0 { fail jose_error("the external account binding's key is not base64url") }
+    let head = encoded("{\"alg\":\"HS256\",\"kid\":${std.json.encode(to.key_id)},\"url\":${std.json.encode(url)}}")
+    let body = encoded(public_text(account.jwk))
+    flattened(head, body, std.crypto.hmac_sha256(key, "$head.$body"))
+}
+
+priv fn asked(method: http.Method, url: str) -> http.ClientRequest {
+    let req = http.ClientRequest { method, url: url.clone(), timeout: http.ClientTimeout.default() }
+    if method is .Get { req.headers.set("accept", "application/json") ?? () }
+    req
+}
+
+/// The CA's directory: the one an earlier call read, or a new one.
+priv fn directory_of(url: str) -> Directory needs { distilled.Runtime, Credentials } fails { http.ClientError, distilled.CredentialsError } {
+    if Credentials.directory() is .Some(found) { return found.clone() }
+    let res = distilled.send(asked(.Get, url))?
+    if res.header("replay-nonce") is .Some(nonce) { Credentials.keep_nonce(nonce) }
+    if res.status >= 400 { fail distilled.CredentialsError { message: "GET $url answered ${res.status}", status: .Some(res.status) } }
+    let found: Directory = match distilled.json_body<Directory>(res, .AdditionalProperties) { .Ok(d) => d, .Err(e) => fail e }
+    Credentials.keep_directory(found)
+    found
+}
+
+priv fn nonce_for(known: Directory) -> str needs { distilled.Runtime, Credentials } fails { http.ClientError, distilled.CredentialsError } {
+    if Credentials.take_nonce() is .Some(nonce) { return nonce.clone() }
+    let res = distilled.send(asked(.Head, known.new_nonce))?
+    match res.header("replay-nonce") {
+        .Some(nonce) if nonce != "" => nonce.clone()
+        _ => fail distilled.CredentialsError { message: "HEAD ${known.new_nonce} returned no Replay-Nonce header", status: .Some(res.status) }
+    }
+}
+
+/// The URL in a call's path, between what comes before and after it.
+priv fn named(target: str, before: str, after: str) -> str {
+    let out: str = ""
+    std.enc.push_percent_decode_lossy(mut out, "${target[before.len()..target.len() - after.len()]}")
+    out
+}
+
+/// The URLs a certificate's `Link` header names as other chains.
+priv fn alternates(link: str) -> Vec<str> {
+    let out: Vec<str> = []
+    for part in link.split(",") {
+        let open = part.find("<") ?? continue
+        let close = part.find_from(">", open) ?? continue
+        let rest = "${part[close + 1..]}".replace(" ", "")
+        if rest.starts_with(";rel=\"alternate\"") || rest.starts_with(";rel=alternate") { out.push("${part[open + 1..close]}") }
+    }
+    out
+}
+
+/// An answer with what its headers say among the members of its body.
+priv fn with_headers(res: http.ClientResponse, target: str) -> http.ClientResponse {
+    let out = res.clone()
+    let whole = std.json.object()
+    if target == "/newNonce" {
+        if res.header("replay-nonce") is .Some(nonce) && nonce != "" { whole.push("replayNonce", .Str { value: nonce.clone() }) }
+    } else if (res.header("content-type") ?? "").contains("pem-certificate-chain") {
+        whole.push("chain", .Str { value: std.text.from_utf8_lossy(res.bytes()) })
+        whole.push("alternates", distilled.to_value(alternates(res.header("link") ?? "")))
+    } else {
+        let at = res.header("location") ?? return out
+        let takes = false
+        for start in ["/newAccount", "/account/", "/newOrder", "/order/", "/finalize/"] { if target.starts_with(start) { takes = true } }
+        if !takes || at == "" { return out }
+        let .Some(.Object { keys, values }) = (try std.json.Value.parse(std.text.from_utf8_lossy(res.bytes()))).ok() else { return out }
+        for i in 0..keys.len() { if keys[i] != "location" { whole.push(keys[i], values[i].clone()) } }
+        whole.push("location", .Str { value: at.clone() })
+    }
+    out.body = std.bytes.of_str(std.json.Value.encode(whole.finish()))
+    out
+}
+
+/// Sends a call the way ACME does. A nonce the CA refuses is traded for the one it answers with,
+/// twice at most.
+pub fn send<T>(op: distilled.Operation, to: distilled.Endpoint, call: distilled.Call, read: (distilled.Failure) -> distilled.Match, decode: (http.ClientResponse, distilled.Mode) -> Result<T, http.ClientError>) -> distilled.Outcome<T>
+    needs { distilled.Runtime, Credentials } fails { http.ClientError, distilled.CredentialsError } {
+    let config = Credentials.resolve()
+    let target = call.target.clone()
+    if target == "/directory" {
+        let plain = distilled.Call { method: .Get, target: "", accept: "application/json" }
+        return distilled.execute(op, at_url(to, config.directory_url), plain, { f => read(f) }, { res, mode => decode(res, mode) })?
+    }
+    let known = directory_of(config.directory_url)?
+    if target == "/newNonce" {
+        let head = distilled.Call { method: .Head, target: "", accept: "" }
+        return distilled.execute(op, at_url(to, known.new_nonce), head, { f => read(f) }, { res, mode => decode(with_headers(res, target), mode) })?
+    }
+    let url: str = match target {
+        "/newAccount" => known.new_account.clone()
+        "/newOrder" => known.new_order.clone()
+        "/revokeCert" => known.revoke_cert.clone()
+        _ => {
+            let start = target.find_from("/", 1) ?? 0
+            let end: str = if target.ends_with("/deactivate") { "/deactivate" } else { "" }
+            named(target, target[..start + 1], end)
+        }
+    }
+    let account = account_of(config.account_key)?
+    let reads = target.starts_with("/order/") || target.starts_with("/cert/") || target.starts_with("/authz/") && !target.ends_with("/deactivate")
+    let payload: str = if reads { "" } else { match call.body { .Json { data } | .Text { data } => data.clone(), _ => "{}" } }
+    if target == "/newAccount" && config.external_account_binding is .Some(b) && !payload.contains("\"externalAccountBinding\"") {
+        payload = "${payload[..payload.len() - 1]}${if payload == "{}" { "" } else { "," }}\"externalAccountBinding\":${bound(account, url, b)?}}"
+    }
+    let kid: Option<str> = if target == "/newAccount" { .None } else { config.account_url.clone() }
+    let place = at_url(to, url)
+    loop (tries: u64 = 0, nonce: str = nonce_for(known)?) {
+        let one = distilled.Call {
+            method: .Post, target: "", accept: "application/json, application/pem-certificate-chain", headers: [("Content-Type", "application/jose+json")],
+            body: http.ClientBody.Text { data: signed(account, url, nonce, kid, payload)? },
+        }
+        let fresh: Option<str> = .None
+        let got = distilled.execute(op, place, one, { f => read(f) }, { res, mode => fresh = res.header("replay-nonce"); decode(with_headers(res, target), mode) })?
+        if got is .Failed { failure, .. } {
+            fresh = failure.response.headers.get("replay-nonce")
+            // The nonce of a refusal is for this request alone.
+            if failure.code == .Some("urn:ietf:params:acme:error:badNonce") {
+                if tries < 2 && fresh is .Some(next) { continue(tries + 1, next.clone()) }
+                break got
+            }
+        }
+        if fresh is .Some(next) && next != "" { Credentials.keep_nonce(next) }
+        break got
+    }
+}
+
+priv fn at_url(to: distilled.Endpoint, url: str) -> distilled.Endpoint {
+    let out = to.clone()
+    out.base_url = url.clone()
+    out
+}

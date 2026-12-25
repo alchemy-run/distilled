@@ -52,6 +52,7 @@ pub layer Credentials.Of(move config: Config): Credentials {
 pub fn endpoint_at(signing_name: str, url: str, signing: str) -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
     distilled.Endpoint {
+        own_host: config.endpoint_url is .Some(_),
         base_url: config.endpoint_url ?? url.replace("{region}", config.aws_region),
         message_at: ["/message", "/Message", "/errorMessage", "/Error/Message", "/Errors/Error/Message"],
         code_at: ["/__type", "/code", "/Code", "/Error/Code", "/Errors/Error/Code"],
@@ -81,10 +82,9 @@ pub fn endpoint_by(signing_name: str, rules: str, params: Vec<(str, std.json.Val
     to
 }
 
-/// `to` for a service that takes a bearer token.
+/// `to` for a service that takes a bearer token: signed, when the caller has none.
 pub fn bearer(move to: distilled.Endpoint) -> distilled.Endpoint needs { Credentials } {
-    to.sign = .None
-    if Credentials.resolve().bearer_token is .Some(token) { distilled.set_header(mut to, "authorization", "Bearer ${token.expose()}") }
+    if Credentials.resolve().bearer_token is .Some(token) { to.sign = .None; distilled.set_header(mut to, "authorization", "Bearer ${token.expose()}") }
     to
 }
 
@@ -97,6 +97,18 @@ pub fn sigv2(move to: distilled.Endpoint) -> distilled.Endpoint {
 /// `to` with each body's hash sent beside its signature.
 pub fn hashed(move to: distilled.Endpoint) -> distilled.Endpoint {
     distilled.send_body_hash(mut to)
+    to
+}
+
+/// `to` for Glacier, which wants its version named and the body's hash beside its signature.
+pub fn glacier(move to: distilled.Endpoint, version: str) -> distilled.Endpoint {
+    distilled.set_header(mut to, "x-amz-glacier-version", version)
+    hashed(to)
+}
+
+/// `to` for API Gateway, which answers HAL unless it is asked for plain JSON.
+pub fn plain_json(move to: distilled.Endpoint) -> distilled.Endpoint {
+    distilled.set_header(mut to, "accept", "application/json")
     to
 }
 

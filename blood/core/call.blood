@@ -33,6 +33,8 @@ pub layer Validation.Open: Validation { fn mode() -> Mode { .AdditionalPropertie
 /// Where a provider's requests go, and how it words a failure.
 pub struct Endpoint {
     pub base_url: str
+    /// Whether the caller named that place, which then serves every operation as it is.
+    pub own_host: bool = false
     /// Credentials and fixed headers. A call's own headers win.
     pub headers: Vec<(str, str)> = []
     /// JSON pointers of the message and the code in an error body, the first that holds one. "" is
@@ -562,8 +564,7 @@ pub fn remove_header(mut to: Endpoint, name: str) {
 /// Puts `prefix` before the host requests go to: `data.` for a service's data plane.
 pub fn prefix_host(mut to: Endpoint, prefix: str) {
     let start = (to.base_url.find("://") ?? 0) + 3
-    // An endpoint set by hand is where the caller wants every request.
-    if to.base_url.contains(".amazonaws.") && !"${to.base_url[start..]}".starts_with(prefix) { to.base_url = "${to.base_url[..start]}$prefix${to.base_url[start..]}" }
+    if !to.own_host && !"${to.base_url[start..]}".starts_with(prefix) { to.base_url = "${to.base_url[..start]}$prefix${to.base_url[start..]}" }
 }
 
 /// `to` without its credentials, for an operation that takes none.

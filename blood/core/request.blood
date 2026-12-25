@@ -193,7 +193,7 @@ pub fn body_md5(body: http.ClientBody) -> str { std.enc.base64_str(std.crypto.md
 pub fn push_checksum(mut headers: Vec<(str, str)>, body: http.ClientBody, required: bool) {
     let named: Option<str> = .None
     for h in headers { if std.text.lower(h.0) == "x-amz-sdk-checksum-algorithm" { named = .Some(std.text.lower(h.1)) } }
-    if named is .None && !required || body is .Empty { return }
+    if named is .None && !required || body is .Empty || body is .Text { data: "" } { return }
     let kind = named ?? "md5"
     let name = if kind == "md5" { "content-md5" } else { "x-amz-checksum-$kind" }
     for h in headers { if std.text.lower(h.0) == name { return } }

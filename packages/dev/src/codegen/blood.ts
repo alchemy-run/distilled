@@ -79,14 +79,24 @@ export interface BloodTarget {
   readonly endpoint?: string | undefined;
   /** The hand-written endpoint of an operation that does not go to the package's. */
   readonly endpointOf?: (name: string, uri: string, server?: string) => BloodEndpoint | undefined;
+  /** The package's own way to send a call, when it does more than core's `execute`: `acme.send`. */
+  readonly send?: string | undefined;
   /** What the package's own `endpoint()` can fail with. */
   readonly endpointFails?: readonly string[];
   /** Why an operation can't be called with the service's client, though the others can. */
   readonly blockedOperation?: (name: string) => string | undefined;
   /** Why no operation of the service can be called with the package's client. */
   readonly blocked?: string | undefined;
+  /** Runs a set of AWS's endpoint rules for a region: undefined where they refuse it. */
+  readonly awsRegions?: (ruleSet: any) => BloodRegions;
   /** Also make up a call of each operation, for `scripts/compare-blood.ts`. */
   readonly samples?: { readonly memberName: (name: string) => string };
+}
+
+/** Where a set of AWS's endpoint rules says each region is. */
+export interface BloodRegions {
+  (region: string): { readonly url: string; readonly properties?: any } | undefined;
+  readonly regions: readonly string[];
 }
 
 /** How a provider spells values, where it differs from the other REST APIs. */
@@ -727,10 +737,7 @@ const awsService = (shapes: ShapeMap): AwsService | undefined => {
   ).find((p) => `aws.protocols#${p}` in traits || `smithy.protocols#${p}` in traits);
   return {
     protocol: protocol ?? refuse("the service speaks no protocol this knows"),
-    signing:
-      traits["aws.auth#sigv4"]?.name ??
-      traits["aws.auth#sigv2"]?.name ??
-      traits["aws.api#service"].endpointPrefix,
+    signing: traits["aws.auth#sigv4"]?.name ?? traits["aws.auth#sigv2"]?.name ?? local(found![0]),
     auth: traits["aws.auth#sigv4"]
       ? "sigv4"
       : traits["aws.auth#sigv2"]
@@ -747,10 +754,6 @@ const awsService = (shapes: ShapeMap): AwsService | undefined => {
   };
 };
 
-/**
- * A service's address by partition, read from the test cases its model
- * carries for its endpoint rules: what AWS says each region resolves to.
- */
 /** A literal as a `std.json.Value`. */
 const jsonValue = (v: unknown): string =>
   typeof v === "string"
@@ -761,16 +764,12 @@ const jsonValue = (v: unknown): string =>
 
 /** An endpoint as the service signs and encodes. */
 const wrapped = (aws: AwsService, at: string): string => {
+  if (aws.auth !== "sigv4") return `aws.${aws.auth}(${at})`;
   // These two check the signature by a hash they are sent.
-  const as =
-    aws.auth !== "sigv4"
-      ? aws.auth
-      : ["S3 Control", "Glacier"].includes(aws.sdkId)
-        ? "hashed"
-        : aws.protocol === "rpcv2Cbor"
-          ? "cbor"
-          : undefined;
-  return as ? `aws.${as}(${at})` : at;
+  if (aws.sdkId === "Glacier") return `aws.glacier(${at}, ${str(aws.version)})`;
+  if (aws.sdkId === "S3 Control") return `aws.hashed(${at})`;
+  if (aws.sdkId === "API Gateway") return `aws.plain_json(${at})`;
+  return aws.protocol === "rpcv2Cbor" ? `aws.cbor(${at})` : at;
 };
 
 /** A service's endpoint rules, when they read more of a call than its region. */
@@ -788,72 +787,86 @@ const rulesFor = (traits: Traits): string | undefined => {
   );
 };
 
-const awsEndpoint = (namespace: string, shapes: ShapeMap, aws: AwsService): string => {
+/**
+ * How the regions of each partition start, its global region, and a region AWS has not opened yet,
+ * for what the ones the rules do not name resolve to. The first is the partition of a region
+ * nothing else matches.
+ */
+const PARTITIONS = [
+  { start: "", global: "aws-global", probe: "us-probe-9" },
+  { start: "us-gov-", global: "aws-us-gov-global", probe: "us-gov-probe-9" },
+  { start: "cn-", global: "aws-cn-global", probe: "cn-probe-9" },
+  { start: "us-iso-", global: "aws-iso-global", probe: "us-iso-probe-9" },
+  { start: "us-isob-", global: "aws-iso-b-global", probe: "us-isob-probe-9" },
+  { start: "us-isof-", global: "aws-iso-f-global", probe: "us-isof-probe-9" },
+  { start: "eu-isoe-", global: "aws-iso-e-global", probe: "eu-isoe-probe-9" },
+  { start: "eusc-", global: "aws-eusc-global", probe: "eusc-de-probe-9" },
+] as const;
+
+/** Where a service is, by region: its own endpoint rules, run for each when this is generated. */
+const awsEndpoint = (
+  namespace: string,
+  shapes: ShapeMap,
+  aws: AwsService,
+  regions: BloodTarget["awsRegions"],
+): string => {
   const traits: Traits = Object.values<any>(shapes).find((s) => s?.type === "service").traits;
   const prefix = traits["aws.api#service"].endpointPrefix ?? aws.signing;
-  const partitionOf = (region: string): string =>
-    ["cn-", "us-gov-", "us-iso-", "us-isob-", "us-isof-", "eu-isoe-", "eusc-"].find((p) =>
-      region.startsWith(p),
-    ) ?? "";
-  const votes = new Map<string, Map<string, string[]>>();
-  for (const t of traits["smithy.rules#endpointTests"]?.testCases ?? []) {
-    const params: Record<string, unknown> = t.params ?? {};
-    const url: unknown = t.expect?.endpoint?.url;
-    const region = params.Region;
-    if (
-      typeof url !== "string" ||
-      typeof region !== "string" ||
-      !/^[a-z]+(-[a-z]+)+-\d$/.test(region)
-    )
-      continue;
-    // Only the plain case: a region, and no other choice made.
-    if (Object.entries(params).some(([k, v]) => k !== "Region" && v !== false && v !== undefined))
-      continue;
-    const scheme = t.expect.endpoint.properties?.authSchemes?.[0];
+  const usual = JSON.stringify([
+    `https://${prefix}.{region}.amazonaws.com`,
+    "{region}",
+    aws.signing,
+  ]);
+  const set = traits["smithy.rules#endpointRuleSet"];
+  const places = set && regions ? regions(set) : undefined;
+  const keyOf = (region: string): string | undefined => {
+    const at = places?.(region);
+    if (!at) return undefined;
+    const scheme = at.properties?.authSchemes?.[0];
     const signing: string = scheme?.signingRegion ?? region;
-    const key = JSON.stringify([
-      url.replaceAll(region, "{region}").replace(/\/$/, ""),
+    return JSON.stringify([
+      at.url.replaceAll(region, "{region}").replace(/\/$/, ""),
       // A global address says where it is signed for, though that is also the region asked for.
-      signing === region && (url.includes(region) || scheme?.signingRegion === undefined)
+      signing === region && (at.url.includes(region) || scheme?.signingRegion === undefined)
         ? "{region}"
         : signing,
+      scheme?.signingName ?? aws.signing,
     ]);
-    const partition = votes.get(partitionOf(region)) ?? new Map<string, string[]>();
-    partition.set(key, [...(partition.get(key) ?? []), region]);
-    votes.set(partitionOf(region), partition);
-  }
-  if (!votes.has("")) {
-    votes.set(
-      "",
-      new Map([[JSON.stringify([`https://${prefix}.{region}.amazonaws.com`, "{region}"]), []]]),
-    );
-  }
-  const call = (key: string): string => {
-    const [url, signing] = JSON.parse(key) as [string, string];
-    const at = `aws.endpoint_at(${str(aws.signing)}, ${str(url)}, ${str(signing)})`;
-    return wrapped(aws, at);
   };
-  // A partition whose only test names one region says it as a template.
-  const lines: string[] = [];
-  for (const [partition, keys] of [...votes].sort(([a], [b]) => b.length - a.length)) {
-    // The address most regions have; of two as common, the one that names the region.
-    const ranked = [...keys].sort(
-      (a, b) =>
-        b[1].length - a[1].length ||
-        Number(b[0].includes("{region}.")) - Number(a[0].includes("{region}.")),
-    );
-    // Regions that differ from the rest of their partition.
-    for (const [key, regions] of ranked.slice(1)) {
-      lines.push(
-        `    if [${regions.map(str).join(", ")}].contains_text(at) { return ${call(key)} }`,
-      );
-    }
-    lines.push(
-      partition
-        ? `    if at.starts_with(${str(partition)}) { return ${call(ranked[0][0])} }`
-        : `    ${call(ranked[0][0])}`,
-    );
+  const call = (key: string): string => {
+    const [url, signing, name] = JSON.parse(key) as [string, string, string];
+    return wrapped(aws, `aws.endpoint_at(${str(name)}, ${str(url)}, ${str(signing)})`);
+  };
+  const partitionOf = (region: string): string =>
+    PARTITIONS.slice(1).find((p) => region.startsWith(p.start) || region === p.global)?.start ?? "";
+  const main = keyOf(PARTITIONS[0].probe) ?? keyOf("us-east-1") ?? usual;
+  const templates = new Map(PARTITIONS.map((p) => [p.start as string, keyOf(p.probe) ?? main]));
+  const own = new Map<string, string[]>();
+  for (const region of places?.regions ?? []) {
+    const key = keyOf(region);
+    if (!key || key === templates.get(partitionOf(region))) continue;
+    // The same place, said of its region by name.
+    const [url, signing, name] = JSON.parse(templates.get(partitionOf(region))!) as string[];
+    if (
+      key.replaceAll("{region}", region) ===
+      JSON.stringify([url, signing, name]).replaceAll("{region}", region)
+    )
+      continue;
+    own.set(key, [...(own.get(key) ?? []), region]);
   }
+  const lines: string[] = [
+    ...[...own].map(
+      ([key, list]) =>
+        `    if [${list.map(str).join(", ")}].contains_text(at) { return ${call(key)} }`,
+    ),
+    ...[...templates]
+      .filter(([, key]) => key !== main)
+      .map(
+        ([p, key]) =>
+          `    if at.starts_with(${str(p)}) || at == ${str(PARTITIONS.find((x) => x.start === p)!.global)} { return ${call(key)} }`,
+      ),
+    `    ${call(main)}`,
+  ];
   const rules = rulesFor(traits);
   const text = lines.map((l) =>
     l.replace(/\[([^\]]*)\]\.contains_text\(at\)/, (_, list: string) =>
@@ -972,7 +985,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
   const ownEndpoint: string | undefined = blocked
     ? undefined
     : aws
-      ? awsEndpoint(target.namespace, shapes, aws)
+      ? awsEndpoint(target.namespace, shapes, aws, target.awsRegions)
       : target.endpoint;
 
   // A stream's exceptions arrive as failures, not as events.
@@ -2502,6 +2515,15 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         ...present(f, (v) => {
           if (has(f.traits, "jsonHeader"))
             return [`    headers.push((${wire}, std.json.encode(${v})))`];
+          // A header of a media type of its own is sent as base64.
+          if (
+            aws &&
+            f.inner === "str" &&
+            (has(f.traits, "mediaType") || has(def?.traits, "mediaType"))
+          )
+            return [
+              `    headers.push((${wire}, std.enc.base64_str(std.bytes.of_str(${v}), .Standard)))`,
+            ];
           if (def?.type === "list" || def?.type === "set") {
             const inner = typeRef(def.member.target);
             const item = text({ target: def.member.target, inner }, "item");
@@ -2668,8 +2690,17 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           bodyExpr = "http.ClientBody.Bytes { data }";
         } else {
           // Text of a declared media type is the body as it is.
-          const verbatim = payload.inner === "str" && http.bodyMediaType !== undefined;
-          if (mediaType) say(str(mediaType));
+          const verbatim =
+            payload.inner === "str" && (aws !== undefined || http.bodyMediaType !== undefined);
+          const textType =
+            aws && verbatim
+              ? String(
+                  traitOf(payload.traits, "mediaType") ??
+                    traitOf(shapes[payload.target]?.traits ?? {}, "mediaType") ??
+                    "text/plain",
+                )
+              : mediaType;
+          if (textType) say(str(textType));
           bodyLines.push(
             '    let data: str = ""',
             ...present(payload, (v) => [
@@ -2999,10 +3030,11 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     /** Whether the body is streamed, so that its signature leaves it out. */
     const unsigned =
       aws !== undefined &&
-      (has(traits, "unsignedPayload") ||
-        (payload !== undefined &&
-          has(shapes[payload.target]?.traits, "streaming") &&
-          !SIGNS_STREAMS.has(aws.sdkId)));
+      payload !== undefined &&
+      has(shapes[payload.target]?.traits, "streaming") &&
+      !SIGNS_STREAMS.has(aws.sdkId)
+        ? payload
+        : undefined;
     const placedLabels = labels.filter((f) => has(f.traits, "contextParam") && f.inner === "str");
     const file = by("media")[0];
     const upload =
@@ -3021,7 +3053,13 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       ...planeLines,
       `    let to = ${anonymous && !plane ? `distilled.anonymous(${place})` : place}`,
       ...(graphql ? [`    to.result_at = ${str(`/data/${graphql.field}`)}`] : []),
-      ...(unsigned ? ["    distilled.leave_body_unsigned(mut to)"] : []),
+      ...(unsigned
+        ? [
+            unsigned.kind === "plain"
+              ? "    distilled.leave_body_unsigned(mut to)"
+              : `    if req.${unsigned.name} is .Some(_) { distilled.leave_body_unsigned(mut to) }`,
+          ]
+        : []),
       ...hostLines,
       ...body,
       ...(says.length && placedLabels.length
@@ -3226,7 +3264,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       `${vis} fn ${fnName}${graphql?.generic ? "<T: distilled.graphql.Selection + std.Json>" : ""}(req: ${reqType}) -> ${type}`,
       ...effects(),
       ...setup,
-      `    match move distilled.execute(op, ${endpointExpr}, call, ${read}, ${decoding})? {`,
+      `    match move ${target.send ?? "distilled.execute"}(op, ${endpointExpr}, call, ${read}, ${decoding})? {`,
       "        .Done(value) => value",
       ...raise,
       "    }",

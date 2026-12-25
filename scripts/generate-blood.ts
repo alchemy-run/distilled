@@ -40,6 +40,7 @@ import {
   segment,
   str,
   type BloodMatcher,
+  type BloodRegions,
   type BloodSample,
   type BloodService,
   type BloodSse,
@@ -53,6 +54,23 @@ import { inheritServiceErrors } from "../packages/dev/src/codegen/operations.ts"
 import { splitByStability } from "../packages/dev/src/codegen/stability.ts";
 
 const repo = path.resolve(import.meta.dirname, "..");
+
+/** AWS's endpoint rules, run by the compiler its TypeScript SDK is generated with. */
+const awsRules = async (): Promise<(ruleSet: any) => BloodRegions> => {
+  const { compileRuleSet } = await import("../packages/aws/scripts/compile-rules.ts");
+  const { partitionsData } = await import("../packages/s3/src/rules-engine/aws-functions.ts");
+  const regions = [...new Set(partitionsData.partitions.flatMap((p) => Object.keys(p.regions)))];
+  return (ruleSet) => {
+    const resolve = compileRuleSet(ruleSet);
+    return Object.assign(
+      (region: string) => {
+        const found = resolve({ Region: region });
+        return found.type === "endpoint" ? found.endpoint : undefined;
+      },
+      { regions },
+    );
+  };
+};
 const GENERATED = "// AUTO-GENERATED";
 
 /**
@@ -793,6 +811,12 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
   let anonymous: ReadonlySet<string> = new Set();
   let env: Record<string, string> = {};
   const samples: Array<BloodSample & { module: string }> = [];
+  // A client that does more with a call than core does has a `send` of its own.
+  const ownClient = path.join(out, "client.blood");
+  const sends =
+    existsSync(ownClient) &&
+    /^pub fn send<T>\(op: distilled\.Operation/m.test(readFileSync(ownClient, "utf8"));
+  const awsRegions = pkg === "aws" ? await awsRules() : undefined;
   if (!manualClient) {
     try {
       const servers = new Set<string>();
@@ -944,8 +968,10 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
       serviceErrors,
       emptyJsonBody: (operation) =>
         EMPTY_JSON_BODY.has(facts.get(`${module} ${operationKey(operation)}`)?.protocol ?? ""),
+      send: sends ? `${name}.send` : undefined,
       strategyOf: (operation) => facts.get(`${module} ${operationKey(operation)}`)?.strategy,
       lastItemCursor: pkg === "resend" || pkg === "stripe",
+      ...(awsRegions ? { awsRegions } : {}),
       ...(SAMPLES ? { samples: { memberName: memberName ?? ((n: string) => n) } } : {}),
     });
     const dir = at.join("/");

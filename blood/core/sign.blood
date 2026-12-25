@@ -96,8 +96,8 @@ pub fn signed(move req: http.ClientRequest, signer: Signer, at: std.time.Timesta
 priv fn sigv4(mut req: http.ClientRequest, url: http.Url, k: SigV4, at: std.time.Timestamp) fails { http.InvalidHeader } {
     let time = basic_time(at)
     let date = time[..8]
-    // S3 takes a request without a body unsigned, and only it does.
-    let bare = k.signing_name == "s3" && !k.hash_payload && req.body is .Empty
+    // S3 takes a request with its body unsigned, and only it does.
+    let bare = k.signing_name == "s3" && !k.hash_payload && req.headers.get("x-amz-content-sha256") is .None
     let payload: str = if k.unsigned_payload || bare { "UNSIGNED-PAYLOAD" } else { req.headers.get("x-amz-content-sha256") ?? hex_sha256(body_bytes(req.body)) }
     req.headers.set("x-amz-date", time)?
     if k.session_token is .Some(t) { req.headers.set("x-amz-security-token", t.expose())? }
@@ -125,7 +125,10 @@ priv fn sigv4(mut req: http.ClientRequest, url: http.Url, k: SigV4, at: std.time
     let path = "${url.target[..mark]}"
     // Every service but S3 signs the path encoded a second time.
     let encoded: str = ""
-    if k.signing_name == "s3" || k.signing_name == "s3express" { encoded = path } else {
+    if k.signing_name == "s3" || k.signing_name == "s3express" {
+        // S3 reads the path before it checks it, so a slash in a name is a slash.
+        encoded = path.replace("%2F", "/")
+    } else {
         let first = true
         for part in path.split("/") {
             if !first { encoded.push("/") }
@@ -133,11 +136,17 @@ priv fn sigv4(mut req: http.ClientRequest, url: http.Url, k: SigV4, at: std.time
             std.enc.push_percent(mut encoded, part, .Component)
         }
     }
-    let query: Vec<str> = []
+    // By name, then by value: `domain=` is before `domain-owner=`, though `=` is after `-`.
+    let named: Vec<(str, str)> = []
     if mark < url.target.len() {
-        for p in "${url.target[mark + 1..]}".split("&") { if p != "" { query.push(if p.contains("=") { p.clone() } else { "$p=" }) } }
+        for p in "${url.target[mark + 1..]}".split("&") {
+            let at_sign = p.find("=") ?? p.len()
+            if at_sign > 0 { named.push(("${p[..at_sign]}", if at_sign < p.len() { "${p[at_sign + 1..]}" } else { "" })) }
+        }
     }
-    query.sort()
+    named.sort_by { a, b => a.0.cmp(b.0).then(a.1.cmp(b.1)) }
+    let query: Vec<str> = []
+    for p in named { query.push("${p.0}=${p.1}") }
     let request = "${http.method_name(req.method)}\n$encoded\n${std.text.join(query, "&")}\n$canonical\n$signed_names\n$payload"
     if many {
         let scope = "$date/${k.signing_name}/aws4_request"

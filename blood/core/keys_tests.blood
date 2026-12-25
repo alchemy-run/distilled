@@ -56,3 +56,33 @@ test "a key that is not one is refused without quoting it" {
     }
     assert said != "" && !said.contains("AAAA") && !said.contains("secret")
 }
+
+test "a new P-256 key signs, and its public half is its own" {
+    provide { std.sys.Random.Fixed } {
+        let jwk = std.json.Value.parse("${new_p256_jwk()?.expose()}")?
+        let key = PrivateKey.from_jwk(jwk)?
+        let signature = key.sign(.Es256, std.bytes.of_str("m"), [])?
+        let point: Vec<u8> = [4]
+        point.push_bytes(std.enc.base64_decode_vec(text_at(jwk, "/x") ?? "", .UrlNoPad)?)
+        point.push_bytes(std.enc.base64_decode_vec(text_at(jwk, "/y") ?? "", .UrlNoPad)?)
+        assert signature.len() == 64
+        assert tls.ec_point_valid(.P256, point)
+    }
+}
+
+/// Draws that move on from call to call.
+priv layer MovingRandom: std.sys.Random {
+    let drawn: std.sync.Shared<std.sync.Mutex<u64>> = std.sync.Shared.new_mutex(0u64)
+    fn bytes(n: u64) -> Vec<u8> fails { std.os.Errno } {
+        let seed = std.sync.Shared.with_mutex(drawn, { mut d => d += 1; d })
+        std.rand.stream_bytes(seed, n)
+    }
+}
+
+test "a new RSA key signs" {
+    provide { MovingRandom } {
+        let jwk = std.json.Value.parse("${new_rsa_jwk()?.expose()}")?
+        let key = PrivateKey.from_jwk(jwk)?
+        assert key.sign(.Rs256, std.bytes.of_str("m"), [])?.len() == 256
+    }
+}

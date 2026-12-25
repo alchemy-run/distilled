@@ -26,7 +26,7 @@ pub enum Framing {
 
 /// The `Accept` a streaming call sends.
 pub fn Framing.media_type(f: Framing) -> str {
-    match f { .Sse(_) => "text/event-stream", .Ndjson => "application/x-ndjson", .EventStream(_) => "application/vnd.amazon.eventstream", .Exec => "" }
+    match f { .Sse(_) => "text/event-stream", .Ndjson => "application/x-ndjson", .EventStream(_) => "", .Exec => "" }
 }
 
 /// An event that reported a failure after the stream had begun.

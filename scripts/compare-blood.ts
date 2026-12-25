@@ -79,8 +79,21 @@ const LAYERS: Record<
   },
 };
 
+/** A throwaway RSA key as a JWK. Its signatures, unlike those of P-256, are the same each time. */
+const rsaJwk = (): string =>
+  JSON.stringify(
+    crypto.generateKeyPairSync("rsa", { modulusLength: 2048 }).privateKey.export({ format: "jwk" }),
+  );
+
 /** The environment of a package whose Blood client is written by hand. */
 const ENV: Record<string, Record<string, string>> = {
+  acme: {
+    ACME_ACCOUNT_KEY: rsaJwk(),
+    ACME_DIRECTORY_URL: "https://ca.example.com/directory",
+    ACME_ACCOUNT_URL: "https://ca.example.com/acct/1",
+    ACME_EAB_KID: "eab-1",
+    ACME_EAB_HMAC_KEY: "c2VjcmV0LXNlY3JldA",
+  },
   azure: { AZURE_BEARER_TOKEN: "tok_test", AZURE_SUBSCRIPTION_ID: "sub_test" },
   boxd: { BOXD_API_KEY: "bxd_test" },
   bluesky: { BLUESKY_IDENTIFIER: "me.example.com", BLUESKY_APP_PASSWORD: "pw" },
@@ -408,10 +421,21 @@ const providing = (
   pkg: string,
   name: string,
   client: string,
-): { readonly config: readonly string[]; readonly layers: string } => {
+): {
+  readonly config: readonly string[];
+  readonly layers: string;
+  readonly routes: readonly string[];
+} => {
   const reads = client.includes("pub fn Config.from_env");
   const fallible = /fn Config\.from_env\(\)[^{]*needs \{[^}]*\}\s*fails/.test(client);
   return {
+    routes: Object.entries(ROUTES[pkg] ?? {}).flatMap(([url, r], i) => [
+      `            let said${i} = http.ClientHeaders.new()`,
+      ...Object.entries(r.headers ?? {}).map(
+        ([k, v]) => `            said${i}.set(${str(k)}, ${str(v)}) ?? ()`,
+      ),
+      `            http.ClientStubCtrl.add_route(http.StubRoute.any(.Url { url: ${str(url)} }, .Ok { status: ${r.status}, headers: said${i}, body: std.bytes.of_str(${str(r.body)}) }))`,
+    ]),
     config: reads ? [`        let config = ${name}.Config.from_env()${fallible ? "?" : ""}`] : [],
     layers: [
       "http.Client.Stub(http.ClientStubConfig.empty())",
@@ -437,6 +461,27 @@ const TOKENS: Record<string, string> = {
   bluesky: '{"accessJwt":"a.b.c","refreshJwt":"d.e.f","did":"did:plc:1"}',
   onepassword: '{"access_token":"a.b.c","expires_in":900}',
   azure: '{"access_token":"a.b.c","refresh_token":"d.e.f"}',
+};
+
+/** What an SDK reads before its calls, by URL. */
+const ROUTES: Record<string, Record<string, Reply>> = {
+  acme: {
+    "https://ca.example.com/directory": json(
+      200,
+      Object.fromEntries(
+        ["newNonce", "newAccount", "newOrder", "revokeCert"].map((n) => [
+          n,
+          `https://ca.example.com/${n}`,
+        ]),
+      ),
+      { "replay-nonce": "n-1" },
+    ),
+    "https://ca.example.com/newNonce": {
+      status: 200,
+      body: "",
+      headers: { "replay-nonce": "n-1" },
+    },
+  },
 };
 
 /** The most pages a walk is followed for. */
@@ -481,9 +526,18 @@ const effectSends = async (
       : Layer.empty;
   const extra = (await EXTRA[sdk.name]?.effect(sdk.src)) ?? Layer.empty;
   let sent: Sent | undefined;
+  let routed: Sent | undefined;
   const client = HttpClient.make((request) =>
     Effect.gen(function* () {
       const web = yield* HttpClientRequest.toWeb(request).pipe(Effect.orDie);
+      const route = ROUTES[sdk.name]?.[web.url];
+      if (route) {
+        routed = { method: web.method, url: web.url, headers: { ...request.headers }, body: "" };
+        return HttpClientResponse.fromWeb(
+          request,
+          new Response(route.body || null, { status: route.status, headers: route.headers }),
+        );
+      }
       const own = request.body as { readonly body?: unknown };
       // A web request can't have a body on a GET, and some APIs document one.
       const body =
@@ -545,7 +599,7 @@ const effectSends = async (
     if (String(error?.message).startsWith("No error code found")) return ["Unknown", ""];
     return [String(error?._tag ?? error?.name), String(error?.message ?? "")];
   }
-  return sent ?? `sent nothing: ${JSON.stringify(exit).slice(0, 300)}`;
+  return sent ?? routed ?? `sent nothing: ${JSON.stringify(exit).slice(0, 300)}`;
 };
 
 const testsOf = (
@@ -592,6 +646,7 @@ const testsOf = (
       "    provide { std.sys.Env.Fixed(move vars) } {",
       ...providing(pkg, name, client).config,
       `        ${grpc ? "provide { std.sys.Host, http.DnsLookup } { " : ""}provide { ${providing(pkg, name, client).layers}, distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {`,
+      ...providing(pkg, name, client).routes,
       "            http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, body: std.bytes.of_str(" +
         str(answer ?? "{}") +
         ") }))",
@@ -599,7 +654,7 @@ const testsOf = (
       "            let seen = http.ClientStubCtrl.requests()",
       all
         ? `            provide { std.sys.SystemStdio } { for n in 0..seen.len() { show(${i} * 100 + n, seen[n]) } }`
-        : `            if seen.len() > 0 { provide { std.sys.SystemStdio } { show(${i}, seen[${answer ? "seen.len() - 1" : "0"}]) } }`,
+        : `            if seen.len() > 0 { provide { std.sys.SystemStdio } { show(${i}, seen[${answer || ROUTES[pkg] ? "seen.len() - 1" : "0"}]) } }`,
       `        }${grpc ? " }" : ""}`,
       "    }",
       "}",
@@ -652,6 +707,7 @@ const bodyTestsOf = (
       "    provide { std.sys.Env.Fixed(move vars) } {",
       ...providing(pkg, name, client).config,
       `        provide { ${providing(pkg, name, client).layers}, distilled.Retry.Off, distilled.Telemetry.Off, distilled.Validation.Of(distilled.Mode.Strict), std.sys.Clock.Fixed, std.sys.Random.Fixed, std.sys.SystemStdio } {`,
+      ...providing(pkg, name, client).routes,
       `            http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, body: std.bytes.of_str(${str(enveloped(client, s.output).sent)}) }))`,
       "            try {",
       `                let got = ${s.call}`,
@@ -887,6 +943,7 @@ const replyTestsOf = (
       "    provide { std.sys.Env.Fixed(move vars) } {",
       ...providing(pkg, name, client).config,
       `        provide { ${providing(pkg, name, client).layers}, distilled.Retry.Off, distilled.Telemetry.Off, distilled.Validation.Open, std.sys.Clock.Fixed, std.sys.Random.Fixed, std.sys.SystemStdio } {`,
+      ...providing(pkg, name, client).routes,
       "            let all = canned()",
       "            for n in 0..all.len() {",
       "                let headers = http.ClientHeaders.new()",
@@ -1218,6 +1275,11 @@ for (const arg of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
       samples: Sample[];
     } = JSON.parse(readFileSync(path.join(dir, `${pkg}.json`), "utf8"));
     const env = ENV[pkg] ?? made.env;
+    // ACME's calls are sent to a URL the CA gave out.
+    if (pkg === "acme")
+      made.samples = JSON.parse(
+        JSON.stringify(made.samples).replaceAll("url a/b&c", "https://ca.example.com/a/b?c=%2F"),
+      );
     if (services.length)
       made.samples = made.samples.filter((s) => services.includes(path.basename(s.module, ".ts")));
     const picked: Sample[] = [];
