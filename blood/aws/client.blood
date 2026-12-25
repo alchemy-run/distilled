@@ -61,7 +61,7 @@ pub fn endpoint_at(signing_name: str, url: str, signing: str) -> distilled.Endpo
         base_url: config.endpoint_url ?? url.replace("{region}", config.aws_region),
         message_at: ["/message", "/Message", "/errorMessage", "/Error/Message", "/Errors/Error/Message"],
         code_at: ["/__type", "/code", "/Code", "/Error/Code", "/Errors/Error/Code"],
-        code_header: "x-amzn-errortype", text_codes: true, cloud_region: config.aws_region.clone(),
+        code_header: "x-amzn-errortype", text_codes: true, list_messages: true, cloud_region: config.aws_region.clone(),
         sign: .SigV4(distilled.SigV4 {
             key_id: config.access_key_id, secret: config.secret_access_key, session_token: config.session_token,
             aws_region: signing.replace("{region}", config.aws_region), signing_name: signing_name.clone(),
@@ -119,6 +119,37 @@ pub fn plain_json(move to: distilled.Endpoint) -> distilled.Endpoint {
     to
 }
 
+/// `to` for a service whose errors are only read with their code, as the AWS JSON protocols have it.
+pub fn json_rpc(move to: distilled.Endpoint) -> distilled.Endpoint {
+    to.needs_code = true
+    json(to)
+}
+
+/// `to` for a service that speaks the query protocols, whose errors are XML that has a code.
+pub fn query(move to: distilled.Endpoint) -> distilled.Endpoint {
+    to.needs_code = true
+    to.code_header = ""
+    to.code_at = ["/Error/Code", "/Errors/Error/Code"]
+    to
+}
+
+/// [[query]], for EC2's own shape of it.
+pub fn ec2(move to: distilled.Endpoint) -> distilled.Endpoint {
+    let out = query(to)
+    out.code_at = ["/Errors/Error/Code"]
+    out
+}
+
+/// `to` for a service that speaks REST with XML. S3 answers a `HEAD` with a status alone, and a
+/// caller to slow down with a page.
+pub fn rest_xml(move to: distilled.Endpoint) -> distilled.Endpoint {
+    to.code_header = ""
+    to.code_at = ["/Error/Code", "/Code"]
+    to.html_items = true
+    to.empty_codes = [(400, "BadRequest"), (403, "AccessDenied"), (404, "NotFound"), (405, "MethodNotAllowed"), (409, "Conflict"), (412, "PreconditionFailed"), (416, "InvalidRange"), (500, "InternalError"), (503, "ServiceUnavailable")]
+    to
+}
+
 /// `to` for a service that speaks JSON, its errors too.
 pub fn json(move to: distilled.Endpoint) -> distilled.Endpoint {
     to.xml_is_text = true
@@ -128,6 +159,10 @@ pub fn json(move to: distilled.Endpoint) -> distilled.Endpoint {
 /// `to` for a service that speaks CBOR.
 pub fn cbor(move to: distilled.Endpoint) -> distilled.Endpoint {
     to.cbor = true
+    to.needs_code = true
+    to.code_header = "x-amzn-query-error"
+    to.code_header_last = true
+    to.code_at = ["/__type"]
     to
 }
 

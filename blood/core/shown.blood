@@ -1,0 +1,112 @@
+/// What a debug log shows of a call: its input and output as JSON, without their secrets.
+namespace distilled
+
+/// In place of a secret.
+priv const REDACTED: str = "<redacted>"
+
+/// `v`, whose members of these names read `<redacted>` at any depth.
+pub fn redacted(v: std.json.Value, hidden: Vec<str>) -> std.json.Value {
+    if hidden.contains("*") { return if v.is_null() { .Null } else { .Str(REDACTED) } }
+    if hidden.len() == 0 { return v.clone() }
+    if v is .List { .. } {
+        let out: Vec<std.json.Value> = []
+        for i in 0u64..v.len() { if v.at_view(i) is .Some(one) { out.push(redacted(one, hidden)) } }
+        return list_value(out)
+    }
+    let .Object { keys, .. } = v else { return v.clone() }
+    let out = std.json.object()
+    for i in 0u64..keys.len() {
+        let key = keys[i].clone()
+        let .Some(held) = v.get_view(key) else { continue }
+        out.push(key, if held.is_null() { .Null } else if is_hidden(key, hidden) { .Str(REDACTED) } else { redacted(held, hidden) })
+    }
+    out.finish()
+}
+
+/// A form names a nested member by its path: `Filters.1.Value`.
+priv fn is_hidden(key: str, hidden: Vec<str>) -> bool {
+    if hidden.contains(key) { return true }
+    if !key.contains(".") { return false }
+    for step in key.split(".") { if hidden.contains(step) { return true } }
+    false
+}
+
+/// A body as JSON: what it says when it is JSON, a form or XML, and how long it is otherwise.
+priv fn body_value(text: str, size: u64) -> std.json.Value {
+    let body = text.trim()
+    if body == "" { return if size == 0 { .Null } else { .Str("<${size} bytes>") } }
+    if (try std.json.Value.parse(body)).ok() is .Some(v) { return v.clone() }
+    if body.starts_with("<") { if (try parse_xml(body)).ok() is .Some(v) { return xml_root(v) } }
+    .Str("<${size} bytes>")
+}
+
+priv fn form_value(text: str) -> std.json.Value {
+    let out = std.json.object()
+    for pair in text.split("&") {
+        let cut = pair.find("=") ?? pair.len()
+        if pair == "" { continue }
+        out.push(plain(pair[..cut]), .Str(if cut < pair.len() { plain(pair[cut + 1..]) } else { "" }))
+    }
+    out.finish()
+}
+
+priv fn plain(part: str) -> str {
+    let out: str = ""
+    std.enc.push_percent_decode_form_lossy(mut out, part)
+    out
+}
+
+priv fn is_form(headers: Vec<(str, str)>) -> bool {
+    for h in headers { if std.text.lower(h.0) == "content-type" && h.1.contains("x-www-form-urlencoded") { return true } }
+    false
+}
+
+/// The values beside a body with the body's own members, or the body alone when it is no object.
+priv fn beside(told: Vec<(str, std.json.Value)>, body: std.json.Value) -> std.json.Value {
+    if told.len() == 0 { return body.clone() }
+    let out = std.json.object()
+    for t in told { out.push(t.0, t.1.clone()) }
+    if body is .Object { keys, .. } {
+        for i in 0u64..keys.len() { if body.get_view(keys[i]) is .Some(v) { out.push(keys[i], v.clone()) } }
+    } else if !body.is_null() { out.push("body", body.clone()) }
+    out.finish()
+}
+
+/// `op` with the input of `call`, for a layer that shows it.
+pub fn Operation.sending(op: Operation, call: Call) -> Operation needs { Telemetry } {
+    let out = op.clone()
+    if !Telemetry.verbose() { return out }
+    let body: std.json.Value = match call.body {
+        .Empty => .Null
+        .Json { data } => body_value(data, data.len())
+        .Text { data } => if is_form(call.headers) { form_value(data) } else { body_value(data, data.len()) }
+        .Bytes { data } => .Str("<${data.len()} bytes>")
+    }
+    out.input = std.json.Value.encode(redacted(beside(op.told, body), op.hidden_in))
+    out
+}
+
+/// `op` with what it answered.
+pub fn Operation.answered(op: Operation, res: Response) -> Operation needs { Telemetry } {
+    let out = op.clone()
+    if !Telemetry.verbose() { return out }
+    let told: Vec<(str, std.json.Value)> = []
+    for h in op.headers_out { if res.headers.get(h.1) is .Some(v) { told.push((h.0.clone(), .Str(v.clone()))) } }
+    out.output = std.json.Value.encode(redacted(beside(told, body_value(res.body, res.body.len())), op.hidden_out))
+    out
+}
+
+/// What generated code says of a call for a layer that shows it.
+pub fn Operation.tell(mut op: Operation, told: Vec<(str, std.json.Value)>, hidden_in: Vec<str>, hidden_out: Vec<str>, headers_out: Vec<(str, str)>) {
+    for t in told { if !t.1.is_null() { op.told.push(t.clone()) } }
+    op.hidden_in = hidden_in.clone()
+    op.hidden_out = hidden_out.clone()
+    op.headers_out = headers_out.clone()
+    op.input = std.json.Value.encode(redacted(beside(op.told, .Null), op.hidden_in))
+}
+
+/// A secret that generated code tells of: that it is given, and nothing else.
+pub fn told_secret(given: bool) -> std.json.Value { if given { .Str(REDACTED) } else { .Null } }
+
+/// A member that generated code tells of, when it is given.
+pub fn told<T: std.Json>(value: Option<T>) -> std.json.Value { if value is .Some(v) { to_value(v) } else { .Null } }

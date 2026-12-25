@@ -208,6 +208,9 @@ pub fn Failure.of(res: http.ClientResponse, from: Endpoint) -> Failure {
     // Words that are not the API's own error are the best there is to say.
     let plain = json is .None || from.message_at.contains("") || body.trim().starts_with("<")
     if found is .None && plain && !from.hide_text && !(from.hide_html && body.trim().starts_with("<")) && body.trim() != "" { found = .Some(body.trim()) }
+    if found is .None && reads && from.list_messages && json is .Some(v) {
+        for at in from.message_at { if found is .None && value_at(v, at) is .Some(all) && all.is_array() && texts_of(all).len() == all.len() && all.len() > 0 { found = .Some(std.text.join(texts_of(all), ",")) } }
+    }
     let status = res.status
     if found is .None && from.whole_message && !(from.whole_when_known && status > 500 && !(status is 502 | 503 | 504)) {
         let all = if json is .Some(v) { errors_of(v, from) ?? body.trim() } else { body.trim() }
@@ -230,8 +233,29 @@ pub fn Failure.of(res: http.ClientResponse, from: Endpoint) -> Failure {
         }
         .None => .None
     }
-    let named: Option<str> = if from.code_header == "" { .None } else { res.headers.get(from.code_header) }
+    if from.html_items && std.text.lower(body.trim()).starts_with("<html") {
+        code = .None
+        for item in list_items(body) { if item.0 == "Code" { code = .Some(item.1.clone()) } else if item.0 == "Message" { message = item.1.clone() } }
+    }
+    if from.empty_codes.len() > 0 && body == "" {
+        code = .Some(if status >= 500 && status < 600 { "InternalError" } else { "HttpError$status" })
+        for c in from.empty_codes { if c.0 == status { code = .Some(c.1.clone()) } }
+        if code is .Some(c) { message = c.clone() }
+    }
+    // `Code;Sender`, as the query protocol's own header has it.
+    let named: Option<str> = if from.code_header == "" { .None } else if res.headers.get(from.code_header) is .Some(h) { .Some("${h[..h.find(";") ?? h.len()]}") } else { .None }
     Failure { message, code: if named is .None || (from.code_header_last && !(code is .None)) { code } else { named }, response: Response { status, headers: res.headers.clone(), body }, json, inside: holders(from.message_at) }
+}
+
+/// The `<li>name: value</li>` items of a page.
+priv fn list_items(page: str) -> Vec<(str, str)> {
+    let out: Vec<(str, str)> = []
+    for part in page.split("<li>") {
+        let end = part.find("<") ?? part.len()
+        let colon = part.find(":") ?? part.len()
+        if colon < end && end < part.len() { out.push(("${part[..colon].trim()}", "${part[colon + 1..end].trim()}")) }
+    }
+    out
 }
 
 /// The pointers of a message that count in this body.

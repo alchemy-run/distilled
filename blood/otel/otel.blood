@@ -87,6 +87,7 @@ pub layer Spans(move tracer: otel.Tracer, move spans: otel.SharedBatchProcessor,
         let done = std.sync.Shared.with_mutex(recording, { mut r => end(mut r, trace, attributes, error, now) })
         if move done is .Some(data) { let _ = spans.on_end(move data) }
     }
+    fn verbose() -> bool { false }
     fn enter(within: distilled.Trace, step: str, attributes: [(str, distilled.Attr)]) -> distilled.Trace { distilled.Trace {} }
     fn leave(part: distilled.Trace, step: str, attributes: [(str, distilled.Attr)], error: Option<str>) {}
 }
@@ -124,6 +125,7 @@ pub layer DebugSpans(move tracer: otel.Tracer, move spans: otel.SharedBatchProce
         let done = std.sync.Shared.with_mutex(recording, { mut r => end(mut r, trace, attributes, error, now) })
         if move done is .Some(data) { let _ = spans.on_end(move data) }
     }
+    fn verbose() -> bool { false }
     fn enter(within: distilled.Trace, step: str, attributes: [(str, distilled.Attr)]) -> distilled.Trace {
         let now = std.sys.Clock.wall().ns.to_u64()
         std.sync.Shared.with_mutex(recording, { mut r => begin_part(mut r, within, step, attributes, now) })
@@ -157,36 +159,58 @@ pub layer Durations(move histogram: metrics.HistogramVec): distilled.Telemetry n
         histogram.observe([op.system.clone(), op.method.clone(), error.clone() ?? ""], seconds) ?? ()
         distilled.Telemetry.finish(trace, op, attributes, error)
     }
+    fn verbose() -> bool { distilled.Telemetry.verbose() }
     fn enter(within: distilled.Trace, step: str, attributes: [(str, distilled.Attr)]) -> distilled.Trace { distilled.Telemetry.enter(within, step, attributes) }
     fn leave(part: distilled.Trace, step: str, attributes: [(str, distilled.Attr)], error: Option<str>) { distilled.Telemetry.leave(part, step, attributes, error) }
 }
 
-/// Writes the debug log lines the Effect SDKs write: `call S3.PutObject`, `-> PUT` and the host,
-/// `<- 200`, then `ok S3.PutObject` or `failed S3.PutObject: NoSuchBucket`. Never an input, an
-/// output, a header or a URL, which can hold secrets.
-pub layer Logs: distilled.Telemetry needs { distilled.Telemetry, std.Log } {
+/// Writes the debug log lines the Effect SDKs write: `call S3.PutObject` with the input,
+/// `-> PUT` and the host, `<- 200`, then `ok S3.PutObject` with the output, or
+/// `failed S3.PutObject: NoSuchBucket`. Each names the operation and its URL template. What the
+/// API marks as sensitive reads `<redacted>`, and no line has a header or a URL. A body that is not
+/// JSON, a form or XML is only its size.
+pub layer Logs: distilled.Telemetry needs { distilled.Telemetry, std.Log, std.sys.Clock } {
+    fn verbose() -> bool { true }
     fn start(op: distilled.Operation) -> distilled.Trace {
-        say("call ${op.name}")
-        distilled.Telemetry.start(op)
+        let template: str = ""
+        for a in op.attributes { if a.0 == "url.template" && a.1 is .Str(t) { template = t.clone() } }
+        let trace = distilled.Telemetry.start(op)
+        trace.operation = op.name.clone()
+        trace.template = template
+        trace.started_ns = std.sys.Clock.now()
+        say("call ${op.name}", trace, "input", op.input)
+        trace
     }
     fn link(trace: distilled.Trace, to: distilled.Trace, attributes: [(str, distilled.Attr)]) { distilled.Telemetry.link(trace, to, attributes) }
     fn finish(trace: distilled.Trace, op: distilled.Operation, attributes: [(str, distilled.Attr)], error: Option<str>) {
-        say(if error is .Some(name) { "failed ${op.name}: $name" } else { "ok ${op.name}" })
+        if error is .Some(name) { say("failed ${op.name}: $name", trace, "", "") } else { say("ok ${op.name}", trace, "output", op.output) }
         distilled.Telemetry.finish(trace, op, attributes, error)
     }
     fn enter(within: distilled.Trace, step: str, attributes: [(str, distilled.Attr)]) -> distilled.Trace {
-        if step.starts_with("http.client ") { say("-> ${step[12..]} ${host_in(attributes)}") }
-        distilled.Telemetry.enter(within, step, attributes)
+        if step.starts_with("http.client ") { say("-> ${step[12..]} ${host_in(attributes)}", within, "", "") }
+        let part = distilled.Telemetry.enter(within, step, attributes)
+        part.operation = within.operation.clone()
+        part.template = within.template.clone()
+        part.started_ns = within.started_ns
+        part
     }
     fn leave(part: distilled.Trace, step: str, attributes: [(str, distilled.Attr)], error: Option<str>) {
         if step.starts_with("http.client ") {
-            for a in attributes { if a.0 == "http.response.status_code" && a.1 is .Int(n) { say("<- $n") } }
+            for a in attributes { if a.0 == "http.response.status_code" && a.1 is .Int(n) { say("<- $n", part, "", "") } }
         }
         distilled.Telemetry.leave(part, step, attributes, error)
     }
 }
 
-priv fn say(line: str) needs { std.Log } { std.Log.emit(.Debug, "distilled", .None, line, []) }
+/// One line, with how long the call has taken.
+priv fn say(line: str, trace: distilled.Trace, what: str, value: str) needs { std.Log, std.sys.Clock } {
+    let ms = std.u64.saturating_sub(std.sys.Clock.now(), trace.started_ns) / 1_000_000
+    if what == "" || value == "" || value == "null" {
+        std.Log.emit(.Debug, "distilled", .None, line, [.Str("distilled.operation", trace.operation), .Str("url.template", trace.template), .Uint("elapsed_ms", ms)])
+        return
+    }
+    std.Log.emit(.Debug, "distilled", .None, line, [.Str("distilled.operation", trace.operation), .Str("url.template", trace.template), .Uint("elapsed_ms", ms), .Str(what, value)])
+}
 
 /// A request's host, with its port when that is not a usual one.
 priv fn host_in(attributes: [(str, distilled.Attr)]) -> str {

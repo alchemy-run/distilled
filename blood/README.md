@@ -65,6 +65,7 @@ node --conditions=bun scripts/compare-blood.ts neon --pages      # the walks
 node --conditions=bun scripts/compare-blood.ts neon --sign-ins   # every way to sign in
 node --conditions=bun scripts/compare-blood.ts neon --settings   # every environment variable
 node --conditions=bun scripts/compare-blood.ts neon --spans      # the telemetry
+node --conditions=bun scripts/compare-blood.ts neon --logs       # no secret in a debug log
 ```
 
 An SDK that leaves an operation out lists it, and why, in its `OMITTED.md`.
@@ -80,8 +81,8 @@ let issue = linear_api.issue<Issue>(linear_api.IssueArgs { id: "ENG-1" })?
 
 ### What differs from the Effect runtime
 
-- Debug log lines hold no input or output, and debug spans no source line of the caller: Blood has neither at run time.
-- On AWS, a 5xx without an error code is worth another try whatever the service speaks. The Effect SDK retries it for the REST services only.
+- Debug spans have no source line of the caller. Blood 0.0.19 has no way to ask for it outside its own library.
+- Debug logs show inputs and outputs by their names on the wire. A GraphQL answer, and what a hand-written helper sends, is hidden whole.
 - A response is always decoded into its type, so there is no mode that returns a mismatched body unchecked.
 - A GraphQL selection is the struct it decodes into (`distilled.graphql.Selection`), not a lazy query plan. The server, not the compiler, checks that its fields exist.
 - Core modules with no counterpart, because the language or its packages do the job: the schema runtime and bundle-size helpers, the Workers and Node HTTP/2 transports, protobuf and HPACK codecs, base64, hashing and constant-time comparison.

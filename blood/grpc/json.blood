@@ -47,7 +47,7 @@ impl Message for Raw {
 pub fn json_call<S: Schema, T: std.Json>(op: distilled.Operation, to: distilled.Endpoint, path: str, req: str, from: u32, into: u32, options: Options, read: (distilled.Failure) -> distilled.Match) -> distilled.Outcome<T>
     needs { Runtime } fails { distilled.InvalidInput } {
     let sent = Raw { bytes: to_wire<S>(from, std.json.Value.parse(req) ?? .Null)? }
-    let outcome = call<Raw, Raw>(op, to, path, sent, options, { f => read(f) })
+    let outcome = call_showing<Raw, Raw>(op, to, path, sent, options, req, { f => read(f) }, { raw => if (try from_wire<S>(into, raw.bytes)).ok() is .Some(v) { std.json.Value.encode(v) } else { "" } })
     match move outcome {
         .Failed { failure, found } => .Failed { failure, found }
         .Done(raw) => match move json_of<S, T>(into, raw.bytes) {

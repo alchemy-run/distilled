@@ -834,13 +834,22 @@ const jsonValue = (v: unknown): string =>
 
 /** An endpoint as the service signs and encodes. */
 const wrapped = (aws: AwsService, place: string): string => {
-  const at = /json/i.test(aws.protocol) ? `aws.json(${place})` : place;
+  const reader = {
+    restJson1: "json",
+    awsJson1_0: "json_rpc",
+    awsJson1_1: "json_rpc",
+    awsQuery: "query",
+    ec2Query: "ec2",
+    restXml: "rest_xml",
+    rpcv2Cbor: "cbor",
+  }[aws.protocol];
+  const at = `aws.${reader}(${place})`;
   if (aws.auth !== "sigv4") return `aws.${aws.auth}(${at})${aws.auth === "bearer" ? "?" : ""}`;
   // These two check the signature by a hash they are sent.
   if (aws.sdkId === "Glacier") return `aws.glacier(${at}, ${str(aws.version)})`;
   if (aws.sdkId === "S3 Control") return `aws.hashed(${at})`;
   if (aws.sdkId === "API Gateway") return `aws.plain_json(${at})`;
-  return aws.protocol === "rpcv2Cbor" ? `aws.cbor(${at})` : at;
+  return at;
 };
 
 /** A service's endpoint rules, when they read more of a call than its region. */
@@ -2330,6 +2339,97 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     ];
   };
 
+  /** Whether what a member holds is a secret, whatever its type. */
+  const isHidden = (m: any): boolean =>
+    has(m?.traits, "sensitive") || has(shapes[m?.target]?.traits, "sensitive");
+  /**
+   * The names, as they are sent, of the members that hold a secret in a value of this type. A list
+   * or a map of secrets is hidden whole.
+   */
+  const hiddenIn = (root: string): string[] => {
+    const names = new Set<string>();
+    const seen = new Set<string>();
+    const visit = (id: string): void => {
+      const def = shapes[id];
+      if (def === undefined || seen.has(id)) return;
+      seen.add(id);
+      if (def.type === "structure") {
+        for (const f of fieldsOf(id)) {
+          const held = shapes[f.target];
+          const each = held?.member ?? held?.value;
+          if (
+            f.inner.includes("distilled.Secret") ||
+            isHidden({ traits: f.traits, target: f.target }) ||
+            (each && isHidden(each))
+          )
+            names.add(f.binding === "payload" ? "*" : f.wire);
+          else visit(f.target);
+        }
+      } else if (def.type === "union") {
+        for (const [member, m] of Object.entries<any>(def.members ?? {})) {
+          if (isHidden(m)) names.add(String(traitOf(m.traits, "jsonName") ?? member));
+          else visit(m.target);
+        }
+      } else for (const part of [def.member, def.value]) if (part) visit(part.target);
+    };
+    visit(root);
+    return names.has("*") ? ["*"] : [...names].sort();
+  };
+  const hiddenOf = new Map<string, string[]>();
+  const hiddenNames = (id: string): string[] => {
+    let names = hiddenOf.get(id);
+    if (names === undefined) {
+      try {
+        names = hiddenIn(id);
+      } catch (e) {
+        if (!(e instanceof Unsupported)) throw e;
+        names = ["*"];
+      }
+      hiddenOf.set(id, names);
+    }
+    return names;
+  };
+  /** What a debug log can show of a call that its body doesn't say, and what it must not. */
+  const tellLines = (
+    op: OpEntry,
+    fields: readonly Field[],
+    output: string,
+    /** Whether the span begins before there is a body to read. */
+    early: boolean,
+  ): string[] => {
+    const beside = new Set<Binding>(["label", "query", "header", "host", "prefix", "params"]);
+    const pairs = fields
+      .filter((f) => beside.has(f.binding) || early)
+      .map((f) => {
+        const at = `req.${f.name}`;
+        const given = f.kind === "plain" ? "true" : `${at} is .Some(_)`;
+        if (
+          f.inner.includes("distilled.Secret") ||
+          isHidden({ traits: f.traits, target: f.target })
+        )
+          return `(${str(f.wire)}, distilled.told_secret(${given}))`;
+        // An XML service's types have no JSON, and bytes are not worth reading.
+        const nested = reachableFrom(shapes, [f.target]);
+        const json =
+          !/Vec<u8>|distilled\./.test(f.inner) &&
+          !f.inner.includes(`${target.root}.`) &&
+          !(xml && [...nested].some((id) => /structure|union/.test(shapes[id].type)));
+        if (!json || f.kind === "patch") return undefined;
+        return `(${str(f.wire)}, ${f.kind === "plain" ? "distilled.to_value" : "distilled.told"}(${at}))`;
+      })
+      .filter((x) => x !== undefined);
+    const headers = fieldsOf(output)
+      .filter((f) => f.binding === "header")
+      .map((f) => `(${str(f.wire)}, ${str(f.wire.toLowerCase())})`);
+    const sent = hiddenNames(io.get(op.id)!.input);
+    // A selection can give a secret field another name.
+    const answered = traitOf(op.def.traits ?? {}, "graphql") ? ["*"] : hiddenNames(output);
+    const list = (names: readonly string[]): string => `[${names.join(", ")}]`;
+    return [
+      `    if distilled.Telemetry.verbose() { op.tell(${list(pairs)}, ${list(sent.map(str))}, ${list(answered.map(str))}, ${list(headers)}) }`,
+    ];
+  };
+
   const emitOperation = (op: OpEntry): string[] => {
     const { input, output } = io.get(op.id)!;
     const name = functionNames.get(op.id)!;
@@ -3314,6 +3414,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       ? [
           ...facts,
           `    let op = ${operation}`,
+          ...tellLines(op, fields, output, true),
           "    let trace = distilled.Telemetry.start(op)",
           "    op.begun = .Some(trace.clone())",
           "    let req = req.clone()",
@@ -3450,6 +3551,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         : undefined;
     if (file && !upload) refuse("a file without a place to upload it");
     const ownToken = fields.find((f) => f.wire === target.tokenMember && f.kind === "option");
+    const tells = tellLines(op, fields, output, begins.length > 0);
     const setup = [
       ...(says.length ? ["    let params: Vec<(str, std.json.Value)> = []", ...says] : []),
       ...planeLines,
@@ -3494,7 +3596,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
             `    if req.${nextLink.name} is .Some(url) { call = distilled.follow_link(mut to, call, url, ${http.apiVersion === undefined || http.apiVersionHeader !== undefined ? '""' : str(`api-version=${http.apiVersion}`)})? }`,
           ]
         : []),
-      ...(begins.length ? [] : [...facts, `    let op = ${operation}`]),
+      ...(begins.length ? [] : [...facts, `    let op = ${operation}`, ...tells]),
       ...(graphql?.mutation ? ["    op.retry.max_attempts = .Some(1)"] : []),
     ];
     const raise = own.length

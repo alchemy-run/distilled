@@ -21,6 +21,7 @@ test "a value becomes an attribute the way its rule says" {
 
 /// Keeps what a span ended with, in the log of the test's stub client: a request to `span:`.
 layer Kept: Telemetry needs { http.Client } {
+    fn verbose() -> bool { false }
     fn enter(within: Trace, step: str, attributes: [(str, Attr)]) -> Trace { Trace {} }
     fn leave(part: Trace, step: str, attributes: [(str, Attr)], error: Option<str>) {}
     fn start(op: Operation) -> Trace { Trace { id: 1 } }

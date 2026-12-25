@@ -43,6 +43,8 @@ pub struct Endpoint {
     pub code_at: Vec<str> = ["/code"]
     /// Whether a number there is not a code.
     pub text_codes: bool = false
+    /// Whether a message that is a list is its texts with commas, and not no message.
+    pub list_messages: bool = false
     /// Whether a failure's XML is only text, for an API that speaks JSON.
     pub xml_is_text: bool = false
     /// Pointers of `message_at` that count only beside another: `/errorMessage` with `/errorType`.
@@ -57,6 +59,12 @@ pub struct Endpoint {
     pub problems_only: bool = false
     /// Whether `whole_message` leaves out a 5xx that has no class of its own.
     pub whole_when_known: bool = false
+    /// Whether a failure without a code is one that can't be read, whatever its status.
+    pub needs_code: bool = false
+    /// The codes of failures without a body, by status. Any other 5xx is an `InternalError`.
+    pub empty_codes: Vec<(u16, str)> = []
+    /// Whether an HTML page can list its error: `<li>Code: SlowDown</li>`.
+    pub html_items: bool = false
     /// The region the caller works in, for spans. A global service is signed for another.
     pub cloud_region: str = ""
     /// Whether a body that is not JSON is left out of the message.
@@ -549,7 +557,8 @@ priv fn attempt(op: Operation, req: http.ClientRequest, to: Endpoint, whole: boo
         res = send_file(req, res, file)?
         ok = res.status >= 200 && res.status < 300
     }
-    if to.cbor && cbor_to_json(res.bytes()) is .Some(json) { res.body = std.bytes.of_str(json) }
+    let unread_cbor = false
+    if to.cbor { if cbor_to_json(res.bytes()) is .Some(json) { res.body = std.bytes.of_str(json) } else { unread_cbor = true } }
     if ok && to.wrap is .Mcp {
         from_tool_call(mut res)
         ok = res.status < 300
@@ -570,7 +579,8 @@ priv fn attempt(op: Operation, req: http.ClientRequest, to: Endpoint, whole: boo
         return .Failed { failure, found }
     }
     let failure = Failure.of(res, to)
-    let found = read(failure)
+    if unread_cbor { failure.code = .None }
+    let found = if to.needs_code && failure.code is .None { Match { id: 0, name: "ParseError" } } else { read(failure) }
     if to.transient_when != "" && failure.message_matches(to.transient_when) { found.transient = true }
     .Failed { failure, found }
 }
@@ -653,6 +663,7 @@ pub fn execute<T>(op: Operation, to: Endpoint, call: Call, read: (Failure) -> Ma
 /// [[execute]], whose span also gets what `note` reads from the result.
 pub fn execute_noting<T>(op: Operation, to: Endpoint, call: Call, read: (Failure) -> Match, decode: (http.ClientResponse, Mode) -> Result<T, http.ClientError>, note: (Trace, T) -> Vec<(str, Attr)>) -> Outcome<T>
     needs { Runtime } fails { http.ClientError } {
+    let op = op.sending(call)
     let trace = span_of(op)
     let record = Record {}
     try {
@@ -662,6 +673,7 @@ pub fn execute_noting<T>(op: Operation, to: Endpoint, call: Call, read: (Failure
         let req = match move made { .Ok(r) => r, .Err(e) => fail e }
         match move attempts(op, trace, req, to, true, mut record, read)? {
             .Whole { response } => {
+                let op = op.answered(Response { status: response.status, headers: response.headers.clone(), body: if Telemetry.verbose() { std.text.from_utf8_lossy(response.bytes()) } else { "" } })
                 let reading = if op.system == "aws-api" { Telemetry.enter(trace, "aws.deserialize", []) } else { Trace {} }
                 let got = decode(response, Validation.mode())
                 if op.system == "aws-api" { Telemetry.leave(reading, "aws.deserialize", [], if got is .Err(e) { .Some(transport_name(e)) } else { .None }) }
@@ -757,8 +769,9 @@ pub fn Record.answered(mut record: Record, op: Operation, answer: Response) {
 /// Runs `attempt` under the retry policy and one span, for a protocol that sends its own
 /// requests. A failure is judged by `read`, as [[execute]] does.
 @inline
-pub fn run<T>(op: Operation, url: str, read: (Failure) -> Match, attempt: (Trace) -> Tried<T>) -> Outcome<T>
+pub fn run<T>(op: Operation, url: str, input: str, read: (Failure) -> Match, attempt: (Trace) -> Tried<T>, output: (T) -> str) -> Outcome<T>
     needs { Retry, Telemetry, std.sys.Clock, std.sys.Random } {
+    let op = op.sending(Call { method: .Post, target: "", body: .Json { data: input.clone() } })
     let trace = span_of(op)
     let record = Record {}
     let host = host_of(url)
@@ -775,6 +788,7 @@ pub fn run<T>(op: Operation, url: str, read: (Failure) -> Match, attempt: (Trace
             .Ok(value) => {
                 Telemetry.leave(part, "Attempt", record.attributes, .None)
                 Retry.succeeded(host, spent)
+                let op = if Telemetry.verbose() { op.answered(Response { status: 200, headers: http.ClientHeaders.new(), body: output(value) }) } else { op.clone() }
                 Telemetry.finish(trace, op, finished(record), .None)
                 break .Done(value)
             }

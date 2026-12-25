@@ -55,6 +55,18 @@ pub struct Operation {
     pub item_facts: Vec<ItemFact> = []
     /// Numbers over the retry policy in scope.
     pub retry: RetryOverride = RetryOverride {}
+    /// For a layer that is [[Telemetry.verbose]]: the input and the output as JSON, whose secrets
+    /// read `<redacted>`.
+    pub input: str = ""
+    pub output: str = ""
+    /// What a request says outside its body.
+    pub told: Vec<(str, std.json.Value)> = []
+    /// The members, at any depth, that hold a secret: of the input, then of the output. `*` is all,
+    /// and what a call that says nothing of its secrets has.
+    pub hidden_in: Vec<str> = ["*"]
+    pub hidden_out: Vec<str> = ["*"]
+    /// The members of the output that are headers: the member, then the header.
+    pub headers_out: Vec<(str, str)> = []
 }
 
 /// How a value becomes an attribute's.
@@ -158,6 +170,9 @@ pub struct Trace {
     pub sampled: bool = false
     /// When the call began, for a layer that times it.
     pub started_ns: u64 = 0
+    /// The operation and its URL template, for a layer that names them beside each part.
+    pub operation: str = ""
+    pub template: str = ""
 }
 
 /// The trace header a request to the service carries.
@@ -202,6 +217,8 @@ pub shareable service Telemetry {
     fn link(trace: Trace, to: Trace, attributes: [(str, Attr)])
     /// The call ended: what it recorded, and its error's name if it failed.
     fn finish(trace: Trace, op: Operation, attributes: [(str, Attr)], error: Option<str>)
+    /// Whether the layer shows inputs and outputs, which are only then put together.
+    fn verbose() -> bool
     /// A part of a call begins: `Attempt` for each try, `http.client GET` for its request, and the
     /// steps around them. A layer that records only calls answers `Trace {}`.
     fn enter(within: Trace, step: str, attributes: [(str, Attr)]) -> Trace
@@ -214,6 +231,7 @@ pub layer Telemetry.Off: Telemetry {
     fn start(op: Operation) -> Trace { Trace {} }
     fn link(trace: Trace, to: Trace, attributes: [(str, Attr)]) {}
     fn finish(trace: Trace, op: Operation, attributes: [(str, Attr)], error: Option<str>) {}
+    fn verbose() -> bool { false }
     fn enter(within: Trace, step: str, attributes: [(str, Attr)]) -> Trace { Trace {} }
     fn leave(part: Trace, step: str, attributes: [(str, Attr)], error: Option<str>) {}
 }

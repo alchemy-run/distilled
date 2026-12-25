@@ -79,8 +79,15 @@ priv fn any_list(bytes: Vec<u8>) -> Vec<str> fails { proto.Error } {
 @inline
 pub fn call<Req: Message, Res: Message>(op: distilled.Operation, to: distilled.Endpoint, path: str, req: Req, options: Options, read: (distilled.Failure) -> distilled.Match) -> distilled.Outcome<Res>
     needs { Runtime } {
+    call_showing<Req, Res>(op, to, path, req, options, "", { f => read(f) }, { _ => "" })
+}
+
+/// [[call]], whose input and output debug logs can show.
+@inline
+priv fn call_showing<Req: Message, Res: Message>(op: distilled.Operation, to: distilled.Endpoint, path: str, req: Req, options: Options, input: str, read: (distilled.Failure) -> distilled.Match, output: (Res) -> str) -> distilled.Outcome<Res>
+    needs { Runtime } {
     let bytes = Message.encode<Req>(req)
-    distilled.run<Res>(op, to.base_url, { f => read(f) }, { trace => attempt<Res>(op, to, path, bytes, options, trace) })
+    distilled.run<Res>(op, to.base_url, input, { f => read(f) }, { trace => attempt<Res>(op, to, path, bytes, options, trace) }, { value => output(value) })
 }
 
 priv fn attempt<Res: Message>(op: distilled.Operation, to: distilled.Endpoint, path: str, bytes: Vec<u8>, options: Options, trace: distilled.Trace) -> distilled.Tried<Res>

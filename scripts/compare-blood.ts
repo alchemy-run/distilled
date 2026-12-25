@@ -17,6 +17,7 @@
  *   --sign-ins    signs in each way the provider takes
  *   --settings    sets each environment variable that can be left out
  *   --spans       compares the telemetry
+ *   --logs        looks for secrets in what debug logs show
  *   --limit=N, --only=Op,Op   which operations it calls
  *   --samples=dir generates a package once, for several modes
  */
@@ -891,6 +892,7 @@ const spanTestsOf = (
     "",
     "/// Prints what a span has, as the harness reads it.",
     "layer Spy(i: u64): distilled.Telemetry needs { std.sys.Stdio } {",
+    "    fn verbose() -> bool { false }",
     "    fn enter(within: distilled.Trace, step: str, attributes: [(str, distilled.Attr)]) -> distilled.Trace { distilled.Trace {} }",
     "    fn leave(part: distilled.Trace, step: str, attributes: [(str, distilled.Attr)], error: Option<str>) {}",
     `    fn start(op: distilled.Operation) -> distilled.Trace { distilled.Trace { id: 1, trace_id: ${str(TRACE)}, span_id: ${str(SPAN)}, sampled: true } }`,
@@ -932,6 +934,57 @@ const spanTestsOf = (
       "",
     ]),
   ].join("\n");
+
+/**
+ * What a debug log shows of each call: its input and output, and none of their secrets. A sampled
+ * secret ends in `+s`, which nothing else does.
+ */
+const compareLogs = (
+  sdk: BloodSdk,
+  name: string,
+  env: Record<string, string>,
+  picked: readonly Sample[],
+): boolean => {
+  const samples = picked.filter((s) => !s.streams);
+  const source = readFileSync(path.join(repo, "blood", sdk.name, "client.blood"), "utf8");
+  const bodies = samples.map((s) =>
+    s.output === undefined ? "{}" : enveloped(source, s.output).sent,
+  );
+  uncompiled.clear();
+  const said = runTests(sdk.name, samples, (grpc, client) =>
+    spanTestsOf(sdk.name, name, client, env, samples, bodies, grpc)
+      .replace("fn verbose() -> bool { false }", "fn verbose() -> bool { true }")
+      .replace(
+        "        let all: Vec<str> = []",
+        '        std.sys.Stdio.eprintln("\\n@?$i [${std.json.encode(op.input)},${std.json.encode(op.output)}]")\n        let all: Vec<str> = []',
+      ),
+  );
+  for (const i of [...uncompiled].slice(0, 5))
+    console.log(said.split("\n").find((l) => l.startsWith("refused") && l.includes(`.${i} `)));
+  const lines: string[] = [];
+  let [same, hid] = [0, 0];
+  for (const [i, s] of samples.entries()) {
+    const shown = new RegExp(`@\\?${i} (\\[.*\\])$`, "m").exec(said)?.[1];
+    if (shown === undefined) {
+      // Input that no request can carry never makes a call.
+      if (/@[!@]/.test(said) || uncompiled.has(i)) same++;
+      else lines.push(`  ${s.operation}: it shows nothing`);
+      continue;
+    }
+    const [input, output] = JSON.parse(shown) as [string, string];
+    if (/redacted/.test(input + output)) hid++;
+    const leaks = [...(input + output).matchAll(/"[^"]*\+s"/g)].map((m) => m[0]);
+    if (leaks.length) lines.push(`  ${s.operation}: it shows ${leaks.slice(0, 4).join(" ")}`);
+    else if (Object.keys(s.input).length > 0 && (input === "" || input === "null"))
+      lines.push(`  ${s.operation}: it shows no input`);
+    else same++;
+  }
+  console.log(
+    `${sdk.name}: ${same} of ${samples.length} calls shown without a secret, ${hid} with one hidden`,
+  );
+  if (lines.length) console.log(lines.join("\n"));
+  return lines.length === 0;
+};
 
 /** What each SDK records of a call that succeeds, and what of it a request carries. */
 const compareSpans = async (
@@ -1183,7 +1236,16 @@ const compareBodies = async (
   );
   const lines: string[] = [];
   const source = readFileSync(path.join(repo, "blood", sdk.name, "client.blood"), "utf8");
-  for (const [i, { output, ...of }] of samples.entries()) {
+  for (const [i, { output: made, ...of }] of samples.entries()) {
+    const asked = await effectSends(sdk, env, of as Sample);
+    const route =
+      typeof asked === "object" && "url" in asked ? routesOf(sdk.name)[asked.url] : undefined;
+    // A call that has one answer whatever it is sent, like ACME's for its directory.
+    const output = route
+      ? route.body
+        ? JSON.parse(route.body)
+        : { replayNonce: route.headers?.["replay-nonce"] }
+      : made;
     const s = { ...of, output: enveloped(source, output).body };
     let back: unknown;
     try {
@@ -1608,12 +1670,12 @@ const compareReplies = async (
         theirs[1] === "" || a?.[0] === "ParseError" || b[0] === "ParseError" || a?.[0] === "ok";
       // Blood decodes a success into its type, where the Effect SDK can hand over another body.
       // It also reads an XML failure of a JSON service, which none sends.
-      // And a 5xx without a code is worth another try, which only its REST parser says.
+      // An AWS failure that can't be read is unknown to one, and a parse error to the other.
       const more =
         sdk.name === "aws" &&
-        /^(Unknown|ParseError)$/.test(b[0]) &&
-        a !== undefined &&
-        (reply.body.startsWith("<") || a[0] === "InternalError" || a[0] === "Unknown");
+        mine !== undefined &&
+        /^(Unknown|ParseError)$/.test(theirs[0]) &&
+        /^(Unknown|ParseError)$/.test(mine[0]);
       // Neither sends an input that no request can carry.
       const refused = a?.[0] === "other" && b[0] === "InvalidInput";
       const typed = more || refused || (b[0] === "ok" && a?.[0] === "ParseError");
@@ -1816,6 +1878,10 @@ for (const arg of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
       if (lines.length) bad++;
       console.log(`${arg}: ${same} of ${cases.length} the same with other settings`);
       if (lines.length) console.log(lines.join("\n"));
+      continue;
+    }
+    if (process.argv.includes("--logs")) {
+      if (!compareLogs(sdk, made.name, env, picked)) bad++;
       continue;
     }
     if (process.argv.includes("--spans")) {

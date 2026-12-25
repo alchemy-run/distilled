@@ -58,6 +58,7 @@ priv linear enum Begun {
 /// Sends a call whose body is read as it arrives. Its span covers the call up to the response:
 /// the reader decides how long the rest takes.
 priv fn begin(op: Operation, to: Endpoint, call: Call, read: (Failure) -> Match) -> Begun needs { Runtime } fails { http.ClientError } {
+    let op = op.sending(call)
     let trace = span_of(op)
     let record = Record {}
     try {
