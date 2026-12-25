@@ -44,5 +44,5 @@ pub layer Credentials.Of(move config: Config): Credentials {
 /// (`blood`) and sends a second one when a request sets it (anomalyco/blood#126), so this sets none.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let config = Credentials.resolve()
-    distilled.Endpoint { base_url: config.base_url, headers: [("Authorization", "Bearer ${config.api_key.expose()}")], code_at: ["/name"] }
+    distilled.Endpoint { base_url: config.base_url, headers: [("Authorization", "Bearer ${config.api_key.expose()}")], message_at: ["/message"], code_at: ["/name"] }
 }

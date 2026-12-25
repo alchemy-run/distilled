@@ -35,9 +35,9 @@ pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
     let token = "${config.token.expose()}"
     distilled.Endpoint {
         base_url: config.api_base_url.clone(),
-        headers: [if config.project { ("project-access-token", token) } else { ("authorization", "Bearer $token") }],
+        headers: [("accept", "application/graphql-response+json, application/json"), if config.project { ("project-access-token", token) } else { ("authorization", "Bearer $token") }],
         message_at: ["/errors/0/message"],
         code_at: ["/errors/0/extensions/code"],
-        fails_when: .Present("/errors"),
+        fails_when: .GraphQL { service: "Railway" },
     }
 }

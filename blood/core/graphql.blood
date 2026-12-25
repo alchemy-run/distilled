@@ -104,7 +104,7 @@ pub fn document<T: Selection>(kind: Kind, name: str, variables: Vec<Variable>) -
 priv struct Envelope<T> { data: T }
 
 /// Posts the document for `T` and returns its data. Errors in the response fail the call, and
-/// `read` names them from the first one: its message, and the code in its `extensions`.
+/// `read`, an SDK's `api_match`, names each.
 /// A query retries as any call does. A mutation never does: an error can follow a side effect
 /// that already happened.
 pub fn call<T: Selection + std.Json>(service: distilled.Operation, to: distilled.Endpoint, path: str, kind: Kind, name: str, variables: Vec<Variable>, read: (distilled.Failure) -> distilled.Match) -> distilled.Outcome<T>
@@ -124,14 +124,20 @@ pub fn call<T: Selection + std.Json>(service: distilled.Operation, to: distilled
     op.attributes.push(("graphql.operation.type", .Str(if kind == .Query { "query" } else { "mutation" })))
     op.attributes.push(("graphql.operation.name", .Str(name.clone())))
     if kind == .Mutation { op.retry.max_attempts = .Some(1) }
-    let from = distilled.Endpoint {
-        message_at: ["/errors/0/message"], code_at: ["/errors/0/extensions/code"], fails_when: .Present("/errors"), ..to.clone()
-    }
-    let outcome = distilled.execute(op, from, post, { f => read(f) }, { res, mode => distilled.json_body<Envelope<T>>(res, mode) })?
+    let outcome = distilled.execute(op, to, post, { f => read(f) }, { res, mode => distilled.json_body<Envelope<T>>(res, mode) })?
     match move outcome {
         .Done(envelope) => .Done(envelope.data)
         .Failed { failure, found } => .Failed { failure, found }
     }
+}
+
+/// A connection said there is another page, and gave no new cursor to ask for it with.
+pub struct PaginationError { pub message: str, pub cursor: Option<str> }
+
+priv fn next_after(info: PageInfo, mut cursors: distilled.Cursors) -> Option<str> fails { PaginationError } {
+    if !info.has_next_page { return .None }
+    if !cursors.follow(info.end_cursor) { fail PaginationError { message: "the connection returned a cursor that does not advance", cursor: info.end_cursor.clone() } }
+    info.end_cursor.clone()
 }
 
 /// Relay's `pageInfo`.
@@ -180,11 +186,9 @@ impl<T: std.Json> std.Json for Connection<T> {
 }
 
 /// The cursor of the page after this one. `hasNextPage` decides, not the cursor: a last page
-/// still carries one. Give `cursors` the same value through a traversal, so a server that
-/// repeats a cursor ends it.
-pub fn Connection.next<T>(c: Connection<T>, mut cursors: distilled.Cursors) -> Option<str> {
-    if c.page_info.has_next_page && c.nodes.len() > 0 && cursors.follow(c.page_info.end_cursor) { c.page_info.end_cursor.clone() } else { .None }
-}
+/// still carries one. Give `cursors` the same value through a traversal: a server that says there
+/// is more and gives no cursor, or one it gave before, fails it.
+pub fn Connection.next<T>(c: Connection<T>, mut cursors: distilled.Cursors) -> Option<str> fails { PaginationError } { next_after(c.page_info, mut cursors)? }
 
 /// The request for one root field, whose selection is `T`: what generated operations send.
 /// `head` is the document up to its first brace, and `variables` is a JSON object.
@@ -249,6 +253,4 @@ impl<T: std.Json> std.Json for Edges<T> {
 }
 
 /// The cursor of the page after this one, as [[Connection.next]].
-pub fn Edges.next<T>(c: Edges<T>, mut cursors: distilled.Cursors) -> Option<str> {
-    if c.page_info.has_next_page && c.nodes.len() > 0 && cursors.follow(c.page_info.end_cursor) { c.page_info.end_cursor.clone() } else { .None }
-}
+pub fn Edges.next<T>(c: Edges<T>, mut cursors: distilled.Cursors) -> Option<str> fails { PaginationError } { next_after(c.page_info, mut cursors)? }

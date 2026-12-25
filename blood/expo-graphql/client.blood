@@ -32,6 +32,6 @@ pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
         headers: [("authorization", "Bearer ${config.token.expose()}")],
         message_at: ["/errors/0/message", "/message"],
         code_at: ["/errors/0/extensions/errorCode", "/errors/0/extensions/code"],
-        fails_when: .Present("/errors"),
+        fails_when: .GraphQL { service: "EAS" },
     }
 }

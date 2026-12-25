@@ -13,6 +13,12 @@ import type { BloodGraphQL, BloodServiceError } from "./blood.ts";
 import { ERROR_CATEGORIES_TRAIT } from "./generator.ts";
 import type { GraphQLArgument, GraphQLErrorDefinition, GraphQLModel } from "./graphql-client.ts";
 import { upperFirst } from "./naming.ts";
+import {
+  ATTRIBUTES_TRAIT,
+  OPERATION_TRAIT,
+  SERVICE_TRAIT,
+  type GraphQLClientModelLike,
+} from "./telemetry.ts";
 
 const NS = "distilled.graphql";
 
@@ -24,6 +30,8 @@ const matchersOf = (e: GraphQLErrorDefinition) =>
       : m.messageIncludes !== undefined
         ? { message: { includes: m.messageIncludes } }
         : {}),
+    // A whole message says more than a part of one, which says more than a code.
+    rank: (m.code ? 1 : 0) + (m.message ? 4 : 0) + (m.messageIncludes ? 2 : 0),
   }));
 
 const categoriesOf = (e: GraphQLErrorDefinition): string[] => [
@@ -32,17 +40,27 @@ const categoriesOf = (e: GraphQLErrorDefinition): string[] => [
 ];
 
 /** The errors every field can return. */
-export const graphqlErrors = (model: GraphQLModel): BloodServiceError[] =>
-  model.globalErrors.map((name) => {
+export const graphqlErrors = (model: GraphQLModel): BloodServiceError[] => [
+  ...model.globalErrors.map((name) => {
     const e = model.errors[name];
     return {
       name,
       matchers: matchersOf(e),
       categories: categoriesOf(e),
       throttling: e.category === "throttling",
-      transient: e.retryable === true || e.category === "throttling",
+      transient: e.retryable === true,
     };
-  });
+  }),
+  // The two `distilled.read_graphql` finds by itself, by the numbers it gives them.
+  ...["GraphQLTransportError", "GraphQLFailure"].map((name, i) => ({
+    name,
+    id: 900 + i,
+    matchers: [],
+    categories: [],
+    transient: false,
+    throttling: false,
+  })),
+];
 
 const SCALARS: Record<string, string> = {
   string: "smithy.api#String",
@@ -64,6 +82,7 @@ export const graphqlToSmithy = (model: GraphQLModel, uri: string): any => {
       Object.keys((root && model.types[root]?.fields) || {}).map((f) => f.toLowerCase()),
     ),
   );
+  const telemetry = (model as GraphQLClientModelLike).telemetry;
   /** The shape of an input type, made on first use. */
   const shapeOf = (type: string): string => {
     const bare = type.replace(/!$/, "");
@@ -162,6 +181,11 @@ export const graphqlToSmithy = (model: GraphQLModel, uri: string): any => {
       const passed = args.map(([arg]) => `${arg}: $${arg}`).join(", ");
       const input = `${NS}#${name}Args`;
       shapes[input] = { type: "structure", members: membersOf(def.args, false) };
+      const rules = telemetry?.fields?.[`${mutation ? "mutation" : "query"}.${field}`] ?? {};
+      for (const [arg, rule] of Object.entries(rules)) {
+        const member: any = shapes[input].members[arg];
+        if (member) member.traits[ATTRIBUTES_TRAIT] = rule;
+      }
       const own = def.errors.filter((e) => !model.globalErrors.includes(e));
       for (const e of own) {
         shapes[`${NS}#${e}`] ??= {
@@ -196,11 +220,23 @@ export const graphqlToSmithy = (model: GraphQLModel, uri: string): any => {
             .filter(Boolean)
             .join(" "),
           [`${NS}#graphql`]: graphql,
+          ...(telemetry
+            ? {
+                [OPERATION_TRAIT]: {
+                  name: `${telemetry.prefix}.${field}`,
+                  method: `${telemetry.prefix}/${field}`,
+                  attributes: {
+                    "graphql.operation.type": mutation ? "mutation" : "query",
+                    "graphql.operation.name": field,
+                  },
+                },
+              }
+            : {}),
         },
       };
       operations.push({ target: `${NS}#${name}` });
     }
   }
   shapes[`${NS}#Service`] = { type: "service", version: "1", operations, traits: {} };
-  return { smithy: "2.0", metadata: {}, shapes };
+  return { smithy: "2.0", metadata: telemetry ? { [SERVICE_TRAIT]: telemetry } : {}, shapes };
 };

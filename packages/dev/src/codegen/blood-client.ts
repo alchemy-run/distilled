@@ -363,6 +363,23 @@ export const readServiceErrors = async (
   return describeErrors([...((list?.[1] ?? []) as any[]), ...more.map((name) => module[name])]);
 };
 
+/** The members an SDK's own code reads from a body that can say what went wrong. */
+export const errorWords = (src: string): string[] => {
+  const words = new Set<string>();
+  for (const file of readdirSync(src, { recursive: true, encoding: "utf8" })) {
+    if (!/(^|\/)(protocol|errors?|envelope)\.ts$/.test(file) || /services\//.test(file)) continue;
+    const text = readFileSync(path.join(src, file), "utf8").replace(/\/\*[^]*?\*\/|\/\/.*/g, "");
+    for (const [, dotted, quoted] of text.matchAll(
+      /\.([A-Za-z_]\w{2,30})\b|"([A-Za-z_]\w{2,30})"/g,
+    )) {
+      const word = dotted ?? quoted;
+      if (/message|msg|reason|detail|desc|title|code|error|fault|summary|info|status/i.test(word))
+        if (!/^(Http|Unknown|with|is|get|Schema)|Error$|Errors$/.test(word)) words.add(word);
+    }
+  }
+  return [...words].sort();
+};
+
 /** What generated Blood needs to know of error classes. */
 export const describeErrors = (classes: readonly any[]): BloodServiceError[] => {
   const seen = new Set<string>();
@@ -376,7 +393,10 @@ export const describeErrors = (classes: readonly any[]): BloodServiceError[] => 
       {
         name: cls.name,
         ...(typeof status === "number" ? { status } : {}),
-        matchers: getErrorMatchers(cls) ?? statuses.map(([status]) => ({ status: Number(status) })),
+        // A class that says which responses are its own comes before what a status usually means.
+        matchers:
+          getErrorMatchers(cls) ??
+          statuses.map(([status]) => ({ status: Number(status), order: 1 })),
         categories: Object.keys(marks[categoriesKey] ?? {}),
         transient: isTransientError(marks),
         throttling: isThrottling(marks),
@@ -538,6 +558,7 @@ export const probeClient = async (
         apart ? byModule : new Map(),
         undefined,
         words,
+        errorWords(sdk.src),
       );
       const used = [
         client.seen.base,
@@ -633,6 +654,8 @@ const probeWith = async (
   /** Only to see what is sent with other credentials than those. */
   other?: { readonly known: ReadonlyMap<string, string>; readonly banned: ReadonlySet<string> },
   words: readonly string[] = [],
+  /** The members a failure's body can say something in: {@link errorWords}. */
+  said: readonly string[] = [],
 ): Promise<BloodClient> => {
   const { uri } = main;
 
@@ -980,7 +1003,32 @@ const probeWith = async (
       const { error } = await call(env, new Set(), 418, at(p, "zqmessageqz"), probe);
       if (read(error) === "zqmessageqz") out.push(p);
     }
-    return out;
+    // A body can have two of them. The one that is read then comes first.
+    const both = (a: any, b: any): any =>
+      typeof a === "object" && typeof b === "object" && Array.isArray(a) === Array.isArray(b)
+        ? Array.isArray(a)
+          ? [both(a[0], b[0])]
+          : Object.fromEntries(
+              [...new Set([...Object.keys(a), ...Object.keys(b)])].map((k) => [
+                k,
+                k in a && k in b ? both(a[k], b[k]) : (a[k] ?? b[k]),
+              ]),
+            )
+        : b;
+    const sorted: string[] = [];
+    for (const p of out) {
+      let place = sorted.length;
+      for (const [i, before] of sorted.entries()) {
+        const body = both(at(p, "zqlaterqz"), at(before, "zqmessageqz"));
+        const { error } = await call(env, new Set(), 418, body, probe);
+        if (read(error) === "zqlaterqz") {
+          place = i;
+          break;
+        }
+      }
+      sorted.splice(place, 0, p);
+    }
+    return sorted;
   };
   const messages = (
     "/error/message /errors/0/message /message /error/detail /errors/0/detail /detail /error_description " +
@@ -988,14 +1036,22 @@ const probeWith = async (
     "/Message /title /errors/0/title /errors/0/description /reason /errors/0/error /errors/0/msg " +
     "/meta/message /status/message /fault/message /error/info /details /errors/0 /error /err /statusMessage"
   ).split(" ");
-  const messageAt = await found(messages, (e) => e?.message);
-  const codeAt = await found(
-    (
-      "/error/code /errors/0/code /code /error/type /name /error_code /errorCode /errcode /type " +
-      "/errors/0/name /error/errorCode /error/name /errors/0/errorCode /key /error/status /status /error"
-    ).split(" "),
-    (e) => e?.code,
+  messages.push(
+    ...said.flatMap((w) =>
+      [`/${w}`, `/error/${w}`, `/errors/0/${w}`, `/${w}/0`].filter((p) => !messages.includes(p)),
+    ),
   );
+  const messageAt = await found(messages, (e) => e?.message);
+  const codes = (
+    "/error/code /errors/0/code /code /error/type /name /error_code /errorCode /errcode /type " +
+    "/errors/0/name /error/errorCode /error/name /errors/0/errorCode /key /error/status /status /error"
+  ).split(" ");
+  codes.push(
+    ...said.flatMap((w) =>
+      [`/${w}`, `/error/${w}`, `/errors/0/${w}`].filter((p) => !codes.includes(p)),
+    ),
+  );
+  const codeAt = await found(codes, (e) => e?.code);
   // An API whose codes are numbers says nothing to a string.
   for (const p of [
     "/errors/0/code",

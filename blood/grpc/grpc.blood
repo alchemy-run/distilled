@@ -83,23 +83,35 @@ pub fn call<Req: Message, Res: Message>(op: distilled.Operation, to: distilled.E
     distilled.run<Res>(op, to.base_url, { f => read(f) }, { trace => attempt<Res>(op, to, path, bytes, options, trace) })
 }
 
-priv fn attempt<Res: Message>(op: distilled.Operation, to: distilled.Endpoint, path: str, bytes: Vec<u8>, options: Options, trace: distilled.Trace) -> Result<Res, distilled.Failure>
+priv fn attempt<Res: Message>(op: distilled.Operation, to: distilled.Endpoint, path: str, bytes: Vec<u8>, options: Options, trace: distilled.Trace) -> distilled.Tried<Res>
     needs { Runtime } {
-    let replies: Vec<Vec<u8>> = try { collect(op, to, path, bytes, options, trace)? } catch {
-        s => return .Err(failure_of(s, http.ClientHeaders.new()))
+    let answered: Option<distilled.Response> = .None
+    let got = try collect(op, to, path, bytes, options, trace, mut answered)
+    let result: Result<Res, distilled.Failure> = match move got {
+        .Err(s) => .Err(failed_by(s, answered))
+        .Ok(replies) => if replies.len() == 1 { decoded<Res>(replies[0]) } else {
+            .Err(failure_of(grpc.Status.unimplemented("expected one response message, got ${replies.len()}"), headers_of(answered)))
+        }
     }
-    if replies.len() != 1 {
-        return .Err(failure_of(grpc.Status.unimplemented("expected one response message, got ${replies.len()}"), http.ClientHeaders.new()))
-    }
-    decoded<Res>(replies[0])
+    distilled.Tried<Res> { result, answered }
 }
 
-priv fn collect(op: distilled.Operation, to: distilled.Endpoint, path: str, bytes: Vec<u8>, options: Options, trace: distilled.Trace) -> Vec<Vec<u8>>
+/// A failed status, or the HTTP one of a proxy that answered in the server's place.
+priv fn failed_by(s: grpc.Status, answered: Option<distilled.Response>) -> distilled.Failure {
+    if answered is .Some(r) && r.status != 200 { return distilled.Failure.new(r.status, "HTTP ${r.status}", "", r.headers, .Null) }
+    failure_of(s, headers_of(answered))
+}
+
+priv fn headers_of(answered: Option<distilled.Response>) -> http.ClientHeaders {
+    if answered is .Some(r) { r.headers.clone() } else { http.ClientHeaders.new() }
+}
+
+priv fn collect(op: distilled.Operation, to: distilled.Endpoint, path: str, bytes: Vec<u8>, options: Options, trace: distilled.Trace, mut answered: Option<distilled.Response>) -> Vec<Vec<u8>>
     needs { Runtime } fails { grpc.Status } {
-    let r = open(op, to, path, bytes, options, trace)?
+    let r = open(op, to, path, bytes, options, trace, mut answered)?
     let out: Vec<Vec<u8>> = []
     loop {
-        let (rest, got) = next(move r)
+        let (rest, got) = next(op, move r, mut answered)
         r = move rest
         match move got {
             .Ok(.Some(m)) => out.push(m)
@@ -123,11 +135,14 @@ pub fn stream<Req: Message, Res: Message>(op: distilled.Operation, to: distilled
     let once = op.clone()
     once.retry.max_attempts = .Some(1)
     let trace = distilled.Telemetry.start(once)
-    let opened = try open(once, to, path, Message.encode<Req>(req), options, trace)
+    let answered: Option<distilled.Response> = .None
+    let record = distilled.Record {}
+    record.to(to.base_url, "POST")
+    let opened = try open(once, to, path, Message.encode<Req>(req), options, trace, mut answered)
     let ended: grpc.Status = match move opened {
         .Err(s) => s
         .Ok(r) => loop {
-            let (rest, got) = next(move r)
+            let (rest, got) = next(once, move r, mut answered)
             r = move rest
             let message: Vec<u8> = match move got {
                 .Ok(.Some(m)) => m
@@ -141,12 +156,13 @@ pub fn stream<Req: Message, Res: Message>(op: distilled.Operation, to: distilled
             }
         }
     }
+    if answered is .Some(answer) { record.answered(once, answer) }
     if ended.is_ok() {
-        distilled.Telemetry.finish(trace, once, [], .None)
+        distilled.Telemetry.finish(trace, once, distilled.finished(record), .None)
         return .Done(())
     }
-    let failure = failure_of(ended, http.ClientHeaders.new())
+    let failure = failed_by(ended, answered)
     let found = read(failure)
-    distilled.Telemetry.finish(trace, once, [], .Some(found.name.clone()))
+    distilled.Telemetry.finish(trace, once, distilled.finished(record), .Some(found.name.clone()))
     .Failed { failure, found }
 }

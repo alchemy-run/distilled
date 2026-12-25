@@ -45,6 +45,8 @@ export interface BloodServiceError {
   readonly categories: readonly string[];
   readonly transient: boolean;
   readonly throttling: boolean;
+  /** Its number, when core knows it by one. */
+  readonly id?: number;
   /** The status AWS documents for it. */
   readonly status?: number;
   /** What its class declares besides a message and a code, as the wire names and Blood types it. */
@@ -607,6 +609,8 @@ export const generateApiErrors = (
   serviceErrors: readonly BloodServiceError[],
   /** What only looks like one of them. */
   unknown: readonly BloodMatcher[] = [],
+  /** What telemetry calls an error that is none of them: the TypeScript class's name. */
+  unknownName = "Unknown",
 ): string => {
   const none = {
     name: "Unknown",
@@ -675,12 +679,12 @@ export const generateApiErrors = (
         ]
       : [
           // Any other 5xx is the server's, and worth another try. 501 and 505 say it never can be.
-          '    if f.status() is 501 | 505 { return distilled.Match { id: 0, name: "Unknown" } }',
+          `    if f.status() is 501 | 505 { return distilled.Match { id: 0, name: ${str(unknownName)} } }`,
           internal > 0
             ? `    if f.status() >= 500 { return distilled.Match { id: ${internal}, name: "InternalServerError", transient: ${serviceErrors[internal - 1].transient} } }`
             : '    if f.status() >= 500 { return distilled.Match { id: 0, name: "InternalServerError", transient: true } }',
         ]),
-    '    distilled.Match { id: 0, name: "Unknown" }',
+    `    distilled.Match { id: 0, name: ${str(unknownName)} }`,
     "}",
     "",
     "/// The error [[api_match]] numbered `id`.",
@@ -691,7 +695,7 @@ export const generateApiErrors = (
     "    match id {",
     ...serviceErrors.map(
       (e, i) =>
-        `        ${i + 1} => .${e.name} { message, code, ${fieldsOf(i)
+        `        ${e.id ?? i + 1} => .${e.name} { message, code, ${fieldsOf(i)
           .map((x) => `${x.name}: f.field<${x.type}>(${str(x.wire)}), `)
           .join("")}response }`,
     ),
@@ -3058,9 +3062,17 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
       const e = opError(id);
       if (e === undefined || errorIds.includes(id)) continue;
       own.push(
-        ...rulesOf(e, 1000 + errorIds.length).map((r) =>
-          target.ownFirst ? { ...r, tier: r.tier + 10 } : r,
-        ),
+        ...rulesOf(e, 1000 + errorIds.length)
+          .map((r) => (target.ownFirst ? { ...r, tier: r.tier + 10 } : r))
+          // An error of one GraphQL root is that root's only.
+          .map((r) =>
+            traitOf(traits, "graphql")
+              ? {
+                  ...r,
+                  when: `f.body_is("/errors/0/path/0", ${str(traitOf(traits, "graphql").field)}) && ${r.when}`,
+                }
+              : r,
+          ),
       );
       errorIds.push(id);
     }
@@ -3738,12 +3750,13 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
         lines.push(
           `/// Calls \`f\` with every node \`${name}\` lists. \`f\` stops the walk by failing.`,
           `pub fn ${functions.take(`${name}_nodes`)}<T: distilled.graphql.Selection + std.Json>(req: ${reqType}, f: (move T) -> () fails E)`,
-          ...effects(["E"]),
+          ...effects(["distilled.graphql.PaginationError", "E"]),
           "    let next = req.clone()",
           "    let seen = distilled.Cursors.new()",
+          `    let _ = seen.follow(req.${cursor.name})`,
           "    loop {",
           `        let page = ${name}<T>(next)?`,
-          "        let after = page.next(mut seen)",
+          "        let after = page.next(mut seen)?",
           "        for node in move page.nodes { f(move node)? }",
           "        if after is .None { break }",
           `        next.${cursor.name} = move after`,

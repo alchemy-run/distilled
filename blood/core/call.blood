@@ -41,6 +41,10 @@ pub struct Endpoint {
     /// the whole body.
     pub message_at: Vec<str> = ["/message", "/error"]
     pub code_at: Vec<str> = ["/code"]
+    /// Whether a number there is not a code.
+    pub text_codes: bool = false
+    /// The region the caller works in, for spans. A global service is signed for another.
+    pub cloud_region: str = ""
     /// Whether a body that is not JSON is left out of the message.
     pub hide_text: bool = false
     /// What a message has besides the text at `message_at`.
@@ -104,6 +108,45 @@ pub enum Words {
     Named
     /// The error's `kind` before it: `not_found: no such cell`.
     Kinded
+    /// It is made of several parts, such as one for each field that is not valid.
+    Listed { lists: Vec<Listed>, place: Place, between: str }
+}
+
+/// Where [[Words.Listed]] puts its parts, and what the pointers of `message_at` find.
+pub enum Place {
+    /// The parts, then the message.
+    Before
+    /// The message, or `usual` without one, then the parts.
+    After { usual: str }
+    /// `message (parts)`.
+    Within
+    /// The parts, or the message when there are none.
+    Instead
+    /// The message, or the parts without one.
+    Otherwise
+}
+
+@derive(Copy, std.Eq)
+pub enum KeptAs { Either, List, Names }
+
+/// One place a body keeps parts of its message: a list, an object of them by name, or one object.
+pub struct Listed {
+    pub at: str
+    /// Whether only a list there counts, or only an object.
+    pub kept_as: KeptAs = .Either
+    /// In an item, the pointer to what it is about, whose steps are joined with `.` when it is a
+    /// list. The items of an object by name are about their keys.
+    pub name: str = ""
+    /// In an item, the pointers to what is said, the first that is there.
+    pub text: Vec<str> = [""]
+    /// Between the two.
+    pub after: str = ": "
+    /// Whether an item that says nothing is worth its name.
+    pub bare_name: bool = false
+    /// Whether each of several texts under one key is a part. Otherwise they are one, with commas.
+    pub apart: bool = false
+    /// The key that is about nothing in particular, and is not said.
+    pub unnamed: str = ""
 }
 
 pub enum Wrap {
@@ -121,15 +164,20 @@ pub enum FailsWhen {
     Is { at: str, is: str }
     /// The body has a scalar at the pointer that is none of `ok`: TikTok's `/code`, not `0`.
     Not { at: str, ok: Vec<str> }
+    /// The body has none of `ok` at the pointer, or nothing: Technitium's `/status`, not `ok`.
+    Unless { at: str, ok: Vec<str> }
     /// Google's long-running operations: it is done, with an error.
     Operation
+    /// A GraphQL answer: it has `errors`, or no `data` object. `service` names the server in
+    /// messages. A failure is read as [[read_graphql]] says.
+    GraphQL { service: str }
     /// Any of these.
     Any(Vec<FailsWhen>)
 }
 
 priv fn reports_failure(res: http.ClientResponse, when: FailsWhen) -> bool {
     if when is .Never { return false }
-    let .Some(body) = (try res.json<std.json.Value>()).ok() else { return false }
+    let .Some(body) = (try res.json<std.json.Value>()).ok() else { return when is .GraphQL { .. } }
     fails_by(body, when)
 }
 
@@ -137,8 +185,10 @@ priv fn fails_by(body: std.json.Value, when: FailsWhen) -> bool {
     match when {
         .Never => false
         .Operation => !(operation_status(body) is .None)
+        .GraphQL { .. } => graphql_errors(body).len() > 0 || !(value_at(body, "/data") is .Some(data) && data.is_object())
         .Not { at, ok } => value_at(body, at) is .Some(v) && !v.is_null() && !v.is_object() && !v.is_array()
             && !ok.contains(v.as_str() ?? std.json.Value.encode(v))
+        .Unless { at, ok } => !(value_at(body, at) is .Some(v) && ok.contains(v.as_str() ?? std.json.Value.encode(v)))
         .Any(rules) => {
             let hit = false
             for rule in rules { if fails_by(body, rule) { hit = true } }
@@ -192,13 +242,13 @@ priv linear enum Sent {
 }
 
 /// What a call adds to its span.
-priv struct Record {
+pub struct Record {
     attributes: Vec<(str, Attr)> = []
     errors: Vec<str> = []
     waited_ms: u64 = 0
 }
 
-priv fn finished(r: Record) -> Vec<(str, Attr)> {
+pub fn finished(r: Record) -> Vec<(str, Attr)> {
     let out = r.attributes.clone()
     if r.errors.len() > 0 {
         out.push(("distilled.attempts", .Int(r.errors.len().to_i64() + 1)))
@@ -366,7 +416,7 @@ priv fn attempts(op: Operation, req: http.ClientRequest, to: Endpoint, whole: bo
     record.set("http.request.method", .Str(http.method_name(req.method)))
     record.set("server.address", .Str(host.clone()))
     record.set("server.port", .Int(port_of(req.url)))
-    if op.system == "aws-api" && to.sign is .SigV4(k) { record.set("cloud.region", .Str(k.aws_region.clone())) }
+    if to.cloud_region != "" { record.set("cloud.region", .Str(to.cloud_region.clone())) }
     for rule in op.hosts {
         if !host.ends_with(rule.suffix) { continue }
         let told: Vec<(str, Attr)> = []
@@ -453,10 +503,82 @@ priv fn attempt(op: Operation, req: http.ClientRequest, to: Endpoint, whole: boo
         return .Whole { response: move res }
     }
     if ok && to.fails_when is .Operation && (try res.json<std.json.Value>()).ok() is .Some(body) && operation_status(body) is .Some(n) { res.status = n }
+    if to.fails_when is .GraphQL { service } {
+        let (failure, found) = read_graphql(res, to, service, { f => read(f) })
+        return .Failed { failure, found }
+    }
     let failure = Failure.of(res, to)
     let found = read(failure)
     if to.transient_when != "" && failure.message_matches(to.transient_when) { found.transient = true }
     .Failed { failure, found }
+}
+
+/// The `errors` of a GraphQL answer.
+priv fn graphql_errors(body: std.json.Value) -> Vec<std.json.Value> {
+    let out: Vec<std.json.Value> = []
+    if value_at(body, "/errors") is .Some(errors) && errors.is_array() {
+        for i in 0..errors.len() { let .Some(e) = value_at(errors, "/$i") else { continue }; out.push(e) }
+    }
+    out
+}
+
+/// The number of the error an answer without GraphQL `errors` is, `GraphQLTransportError`, and
+/// of the one that holds errors of more than one kind, `GraphQLFailure`.
+pub const GRAPHQL_TRANSPORT: u64 = 900
+pub const GRAPHQL_FAILURE: u64 = 901
+
+/// Which error a GraphQL failure is. `read` is asked about each of its `errors`, as if it were the
+/// only one. Those of one kind are the first of them, and others are a `GraphQLFailure`. One the
+/// schema does not name is never worth another try, whatever the status.
+priv fn read_graphql(res: http.ClientResponse, to: Endpoint, service: str, read: (Failure) -> Match) -> (Failure, Match) {
+    let whole = Failure.of(res, to)
+    let errors: Vec<std.json.Value> = if whole.json is .Some(body) { graphql_errors(body) } else { [] }
+    if errors.len() == 0 {
+        let status = whole.response.status
+        let at_edge: Vec<str> = []
+        for at in to.message_at { if !at.starts_with("/errors/") { at_edge.push(at.clone()) } }
+        let json: Option<std.json.Value> = if whole.response.body.trim().starts_with("<") { .None } else { whole.json.clone() }
+        whole.message = match json {
+            .None => if status >= 400 { "$service HTTP $status returned a non-GraphQL response" } else { "$service GraphQL response is not JSON" }
+            .Some(body) => if status < 400 { "GraphQL response has no data object and no errors" }
+                else if first_at(body, at_edge) is .Some(said) { "$service HTTP $status: $said" }
+                else { "$service HTTP $status returned no GraphQL errors" }
+        }
+        whole.code = .None
+        let throttling = status == 429
+        return (whole, Match { id: GRAPHQL_TRANSPORT, name: "GraphQLTransportError", throttling, transient: throttling || status >= 500 && status != 501 && status != 505 })
+    }
+    let all: Match = Match { id: GRAPHQL_FAILURE, name: "GraphQLFailure", transient: true }
+    let one: Option<(Failure, Match)> = .None
+    let same = true
+    let said: Vec<str> = []
+    for e in errors {
+        let alone = res.clone()
+        let entry = if e.is_str() { "{\"message\":${std.json.Value.encode(e)}}" } else { std.json.Value.encode(e) }
+        alone.body = std.bytes.of_str("{\"errors\":[$entry]}")
+        let f = Failure.of(alone, to)
+        if f.json is .Some(v) && text_at(v, "/errors/0/message") is .None { f.message = "" }
+        f.response = whole.response.clone()
+        let found = read(f)
+        if found.id == 0 { found = Match { id: 0, name: "UnknownGraphQLError" } }
+        said.push("${found.name}${path_of(e)}: ${f.message}")
+        if !found.transient { all.transient = false }
+        if found.throttling { all.throttling = true }
+        if one is .Some(first) { if first.1.name != found.name { same = false } } else { one = .Some((f, found)) }
+    }
+    if same && one is .Some(first) { return (first.0.clone(), first.1.clone()) }
+    whole.message = std.text.join(said, "; ")
+    whole.code = .None
+    (whole, all)
+}
+
+/// ` at user.name`, for a GraphQL error that says where it happened.
+priv fn path_of(e: std.json.Value) -> str {
+    let steps: Vec<str> = []
+    if value_at(e, "/path") is .Some(path) && path.is_array() {
+        for i in 0..path.len() { if scalar_at(path, "/$i") is .Some(step) { steps.push(step) } }
+    }
+    if steps.len() == 0 { "" } else { " at ${std.text.join(steps, ".")}" }
 }
 
 /// Runs one operation: sends `call`, retries as the policy says, and decodes a success. `read`
@@ -542,18 +664,42 @@ pub fn undecodable(res: http.ClientResponse, detail: str) -> http.ClientError {
     }
 }
 
+/// One try of a call that sends its own requests: how it ended, and what the server answered with,
+/// if it did.
+pub struct Tried<T> {
+    pub result: Result<T, Failure>
+    pub answered: Option<Response> = .None
+}
+
+/// What the span of a call to `url` starts with.
+pub fn Record.to(mut record: Record, url: str, method: str) {
+    record.set("server.address", .Str(host_of(url)))
+    record.set("http.request.method", .Str(method.clone()))
+    record.set("server.port", .Int(port_of(url)))
+}
+
+/// What the span of a call says of its answer.
+pub fn Record.answered(mut record: Record, op: Operation, answer: Response) {
+    record.set("http.response.status_code", .Int(answer.status.to_i64()))
+    for h in op.response_headers {
+        if answer.headers.get(h.0) is .Some(v) { record.set(h.1, if h.1.starts_with("http.response.header.") { Attr.Strs([v.clone()]) } else { Attr.Str(v.clone()) }) }
+    }
+}
+
 /// Runs `attempt` under the retry policy and one span, for a protocol that sends its own
 /// requests. A failure is judged by `read`, as [[execute]] does.
 @inline
-pub fn run<T>(op: Operation, host: str, read: (Failure) -> Match, attempt: (Trace) -> Result<T, Failure>) -> Outcome<T>
+pub fn run<T>(op: Operation, url: str, read: (Failure) -> Match, attempt: (Trace) -> Tried<T>) -> Outcome<T>
     needs { Retry, Telemetry, std.sys.Clock, std.sys.Random } {
     let trace = span_of(op)
     let record = Record {}
-    record.set("server.address", .Str(host.clone()))
+    let host = host_of(url)
+    record.to(url, "POST")
     let policy = Retry.backoff().with(op.retry)
     let spent: u64 = 0
     loop (n: u64 = 0) {
-        let result = attempt(trace)
+        let Tried { result, answered } = attempt(trace)
+        if answered is .Some(answer) { record.answered(op, answer) }
         match move result {
             .Ok(value) => {
                 Retry.succeeded(host, spent)

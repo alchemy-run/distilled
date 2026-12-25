@@ -215,6 +215,7 @@ pub fn Failure.of(res: http.ClientResponse, from: Endpoint) -> Failure {
     if from.words is .Problem && json is .Some(v) && found is .Some(m) { found = .Some(with_fields_said(m, v)) }
     if from.words is .Named && json is .Some(v) && text_at(v, "/name") is .Some(name) && name != "" && found is .Some(m) && m != name { found = .Some("$name: $m") }
     if from.words is .Kinded && json is .Some(v) && text_at(v, "/error/kind") is .Some(kind) && found is .Some(m) { found = .Some("$kind: $m") }
+    if from.words is .Listed { lists, place, between } && json is .Some(v) { found = listed(v, found, lists, place, between) }
     let message: str = match found {
         .Some(m) => m.clone()
         .None => if from.bare_status { "${status}" } else { "HTTP ${status}" }
@@ -222,13 +223,83 @@ pub fn Failure.of(res: http.ClientResponse, from: Endpoint) -> Failure {
     let code: Option<str> = match json {
         .Some(v) => {
             let hit: Option<str> = .None
-            for at in from.code_at { if reads && hit is .None { hit = scalar_at(v, at) } }
+            for at in from.code_at { if reads && hit is .None { hit = if from.text_codes { text_at(v, at) } else { scalar_at(v, at) } } }
             hit
         }
         .None => .None
     }
     let named: Option<str> = if from.code_header == "" { .None } else { res.headers.get(from.code_header) }
     Failure { message, code: if named is .None || (from.code_header_last && !(code is .None)) { code } else { named }, response: Response { status, headers: res.headers.clone(), body }, json, inside: holders(from.message_at) }
+}
+
+/// The message of a body that says it in parts, whose own is `said`.
+priv fn listed(body: std.json.Value, said: Option<str>, lists: Vec<Listed>, place: Place, between: str) -> Option<str> {
+    let parts: Vec<str> = []
+    for list in lists { if value_at(body, list.at) is .Some(v) { push_listed(v, list, mut parts) } }
+    if parts.len() == 0 { return said.clone() }
+    let all = std.text.join(parts, between)
+    match place {
+        .Before => .Some(if said is .Some(m) { "$all$between$m" } else { all })
+        .After { usual } => {
+            let head = said ?? usual
+            .Some(if head == "" { all } else { "$head$between$all" })
+        }
+        .Within => .Some(if said is .Some(m) { "$m ($all)" } else { all })
+        .Instead => .Some(all)
+        .Otherwise => if said is .None { .Some(all) } else { said.clone() }
+    }
+}
+
+priv fn push_listed(v: std.json.Value, list: Listed, mut parts: Vec<str>) {
+    if list.kept_as == .List && !v.is_array() || list.kept_as == .Names && !v.is_object() { return }
+    if v.is_array() {
+        for i in 0..v.len() {
+            let .Some(item) = value_at(v, "/$i") else { continue }
+            if said_of(list, name_in(item, list.name), text_in_item(item, list.text)) is .Some(part) { parts.push(part) }
+        }
+        return
+    }
+    if !v.is_object() { return }
+    if list.name != "" {
+        if said_of(list, name_in(v, list.name), text_in_item(v, list.text)) is .Some(part) { parts.push(part) }
+        return
+    }
+    let .Object { keys, .. } = v else { return }
+    for i in 0..keys.len() {
+        let key = keys.get(i)
+        let .Some(held) = v.get_view(key) else { continue }
+        let name: Option<str> = if key == list.unnamed { .None } else { .Some(key.clone()) }
+        let texts: Vec<str> = if held.is_array() { texts_of(held) } else if held.as_str() is .Some(t) { [t.trim().clone()] } else { [] }
+        if texts.len() == 0 { continue }
+        if !list.apart { texts = [std.text.join(texts, ", ")] }
+        for t in texts { if said_of(list, name, .Some(t.clone())) is .Some(part) { parts.push(part) } }
+    }
+}
+
+/// One part: what it is about, and what is said of it.
+priv fn said_of(list: Listed, name: Option<str>, text: Option<str>) -> Option<str> {
+    if text is .Some(t) { return .Some(if name is .Some(n) { "$n${list.after}$t" } else { t.clone() }) }
+    if list.bare_name { name.clone() } else { .None }
+}
+
+/// The strings of a list.
+priv fn texts_of(v: std.json.Value) -> Vec<str> {
+    let out: Vec<str> = []
+    for i in 0..v.len() { if text_at(v, "/$i") is .Some(t) { out.push(t.trim().clone()) } }
+    out
+}
+
+priv fn name_in(item: std.json.Value, at: str) -> Option<str> {
+    if at == "" { return .None }
+    let .Some(found) = value_at(item, at) else { return .None }
+    if !found.is_array() { return if found.as_str() is .Some(t) && t != "" { .Some(t.clone()) } else { .None } }
+    let steps: Vec<str> = []
+    for i in 0..found.len() { if scalar_at(found, "/$i") is .Some(step) { steps.push(step) } }
+    .Some(std.text.join(steps, "."))
+}
+
+priv fn text_in_item(item: std.json.Value, pointers: Vec<str>) -> Option<str> {
+    if first_at(item, pointers) is .Some(t) { .Some(t.trim().clone()) } else { .None }
 }
 
 /// `said`, with what the body's `errors` say of each field.

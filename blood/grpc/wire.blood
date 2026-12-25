@@ -1,6 +1,19 @@
 /// Sending one gRPC call, over HTTP/2 or gRPC-Web.
 namespace distilled.grpc
 
+/// What the server answered with before any message, once it has.
+priv fn seen(headers: http.ClientHeaders, status: u16) -> Option<distilled.Response> { .Some(distilled.Response { status, headers: headers.clone(), body: "" }) }
+
+/// The headers of a native call's answer that something here reads.
+priv fn native_seen(op: distilled.Operation, channel: grpc.Channel, receiver: grpc.CallReceiver) -> Option<distilled.Response> {
+    let .Some(meta) = grpc.Channel.headers(channel, receiver) else { return .None }
+    let headers = http.ClientHeaders.new()
+    let names: Vec<str> = ["retry-after"]
+    for h in op.response_headers { names.push(h.0.clone()) }
+    for name in names { if meta.get(name) is .Some(v) { headers.set(name, v) ?? () } }
+    seen(headers, 200)
+}
+
 /// A call in progress, read one message at a time.
 priv linear enum Reply {
     Native { channel: grpc.Channel, receiver: grpc.CallReceiver }
@@ -8,9 +21,9 @@ priv linear enum Reply {
 }
 
 /// Sends `bytes`. Fails with the call's status when it is already known.
-priv fn open(op: distilled.Operation, to: distilled.Endpoint, path: str, bytes: Vec<u8>, options: Options, trace: distilled.Trace) -> Reply
+priv fn open(op: distilled.Operation, to: distilled.Endpoint, path: str, bytes: Vec<u8>, options: Options, trace: distilled.Trace, mut answered: Option<distilled.Response>) -> Reply
     needs { Runtime } fails { grpc.Status } {
-    if options.wire == .Web { return .Web { messages: web_exchange(op, to, path, bytes, options, trace)?, at: 0 } }
+    if options.wire == .Web { return .Web { messages: web_exchange(op, to, path, bytes, options, trace, mut answered)?, at: 0 } }
     let limits = grpc.EnvelopeLimits { max_recv_message_bytes: options.max_message_bytes, max_send_message_bytes: std.num.max(4_194_304, bytes.len()) }
     let meta = grpc.Metadata.new()
     for h in to.headers { meta.append(std.text.lower(h.0), h.1)? }
@@ -29,10 +42,11 @@ priv fn open(op: distilled.Operation, to: distilled.Endpoint, path: str, bytes: 
 
 /// The reply, and its next message: `None` once the call has succeeded, or its status when it
 /// has failed.
-priv fn next(move r: Reply) -> (Reply, Result<Option<Vec<u8>>, grpc.Status>) needs { Runtime } {
+priv fn next(op: distilled.Operation, move r: Reply, mut answered: Option<distilled.Response>) -> (Reply, Result<Option<Vec<u8>>, grpc.Status>) needs { Runtime } {
     match move r {
         .Native { channel, receiver } => {
             let got: Result<Option<Vec<u8>>, grpc.Status> = try grpc.Channel.recv(mut channel, receiver)
+            if answered is .None { answered = native_seen(op, channel, receiver) }
             (.Native { channel, receiver }, got)
         }
         .Web { messages, at } => {
@@ -70,7 +84,7 @@ pub fn timeout_header(ms: u64) -> str {
 }
 
 /// One gRPC-Web call: its messages, once its trailer frame says it succeeded.
-priv fn web_exchange(op: distilled.Operation, to: distilled.Endpoint, path: str, bytes: Vec<u8>, options: Options, trace: distilled.Trace) -> Vec<Vec<u8>>
+priv fn web_exchange(op: distilled.Operation, to: distilled.Endpoint, path: str, bytes: Vec<u8>, options: Options, trace: distilled.Trace, mut answered: Option<distilled.Response>) -> Vec<Vec<u8>>
     needs { http.Client } fails { grpc.Status } {
     let framed: Vec<u8> = [0]
     for shift in [24u64, 16, 8, 0] { framed.push(((bytes.len() >> shift) & 255).to_u8()) }
@@ -91,6 +105,7 @@ priv fn web_exchange(op: distilled.Operation, to: distilled.Endpoint, path: str,
         http.ClientError.Request { .. } | http.ClientError.Response { .. } => fail unavailable("the request could not be sent")
         _ => fail grpc.Status.invalid_argument("a header can't be sent")
     }
+    answered = seen(res.headers, res.status)
     let kind = res.header("content-type") ?? ""
     if res.status != 200 { fail grpc.Status.new(grpc.Code.from_http_status(res.status), "HTTP ${res.status}") }
     if !kind.starts_with("application/grpc") { fail grpc.Status.unknown("unexpected content-type $kind") }

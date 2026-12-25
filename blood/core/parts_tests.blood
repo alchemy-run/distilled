@@ -147,22 +147,43 @@ struct Data {
     me: str
 }
 
+fn graphql_to() -> distilled.Endpoint {
+    distilled.Endpoint {
+        base_url: "https://api.demo.com", fails_when: .GraphQL { service: "Demo" },
+        message_at: ["/errors/0/message", "/message"], code_at: ["/errors/0/extensions/code"],
+    }
+}
+fn graphql_read(f: distilled.Failure) -> distilled.Match {
+    if f.code_name("FORBIDDEN") { distilled.Match { id: 1, name: "Forbidden" } } else { distilled.Match { id: 0, name: "InternalServerError", transient: true } }
+}
+
 test "a GraphQL document selects what its struct declares, and errors under a 200 are typed" {
     provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
         let vars: Vec<distilled.graphql.Variable> = [distilled.graphql.Variable { name: "n", kind: "Int!", value: std.json.Value.from_i64(2) }]
         assert distilled.graphql.document<Data>(.Query, "Q", vars)
             == "query Q($$n: Int!) { projects: allProjects(first: $$n) { nodes { id title } pageInfo { hasNextPage endCursor } } me }"
         http.ClientStubCtrl.on_post("/graphql", 200, "{\"data\":{\"me\":\"sam\",\"projects\":{\"nodes\":[{\"id\":\"1\",\"title\":null}],\"pageInfo\":{\"hasNextPage\":true,\"endCursor\":\"c\"}}}}")
-        let out = distilled.graphql.call<Data>(op(), to(), "/graphql", .Query, "Q", vars, { f => read(f) })?
+        let out = distilled.graphql.call<Data>(op(), graphql_to(), "/graphql", .Query, "Q", vars, { f => graphql_read(f) })?
         let .Done(data) = out else { assert false; return }
         let cursors = distilled.Cursors.new()
-        assert data.projects.nodes[0].id == "1" && data.projects.next(mut cursors) == .Some("c")
-        assert data.projects.next(mut cursors) is .None
+        assert data.projects.nodes[0].id == "1" && data.projects.next(mut cursors)? == .Some("c")
+        assert (try data.projects.next(mut cursors)) is .Err(_)
 
         http.ClientStubCtrl.clear_routes()
         http.ClientStubCtrl.on_post("/graphql", 200, "{\"data\":null,\"errors\":[{\"message\":\"no\",\"extensions\":{\"code\":\"FORBIDDEN\"}}]}")
-        let failed = distilled.graphql.call<Data>(op(), to(), "/graphql", .Mutation, "Q", vars, { f => read(f) })?
+        let failed = distilled.graphql.call<Data>(op(), graphql_to(), "/graphql", .Mutation, "Q", vars, { f => graphql_read(f) })?
         assert failed is .Failed { failure, .. } && failure.message == "no" && failure.code == .Some("FORBIDDEN")
+
+        http.ClientStubCtrl.clear_routes()
+        http.ClientStubCtrl.on_post("/graphql", 200, "{\"data\":null,\"errors\":[{\"message\":\"no\",\"path\":[\"me\",0],\"extensions\":{\"code\":\"FORBIDDEN\"}},{\"message\":\"odd\"}]}")
+        let mixed = distilled.graphql.call<Data>(op(), graphql_to(), "/graphql", .Query, "Q", vars, { f => graphql_read(f) })?
+        assert mixed is .Failed { failure, found } && found.id == distilled.GRAPHQL_FAILURE && !found.transient
+            && failure.message == "Forbidden at me.0: no; UnknownGraphQLError: odd"
+
+        http.ClientStubCtrl.clear_routes()
+        http.ClientStubCtrl.on_post("/graphql", 403, "{\"message\":\"bad token\"}")
+        let refused = distilled.graphql.call<Data>(op(), graphql_to(), "/graphql", .Query, "Q", vars, { f => graphql_read(f) })?
+        assert refused is .Failed { failure, found } && found.name == "GraphQLTransportError" && failure.message == "Demo HTTP 403: bad token"
     }
 }
 
@@ -176,4 +197,20 @@ test "a large body is compressed, and a small one is not" {
     assert data.len() < 200 && data[0] == 0x1f
     let back = std.compress.deflate.inflate_consumed(data[10..data.len() - 8], std.compress.deflate.Options {}, 32_768)?.bytes
     assert std.text.from_utf8_lossy(back) == text
+}
+
+fn worded(body: str, place: distilled.Place, list: distilled.Listed) -> str {
+    let res = http.ClientResponse { status: 400, headers: http.ClientHeaders.new(), body: std.bytes.of_str(body) }
+    distilled.Failure.of(res, distilled.Endpoint { base_url: "", message_at: ["/message"], words: .Listed { lists: [list.clone()], place: place.clone(), between: "; " } }).message
+}
+
+test "a message in several parts is read whole" {
+    let fields = distilled.Listed { at: "/errors" }
+    assert worded("{\"errors\":{\"name\":\"bad\",\"size\":[\"big\",\"odd\"]}}", .Before, fields) == "name: bad; size: big, odd"
+    assert worded("{\"message\":\"no\",\"errors\":{\"name\":\"bad\"}}", .Before, fields) == "name: bad; no"
+    assert worded("{\"message\":\"no\",\"errors\":{\"name\":\"bad\"}}", .Within, fields) == "no (name: bad)"
+    assert worded("{\"message\":\"no\"}", .Instead, fields) == "no"
+    let items = distilled.Listed { at: "/detail", name: "/loc", text: ["/msg"] }
+    assert worded("{\"detail\":[{\"loc\":[\"body\",0],\"msg\":\"bad\"},{\"msg\":\"odd\"}]}", .Instead, items) == "body.0: bad; odd"
+    assert worded("[]", .Instead, items) == "HTTP 400"
 }

@@ -46,7 +46,7 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";
 import * as Tracer from "effect/Tracer";
-import { layerOf } from "../packages/dev/src/codegen/blood-client.ts";
+import { errorWords, layerOf } from "../packages/dev/src/codegen/blood-client.ts";
 import { type BloodSdk, bloodSdks } from "../packages/dev/src/codegen/blood-sdks.ts";
 import { segment, str } from "../packages/dev/src/codegen/blood.ts";
 
@@ -114,6 +114,12 @@ const ENV: Record<string, Record<string, string>> = {
   celld: { CELLD_URL: "https://celld.example.com" },
   coinbase: { CDP_API_KEY_ID: "key-1", CDP_API_KEY_SECRET: ed25519().secret },
   expo: { EXPO_TOKEN: "expo_test" },
+  "expo-graphql": { EXPO_TOKEN: "expo_test" },
+  "fly-io-graphql": { FLY_API_TOKEN: "fly_test" },
+  "github-graphql": { GITHUB_TOKEN: "ghp_test" },
+  hashnode: { HASHNODE_API_KEY: "hn_test" },
+  linear: { LINEAR_API_KEY: "lin_test" },
+  railway: { RAILWAY_API_TOKEN: "rw_test" },
   kalshi: { KALSHI_API_KEY_ID: "key-1", KALSHI_PRIVATE_KEY: ed25519().pem },
   modal: { MODAL_TOKEN_ID: "ak-1", MODAL_TOKEN_SECRET: "as-1" },
   onepassword: {
@@ -329,8 +335,39 @@ const REPLIES: readonly Reply[] = [
     json(status, { detail: "d5", title: "t5" }),
     json(status, { message: "m6", code: 42 }),
   ]),
+  // Failures of several parts.
+  ...[
+    { errors: { name: "bad", size: "big" } },
+    { errors: { name: ["bad", "worse"] }, message: "m7" },
+    { message: { name: ["bad", "worse"] } },
+    { message: ["one", "two"] },
+    { errors: ["one", "two"] },
+    { errors: [{ message: "one" }, { message: "two" }] },
+    { errors: [{ field: "name", message: "bad" }], message: "m8", title: "t8", detail: "d8" },
+    { detail: [{ loc: ["body", "name"], msg: "bad", type: "missing" }] },
+    { error: { message: "m9", details: [{ field: "name", message: "bad" }] } },
+    { errorMessages: ["one", "two"], errors: { name: "bad" } },
+    { errors: [{ title: "one", detail: "first" }, { title: "two" }], message: "m10" },
+    { error: { messages: ["one", "two"], message: "m11", type: "t11" } },
+    { error: { message: "m12", details: "d12", code: "c12" } },
+    { message: "m13", details: [{ argument_name: "size", help_message: "too big" }] },
+    { detail: "d14", errors: [{ location: "body.name", message: "bad" }] },
+  ].map((body) => json(400, body)),
   json(429, { message: "slow down" }, { "retry-after": "3" }),
   json(403, { message: "API rate limit exceeded" }, { "x-ratelimit-remaining": "0" }),
+];
+/** The failures of a gRPC server: every status, and what a proxy in front of it can say. */
+const GRPC_REPLIES: readonly Reply[] = [
+  ...Array.from({ length: 16 }, (_, i) => ({
+    status: 200,
+    body: "",
+    headers: {
+      "content-type": "application/grpc",
+      "grpc-status": String(i + 1),
+      "grpc-message": "not%20now",
+    },
+  })),
+  ...[400, 401, 403, 404, 429, 500, 502, 503, 504].map((status) => ({ status, body: "" })),
 ];
 /** What a provider answers in its own way, such as a failure under a 200. */
 const OWN_REPLIES: Record<string, readonly Reply[]> = {
@@ -514,7 +551,7 @@ const signedIn = (pkg: string, url: string): Record<string, Reply> => ({
   [url]: { status: 200, body: TOKENS[pkg] },
 });
 const routesOf = (pkg: string): Record<string, Reply> =>
-  !RESPONSES
+  !RESPONSES && !process.argv.includes("--spans")
     ? (ROUTES[pkg] ?? {})
     : pkg === "bluesky"
       ? signedIn(pkg, "https://bsky.social/xrpc/com.atproto.server.createSession")
@@ -550,6 +587,46 @@ const recording = (spans: Tracer.Span[]): Tracer.Tracer =>
     },
   });
 
+/** The body of an answer: the reply's own, however empty, or what the package takes for a token. */
+const replied = (reply: Reply | undefined, token: string | undefined): string =>
+  reply === undefined ? (token ?? "{}") : reply.body;
+
+/** A GraphQL package's roots as operations, each of which selects one scalar. */
+const rootsOf = async (sdk: BloodSdk): Promise<Record<string, unknown>> => {
+  const { Query } = await import("../packages/core/src/query.ts");
+  const module = await import(path.join(sdk.src, "graphql.ts"));
+  const roots = Object.assign({}, ...Object.values(module).filter((v) => typeof v === "object"));
+  const scalar = (query: any, type: any, depth = 0): any => {
+    if (type.tag === "scalar") return query;
+    if (type.tag === "list")
+      return query.pipe(Query.map((item: any) => scalar(item, type.of, depth + 1)));
+    // A field without arguments, if the type has one.
+    const fields = Object.entries<any>(type.meta.fields).sort(
+      ([, a], [, b]) => Number(!!a.argTypes) - Number(!!b.argTypes),
+    );
+    const plain = fields.find(([, f]) => f.kind === "scalar");
+    if (plain) return query[plain[0]];
+    const [name, field] = fields.find(([, f]) => f.kind !== "scalar" && depth < 4) ?? [];
+    if (name === undefined) return query;
+    const inner = { tag: "object", meta: field.of };
+    return scalar(
+      query[name],
+      field.kind === "object" ? inner : { tag: "list", of: inner },
+      depth + 1,
+    );
+  };
+  return Object.fromEntries(
+    Object.entries<any>(roots).map(([name, root]) => [
+      name,
+      (args: unknown) =>
+        Query.fn(() => {
+          const query = root(args);
+          return scalar(query, query.expr.type);
+        })(),
+    ]),
+  );
+};
+
 const effectSends = async (
   sdk: BloodSdk,
   env: Record<string, string>,
@@ -560,7 +637,9 @@ const effectSends = async (
   /** Collects the spans of the call, whose ids are the ones Blood's tracer gives. */
   spans?: Tracer.Span[],
 ): Promise<Sent | End | string> => {
-  const module: Record<string, any> = await import(path.join(sdk.modules, sample.module));
+  const module: Record<string, any> = sdk.graphql
+    ? await rootsOf(sdk)
+    : await import(path.join(sdk.modules, sample.module));
   const wanted = sample.operation.toLowerCase().replaceAll("_", "");
   const op = Object.entries(module).find(
     ([name, v]) => typeof v === "function" && name.toLowerCase().replaceAll("_", "") === wanted,
@@ -580,7 +659,9 @@ const effectSends = async (
     sdk.name === "aws"
       ? (await import(path.join(sdk.src, "region.ts"))).of(env.AWS_REGION)
       : Layer.empty;
-  const extra = (await EXTRA[sdk.name]?.effect(sdk.src)) ?? Layer.empty;
+  const extra = sdk.graphql
+    ? (await import(path.join(sdk.src, "graphql-transport.ts"))).GraphQLLive
+    : ((await EXTRA[sdk.name]?.effect(sdk.src)) ?? Layer.empty);
   let sent: Sent | undefined;
   let routed: Sent | undefined;
   const client = HttpClient.make((request) =>
@@ -617,7 +698,7 @@ const effectSends = async (
       all?.push(sent);
       return HttpClientResponse.fromWeb(
         request,
-        new Response((reply?.body || undefined) ?? TOKENS[all ? "*" : sdk.name] ?? "{}", {
+        new Response(replied(reply, TOKENS[all ? "*" : sdk.name]), {
           status: reply?.status ?? 200,
           headers: { "content-type": "application/json", ...reply?.headers },
         }),
@@ -637,9 +718,9 @@ const effectSends = async (
   const once = reply && existsSync(retry) && (await import(retry)).none;
   const exit = await Effect.runPromiseExit(
     (once ? (once(run) as typeof run) : run).pipe(
+      Effect.provide(extra),
       Effect.provide(CredentialsFromEnv as Layer.Layer<any, any, any>),
       Effect.provide(region),
-      Effect.provide(extra),
       Effect.provideService(HttpClient.HttpClient, client),
       Effect.provideService(
         ConfigProvider.ConfigProvider,
@@ -725,7 +806,7 @@ const testsOf = (
 const enveloped = (client: string, body: unknown): { sent: string; body: unknown } => {
   const own = structuredClone(body) as any;
   // `.Not { at: "/status", ok: ["0"] }`: a member that says all is well.
-  for (const [, at, ok] of client.matchAll(/\.Not \{ at: "([^"]*)", ok: \["([^"]*)"/g)) {
+  for (const [, at, ok] of client.matchAll(/\.(?:Not|Unless) \{ at: "([^"]*)", ok: \["([^"]*)"/g)) {
     const path = at.slice(1).split("/");
     let holder = own;
     for (const key of path.slice(0, -1)) holder = holder?.[key];
@@ -802,6 +883,7 @@ const spanTestsOf = (
   env: Record<string, string>,
   samples: readonly Sample[],
   bodies: readonly string[],
+  grpc: boolean,
 ): string =>
   [
     ...testsOf(pkg, name, false, client, env, []).split("\n"),
@@ -817,6 +899,7 @@ const spanTestsOf = (
     "        let all: Vec<str> = []",
     '        for a in op.attributes { all.push("[${std.json.encode(a.0)},${word(a.1)}]") }',
     '        for a in attributes { all.push("[${std.json.encode(a.0)},${word(a.1)}]") }',
+    '        if error is .Some(e) { all.push("[\\"error.type\\",${std.json.encode(e)}]") }',
     '        let kind = match op.kind { .Client => "client", .Producer => "producer", .Consumer => "consumer" }',
     '        std.sys.Stdio.eprintln("\\n@!$i {\\"name\\":${std.json.encode(op.name)},\\"method\\":${std.json.encode(op.method)},\\"system\\":${std.json.encode(op.system)},\\"kind\\":\\"$kind\\",\\"attributes\\":[${std.text.join(all, ",")}]}")',
     "    }",
@@ -830,7 +913,7 @@ const spanTestsOf = (
       ),
       "    provide { std.sys.Env.Fixed(move vars) } {",
       ...providing(pkg, name, client).config,
-      `        provide { std.sys.SystemStdio, ${providing(pkg, name, client).layers}, distilled.Retry.Off, Spy(${i}), distilled.Validation.Open, std.sys.Clock.Fixed, std.sys.Random.Fixed } {`,
+      `        ${grpc ? "provide { std.sys.Host, http.DnsLookup } { " : ""}provide { std.sys.SystemStdio, ${providing(pkg, name, client).layers}, distilled.Retry.Off, Spy(${i}), distilled.Validation.Open, std.sys.Clock.Fixed, std.sys.Random.Fixed } {`,
       ...providing(pkg, name, client).routes,
       "            let headers = http.ClientHeaders.new()",
       ...Object.entries({
@@ -841,7 +924,7 @@ const spanTestsOf = (
       `            try { let _ = ${s.call.replace(/<T>/g, "<std.json.Value>")} } catch { _ => {} }`,
       "            let seen = http.ClientStubCtrl.requests()",
       `            if seen.len() > 0 { show(${i}, seen[seen.len() - 1]) }`,
-      "        }",
+      `        }${grpc ? " }" : ""}`,
       "    }",
       "}",
       "",
@@ -861,8 +944,8 @@ const compareSpans = async (
     s.output === undefined ? "{}" : enveloped(source, s.output).sent,
   );
   uncompiled.clear();
-  const said = runTests(sdk.name, samples, (_, client) =>
-    spanTestsOf(sdk.name, name, client, env, samples, bodies),
+  const said = runTests(sdk.name, samples, (grpc, client) =>
+    spanTestsOf(sdk.name, name, client, env, samples, bodies, grpc),
   );
   for (const i of [...uncompiled].slice(0, 5))
     console.log(said.split("\n").find((l) => l.startsWith("refused") && l.includes(`.${i} `)));
@@ -889,14 +972,17 @@ const compareSpans = async (
       false,
       theirs,
     );
-    const span = theirs.at(-1);
     const mine = spans.get(i)?.at(-1);
+    // A sign-in on the way has a span too.
+    const span = theirs.findLast((t) => t.name === mine?.name) ?? theirs.at(-1);
     const found: string[] = [];
     const say = (what: string, a: unknown, b: unknown) => {
       if (sorted(a) !== sorted(b))
         found.push(`    ${what}:`, `      blood  ${sorted(a)}`, `      effect ${sorted(b)}`);
     };
-    if (span === undefined && mine === undefined) {
+    // Input that no request can carry fails before Blood's call begins.
+    const refused = mine === undefined && typeof sent === "string";
+    if ((span === undefined && mine === undefined) || refused) {
       same++;
       continue;
     }
@@ -912,6 +998,8 @@ const compareSpans = async (
       ...mine.attributes,
     ]);
     const its = Object.fromEntries(span.attributes);
+    // An answer without what its type needs is one Blood can't make, and Effect hands over as it is.
+    if (ours["error.type"] === "ParseError" && !("error.type" in its)) delete ours["error.type"];
     for (const key of new Set([...Object.keys(ours), ...Object.keys(its)]))
       say(key, ours[key], its[key]);
     say(
@@ -1166,6 +1254,7 @@ const replyTestsOf = (
   env: Record<string, string>,
   samples: readonly Sample[],
   replies: readonly Reply[],
+  grpc: boolean,
 ): string => {
   const variants = apiErrors(pkg);
   return [
@@ -1196,7 +1285,7 @@ const replyTestsOf = (
       ),
       "    provide { std.sys.Env.Fixed(move vars) } {",
       ...providing(pkg, name, client).config,
-      `        provide { ${providing(pkg, name, client).layers}, distilled.Retry.Off, distilled.Telemetry.Off, distilled.Validation.Open, std.sys.Clock.Fixed, std.sys.Random.Fixed, std.sys.SystemStdio } {`,
+      `        ${grpc ? "provide { std.sys.Host, http.DnsLookup } { " : ""}provide { ${providing(pkg, name, client).layers}, distilled.Retry.Off, distilled.Telemetry.Off, distilled.Validation.Open, std.sys.Clock.Fixed, std.sys.Random.Fixed, std.sys.SystemStdio } {`,
       ...providing(pkg, name, client).routes,
       "            let all = canned()",
       "            for n in 0..all.len() {",
@@ -1215,14 +1304,18 @@ const replyTestsOf = (
         (v) =>
           `                    ${name}.ApiError.${v} { message, .. } => say(${i}, n, ${str(v)}, message)`,
       ),
-      `                    http.ClientError.Request { kind, .. } => say(${i}, n, "Unsent", "\${kind}")`,
-      `                    http.ClientError.Response { .. } => say(${i}, n, "ParseError", "")`,
-      ...(s.fails || s.call.includes("std.json.decode")
+      ...(grpc
+        ? []
+        : [
+            `                    http.ClientError.Request { kind, .. } => say(${i}, n, "Unsent", "\${kind}")`,
+            `                    http.ClientError.Response { .. } => say(${i}, n, "ParseError", "")`,
+          ]),
+      ...(grpc || s.fails || s.call.includes("std.json.decode")
         ? [`                    _ => say(${i}, n, "other", "")`]
         : []),
       "                }",
       "            }",
-      "        }",
+      `        }${grpc ? " }" : ""}`,
       "    }",
       "}",
       "",
@@ -1352,9 +1445,29 @@ const bloodSends = (
 
 const IGNORED = new Set(["user-agent", "content-length", "traceparent", "b3"]);
 /** Differs between any two calls: a clock, a nonce, a signature over them. */
-const VARIES = /idempotency|invocation-id/i;
+const VARIES = /idempotency|invocation-id|^s2-request-token$/i;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+/** What a GraphQL request asks for: its root, and the type and value of each argument. */
+const graphqlOf = (s: Sent): string | undefined => {
+  if (!s.body.includes('"query"') || !s.body.includes('"operationName"')) return undefined;
+  const { query, variables } = JSON.parse(s.body);
+  const open = query.indexOf("{");
+  const types = new Map<string, string>(
+    [...query.slice(0, open).matchAll(/\$(\w+):\s*([^,)=\s]+)/g)].map((m) => [m[1], m[2]]),
+  );
+  // Each language names its variables, and says what it selects, in its own way.
+  const root = /^\{\s*(?:\w+\s*:\s*)?(\w+)\s*(\([^)]*\))?/.exec(query.slice(open));
+  const args = [...(root?.[2] ?? "").matchAll(/(\w+):\s*\$(\w+)/g)]
+    .filter((m) => variables?.[m[2]] !== undefined)
+    .map((m) => [m[1], types.get(m[2]), variables[m[2]]] as const)
+    .sort(([a], [b]) => a.localeCompare(b));
+  return sorted({ kind: /^\w+/.exec(query)?.[0], root: root?.[1], args });
+};
 
 const bodyOf = (s: Sent): string => {
+  const graphql = graphqlOf(s);
+  if (graphql !== undefined) return graphql;
   const type = s.headers["content-type"] ?? "";
   const boundary = /boundary=([^;]+)/.exec(type)?.[1];
   if (boundary) return s.body.replaceAll(boundary, "BOUNDARY");
@@ -1362,10 +1475,13 @@ const bodyOf = (s: Sent): string => {
   if (s.body.includes("SignatureVersion=2"))
     return s.body.replace(/(Signature|Timestamp)=[^&]*/g, "$1=");
   try {
-    return JSON.stringify(JSON.parse(s.body), (_, v) =>
-      v !== null && typeof v === "object" && !Array.isArray(v)
-        ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b)))
-        : v,
+    return JSON.stringify(JSON.parse(s.body), (key, v) =>
+      // A token made up for the call, so that a retry is not a second one.
+      /token/i.test(key) && UUID.test(v)
+        ? "a UUID"
+        : v !== null && typeof v === "object" && !Array.isArray(v)
+          ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b)))
+          : v,
     );
   } catch {
     return /form-urlencoded/.test(type)
@@ -1419,6 +1535,9 @@ const differences = (ours: Sent, theirs: Sent): string[] => {
   return out;
 };
 
+/** Whether two messages are one, up to the space around them. */
+const sameWords = (a: string, b: string): boolean => a.trim() === b.trim();
+
 /** The names both languages give an error. */
 const nameOf = (name: string, status: number): string =>
   name.endsWith("ParseError")
@@ -1443,10 +1562,23 @@ const compareReplies = async (
     if (!had || s.errors.length > had.errors.length) chosen.set(s.module, s);
   }
   const samples = [...chosen.values()].slice(0, 6);
-  const replies = [...REPLIES, ...(OWN_REPLIES[sdk.name] ?? [])];
+  // Each member its code reads a message or a code from, wherever a body can have it.
+  const own = sdk.graphql
+    ? []
+    : errorWords(sdk.src).flatMap((w) => [
+        json(400, { [w]: "zw" }),
+        json(400, { [w]: ["zw"] }),
+        json(400, { error: { [w]: "zw" } }),
+        json(400, { errors: [{ [w]: "zw" }] }),
+        json(400, { [w]: "zw", message: "zm" }),
+      ]);
+  const manifest = readFileSync(path.join(repo, "blood", sdk.name, "package.blood"), "utf8");
+  const replies = manifest.includes("distilled.grpc")
+    ? GRPC_REPLIES
+    : [...REPLIES, ...own, ...(OWN_REPLIES[sdk.name] ?? [])];
   uncompiled.clear();
-  const said = runTests(sdk.name, samples, (_, client) =>
-    replyTestsOf(sdk.name, name, client, env, samples, replies),
+  const said = runTests(sdk.name, samples, (grpc, client) =>
+    replyTestsOf(sdk.name, name, client, env, samples, replies, grpc),
   );
   const ours = new Map(
     [...said.matchAll(/^.*?@@(\d+) (\d+) (\[.*\])\s*$/gm)].map((m) => [
@@ -1483,7 +1615,7 @@ const compareReplies = async (
       // Neither sends an input that no request can carry.
       const refused = a?.[0] === "other" && b[0] === "InvalidInput";
       const typed = more || refused || (b[0] === "ok" && a?.[0] === "ParseError");
-      if (typed || (a?.[0] === b[0] && (parsed || b[1].includes(a[1])))) same++;
+      if (typed || (a?.[0] === b[0] && (parsed || sameWords(a[1], b[1])))) same++;
       else
         lines.push(
           `  ${s.operation}: ${reply.status} ${reply.body.slice(0, 90)}`,
@@ -1569,6 +1701,22 @@ for (const arg of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
       samples: Sample[];
     } = JSON.parse(readFileSync(path.join(dir, `${pkg}.json`), "utf8"));
     const env = ENV[pkg] ?? made.env;
+    if (sdk.graphql) {
+      // A root that returns an object takes the type to select.
+      const source = readFileSync(path.join(repo, "blood", pkg, "operations.blood"), "utf8");
+      const generic = new Set([...source.matchAll(/^pub fn (\S+)<T: /gm)].map((m) => m[1]));
+      // A mutation is never retried, so what one reply becomes shows in it.
+      const mutations = source
+        .split(/^pub fn /m)
+        .filter((f) => f.includes("max_attempts = .Some(1)"));
+      const once = new Set(mutations.map((f) => /^[\w#]+/.exec(f)![0]));
+      if (process.argv.includes("--responses"))
+        made.samples = made.samples.filter((s) => once.has(/\.([\w#]+)\(/.exec(s.call)![1]));
+      for (const s of made.samples)
+        s.call = s.call.replace(/^\w+\.((?:r#)?\w+)\(/, (called, fn: string) =>
+          generic.has(fn) ? `${called.slice(0, -1)}<std.json.Value>(` : called,
+        );
+    }
     // ACME's calls are sent to a URL the CA gave out.
     if (pkg === "acme")
       made.samples = JSON.parse(

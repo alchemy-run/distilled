@@ -271,6 +271,10 @@ function atlassian(prefix: string): Login {
   };
 }
 
+/** A message in several parts: `distilled.Words.Listed`. */
+const listed = (place: string, ...lists: string[]): string =>
+  `words: .Listed { place: ${place}, between: "; ", lists: [${lists.map((l) => `distilled.Listed { ${l} }`).join(", ")}] }`;
+
 const CLIENT_FACTS: Record<string, Partial<BloodClient>> = {
   // Every Cloudflare v4 response wraps its result.
   cloudflare: {
@@ -323,6 +327,10 @@ const CLIENT_FACTS: Record<string, Partial<BloodClient>> = {
   // Its workload token is a file that is read again for each call.
   namespacelabs: { fallible: true },
   scaleway: {
+    more: listed(
+      ".Within",
+      `at: "/details", name: "/argument_name", text: ["/help_message", "/reason"]`,
+    ),
     settings: [
       {
         env: "SCW_DEFAULT_REGION",
@@ -340,6 +348,41 @@ const CLIENT_FACTS: Record<string, Partial<BloodClient>> = {
   },
   github: { more: 'reset_header: "x-ratelimit-reset",\n        throttled_wait_ms: .Some(60_000)' },
   mailchimp: { more: "words: .Problem" },
+  confluence: {
+    messageAt: ["/message", "/error_description"],
+    more: listed(".Before", `at: "/errors", name: "/title", text: ["/detail"], bare_name: true`),
+  },
+  entire: {
+    messageAt: ["/detail", "/error", "/title"],
+    more: listed('.After { usual: "" }', `at: "/errors", name: "/location", text: ["/message"]`),
+  },
+  "fly-io": { more: listed(".Otherwise", `at: "/errors"`) },
+  gitlab: {
+    more: listed(
+      ".Instead",
+      `at: "/message", kept_as: .Names, after: " ", apart: true, unnamed: "base"`,
+    ),
+  },
+  jira: {
+    messageAt: ["/message"],
+    more: listed(".Before", `at: "/errorMessages"`, `at: "/errors"`),
+  },
+  mux: { more: listed(".Instead", `at: "/error/messages"`) },
+  polar: {
+    more: listed(".Instead", `at: "/detail", kept_as: .List, name: "/loc", text: ["/msg"]`),
+  },
+  proxmox: {
+    more: listed(
+      '.After { usual: "Parameter verification failed." }',
+      `at: "/errors", kept_as: .Names`,
+    ).replace('"; "', '"\\n"'),
+  },
+  shotstack: {
+    more: listed(
+      ".Instead",
+      `at: "/errors", kept_as: .List, text: ["/detail", "/message", "/title"]`,
+    ),
+  },
   slack: {
     messageAt: ["/response_metadata/messages/0", "/errors/0", "/error"],
     codeAt: ["/error"],
@@ -349,7 +392,7 @@ const CLIENT_FACTS: Record<string, Partial<BloodClient>> = {
     more: "hide_text: true",
     messageAt: ["/errorMessage"],
     resultAt: "/response",
-    failsWhen: '.Not { at: "/status", ok: ["ok"] }',
+    failsWhen: '.Unless { at: "/status", ok: ["ok"] }',
   },
   telegram: { more: 'wait_at: "/parameters/retry_after"' },
   tiktok: {
@@ -868,7 +911,9 @@ const loadServices = async (
         : {
             ...e,
             matchers: [...e.matchers, ...(extra?.[e.name] ?? [])].map((m) =>
-              ENVELOPE_AT[pkg] && m.status !== undefined && Object.keys(m).length === 1
+              ENVELOPE_AT[pkg] &&
+              m.status !== undefined &&
+              Object.keys(m).every((k) => k === "status" || k === "order")
                 ? { ...m, body: { [ENVELOPE_AT[pkg]]: { matches: "." } } }
                 : m,
             ),
@@ -947,7 +992,19 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
     mkdirSync(path.dirname(at), { recursive: true });
     writeFileSync(at, text);
   };
-  write("api.blood", generateApiErrors(name, serviceErrors, EXTRA_MATCHERS[pkg]?.Unknown));
+  write(
+    "api.blood",
+    generateApiErrors(
+      name,
+      serviceErrors,
+      EXTRA_MATCHERS[pkg]?.Unknown,
+      existsSync(path.join(src, "errors.ts"))
+        ? /^export class (Unknown\w+Error)\b/m.exec(
+            readFileSync(path.join(src, "errors.ts"), "utf8"),
+          )?.[1]
+        : undefined,
+    ),
+  );
   const manualClient = existsSync(path.join(out, "client.blood"));
   let clientNote = "hand-written";
   let unread: readonly string[] = [];
