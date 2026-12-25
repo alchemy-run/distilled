@@ -30,6 +30,9 @@ pub fn read_key(secret: distilled.Secret) -> distilled.PrivateKey fails { distil
     }
 }
 
+/// For a program without credentials: what the operations that take none are called with.
+pub fn Config.signed_out() -> Config fails { distilled.ConfigError } { Config { api_key_id: "", key: read_key(distilled.Secret.new("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="))? } }
+
 /// Where every call reads its credentials.
 pub shareable service Credentials {
     fn resolve() -> Config

@@ -81,6 +81,7 @@ let issue = linear_api.issue<Issue>(linear_api.IssueArgs { id: "ENG-1" })?
 
 ### What differs from the Effect runtime
 
+- An operation that takes no credentials, such as a sign-up, still names its SDK's `Credentials`. Without any, provide `okta.Credentials.Of(okta.Config.signed_out("https://acme.okta.com"))`. Such a call never signs in.
 - Debug spans have no source line of the caller. Blood 0.0.19 has no way to ask for it outside its own library.
 - Debug logs show inputs and outputs by their names on the wire. A GraphQL answer, and what a hand-written helper sends, is hidden whole.
 - A response is always decoded into its type, so there is no mode that returns a mismatched body unchecked.

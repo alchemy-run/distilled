@@ -87,6 +87,8 @@ export interface BloodTarget {
   >;
   /** The query member an operation has when it is sent with the client's token. */
   readonly tokenMember?: string;
+  /** Whether a sign-in trades for a token, which a public operation must not wait for. */
+  readonly signsIn?: boolean;
   /** The protobuf schema of an API that speaks only gRPC. */
   readonly grpc?: BloodGrpc;
   /** The file of the service's own `endpoint()`, when it has a host or headers of its own. */
@@ -3560,7 +3562,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
     const setup = [
       ...(says.length ? ["    let params: Vec<(str, std.json.Value)> = []", ...says] : []),
       ...planeLines,
-      `    let to = ${anonymous && !plane ? `distilled.anonymous(${place})` : ownToken ? place.replace("endpoint()", `endpoint_with(req.${ownToken.name})`) : place}`,
+      `    let to = ${anonymous && !plane ? `distilled.anonymous(${target.signsIn ? place.replace(/\b(endpoint(?:_at)?)\((.*)\)\?$/, "$1_unsigned($2)") : place})` : ownToken ? place.replace("endpoint()", `endpoint_with(req.${ownToken.name})`) : place}`,
       ...(target.tokenMember && !fields.some((f) => f.wire === target.tokenMember)
         ? ["    to.query = []"]
         : []),

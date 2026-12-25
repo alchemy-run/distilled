@@ -1052,6 +1052,19 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
         login: LOGINS[pkg],
       };
       ({ foreign, anonymous } = client);
+      const { apart, seen } = client;
+      const open = services.some(({ model }) =>
+        Object.values<any>(model.shapes ?? {}).some(
+          (s) => s?.type === "operation" && s.traits?.["smithy.api#auth"]?.length === 0,
+        ),
+      );
+      client = {
+        ...client,
+        publicCalls:
+          open ||
+          anonymous.size > 0 ||
+          (seen.headers.size > 0 && [...apart.values()].some((a) => a.headers.size === 0)),
+      };
       env = Object.fromEntries(client.env);
       write("client.blood", emitClient(pkg, name, client));
       clientNote = "generated";
@@ -1195,6 +1208,7 @@ const generate = async (sdk: BloodSdk): Promise<void> => {
             },
           }
         : {}),
+      signsIn: pkg === "google" || (client?.login !== undefined && client.publicCalls === true),
       ...(pkg === "wechat" ? { tokenMember: "access_token" } : {}),
       emptyJsonBody: (operation) =>
         EMPTY_JSON_BODY.has(facts.get(`${module} ${operationKey(operation)}`)?.protocol ?? ""),

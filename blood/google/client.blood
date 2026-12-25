@@ -390,6 +390,14 @@ priv fn impersonated(url: str, path: str) -> str fails { distilled.ConfigError }
 
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } { endpoint_at("https://www.googleapis.com/")? }
 
+/// [[endpoint_at]], for a call that takes no credentials: nothing is signed in for it.
+pub fn endpoint_at_unsigned(place: str) -> distilled.Endpoint {
+    distilled.Endpoint {
+        base_url: distilled.trim_slashes(place), headers: [], query: [("alt", distilled.Secret.new("json"))],
+        message_at: ["/error/message", "/error/errors/0/message"], code_at: ["/error/code"], fails_when: .Operation, bare_status: true, no_accept: true,
+    }
+}
+
 /// A service's endpoint: `place` is its base URL.
 pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
     let config = Credentials.resolve()?
