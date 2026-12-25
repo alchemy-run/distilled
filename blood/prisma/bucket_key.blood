@@ -1,0 +1,34 @@
+/// A Prisma bucket's S3 API.
+namespace prisma
+
+/// A key for one bucket, made for as long as a program needs it. `close` deletes it.
+pub linear struct BucketKey {
+    pub keys: distilled.S3Keys
+    /// The bucket's name on the S3 API: the `bucket` of every call.
+    pub bucket: str
+    priv bucket_id: str
+    priv key_id: str
+}
+
+/// Makes a key that reads one bucket, or also writes it:
+///
+/// ```blood
+/// let key = prisma.open_bucket_key("bkt_1", .ReadWrite)?
+/// defer key.close()
+/// provide { aws.Credentials.Keys(key.keys) } { aws.s3.list_objects_v2(aws.s3.ListObjectsV2Request { bucket: key.bucket.clone() })? }
+/// ```
+pub fn open_bucket_key(bucket_id: str, role: CreateBucketKeyRequestRole) -> BucketKey
+    needs { distilled.Runtime, Credentials } fails { BadRequest, NotFoundShape, ApiError, distilled.InvalidInput, http.ClientError } {
+    let made = create_bucket_key(CreateBucketKeyRequest { bucket_id: bucket_id.clone(), name: .Some("distilled-s3"), role: role.clone() })?.data
+    BucketKey {
+        keys: distilled.S3Keys { access_key_id: made.access_key_id.clone(), secret_access_key: made.secret_access_key.clone(), aws_region: "auto", endpoint: made.endpoint.clone() },
+        bucket: made.bucket_name.clone(), bucket_id: bucket_id.clone(), key_id: made.id.clone(),
+    }
+}
+
+/// Deletes the key, and says whether it could: one that is left works until someone deletes it.
+pub fn BucketKey.close(move k: BucketKey) -> bool needs { distilled.Runtime, Credentials } {
+    let BucketKey { bucket_id, key_id, .. } = move k
+    let gone: Option<()> = try delete_bucket_key(DeleteBucketKeyRequest { bucket_id, key_id })
+    gone is .Some(_)
+}

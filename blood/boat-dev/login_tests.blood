@@ -1,0 +1,17 @@
+namespace boat_dev
+
+test "a sign-in waits, slows down, and gives a key" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), std.sys.Clock.Fixed } {
+        let token = distilled.Secret.new("ct")
+        http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, body: std.bytes.of_str("{\"claim_token\":\"ct\",\"claim\":{\"user_code\":\"AB\",\"verification_uri\":\"https://v\",\"expires_in\":600}}") }))
+        let claim = register_agent("a@b.c")?
+        assert claim.user_code == "AB" && claim.interval == 5 && claim.expires_in == .Some(600)
+        http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 400, body: std.bytes.of_str("{\"error\":\"slow_down\"}") }))
+        assert poll_claim(token, 5)? is .Pending { interval: 10 }
+        http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 400, body: std.bytes.of_str("{\"error\":\"expired_token\",\"error_description\":\"too late\"}") }))
+        let why = try { let _ = poll_claim(token, 5)?; "" } catch { e => e.message }
+        assert why == "Boat sign-in: too late"
+        http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, body: std.bytes.of_str("{\"access_token\":\"k2\",\"identity_assertion\":\"ia\"}") }))
+        assert "${exchange_assertion(distilled.Secret.new("ia"))?.api_key.expose()}" == "k2"
+    }
+}

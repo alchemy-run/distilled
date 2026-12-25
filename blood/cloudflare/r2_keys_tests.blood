@@ -1,0 +1,17 @@
+namespace cloudflare
+
+priv fn answer(url: str, status: u16, body: str) needs { http.ClientStubCtrl } {
+    http.ClientStubCtrl.add_route(http.StubRoute.any(.Url { url: "https://api.cloudflare.com/client/v4$url" }, .Ok { status, body: std.bytes.of_str(body) }))
+}
+
+test "R2 is signed for with the API token" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed, Credentials.Of(Config { auth: .ApiToken(distilled.Secret.new("secret")) }) } {
+        answer("/accounts", 200, "{\"success\":true,\"result\":[{\"id\":\"acc\",\"name\":\"n\",\"type\":\"standard\"}],\"errors\":[],\"messages\":[]}")
+        answer("/user/tokens/verify", 401, "{\"success\":false,\"errors\":[{\"code\":1000,\"message\":\"Invalid API Token\"}],\"messages\":[],\"result\":null}")
+        answer("/accounts/acc/tokens/verify", 200, "{\"success\":true,\"result\":{\"id\":\"tid\",\"status\":\"active\"},\"errors\":[],\"messages\":[]}")
+        let keys = r2_keys(.None, "eu")?
+        assert keys.endpoint == "https://acc.eu.r2.cloudflarestorage.com"
+        assert "${keys.access_key_id.expose()}" == "tid"
+        assert "${keys.secret_access_key.expose()}" == "2bb80d537b1da3e38bd30361aa855686bde0eacd7162fef6a25fe97bf527a25b"
+    }
+}

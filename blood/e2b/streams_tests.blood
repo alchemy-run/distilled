@@ -1,0 +1,39 @@
+namespace e2b
+
+priv fn frame(flag: u8, text: str) -> Vec<u8> {
+    let out = distilled.connect_envelope(text)
+    out[0] = flag
+    out
+}
+
+/// What a command's events are when the sandbox answers `frames`, and how it ended.
+priv fn events(frames: Vec<Vec<u8>>) -> Vec<str> needs { distilled.Runtime, SandboxConnection, http.ClientStubCtrl } {
+    let body: Vec<u8> = []
+    for f in frames { body.push_bytes(f.view_of()) }
+    http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, body: body.clone() }))
+    let all: Vec<str> = []
+    try {
+        start_process(Command { cmd: "ls", args: ["-l"], username: .Some("root") }, { event => all.push("$event") })?
+    } catch {
+        ApiError.NotFound { message, .. } => all.push("not found: $message")
+        _ => all.push("another failure")
+    }
+    all
+}
+
+test "a command's events are read from its envelopes" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed, SandboxConnection.Of(SandboxConfig { sandbox_id: "sb" }) } {
+        let seen = events([frame(0, "{\"event\":{\"start\":{\"pid\":7}}}"), frame(0, "{\"event\":{\"data\":{\"stdout\":\"aGk=\"}}}"), frame(0, "{\"event\":{\"end\":{\"exitCode\":2,\"exited\":true,\"status\":\"exit status 2\"}}}"), frame(2, "{}")])
+        assert seen.len() == 3
+        assert seen[0] == "ProcessEvent.Start { pid: 7 }"
+        assert seen[1].contains("Stdout") && seen[2].contains("exit_code: 2")
+        let sent = http.ClientStubCtrl.requests()[0]
+        assert sent.url == "https://sandbox.e2b.app/process.Process/Start"
+        assert sent.headers.get("content-type") == .Some("application/connect+json")
+        assert sent.headers.get("authorization") == .Some("Basic cm9vdDo=")
+        let .Bytes { data } = sent.body else { assert false; return }
+        assert std.text.from_utf8_lossy(data[5..data.len()]) == "{\"process\":{\"cmd\":\"ls\",\"args\":[\"-l\"]}}"
+        let failed = events([frame(2, "{\"error\":{\"code\":\"not_found\",\"message\":\"no such user\"}}")])
+        assert failed == ["not found: no such user"]
+    }
+}

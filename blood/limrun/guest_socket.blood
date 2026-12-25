@@ -1,0 +1,72 @@
+/// WebSockets on a macOS instance's guest API. Each authenticates with the instance's token.
+namespace limrun
+
+/// A socket of the guest API did not open, or closed while in use, for a reason other than the
+/// instance or its token: the network, the edge, or the instance's agent restarting.
+pub struct GuestSocketError { pub message: str, pub path: str, pub close_code: Option<u16> = .None }
+
+impl distilled.Categorized for GuestSocketError { fn has(x: Self, category: distilled.Category) -> bool { (category is .Retryable) || (category is .Network) } }
+
+/// The instance answered with something that isn't its protocol.
+pub struct GuestProtocolError { pub message: str }
+
+impl distilled.Categorized for GuestProtocolError { fn has(x: Self, category: distilled.Category) -> bool { category is .Parse } }
+
+/// What a socket of the guest API needs.
+pub bundle GuestSockets = { distilled.Runtime, distilled.Sockets, InstanceConnection }
+
+/// Opens a path. The handshake of a WebSocket can't say why it was refused, so one that fails is
+/// followed by a plain call, whose error tells an instance that is gone from a token that is wrong.
+priv fn open_guest(path: str, query: Vec<(str, str)>) -> distilled.Socket
+    needs { GuestSockets } fails { GuestSocketError, macos.InstanceNotRunning, macos.InstanceTokenRejected, ApiError } {
+    let config = InstanceConnection.resolve()
+    let url = "${distilled.trim_slashes(config.api_url)}$path"
+    for q in query { distilled.push_query(mut url, q.0, q.1) }
+    distilled.push_query(mut url, "token", config.token.expose())
+    dial_guest(url, path)?
+}
+
+priv fn dial_guest(move url: str, path: str) -> distilled.Socket
+    needs { GuestSockets } fails { GuestSocketError, macos.InstanceNotRunning, macos.InstanceTokenRejected, ApiError } {
+    try { distilled.Socket.open(url, distilled.SocketOptions {})? } catch { why => refused_because(path, why.message)? }
+}
+
+priv fn refused_because(path: str, why: str) -> distilled.Socket
+    needs { distilled.Runtime, InstanceConnection } fails { GuestSocketError, macos.InstanceNotRunning, macos.InstanceTokenRejected, ApiError } {
+    try { let _ = macos.list_files(macos.ListFilesRequest {})? } catch {
+        macos.InstanceNotRunning { message, code, response } => fail macos.InstanceNotRunning { message, code, response }
+        macos.InstanceTokenRejected { message, code, response } => fail macos.InstanceTokenRejected { message, code, response }
+        ApiError.Unauthorized { message, code, response } => fail ApiError.Unauthorized { message, code, response }
+        _ => {}
+    }
+    fail GuestSocketError { path: path.clone(), message: "$path did not open: $why" }
+}
+
+/// The next frame, or the error for a socket that is over.
+priv fn frame(mut socket: distilled.Socket, path: str, wait_ms: Option<u64>) -> Option<distilled.SocketMessage> needs { distilled.Sockets } fails { GuestSocketError } {
+    let next = try { socket.receive(wait_ms)? } catch {
+        e => { if e.timed_out { return .None }; fail GuestSocketError { path: path.clone(), message: "$path closed: ${e.message}" } }
+    }
+    if next is .Closed { code, reason } { fail GuestSocketError { path: path.clone(), message: std.text.trim("$path closed: $code $reason"), close_code: .Some(code) } }
+    .Some(next)
+}
+
+priv fn write_text(mut socket: distilled.Socket, path: str, text: str) needs { distilled.Sockets } fails { GuestSocketError } {
+    try { socket.send_text(text)? } catch { e => fail GuestSocketError { path: path.clone(), message: "$path write failed: ${e.message}" } }
+}
+
+/// A binary frame of one connection: its id in four bytes, then its data.
+priv fn write_data(mut socket: distilled.Socket, path: str, id: u64, data: [u8]) needs { distilled.Sockets } fails { GuestSocketError } {
+    let out: Vec<u8> = [((id >> 24) & 255).to_u8(), ((id >> 16) & 255).to_u8(), ((id >> 8) & 255).to_u8(), (id & 255).to_u8()]
+    out.push_bytes(data)
+    try { socket.send_binary(out.view_of())? } catch { e => fail GuestSocketError { path: path.clone(), message: "$path write failed: ${e.message}" } }
+}
+
+priv fn id_of(data: [u8]) -> u64 { (data[0].to_u64() << 24) | (data[1].to_u64() << 16) | (data[2].to_u64() << 8) | data[3].to_u64() }
+
+/// The connection of an instance `limrun.create_mac_os_instance` or `get` returned.
+pub fn connection_for(instance_id: str, api_url: Option<str>, token: Option<distilled.Secret>) -> InstanceConfig fails { distilled.ConfigError } {
+    let .Some(url) = api_url else { fail distilled.ConfigError { message: "Limrun instance $instance_id has no status.api_url" } }
+    let .Some(secret) = token else { fail distilled.ConfigError { message: "Limrun instance $instance_id has no status.token" } }
+    InstanceConfig { api_url: url.clone(), token: secret.clone() }
+}

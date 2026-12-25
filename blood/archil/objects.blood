@@ -1,0 +1,86 @@
+/// A disk's files as S3 objects. `aws.s3` reads and writes them with [[object_keys]], or with a
+/// disk's own S3 keys; this is what Archil adds to S3.
+///
+/// ```blood
+/// provide { aws.Credentials.Keys(archil.object_keys()) } {
+///     // A file that belongs to user 1000, and only they can read.
+///     provide { aws.Credentials.With(archil.Posix { mode: .Some("600"), uid: .Some(1000) }.headers()) } {
+///         aws.s3.put_object(aws.s3.PutObjectRequest { bucket: "dsk_1", key: "a", body: .Some(data) })?
+///     }
+/// }
+/// ```
+namespace archil
+
+/// The data plane beside a control plane: `control.<color>.<region>…` is `s3.<color>.<region>…`.
+priv fn data_plane(control: str) -> str {
+    let start = "https://control."
+    if control.starts_with(start) { "https://s3.${control[start.len()..control.len()]}" } else { control.clone() }
+}
+
+/// The API key, for a disk's S3 API. It signs nothing, so it makes no presigned URLs.
+pub fn object_keys() -> distilled.S3Keys needs { Credentials } {
+    let config = Credentials.resolve()
+    distilled.S3Keys {
+        access_key_id: distilled.Secret.new(""), secret_access_key: distilled.Secret.new(""), aws_region: "us-east-1",
+        endpoint: data_plane(config.base()), authorization: .Some(config.api_key.clone()),
+    }
+}
+
+/// A disk's own S3 keys, for the control plane `config` names.
+pub fn disk_keys(access_key_id: distilled.Secret, secret_access_key: distilled.Secret) -> distilled.S3Keys needs { Credentials } {
+    distilled.S3Keys { access_key_id: access_key_id.clone(), secret_access_key: secret_access_key.clone(), aws_region: "us-east-1", endpoint: data_plane(Credentials.resolve().base()) }
+}
+
+/// Whose a file is, and who can do what with it.
+pub struct Posix {
+    /// Permission bits in octal, such as `644`.
+    pub mode: Option<str> = .None
+    pub uid: Option<i64> = .None
+    pub gid: Option<i64> = .None
+}
+
+/// Archil's headers for what is set, to send with a put, a copy or an upload.
+pub fn Posix.headers(p: Posix) -> Vec<(str, str)> {
+    let out: Vec<(str, str)> = []
+    if p.mode is .Some(mode) { out.push(("x-archil-mode", mode.clone())) }
+    if p.uid is .Some(uid) { out.push(("x-archil-uid", "$uid")) }
+    if p.gid is .Some(gid) { out.push(("x-archil-gid", "$gid")) }
+    out
+}
+
+/// Something else changed the object, or holds it. 409.
+pub struct ObjectConflict { pub key: str, pub message: str }
+/// The data plane refused the write.
+pub struct ObjectError { pub message: str, pub code: Option<str>, pub response: distilled.Response }
+
+impl distilled.Categorized for ObjectConflict { fn has(x: Self, category: distilled.Category) -> bool { category is .Conflict } }
+impl distilled.Categorized for ObjectError { fn has(x: Self, category: distilled.Category) -> bool { distilled.status_is(x.response.status, category) } }
+
+/// Appends to a file, at most 1 MiB in a call. `bucket` is the disk's id, or `<disk>.<branch>`.
+/// It is sent once: a second try could append twice.
+pub fn append_object(keys: distilled.S3Keys, bucket: str, key: str, data: Vec<u8>, content_type: Option<str> = .None, posix: Posix = Posix {})
+    needs { distilled.Runtime } fails { ObjectConflict, ObjectError, distilled.InvalidInput, http.ClientError } {
+    let target = "/"
+    distilled.push_label(mut target, "bucket", bucket)?
+    target.push("/")
+    distilled.push_greedy_label(mut target, "key", key)?
+    target.push("?append=true")
+    let to = distilled.Endpoint {
+        base_url: distilled.trim_slashes(keys.endpoint), message_at: ["/Error/Message", "/Message"], code_at: ["/Error/Code", "/Code"],
+        sign: .SigV4(distilled.SigV4 { key_id: keys.access_key_id.clone(), secret: keys.secret_access_key.clone(), session_token: keys.session_token.clone(), aws_region: keys.aws_region.clone(), signing_name: "s3" }),
+    }
+    if keys.authorization is .Some(own) { to.sign = .None; distilled.set_header(mut to, "authorization", "${own.expose()}") }
+    let headers = posix.headers()
+    if content_type is .Some(kind) { headers.push(("Content-Type", kind.clone())) }
+    let call = distilled.Call { method: http.Method.Put, target, headers, accept: "", body: .Bytes { data: data.clone() } }
+    let op = distilled.Operation { name: "Archil.appendObject", method: "Objects/AppendObject", system: "archil-api", attributes: [("url.template", .Str("/{bucket}/{key}?append=true"))] }
+    provide { distilled.Retry.Off } {
+        match move distilled.execute(op, to, call, { f => distilled.Match { id: if f.status() == 409 { 1 } else { 0 }, name: "ObjectError" } }, { _, _ => .Ok(()) })? {
+            .Done(_) => {}
+            .Failed { failure, found } => {
+                if found.id == 1 { fail ObjectConflict { key: key.clone(), message: failure.message.clone() } }
+                fail ObjectError { message: failure.message.clone(), code: failure.code.clone(), response: failure.response.clone() }
+            }
+        }
+    }
+}

@@ -790,6 +790,7 @@ const probeWith = async (
     "idempotency-key",
     "x-request-id",
     "x-idempotency-key",
+    "s2-request-token",
     "x-restli-method",
   ]);
   const seenOf = (sent: Sent, values: ReadonlyMap<string, string>, probe = main): Seen => ({
@@ -919,8 +920,8 @@ const probeWith = async (
       const inner = (await tweaksOf(probe, set, alone, true)).filter(
         (t) =>
           !out.some((x) => x.env === t.env) ||
-          // A word can also pick the path below an address.
-          (t.value !== undefined && !equal(t.seen.base, o.seen.base)),
+          // Two that are both in the address: a host, and the version below it.
+          !equal(t.seen.base, o.seen.base),
       );
       if (inner.length) out[i] = { ...o, inner };
     }
@@ -1551,6 +1552,9 @@ export const emitClient = (pkg: string, namespace: string, probed: BloodClient):
       (e) => `    /// ${told(e)}\n    pub ${names.get(e)}: Option<${typeOf(e)}> = .None`,
     ),
   ];
+  fields.push(
+    "    /// Sent with every request: an API's version, an environment, a jurisdiction.\n    pub headers: Vec<(str, str)> = []",
+  );
   const fallible = client.required.length > 0;
   const lookup = (env: string): string => spelled(isSecret(env) ? "secret_env" : "env", env);
   const signIns = variants
@@ -1631,14 +1635,29 @@ ${(client.settings ?? [])
       : [],
   )
   .join("\n")}
+/// The credentials around it, for calls that also send \`headers\`.
+pub layer Credentials.With(move headers: Vec<(str, str)>): Credentials needs { Credentials } {
+    fn resolve() -> Config${fails} {
+        let config = Credentials.resolve()${q}
+        for h in headers { config.headers.push(h.clone()) }
+        config
+    }
+}
+
 /// The API's base URL, for \`config\`.
 pub fn Config.base(config: Config) -> str {
 ${bases
   .map((t) => {
     const bound = t.value === undefined ? t.env : undefined;
     const inner = (t.inner ?? [])
-      .filter((i) => i.value !== undefined && !equal(i.seen.base, t.seen.base))
-      .map((i) => `        ${whenOf(names, i)} { return ${expr(i.seen.base, bound)} }\n`);
+      .filter((i) => !equal(i.seen.base, t.seen.base))
+      .map((i) => {
+        const both = {
+          ...(bound ? { [bound]: "v" } : {}),
+          ...(i.value === undefined ? { [i.env]: "w" } : {}),
+        };
+        return `        ${whenOf(names, i, "w")} { return ${exprOf(names, i.seen.base, both, client.addresses)} }\n`;
+      });
     return inner.length
       ? `    ${whenOf(names, t)} {\n${inner.join("")}        return ${expr(t.seen.base, bound)}\n    }`
       : `    ${whenOf(names, t)} { return ${expr(t.seen.base, bound)} }`;
@@ -1661,7 +1680,7 @@ pub fn endpoint() -> distilled.Endpoint needs { Credentials }${fails} {
             : ""
         }code_at: ${list(client.codeAt.length ? client.codeAt : ["/code"])},${client.resultAt ? `\n        result_at: ${str(client.resultAt)},` : ""}${client.failsWhen ? `\n        fails_when: ${client.failsWhen},` : ""}${client.more ? `\n        ${client.more},` : ""}
     }
-${[...(several ? ["    match config.auth {", ...arms, "    }"] : []), ...optionals, "    to"].join("\n")}
+${[...(several ? ["    match config.auth {", ...arms, "    }"] : []), ...optionals, "    distilled.add_headers(mut to, config.headers)", "    to"].join("\n")}
 }
 
 /// [[endpoint]], for operations served from \`place\`: a host the API names, or a base URL.

@@ -1,0 +1,79 @@
+namespace limrun
+
+/// Runs `what` against an instance that gives `answers`: what it was sent, then what came of it.
+priv fn against(what: str, answers: Vec<Vec<distilled.SocketMessage>>) -> Vec<str>
+    needs { distilled.Runtime, distilled.Sockets, http.ClientStubCtrl, std.tasks.Tasks, InstanceConnection } fails { std.sys.IoError } {
+    let listener = std.sys.Net.listen(std.sys.SocketAddr.localhost(0), std.sys.ListenOptions {})?
+    defer std.sys.Net.close_quiet(move listener)
+    let port = std.sys.Net.local_port(listener)?
+    let until = http.read_deadline(std.sys.Clock.now(), 5_000)
+    provide { InstanceConnection.Of(InstanceConfig { api_url: "http://127.0.0.1:$port", token: distilled.Secret.new("t") }) } {
+        scope {
+            let server: std.tasks.Task<Vec<str>, std.tasks.NoError> = fork { distilled.testing.answer_socket(listener, answers, until) }
+            let seen = result_of(what)
+            let heard: Vec<str> = match std.tasks.Task.join<Vec<str>, std.tasks.NoError>(move server) { .Ok(heard) => heard, .Err { .. } => [] }
+            heard.push(seen)
+            heard
+        }
+    }
+}
+
+priv fn result_of(what: str) -> str needs { GuestSockets } {
+    try {
+        if what == "signaling" {
+            let s = open_signaling()?
+            defer s.close()
+            s.tap(1.0, 2.5, .Some("right"))?
+            let app = s.launch_app("Safari", LaunchOptions { env: [("A", "1")] })?
+            return "${app.bundle_id} ${app.pid}"
+        }
+        let p = open_port_forward(22)?
+        defer p.close()
+        let a = p.connect()
+        let b = p.connect()
+        p.write(b, "to b")?
+        let got = p.exchange(a, "to a")?
+        let more = p.read(b)? ?? []
+        "${std.text.from_utf8_lossy(got.view_of())} ${std.text.from_utf8_lossy(more.view_of())}"
+    } catch {
+        GuestPortRefused { message, .. } => "refused: $message"
+        SignalingRequestFailed { message, kind } => "$kind failed: $message"
+        GuestSocketError { message, .. } => "socket: $message"
+        GuestProtocolError { message } => "protocol: $message"
+        _ => "another failure"
+    }
+}
+
+test "the agent is asked, and each answer goes to its own question" {
+    provide { std.sys.Net.Live, std.sys.Poll.Live, std.sys.Clock.Live, std.sys.Random.Live, std.sys.TlsRoots.Empty, http.LiteralLookup, std.tasks.Tasks = std.tasks.PoolTasks, http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, InstanceConnection.Of(InstanceConfig { api_url: "https://guest.test", token: distilled.Secret.new("t") }) } {
+        let seen = against("signaling", [[.Text("{\"type\":\"hello\"}")], [.Text("{\"type\":\"tap\",\"id\":\"distilled-1\",\"error\":null}")], [.Text("{\"type\":\"launchApp\",\"id\":\"distilled-1\"}"), .Text("{\"type\":\"launchApp\",\"id\":\"distilled-2\",\"bundleId\":\"com.apple.Safari\",\"pid\":9,\"launched\":true}")]])?
+        assert seen == [
+            "GET /signaling?token=t HTTP/1.1",
+            "{\"x\":1,\"y\":2.5,\"button\":\"right\",\"type\":\"tap\",\"id\":\"distilled-1\"}",
+            "{\"bundleId\":\"Safari\",\"env\":{\"A\":\"1\"},\"type\":\"launchApp\",\"id\":\"distilled-2\"}",
+            "com.apple.Safari 9",
+        ]
+        let refused = against("signaling", [[], [.Text("{\"type\":\"tap\",\"id\":\"distilled-1\",\"error\":\"no screen\"}")]])?
+        assert refused[2] == "tap failed: no screen"
+        let ended = against("signaling", [[], [.Text("{\"type\":\"error\",\"message\":\"too many sessions\"}"), .Closed { code: 1008, reason: "" }]])?
+        assert ended[2] == "socket: the instance closed the signaling session: too many sessions"
+    }
+}
+
+test "connections share a socket and keep their own bytes" {
+    provide { std.sys.Net.Live, std.sys.Poll.Live, std.sys.Clock.Live, std.sys.Random.Live, std.sys.TlsRoots.Empty, http.LiteralLookup, std.tasks.Tasks = std.tasks.PoolTasks, http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, InstanceConnection.Of(InstanceConfig { api_url: "https://guest.test", token: distilled.Secret.new("t") }) } {
+        let seen = against("port", [[], [], [.Binary([0, 0, 0, 2, 98]), .Binary([0, 0, 0, 1, 97]), .Binary([0, 0, 0, 9, 99]), .Binary([0, 0, 0, 1, 97]), .Binary([0, 0, 0, 1])]])?
+        assert seen == ["GET /port-forward?port=22&mode=multiplexed&token=t HTTP/1.1", "0x00000002746f2062", "0x00000001746f2061", "aa b"]
+        let refused = against("port", [[], [], [.Binary([0, 0, 0, 1])]])?
+        assert refused[3].starts_with("refused: guest port 22 closed connection 1")
+    }
+}
+
+test "a command's events end at its exit code" {
+    provide { std.sys.Net.Live, std.sys.Poll.Live, std.sys.Clock.Live, std.sys.Random.Live, std.sys.TlsRoots.Empty, http.LiteralLookup, std.tasks.Tasks = std.tasks.PoolTasks, http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, InstanceConnection.Of(InstanceConfig { api_url: "https://guest.test", token: distilled.Secret.new("t") }) } {
+        http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, body: std.bytes.of_str("id: 1\nevent: meta\ndata: {\"id\":\"e\",\"status\":\"running\",\"startedAt\":\"s\"}\n\nid: 2\nevent: stdout\ndata: hi\n\nid: 3\nevent: exitCode\ndata: 0\n\nid: 4\nevent: stdout\ndata: late\n\n") }))
+        let all: Vec<ExecEvent> = []
+        stream_exec_events(macos.GetExecEventsRequest { exec_id: "e" }, { event => all.push(event.clone()) })?
+        assert all == [.Meta { id: 1, exec_id: "e", status: "running", started_at: "s" }, .Stdout { id: 2, line: "hi" }, .ExitCode { id: 3, exit_code: 0 }]
+    }
+}

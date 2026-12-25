@@ -1,0 +1,30 @@
+/// Waiting for what Proxmox does after it has answered.
+namespace proxmox
+
+pub struct TaskFailed { pub node: str, pub upid: str, pub message: str }
+
+/// The task was still running when the wait ran out.
+pub struct TaskTimeout { pub node: str, pub upid: str }
+
+impl distilled.Categorized for TaskFailed { fn has(x: Self, category: distilled.Category) -> bool { category is .Server } }
+impl distilled.Categorized for TaskTimeout { fn has(x: Self, category: distilled.Category) -> bool { category is .Timeout } }
+
+/// Waits for a task by the `upid` a call returned, and gives how many warnings it ended with.
+pub fn wait_for_task(node: str, upid: str, timeout_ms: u64 = 120_000) -> i64
+    needs { distilled.Runtime, Credentials } fails { TaskFailed, TaskTimeout, ApiError, distilled.InvalidInput, http.ClientError } {
+    let until = http.read_deadline(std.sys.Clock.now(), timeout_ms)
+    let wait: f64 = 500.0
+    loop {
+        let task = nodes_tasks.get_nodes_by_node_tasks_by_upid_status(nodes_tasks.GetNodesByNodeTasksByUpidStatusRequest { node: node.clone(), upid: upid.clone() })?
+        if task.status == .Stopped {
+            let said = task.exitstatus ?? "Stopped task has no exit status"
+            if said == "OK" { return 0 }
+            if said.starts_with("WARNINGS: ") { return std.num.parse_i64("${said[10..said.len()]}") ?? 0 }
+            fail TaskFailed { node: node.clone(), upid: upid.clone(), message: said }
+        }
+        let now = std.sys.Clock.now()
+        if now + wait.to_u64() * 1_000_000 > until { fail TaskTimeout { node: node.clone(), upid: upid.clone() } }
+        std.sys.Clock.sleep(std.time.millis(wait.to_i64()))
+        wait = if wait * 1.5 > 5000.0 { 5000.0 } else { wait * 1.5 }
+    }
+}

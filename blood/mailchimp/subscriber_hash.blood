@@ -1,0 +1,9 @@
+/// How Mailchimp names a list's member in a path.
+namespace mailchimp
+
+/// The `subscriber_hash` of an email address: the MD5 of it in lowercase.
+pub fn subscriber_hash(email: str) -> str { std.enc.hex_str(std.crypto.md5(std.text.lower(email))) }
+
+test "a subscriber is the MD5 of a lowercase address" {
+    assert mailchimp.subscriber_hash("Urist.McVankab@freddiesjokes.com") == "62eeb292278cc15f5817cb78f7790b08"
+}

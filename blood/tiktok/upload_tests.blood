@@ -1,0 +1,13 @@
+namespace tiktok
+
+test "a long video goes up in chunks, and the last has what is left" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed } {
+        http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 201, body: std.bytes.of_str("") }))
+        let done = upload_video("https://up.test/v?sig=a%2Fb", [1, 2, 3, 4, 5, 6, 7], "video/mp4", .Some(3))?
+        assert done.complete
+        let sent = http.ClientStubCtrl.requests()
+        assert sent.len() == 2 && sent[0].url == "https://up.test/v?sig=a%2Fb"
+        assert sent[0].headers.get("content-range") == .Some("bytes 0-2/7")
+        assert sent[1].headers.get("content-range") == .Some("bytes 3-6/7")
+    }
+}

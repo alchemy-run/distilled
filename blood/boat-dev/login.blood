@@ -1,0 +1,102 @@
+/// Signing in to Boat with a code that a person types in a browser, and changing the key it gives.
+namespace boat_dev
+
+pub const ORIGIN: str = "https://boat.dev"
+
+/// Boat refused a sign-in, or answered with something else.
+pub struct BoatLoginError {
+    pub message: str
+    /// Boat's OAuth error code, such as `invalid_grant` or `expired_token`.
+    pub code: Option<str> = .None
+    pub status: Option<u16> = .None
+}
+
+impl distilled.Categorized for BoatLoginError { fn has(x: Self, category: distilled.Category) -> bool { category is .Auth } }
+
+/// A sign-in that waits for a person.
+pub struct Claim {
+    /// What [[poll_claim]] takes.
+    pub claim_token: distilled.Secret
+    /// The page to open in the person's browser.
+    pub verification_uri: str
+    /// The code they type there after signing in.
+    pub user_code: str
+    /// Seconds between polls.
+    pub interval: i64
+    /// Seconds the code is good for.
+    pub expires_in: Option<i64>
+}
+
+pub struct IssuedKey {
+    pub api_key: distilled.Secret
+    /// Makes the next key, with [[exchange_assertion]].
+    pub identity_assertion: Option<distilled.Secret>
+    pub expires_in: Option<i64>
+    pub scopes: Option<str>
+}
+
+pub enum ClaimPoll {
+    /// The person isn't done. Ask again after so many seconds.
+    Pending { interval: i64 }
+    Issued(IssuedKey)
+}
+
+priv fn asked(what: str, req: http.ClientRequest) -> distilled.TokenReply needs { http.Client, std.sys.Clock } fails { BoatLoginError } {
+    // A sign-in isn't tried twice: a second one can use up the first.
+    let reply = match distilled.send_token_request(req, distilled.TokenRetry { times: 0 }) { .Ok(r) => r, .Err(why) => fail BoatLoginError { message: "Boat $what: $why" } }
+    if reply.status >= 200 && reply.status < 300 { return reply }
+    let code = reply.text("/error")
+    let message = if code is .Some(named) { "Boat $what: ${reply.text("/error_description") ?? named}" } else { "Boat $what failed (${reply.status})" }
+    fail BoatLoginError { message, code, status: .Some(reply.status) }
+}
+
+priv fn number(reply: distilled.TokenReply, at: str) -> Option<i64> {
+    let .Some(v) = distilled.value_at(reply.body, at) else { return .None }
+    (try std.num.parse_i64(std.json.Value.encode(v))).ok()
+}
+
+priv fn claim_of(reply: distilled.TokenReply, at: str, token: distilled.Secret) -> Claim fails { BoatLoginError } {
+    let (.Some(user_code), .Some(verification_uri)) = (reply.text("$at/user_code"), reply.text("$at/verification_uri")) else { fail BoatLoginError { message: "Boat sign-in: unexpected response" } }
+    Claim { claim_token: token.clone(), verification_uri: verification_uri.clone(), user_code: user_code.clone(), interval: number(reply, "$at/interval") ?? 5, expires_in: number(reply, "$at/expires_in") }
+}
+
+/// Starts a sign-in for `email`.
+pub fn register_agent(email: str, origin: str = "https://boat.dev") -> Claim needs { http.Client, std.sys.Clock } fails { BoatLoginError } {
+    let reply = asked("sign-in", distilled.json_request("$origin/api/boat/agent/identity", distilled.json_fields([("type", "service_auth"), ("login_hint", email.clone())])))?
+    let .Some(token) = reply.text("/claim_token") else { fail BoatLoginError { message: "Boat sign-in: unexpected response" } }
+    claim_of(reply, "/claim", distilled.Secret.new(token.clone()))?
+}
+
+/// A new code for a sign-in whose code ran out.
+pub fn refresh_claim(claim_token: distilled.Secret, email: str, origin: str = "https://boat.dev") -> Claim needs { http.Client, std.sys.Clock } fails { BoatLoginError } {
+    let reply = asked("sign-in", distilled.json_request("$origin/api/boat/agent/identity/claim", distilled.json_fields([("claim_token", "${claim_token.expose()}"), ("email", email.clone())])))?
+    claim_of(reply, "/claim_attempt", claim_token)?
+}
+
+priv fn issued(what: str, reply: distilled.TokenReply) -> IssuedKey fails { BoatLoginError } {
+    let .Some(key) = reply.text("/access_token") else { fail BoatLoginError { message: "Boat $what: unexpected response" } }
+    IssuedKey {
+        api_key: distilled.Secret.new(key.clone()),
+        identity_assertion: match reply.text("/identity_assertion") { .Some(a) => .Some(distilled.Secret.new(a)), .None => .None },
+        expires_in: number(reply, "/expires_in"), scopes: reply.text("/scope"),
+    }
+}
+
+/// Asks once whether the person is done.
+pub fn poll_claim(claim_token: distilled.Secret, interval: i64, origin: str = "https://boat.dev") -> ClaimPoll needs { http.Client, std.sys.Clock } fails { BoatLoginError } {
+    let req = distilled.form_request("$origin/api/boat/oauth2/token", [("grant_type", "urn:workos:agent-auth:grant-type:claim"), ("claim_token", "${claim_token.expose()}")])
+    let reply = try { asked("sign-in", req)? } catch {
+        e => {
+            if e.code == .Some("authorization_pending") { return .Pending { interval } }
+            if e.code == .Some("slow_down") { return .Pending { interval: interval + 5 } }
+            fail e
+        }
+    }
+    .Issued(issued("sign-in", reply)?)
+}
+
+/// Makes a new API key. The one before it stops working.
+pub fn exchange_assertion(identity_assertion: distilled.Secret, origin: str = "https://boat.dev") -> IssuedKey needs { http.Client, std.sys.Clock } fails { BoatLoginError } {
+    let req = distilled.form_request("$origin/api/boat/oauth2/token", [("grant_type", "urn:ietf:params:oauth:grant-type:jwt-bearer"), ("assertion", "${identity_assertion.expose()}"), ("resource", "$origin/api/v1/")])
+    issued("key refresh", asked("key refresh", req)?)?
+}

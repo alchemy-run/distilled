@@ -22,11 +22,13 @@ pub enum Framing {
     /// Fly's exec frames: byte 1 starts stdout, 2 starts stderr, and 3 is followed by the exit
     /// code. No length goes with them, so an output byte of 1, 2 or 3 reads as a marker.
     Exec
+    /// Connect's envelopes, whose last one says how the call ended.
+    Connect
 }
 
 /// The `Accept` a streaming call sends.
 pub fn Framing.media_type(f: Framing) -> str {
-    match f { .Sse(_) => "text/event-stream", .Ndjson => "application/x-ndjson", .EventStream(_) => "", .Exec => "" }
+    match f { .Sse(_) => "text/event-stream", .Ndjson => "application/x-ndjson", .EventStream(_) => "", .Exec => "", .Connect => "" }
 }
 
 /// An event that reported a failure after the stream had begun.
@@ -128,6 +130,28 @@ pub fn stream<T: std.Json>(op: Operation, to: Endpoint, call: Call, read: (Failu
                 }
                 if at > 0 { pending = pending[at..].to_vec() }
             }
+            .Connect => {
+                pending.push_bytes(chunk.data)
+                let at: u64 = 0
+                while pending.len() - at >= 5 {
+                    let size = (pending[at + 1].to_u64() << 24) | (pending[at + 2].to_u64() << 16) | (pending[at + 3].to_u64() << 8) | pending[at + 4].to_u64()
+                    if size > call.max_response_bytes { fail undecodable(head, "a message of $size bytes is over the limit of ${call.max_response_bytes}") }
+                    if pending.len() - at < 5 + size { break }
+                    let text = std.text.from_utf8_lossy(pending[at + 5..at + 5 + size])
+                    let last = (pending[at] & 2) != 0
+                    at += 5 + size
+                    if !last { f(item<T>(head, text)?)?; continue }
+                    let end = std.json.Value.parse(text) ?? .Null
+                    if value_at(end, "/error") is .Some(_) {
+                        let code = text_at(end, "/error/code") ?? "unknown"
+                        let failure = Failure.new(connect_status(code), text_at(end, "/error/message") ?? code, code, head.headers.clone(), end)
+                        let found = read(failure)
+                        return .Failed { failure, found }
+                    }
+                    return .Done(head.headers.clone())
+                }
+                if at > 0 { pending = pending[at..].to_vec() }
+            }
             .Exec => {
                 for text in exec_items(mut exec, chunk.data) { f(item<T>(head, text)?)? }
             }
@@ -222,4 +246,29 @@ pub fn download(op: Operation, to: Endpoint, call: Call, read: (Failure) -> Matc
             .Done(headers)
         }
     }
+}
+
+/// The HTTP status Connect gives each of its codes.
+priv fn connect_status(code: str) -> u16 {
+    match code {
+        "invalid_argument" | "failed_precondition" | "out_of_range" => 400
+        "unauthenticated" => 401
+        "permission_denied" => 403
+        "not_found" => 404
+        "already_exists" | "aborted" => 409
+        "resource_exhausted" => 429
+        "canceled" => 499
+        "unimplemented" => 501
+        "unavailable" => 503
+        "deadline_exceeded" => 504
+        _ => 500
+    }
+}
+
+/// A JSON message in the envelope a Connect stream takes its request in.
+pub fn connect_envelope(message: str) -> Vec<u8> {
+    let size = message.len()
+    let out: Vec<u8> = [0, ((size >> 24) & 255).to_u8(), ((size >> 16) & 255).to_u8(), ((size >> 8) & 255).to_u8(), (size & 255).to_u8()]
+    out.push_bytes(message)
+    out
 }

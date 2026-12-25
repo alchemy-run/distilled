@@ -1,0 +1,13 @@
+namespace archil
+
+test "an append is sent to the data plane, with the file's owner, once" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed, Credentials.Of(Config { api_key: distilled.Secret.new("k") }) } {
+        http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 409, body: std.bytes.of_str("<Error><Code>Conflict</Code><Message>held</Message></Error>") }))
+        let why = try { append_object(object_keys(), "dsk_1", "a b/c", [1], .None, Posix { mode: .Some("600"), uid: .Some(7) })?; "" } catch { ObjectConflict { key, .. } => key, _ => "another failure" }
+        assert why == "a b/c"
+        let sent = http.ClientStubCtrl.requests()
+        assert sent.len() == 1
+        assert sent[0].url == "https://s3.green.us-east-1.aws.prod.archil.com/dsk_1/a%20b/c?append=true"
+        assert sent[0].headers.get("authorization") == .Some("k") && sent[0].headers.get("x-archil-mode") == .Some("600")
+    }
+}

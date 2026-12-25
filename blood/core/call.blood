@@ -560,6 +560,14 @@ priv fn wait_for(policy: Backoff, n: u64, host: str, found: Match, failure: Fail
     .Some((ms, cost))
 }
 
+/// Sends `headers` with every call to `to`, with credentials or without.
+pub fn add_headers(mut to: Endpoint, headers: Vec<(str, str)>) {
+    for h in headers {
+        set_header(mut to, h.0, h.1)
+        to.public_headers.push(h.0.clone())
+    }
+}
+
 /// Sets a header of every request to `to`, in place of one of the same name.
 pub fn set_header(mut to: Endpoint, name: str, value: str) {
     remove_header(mut to, name)

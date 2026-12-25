@@ -54,3 +54,16 @@ impl Categorized for http.ClientError {
         }
     }
 }
+
+/// Whether an answer with `status` is an error of that kind, when nothing else says what it is.
+pub fn status_is(status: u16, category: Category) -> bool {
+    match category {
+        .Auth => status == 401 || status == 403
+        .NotFound => status == 404
+        .Throttling => status == 429
+        .Conflict => status == 409
+        .BadRequest => status == 400
+        .Server => status >= 500
+        _ => false
+    }
+}

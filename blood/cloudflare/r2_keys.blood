@@ -1,0 +1,52 @@
+/// R2's S3 API, called with the credentials the rest of the SDK uses.
+namespace cloudflare
+
+/// The API token can't sign R2's S3 requests, or what they need could not be looked up.
+pub struct R2KeysError { pub message: str }
+
+impl distilled.Categorized for R2KeysError { fn has(x: Self, category: distilled.Category) -> bool { category is .Auth } }
+
+priv fn no_keys(message: str) -> R2KeysError { R2KeysError { message: message.clone() } }
+
+/// S3 keys for R2: the API token's id, and the SHA-256 of the token. `account_id` can be left out
+/// when the token reaches one account. `jurisdiction` is `default`, `eu`, `us`, `fedramp` or
+/// `fedramp-high`. The keys last as long as the token does.
+pub fn r2_keys(account_id: Option<str> = .None, jurisdiction: str = "default") -> distilled.S3Keys
+    needs { distilled.Runtime, Credentials } fails { R2KeysError } {
+    let token = match Credentials.resolve().auth {
+        .ApiToken(token) => token.clone()
+        _ => fail no_keys("R2's S3 API signs with an API token; the Cloudflare credentials are another kind.")
+    }
+    let account = match account_id { .Some(id) => id.clone(), .None => only_account()? }
+    let lookup = "Could not look up the Cloudflare API token's id or account."
+    let text = "${token.expose()}"
+    // The prefix says whose a token is. An older token has none.
+    let mine: Option<str> = if text.starts_with("cfat_") { .None } else {
+        try { .Some(cloudflare.user.verify_token(cloudflare.user.VerifyTokenRequest {})?.id) } catch {
+            cloudflare.user.InvalidApiToken { .. } => { if text.starts_with("cfut_") { fail no_keys(lookup) }; .None }
+            _ => fail no_keys(lookup)
+        }
+    }
+    let id = match mine {
+        .Some(id) => id
+        .None => try { cloudflare.accounts.verify_token(cloudflare.accounts.VerifyTokenRequest { account_id: account.clone() })?.id } catch { _ => fail no_keys(lookup) }
+    }
+    distilled.S3Keys {
+        access_key_id: distilled.Secret.new(id),
+        secret_access_key: distilled.Secret.new(std.enc.hex_str(std.crypto.sha256(text))),
+        aws_region: "auto",
+        endpoint: if jurisdiction == "default" { "https://$account.r2.cloudflarestorage.com" } else { "https://$account.$jurisdiction.r2.cloudflarestorage.com" },
+    }
+}
+
+/// `CLOUDFLARE_ACCOUNT_ID`, for [[r2_keys]].
+pub fn account_id_from_env() -> Option<str> needs { std.sys.Env } { distilled.env("CLOUDFLARE_ACCOUNT_ID") }
+
+priv fn only_account() -> str needs { distilled.Runtime, Credentials } fails { R2KeysError } {
+    let all = try { cloudflare.accounts.list_accounts(cloudflare.accounts.ListAccountsRequest {})? ?? [] } catch { _ => fail no_keys("Could not look up the Cloudflare API token's id or account.") }
+    if all.len() == 1 { return all[0].id.clone() }
+    if all.len() == 0 { fail no_keys("The Cloudflare API token reaches no account.") }
+    let names: Vec<str> = []
+    for a in all { names.push(a.name.clone()) }
+    fail no_keys("The Cloudflare API token reaches ${all.len()} accounts (${std.text.join(names, ", ")}); pass the account's id.")
+}

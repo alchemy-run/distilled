@@ -1,0 +1,14 @@
+namespace meta
+
+test "a reel's video is sent with where it belongs, and a refusal says why" {
+    provide { http.Client.Stub(http.ClientStubConfig.empty()), distilled.Defaults, std.sys.Clock.Fixed, std.sys.Random.Fixed, Credentials.Of(Config { business_access_token: distilled.Secret.new("t") }) } {
+        http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 200, body: std.bytes.of_str("{\"success\":true}") }))
+        assert upload_page_video("v1", .Bytes { data: [1, 2], offset: 3, file_size: .None })? is .None
+        let sent = http.ClientStubCtrl.requests()[0]
+        assert sent.url == "https://rupload.facebook.com/video-upload/v27.0/v1"
+        assert sent.headers.get("authorization") == .Some("OAuth t") && sent.headers.get("offset") == .Some("3") && sent.headers.get("file_size") == .Some("5")
+        http.ClientStubCtrl.set_default_reply(.Some(.Ok { status: 400, body: std.bytes.of_str("{\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"bad\"}}") }))
+        let why = try { let _ = upload_instagram_video("c1", .Url("https://x/v.mp4"))?; "" } catch { MetaUploadError { message, kind, .. } => "$message ${kind ?? ""}", _ => "another failure" }
+        assert why == "bad ProcessingFailedError"
+    }
+}

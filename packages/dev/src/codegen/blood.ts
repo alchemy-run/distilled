@@ -3315,7 +3315,7 @@ export const generateBlood = (model: any, target: BloodTarget): BloodService => 
           : [`pub fn ${name}(req: ${reqType}) -> ${type}`]),
         `    needs { distilled.grpc.Runtime${credentials && `, ${credentials}`} }`,
         `    fails { ${[...fails.filter((f) => f !== "http.ClientError" && f !== "distilled.InvalidInput"), "distilled.InvalidInput"].join(", ")} } {`,
-        `    let to = ${anonymous ? `${q("public_endpoint")}()` : place}`,
+        `    let to = ${anonymous ? `${q("public_endpoint")}()${target.endpointFails?.length ? "?" : ""}` : place}`,
         ...body,
         ...bodyLines,
         `    let op = ${operation}`,

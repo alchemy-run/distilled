@@ -1,0 +1,82 @@
+/// Sending a video to Meta's upload host, for a reel or an Instagram post that was started.
+namespace meta
+
+/// The upload host refused the video.
+pub struct MetaUploadError {
+    pub message: str
+    pub status: u16
+    /// Such as `NotAuthorizedError` or `ProcessingFailedError`.
+    pub kind: Option<str>
+    /// Whether the same request can work later, when it says so.
+    pub retriable: Option<bool>
+}
+
+impl distilled.Categorized for MetaUploadError { fn has(x: Self, category: distilled.Category) -> bool { (category is .BadRequest) || (x.retriable == .Some(true) && (category is .Retryable)) } }
+
+pub enum VideoSource {
+    /// The bytes from `offset` on, of a file of `file_size` bytes: all of it, or what is missing
+    /// from an upload that broke off.
+    Bytes { data: Vec<u8>, offset: u64, file_size: Option<u64> }
+    /// A file on a public server, which Meta reads itself.
+    Url(str)
+}
+
+/// The refusal in a body, or nothing when it is none.
+priv fn refusal(status: u16, body: std.json.Value) -> MetaUploadError {
+    let at = if distilled.value_at(body, "/debug_info") is .Some(_) { "/debug_info" } else if distilled.value_at(body, "/error") is .Some(_) { "/error" } else { "" }
+    let again: Option<bool> = if distilled.value_at(body, "$at/retriable") is .Some(v) { match std.json.Value.encode(v) { "true" => .Some(true), "false" => .Some(false), _ => .None } } else { .None }
+    MetaUploadError { message: distilled.text_at(body, "$at/message") ?? "rupload answered HTTP $status", status, kind: distilled.text_at(body, "$at/type"), retriable: again }
+}
+
+/// `v27.0`: the end of the API's address.
+priv fn upload_version(config: Config) -> str {
+    let last = ""
+    let base = config.base()
+    for part in base.split("/") { last = "$part" }
+    last
+}
+
+priv fn upload(path: str, id: str, source: VideoSource, host: str) -> Option<str>
+    needs { distilled.Runtime, Credentials } fails { MetaUploadError, distilled.InvalidInput, http.ClientError } {
+    let config = Credentials.resolve()
+    let target = "/$path/"
+    distilled.push_label(mut target, "version", upload_version(config))?
+    target.push("/")
+    distilled.push_label(mut target, "id", id)?
+    let to = distilled.Endpoint { base_url: distilled.trim_slashes(host), headers: [("authorization", "OAuth ${config.business_access_token.expose()}")], message_at: ["/debug_info/message", "/error/message", "/message"] }
+    let headers: Vec<(str, str)> = []
+    let body: http.ClientBody = match source {
+        .Url(url) => { headers.push(("file_url", url.clone())); .Empty }
+        .Bytes { data, offset, file_size } => {
+            headers.push(("offset", "$offset"))
+            headers.push(("file_size", "${file_size ?? offset + data.len()}"))
+            headers.push(("Content-Type", "application/octet-stream"))
+            .Bytes { data: data.clone() }
+        }
+    }
+    let call = distilled.Call { method: http.Method.Post, target, headers, body }
+    let op = distilled.Operation { name: "Meta.upload", method: "Meta/Upload", system: "meta-api", attributes: [("url.template", .Str("/$path/{version}/{id}"))] }
+    match move distilled.execute(op, to, call, { _ => distilled.Match { id: 0, name: "MetaUploadError" } }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
+        .Failed { failure, .. } => fail refusal(failure.status(), std.json.Value.parse(failure.response.body) ?? .Null)
+        .Done(answer) => {
+            // It can refuse with a 200 too.
+            if distilled.value_at(answer, "/debug_info") is .Some(_) || distilled.value_at(answer, "/error") is .Some(_) { fail refusal(200, answer) }
+            let ok = distilled.value_at(answer, "/success") is .Some(v) && std.json.Value.encode(v) == "true"
+            if !ok { fail MetaUploadError { message: "rupload did not say that it has the video", status: 200, kind: .None, retriable: .None } }
+            distilled.text_at(answer, "/message")
+        }
+    }
+}
+
+/// Sends a Page reel's video, for the `video_id` that starting it returned. Gives what Meta said,
+/// if anything.
+pub fn upload_page_video(video_id: str, source: VideoSource, host: str = "https://rupload.facebook.com") -> Option<str>
+    needs { distilled.Runtime, Credentials } fails { MetaUploadError, distilled.InvalidInput, http.ClientError } {
+    upload("video-upload", video_id, source, host)?
+}
+
+/// Sends an Instagram container's video, for the container `id` that creating it returned.
+pub fn upload_instagram_video(container_id: str, source: VideoSource, host: str = "https://rupload.facebook.com") -> Option<str>
+    needs { distilled.Runtime, Credentials } fails { MetaUploadError, distilled.InvalidInput, http.ClientError } {
+    upload("ig-api-upload", container_id, source, host)?
+}

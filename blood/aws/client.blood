@@ -22,6 +22,8 @@ pub struct Config {
     pub endpoint_url: Option<str> = .None
     /// Sent with every request.
     pub headers: Vec<(str, str)> = []
+    /// Sent as `authorization` in place of a signature, to an S3 API that takes its own key.
+    pub authorization: Option<distilled.Secret> = .None
 }
 
 /// Reads `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` (or `AWS_DEFAULT_REGION`),
@@ -53,7 +55,7 @@ pub layer Credentials.Of(move config: Config): Credentials {
 /// A service's endpoint. `url` and `signing` hold `{region}` where the region goes.
 pub fn endpoint_at(signing_name: str, url: str, signing: str) -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
     let config = Credentials.resolve()?
-    distilled.Endpoint {
+    let to = distilled.Endpoint {
         headers: config.headers.clone(), public_headers: names_of(config.headers),
         own_host: config.endpoint_url is .Some(_),
         base_url: config.endpoint_url ?? url.replace("{region}", config.aws_region),
@@ -65,6 +67,8 @@ pub fn endpoint_at(signing_name: str, url: str, signing: str) -> distilled.Endpo
             aws_region: signing.replace("{region}", config.aws_region), signing_name: signing_name.clone(),
         }),
     }
+    if config.authorization is .Some(key) { to.sign = .None; distilled.set_header(mut to, "authorization", "${key.expose()}") }
+    to
 }
 
 /// The endpoint a service's own rules give for a call.
@@ -148,6 +152,26 @@ pub layer Credentials.Endpoint(url: str): Credentials needs { Credentials } {
     fn resolve() -> Config fails { distilled.CredentialsError } {
         let config = Credentials.resolve()?
         config.endpoint_url = .Some(url.clone())
+        config
+    }
+}
+
+/// Keys of another provider's S3 API, for `aws.s3`: Cloudflare R2, Prisma, DigitalOcean Spaces,
+/// Archil.
+pub layer Credentials.Keys(move keys: distilled.S3Keys): Credentials {
+    fn resolve() -> Config {
+        Config {
+            access_key_id: keys.access_key_id.clone(), secret_access_key: keys.secret_access_key.clone(), session_token: keys.session_token.clone(),
+            aws_region: keys.aws_region.clone(), endpoint_url: .Some(keys.endpoint.clone()), authorization: keys.authorization.clone(),
+        }
+    }
+}
+
+/// The credentials around it, for calls that also send `headers`. They are signed.
+pub layer Credentials.With(move headers: Vec<(str, str)>): Credentials needs { Credentials } {
+    fn resolve() -> Config fails { distilled.CredentialsError } {
+        let config = Credentials.resolve()?
+        for h in headers { config.headers.push(h.clone()) }
         config
     }
 }

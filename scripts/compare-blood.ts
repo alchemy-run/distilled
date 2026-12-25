@@ -107,6 +107,7 @@ const ENV: Record<string, Record<string, string>> = {
   coinbase: { CDP_API_KEY_ID: "key-1", CDP_API_KEY_SECRET: ed25519().secret },
   expo: { EXPO_TOKEN: "expo_test" },
   kalshi: { KALSHI_API_KEY_ID: "key-1", KALSHI_PRIVATE_KEY: ed25519().pem },
+  modal: { MODAL_TOKEN_ID: "ak-1", MODAL_TOKEN_SECRET: "as-1" },
   onepassword: {
     OP_CONNECT_TOKEN: "connect",
     OP_EVENTS_API_TOKEN: "events",
@@ -1086,6 +1087,16 @@ const runTests = (
     );
     writeFileSync(path.join(dir, "workspace.blood"), workspace);
     const client = readFileSync(path.join(dir, pkg, "client.blood"), "utf8");
+    // A native gRPC call opens its own connection. Over gRPC-Web the same messages are sent with
+    // the client that records them.
+    if (grpc)
+      writeFileSync(
+        path.join(dir, pkg, "client.blood"),
+        client.replace(
+          /distilled\.grpc\.Options \{ (?=max_)/,
+          "distilled.grpc.Options { wire: .Web, ",
+        ),
+      );
     if (!client.includes("_from_env") && !client.includes(".from_env"))
       throw new Error("its client is not built from the environment");
     // The tests print, which is a capability the SDK itself does not have.
@@ -1190,13 +1201,23 @@ const differences = (ours: Sent, theirs: Sent): string[] => {
       .join("&")}`;
   };
   say("url", urlOf(ours.url), urlOf(theirs.url));
+  const swapped =
+    /grpc-web/.test(ours.headers["content-type"] ?? "") &&
+    !/grpc-web/.test(theirs.headers["content-type"] ?? "");
   for (const name of new Set([...Object.keys(ours.headers), ...Object.keys(theirs.headers)])) {
     if (IGNORED.has(name)) continue;
+    // Blood's native gRPC is recorded as gRPC-Web, see `runTests`.
+    if (swapped && (name === "te" || name === "x-grpc-web")) continue;
     let [a, b] = [ours.headers[name], theirs.headers[name]];
     if (name === "content-type") {
       // A request without a body needs none.
       if (theirs.body === "" && ours.body === "") continue;
-      [a, b] = [a, b].map((v) => v?.replace(/;.*/, "").trim());
+      [a, b] = [a, b].map((v) =>
+        v
+          ?.replace(/;.*/, "")
+          .replace(/^application\/grpc-web(\+proto)?$/, "application/grpc")
+          .trim(),
+      );
     }
     if (VARIES.test(name) && a !== undefined && b !== undefined && ours.method === theirs.method) {
       if (name !== "authorization" || /Signature|TC3/.test(a)) continue;

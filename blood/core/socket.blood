@@ -15,19 +15,8 @@ pub struct SocketError {
 
 impl Categorized for SocketError {
     fn has(x: Self, category: Category) -> bool {
-        if x.status is .Some(status) { return status_category(status, category) }
+        if x.status is .Some(status) { return status_is(status, category) }
         (category is .Network) || (x.timed_out && (category is .Timeout))
-    }
-}
-
-priv fn status_category(status: u16, category: Category) -> bool {
-    match category {
-        .Auth => status == 401 || status == 403
-        .NotFound => status == 404
-        .Throttling => status == 429
-        .BadRequest => status == 400
-        .Server => status >= 500
-        _ => false
     }
 }
 

@@ -8,6 +8,12 @@ pub struct Config {
     pub token_secret: distilled.Secret
     /// `MODAL_SERVER_URL` or `MODAL_API_URL`
     pub api_base_url: str = "https://api.modal.com"
+    /// Sent with the token pair to Modal's V2 sandbox calls and its input plane, which need it.
+    /// [[Credentials.WithAuthToken]] fetches it.
+    pub auth_token: Option<distilled.Secret> = .None
+    /// Sent in place of the token pair, to a sandbox's command router: see
+    /// [[Credentials.Router]].
+    pub bearer_token: Option<distilled.Secret> = .None
 }
 
 pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.ConfigError } {
@@ -20,7 +26,7 @@ pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.Confi
 
 /// Where every call reads its credentials and endpoint.
 pub shareable service Credentials {
-    fn resolve() -> Config
+    fn resolve() -> Config fails { distilled.CredentialsError }
 }
 
 /// Credentials from a `Config`, read once when the layer is provided.
@@ -34,17 +40,22 @@ priv fn client_headers() -> Vec<(str, str)> {
 }
 
 /// Where requests go.
-pub fn endpoint() -> distilled.Endpoint needs { Credentials } {
-    let config = Credentials.resolve()
+pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
+    let config = Credentials.resolve()?
     let headers = client_headers()
+    if config.bearer_token is .Some(token) {
+        headers.push(("authorization", "Bearer ${token.expose()}"))
+        return distilled.Endpoint { base_url: config.api_base_url.clone(), headers }
+    }
+    if config.auth_token is .Some(token) { headers.push(("x-modal-auth-token", "${token.expose()}")) }
     headers.push(("x-modal-token-id", "${config.token_id.expose()}"))
     headers.push(("x-modal-token-secret", "${config.token_secret.expose()}"))
     distilled.Endpoint { base_url: config.api_base_url.clone(), headers }
 }
 
 /// [[endpoint]], for the browser token flow, which has no credentials yet.
-pub fn public_endpoint() -> distilled.Endpoint needs { Credentials } {
-    distilled.Endpoint { base_url: Credentials.resolve().api_base_url.clone(), headers: client_headers() }
+pub fn public_endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
+    distilled.Endpoint { base_url: Credentials.resolve()?.api_base_url.clone(), headers: client_headers() }
 }
 
 /// Modal's own clients accept messages of 100 MiB.

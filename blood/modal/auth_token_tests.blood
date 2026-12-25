@@ -1,0 +1,7 @@
+namespace modal
+
+test "class parameters are the message Modal reads" {
+    let text = serialize_class_parameters([.Text { name: "a", value: "x" }, .Int { name: "n", value: 5 }, .Bool { name: "b", value: true }])
+    // As packages/modal's serializeClassParameters gives.
+    assert text == "CggKAWEQARoBeAoHCgFuEAIgBQoHCgFiEAk4AQ=="
+}
